@@ -69,9 +69,9 @@ public class DocumentNameEditorAdorner : Adorner
 		Key.Right,
 		Key.PageDown,
 		Key.PageUp,
-		(Key)13,
-		(Key)12,
-		(Key)2
+		Key.Home,
+		Key.End,
+		Key.Tab
 	};
 
 	private UIElement _restoreFocus;
@@ -236,7 +236,7 @@ public class DocumentNameEditorAdorner : Adorner
 		{
 			result = true;
 		}
-		if ((int)key == 4)
+		if (key == Key.Shift)
 		{
 			result = true;
 		}
@@ -250,16 +250,13 @@ public class DocumentNameEditorAdorner : Adorner
 	[SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "modifiers", Justification = "TODO")]
 	private void ProcessKeyUp(Key key, ModifierKeys modifiers)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Invalid comparison between Unknown and I4
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Invalid comparison between Unknown and I4
-		if ((int)key == 8)
+		// OpenSilver port: Silverlight (Key)8 is Key.Escape and (Key)3 is Key.Enter
+		if (key == Key.Escape)
 		{
 			_reactivateEditor = true;
 			CancelAndClose();
 		}
-		else if ((int)key == 3 && !((TextBox)_visual.ThinTextBox).AcceptsReturn && FilePathErrors == StoragePathValidationResult.NoError)
+		else if (key == Key.Enter && !((TextBox)_visual.ThinTextBox).AcceptsReturn && FilePathErrors == StoragePathValidationResult.NoError)
 		{
 			CommitTextAndClose();
 		}

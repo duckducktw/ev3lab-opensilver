@@ -104,8 +104,11 @@ public abstract class SourceFileDocument : Document, IPersistableDocument
 
 	protected SourceFileDocument()
 	{
-		CommandBindings.Add(new CommandBinding(System.Windows.Input.ApplicationCommands.Save, OnSave, CanSave));
-		CommandBindings.Add(new CommandBinding(System.Windows.Input.ApplicationCommands.SaveAs, OnSaveAs, CanSaveAs));
+		if (!OperatingSystem.IsBrowser())
+		{
+			CommandBindings.Add(new CommandBinding(System.Windows.Input.ApplicationCommands.Save, OnSave, CanSave));
+			CommandBindings.Add(new CommandBinding(System.Windows.Input.ApplicationCommands.SaveAs, OnSaveAs, CanSaveAs));
+		}
 		CommandBindings.Add(new CommandBinding(DocumentCommands.SaveDocument, OnSave, CanSave));
 		CommandBindings.Add(new CommandBinding(DocumentCommands.SaveAs, OnSaveAs, CanSaveAs));
 		CommandBindings.Add(new CommandBinding(DocumentCommands.ExportDocument, OnExportDocument));

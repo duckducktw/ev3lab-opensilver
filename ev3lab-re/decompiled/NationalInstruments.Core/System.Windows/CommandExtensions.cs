@@ -47,38 +47,38 @@ public static class CommandExtensions
 		//IL_0049: Invalid comparison between Unknown and I4
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Invalid comparison between Unknown and I4
-		if ((int)Keyboard.Modifiers == 0 || (int)Keyboard.Modifiers == 4)
+		if (Keyboard.Modifiers == ModifierKeys.None || Keyboard.Modifiers == ModifierKeys.Shift)
 		{
-			if (!textBox.AcceptsReturn && (int)textBox.TextWrapping != 2 && (int)Keyboard.Modifiers == 0 && (e.Key == System.Windows.Input.Key.Up || e.Key == System.Windows.Input.Key.Down || e.Key == System.Windows.Input.Key.Enter || e.Key == System.Windows.Input.Key.Escape))
+			if (!textBox.AcceptsReturn && textBox.TextWrapping != TextWrapping.Wrap && Keyboard.Modifiers == ModifierKeys.None && (e.Key == System.Windows.Input.Key.Up || e.Key == System.Windows.Input.Key.Down || e.Key == System.Windows.Input.Key.Enter || e.Key == System.Windows.Input.Key.Escape))
 			{
 				return false;
 			}
 			return true;
 		}
-		if ((((int)Keyboard.Modifiers) & 1) > 0)
+		if ((Keyboard.Modifiers & ModifierKeys.Alt) != 0)
 		{
 			return false;
 		}
-		if ((((int)Keyboard.Modifiers) & 8) > 0 || (((int)Keyboard.Modifiers) & 2) > 0 || (((int)Keyboard.Modifiers) & 8) > 0)
+		if ((Keyboard.Modifiers & ModifierKeys.Windows) != 0 || (Keyboard.Modifiers & ModifierKeys.Control) != 0)
 		{
 			Key[] source = new Key[16]
 			{
-				(Key)30,
-				(Key)32,
-				(Key)53,
-				(Key)51,
+				Key.A,
+				Key.C,
+				Key.X,
+				Key.V,
 				Key.Left,
 				Key.Right,
 				Key.Up,
 				Key.Down,
-				(Key)18,
-				(Key)13,
-				(Key)19,
-				(Key)1,
-				(Key)12,
+				Key.Insert,
+				Key.Home,
+				Key.Delete,
+				Key.Back,
+				Key.End,
 				Key.PageUp,
 				Key.PageDown,
-				(Key)2
+				Key.Tab
 			};
 			if (Enumerable.Contains(source, e.Key))
 			{
