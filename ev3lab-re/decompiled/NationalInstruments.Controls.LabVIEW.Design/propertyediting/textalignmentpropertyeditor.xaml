@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.TextAlignmentPropertyEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shell="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design">
+    <Grid x:Name="LayoutRoot" Background="White">
+        <shell:EnumEditor x:Name="_enumEditor" 
+                          MixedText="---" />
+    </Grid>
+</UserControl>

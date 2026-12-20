@@ -1,0 +1,44 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.DataItemRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"               
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    Header="{Binding DataItemName}"
+    >
+
+    <smRibbon:RibbonButton x:Name="_findControls" Size="Medium"/>
+    <smRibbon:RibbonButton x:Name="_findTerminals" Size="Medium"/>
+
+    <smRibbon:RibbonButton x:Name="_connectorPane" Size="Large">
+        <smRibbon:RibbonPopup>
+            <sdkDesigner:AdornerPopupPanel x:Name="_connectorPanePanel" Title="Modify Parameter on Connector Pane">
+                <local:DataItemConnectorPaneEditor/>
+            </sdkDesigner:AdornerPopupPanel>
+        </smRibbon:RibbonPopup>
+    </smRibbon:RibbonButton>
+
+    <smRibbon:RibbonCheckBox IsChecked="{Binding Path=IsBuffered, Mode=TwoWay}">
+        <smRibbon:RibbonLabel Text="Keep history of values"/>
+    </smRibbon:RibbonCheckBox>
+    <StackPanel Orientation="Horizontal">
+        <smRibbon:RibbonTextBox x:Name="_bufferSize" MinWidth="50" Text="{Binding Path=BufferSize, Mode=TwoWay}"/>
+        <smRibbon:RibbonLabel Margin="2,0,0,0" VerticalAlignment="Center" Text="values"/>
+    </StackPanel>
+
+    <smRibbon:RibbonButton x:Name="_type" Text="Type" Size="Large" LargeImage="Resources/BlockDiagram/data_type32.png">
+        <smRibbon:RibbonPopup x:Name="_selectTypePanel" />
+    </smRibbon:RibbonButton>
+
+    <smRibbon:RibbonButton x:Name="_bindings" Text="Bindings" Size="Large"
+                            LargeImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bindings32.png">
+        <smRibbon:RibbonPopup>
+            <local:DataItemBindingEditorUI/>
+        </smRibbon:RibbonPopup>
+    </smRibbon:RibbonButton>
+            <smRibbon:RibbonButton x:Name="_deleteControlOnly" Size="Medium"/>
+            <smRibbon:RibbonButton x:Name="_deleteTerminalsOnly" Size="Medium"/>
+            <smRibbon:RibbonButton x:Name="_merge" Text="Merge with" Size="Medium"
+                            LargeImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/merge_with32.png"/>
+</smRibbon:RibbonGroup>

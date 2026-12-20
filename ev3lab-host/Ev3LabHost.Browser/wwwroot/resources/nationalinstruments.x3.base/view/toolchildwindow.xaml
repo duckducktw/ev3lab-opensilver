@@ -1,0 +1,7 @@
+﻿<x3BaseView:X3ChildWindow x:Class="NationalInstruments.X3.Base.View.ToolChildWindow"
+                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+                      xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+                      Title="TITLE NOT SET">  
+    <Grid x:Name="LayoutRoot"/>
+</x3BaseView:X3ChildWindow>

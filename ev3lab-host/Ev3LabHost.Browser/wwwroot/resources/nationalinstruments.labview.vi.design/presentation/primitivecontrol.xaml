@@ -1,0 +1,8 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.PrimitiveControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"    
+    xmlns:sdkSL="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"             
+    >
+</Grid>

@@ -1,0 +1,12 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.SourceModel.Shell.StandardPaletteRibbonBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer"
+    Header="Palette">
+    <smRibbon:RibbonButton x:Name="_button" Size="Large">
+        <smRibbon:RibbonPopup x:Name="_popup">
+            <sdkDesigner:DesignerPaletteHolder x:Name="_palette"/>
+        </smRibbon:RibbonPopup>
+    </smRibbon:RibbonButton>
+</smRibbon:RibbonGroup>

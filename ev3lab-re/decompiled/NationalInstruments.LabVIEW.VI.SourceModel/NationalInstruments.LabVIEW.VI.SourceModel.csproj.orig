@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.LabVIEW.VI.SourceModel</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="NationalInstruments.LabVIEW.VI.SourceModel.Resources.NameMappingRules.xml" />
+    <EmbeddedResource Include="NationalInstruments.LabVIEW.VI.SourceModel.Resources.NameMappingRules.xml" LogicalName="NationalInstruments.LabVIEW.VI.SourceModel.Resources.NameMappingRules.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.Design">
+      <HintPath>xap/NationalInstruments.LabVIEW.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel.PropertyEditing">
+      <HintPath>xap/NationalInstruments.SourceModel.PropertyEditing.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.FrontPanelRuntime">
+      <HintPath>xap/NationalInstruments.LabVIEW.FrontPanelRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ProjectExplorer">
+      <HintPath>xap/NationalInstruments.ProjectExplorer.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.ExecutionFramework.Interfaces">
+      <HintPath>xap/NationalInstruments.LabVIEW.ExecutionFramework.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Shared">
+      <HintPath>xap/NationalInstruments.X3.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.CoreRuntime">
+      <HintPath>xap/NationalInstruments.LabVIEW.CoreRuntime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

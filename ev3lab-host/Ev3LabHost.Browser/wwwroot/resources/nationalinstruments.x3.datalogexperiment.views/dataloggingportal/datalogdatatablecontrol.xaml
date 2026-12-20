@@ -1,0 +1,784 @@
+<UserControl x:Class="NationalInstruments.X3.DataLogExperiment.Views.DataLoggingPortal.DatalogDataTableControl" x:Name="ControlRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.DataLogExperiment.Views.DataLoggingPortal"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:ch="clr-namespace:NationalInstruments.ContextHelp;assembly=NationalInstruments.ContextHelp.Associations"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DatalogStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        
+<sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <local:ShowHideDatasetTooltipConverter x:Key="ShowHideDatasetTooltipConverter"/>
+        <local:SelectedDatasetPropertiesGridBackgroundConverter x:Key="SelectedDatasetPropertiesGridBackgroundConverter"/>
+        <local:SelectedDatasetPropertiesGridBorderConverter x:Key="SelectedDatasetPropertiesGridBorderConverter"/>
+
+        <LinearGradientBrush x:Key="ColumnHeaderBrush" StartPoint="3,0" EndPoint="3,1">
+            <GradientStop Color="#FFE4E4E4" Offset="0.0" />
+            <GradientStop Color="#FFCACACA" Offset="0.5" />
+            <GradientStop Color="#FFB1B1B1" Offset="0.5" />
+            <GradientStop Color="#FFB2B2B2" Offset="0.75" />
+            <GradientStop Color="#FFB4B4B4" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="DarkBrush" Color="#FF232B32" />
+
+        <Style x:Key="DeleteButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid x:Name="DeleteButtonBorder">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)" Storyboard.TargetName="Rectangle" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="Red" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)" Storyboard.TargetName="XIcon" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle x:Name="Rectangle" Margin="0" RadiusX="2" RadiusY="2" Stroke="#FFA6A6A6">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStop Color="#FFFFFFFF" Offset="0.0" />
+                                        <GradientStop Color="#FFFBFBFB" Offset="0.5" />
+                                        <GradientStop Color="#FFE4E4E4" Offset="0.5" />
+                                        <GradientStop Color="#FFE5E5E5" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Grid>
+                                <Path x:Name="XIcon" Data="M 0,0   L 10,10   M 10,0   L 0,10" Stroke="#FFC00000" StrokeLineJoin="Round" StrokeThickness="2.5" UseLayoutRounding="False" HorizontalAlignment="Center" VerticalAlignment="Center" Width="10" Height="10" />
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Name="EyeCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)" Storyboard.TargetName="EyeOutline" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="EyePupil" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)" Storyboard.TargetName="EyeOutline" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="EyePupil" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Indeterminate"/>
+                                    <VisualState x:Name="Unchecked"/>
+                                    <VisualState x:Name="Checked">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="NormalBackGroundRect" d:IsOptimized="True"/>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="CheckedBackGroundRect" d:IsOptimized="True"/>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="RedLine" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle x:Name="NormalBackGroundRect" Stroke="#FFA6A6A6" StrokeLineJoin="Round" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                        <GradientStop Color="#FFFBFBFB" Offset="0.5" />
+                                        <GradientStop Color="#FFE4E4E4" Offset="0.5" />
+                                        <GradientStop Color="#FFE5E5E5" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle x:Name="CheckedBackGroundRect" Stroke="#FFA6A6A6" StrokeLineJoin="Round" RadiusX="2" RadiusY="2" Opacity="0">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStop Color="#FFDEDEDE" Offset="0" />
+                                        <GradientStop Color="#FFAFAFAF" Offset="0.5" />
+                                        <GradientStop Color="#FF808080" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Grid x:Name="EyeGrid">
+                                <Canvas x:Name="EyeCanvas" Width="16" Height="13" Margin="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path x:Name="EyeOutline" Canvas.Left="0" Canvas.Top="1" Data="M 0,5.5   C 5,0 11,0 16,5.5   C 11,11 5,11 0,5.5   Z" Fill="White" Stroke="#FF646464" Width="16" Height="11" />
+                                    <Ellipse x:Name="EyePupil" Canvas.Left="4.5" Canvas.Top="2" Width="7" Height="9" Fill="#FF646464" />
+                                    <Path x:Name="RedLine" Data="M 0,0   L 16,13" Opacity="0" Stroke="#FFF10000" StrokeLineJoin="Round" StrokeThickness="2" UseLayoutRounding="False" Width="16" Height="13" />
+                                </Canvas>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ScrollBarStyle" TargetType="ScrollBar">
+            <Setter Property="MinWidth" Value="13"/>
+            <Setter Property="MinHeight" Value="13"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid x:Name="Root">
+                            <Grid.Resources>
+                                <ControlTemplate x:Key="RepeatButtonTemplate" TargetType="RepeatButton">
+                                    <Grid x:Name="Root" Background="Transparent">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                    </Grid>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalDecrementTemplate" TargetType="RepeatButton">
+                                    <Grid x:Name="Root">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF008FF4" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Arrow" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF008FF4" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Arrow" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled"/>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Rectangle x:Name="ClickRect" Fill="Transparent"/>
+                                        <Path x:Name="Arrow" Data="M 6,0 6,6 0,3 6,0 Z" Fill="#FF959595" HorizontalAlignment="Center" VerticalAlignment="Center" UseLayoutRounding="False" Height="6" Width="6" />
+                                    </Grid>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalIncrementTemplate" TargetType="RepeatButton">
+                                    <Grid x:Name="Root">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF008FF4" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Arrow" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF008FF4" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Arrow" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled"/>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Rectangle x:Name="ClickRect" Margin="0"/>
+                                        <Path x:Name="Arrow" Data="M 0,0 6,3 0,6 0,0 Z" Fill="#FF959595" HorizontalAlignment="Center" VerticalAlignment="Center" UseLayoutRounding="False" Height="6" Width="6" />
+                                    </Grid>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalDecrementTemplate" TargetType="RepeatButton">
+                                    <Grid x:Name="Root">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="UpArrowPath" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="UpArrowPath" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled"/>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Path x:Name="UpArrowPath" Data="M 3,0 6,6 0,6 3,0 Z" Fill="#FF959595" HorizontalAlignment="Center" VerticalAlignment="Center" UseLayoutRounding="False" Height="6" Width="6" />
+                                        <Rectangle x:Name="ClickRect" Fill="Transparent"/>
+                                    </Grid>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalIncrementTemplate" TargetType="RepeatButton">
+                                    <Grid x:Name="Root">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="DownArrowPath" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="DownArrowPath" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled"/>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Path x:Name="DownArrowPath" Fill="#FF959595" Data="M 0,0 6,0 3,6 0,0 Z" HorizontalAlignment="Center" VerticalAlignment="Center" UseLayoutRounding="False" Height="6" Width="6" />
+                                        <Rectangle x:Name="ClickRect" Fill="Transparent"/>
+                                    </Grid>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalThumbTemplate" TargetType="Thumb">
+                                    <Grid>
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Background" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Background" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled">
+                                                    <Storyboard>
+                                                        <DoubleAnimation Duration="0:0:0" To="0" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="ThumbVisual"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Grid x:Name="ThumbVisual" Margin="1,0,1,0">
+                                            <Rectangle x:Name="Background" Fill="#FF959595" RadiusY="3" RadiusX="3" StrokeThickness="1" Margin="2,0"/>
+                                        </Grid>
+                                    </Grid>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalThumbTemplate" TargetType="Thumb">
+                                    <Grid>
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF008FF4" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Thumb" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <ColorAnimation Duration="0" To="#FF008FF4" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="Thumb" d:IsOptimized="True"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Disabled">
+                                                    <Storyboard>
+                                                        <DoubleAnimation Duration="0:0:0" To="0" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="ThumbVisual"/>
+                                                    </Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Grid x:Name="ThumbVisual" Margin="0">
+                                            <Rectangle x:Name="ClickRect" Margin="0" StrokeThickness="1" Fill="Transparent"/>
+                                            <Rectangle x:Name="Thumb" Fill="#FF959595" RadiusY="3" RadiusX="3" StrokeThickness="1" Height="7"/>
+                                        </Grid>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Grid.Resources>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver"/>
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid x:Name="HorizontalRoot" VerticalAlignment="Bottom" Height="13">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.ColumnSpan="5" BorderThickness="1" BorderBrush="#FFA6A6A6" Background="#FFDADADA" CornerRadius="0,0,3,0"/>
+                                <RepeatButton x:Name="HorizontalSmallDecrease" Grid.Column="0" IsTabStop="False" Interval="50" Template="{StaticResource HorizontalDecrementTemplate}" Width="16"/>
+                                <RepeatButton x:Name="HorizontalLargeDecrease" Grid.Column="1" IsTabStop="False" Interval="50" Template="{StaticResource RepeatButtonTemplate}"/>
+                                <Thumb x:Name="HorizontalThumb" Background="{TemplateBinding Background}" Grid.Column="2" MinWidth="18" Template="{StaticResource HorizontalThumbTemplate}" Width="18"/>
+                                <RepeatButton x:Name="HorizontalLargeIncrease" Grid.Column="3" IsTabStop="False" Interval="50" Template="{StaticResource RepeatButtonTemplate}"/>
+                                <RepeatButton x:Name="HorizontalSmallIncrease" Grid.Column="4" IsTabStop="False" Interval="50" Template="{StaticResource HorizontalIncrementTemplate}" Width="16"/>
+                            </Grid>
+                            <Grid x:Name="VerticalRoot" Visibility="Collapsed" Width="13">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.RowSpan="5" Background="#FFDADADA" BorderBrush="#FFA6A6A6" BorderThickness="1"/>
+                                <RepeatButton x:Name="VerticalSmallDecrease" Grid.Row="0" Height="16" IsTabStop="False" Interval="50" Template="{StaticResource VerticalDecrementTemplate}"/>
+                                <RepeatButton x:Name="VerticalLargeDecrease" Grid.Row="1" IsTabStop="False" Interval="50" Template="{StaticResource RepeatButtonTemplate}"/>
+                                <Thumb x:Name="VerticalThumb" Grid.Row="2" Height="18" MinHeight="18" Template="{StaticResource VerticalThumbTemplate}"/>
+                                <RepeatButton x:Name="VerticalLargeIncrease" Grid.Row="3" IsTabStop="False" Interval="50" Template="{StaticResource RepeatButtonTemplate}"/>
+                                <RepeatButton x:Name="VerticalSmallIncrease" Grid.Row="4" Height="16" IsTabStop="False" Interval="50" Template="{StaticResource VerticalIncrementTemplate}"/>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="UnitComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Padding" Value="6,2,25,2"/>
+            <Setter Property="Background" Value="#FF1F3B53"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Once"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Grid.Resources>
+                                <Style x:Name="comboToggleStyle" TargetType="ToggleButton">
+                                    <Setter Property="Foreground" Value="#FF333333"/>
+                                    <Setter Property="Background" Value="#FF1F3B53"/>
+                                    <Setter Property="BorderBrush">
+                                        <Setter.Value>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                                                <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                                                <GradientStop Color="#FF718597" Offset="0.375"/>
+                                                <GradientStop Color="#FF617584" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="Padding" Value="3"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Grid>
+                                                    <VisualStateManager.VisualStateGroups>
+                                                        <VisualStateGroup x:Name="CommonStates">
+                                                            <VisualState x:Name="Normal"/>
+                                                            <VisualState x:Name="MouseOver"/>
+                                                            <VisualState x:Name="Pressed">
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="BackgroundOverlay2"/>
+                                                                    <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="Highlight"/>
+                                                                </Storyboard>
+                                                            </VisualState>
+                                                            <VisualState x:Name="Disabled"/>
+                                                        </VisualStateGroup>
+                                                        <VisualStateGroup x:Name="CheckStates">
+                                                            <VisualState x:Name="Checked"/>
+                                                            <VisualState x:Name="Unchecked"/>
+                                                            <VisualState x:Name="Indeterminate"/>
+                                                        </VisualStateGroup>
+                                                        <VisualStateGroup x:Name="FocusStates">
+                                                            <VisualState x:Name="Focused">
+                                                                <Storyboard>
+                                                                    <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="FocusVisualElement">
+                                                                        <DiscreteObjectKeyFrame KeyTime="0">
+                                                                            <DiscreteObjectKeyFrame.Value>
+                                                                                <Visibility>Visible</Visibility>
+                                                                            </DiscreteObjectKeyFrame.Value>
+                                                                        </DiscreteObjectKeyFrame>
+                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                </Storyboard>
+                                                            </VisualState>
+                                                            <VisualState x:Name="Unfocused"/>
+                                                        </VisualStateGroup>
+                                                    </VisualStateManager.VisualStateGroups>
+                                                    <Rectangle x:Name="Background" Fill="{TemplateBinding Background}" RadiusY="3" RadiusX="3" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}"/>
+                                                    <Rectangle x:Name="BackgroundOverlay" Fill="#FF448DCA" Opacity="0" RadiusY="3" RadiusX="3" Stroke="#00000000" StrokeThickness="{TemplateBinding BorderThickness}" d:IsHidden="True"/>
+                                                    <Rectangle x:Name="BackgroundOverlay2" Fill="#FF448DCA" Opacity="0" RadiusY="3" RadiusX="3" Stroke="#00000000" StrokeThickness="{TemplateBinding BorderThickness}"/>
+                                                    <Rectangle x:Name="BackgroundOverlay3" Fill="#FF448DCA" Opacity="0" RadiusY="3" RadiusX="3" Stroke="#00000000" StrokeThickness="{TemplateBinding BorderThickness}"/>
+                                                    <Rectangle x:Name="BackgroundGradient2" Margin="{TemplateBinding BorderThickness}" Opacity="0" RadiusY="2" RadiusX="2" Stroke="#FFFFFFFF" StrokeThickness="1">
+                                                        <Rectangle.Fill>
+                                                            <LinearGradientBrush EndPoint=".7,1" StartPoint=".7,0">
+                                                                <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                                                                <GradientStop Color="#F9FFFFFF" Offset="0.375"/>
+                                                                <GradientStop Color="#E5FFFFFF" Offset="0.625"/>
+                                                                <GradientStop Color="#C6FFFFFF" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Rectangle.Fill>
+                                                    </Rectangle>
+                                                    <Rectangle x:Name="Highlight" IsHitTestVisible="false" Margin="{TemplateBinding BorderThickness}" Opacity="0" RadiusY="2" RadiusX="2" Stroke="#FF6DBDD1" StrokeThickness="1"/>
+                                                    <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                    <Rectangle x:Name="FocusVisualElement" IsHitTestVisible="false" Margin="1" RadiusY="3.5" RadiusX="3.5" Stroke="#FF6DBDD1" StrokeThickness="1" Visibility="Collapsed"/>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Grid.Resources>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="BtnArrow"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Control.BorderBrush).(SolidColorBrush.Color)" Storyboard.TargetName="DropDownToggle"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="00:00:00" To=".55" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="DisabledVisualElement"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                    <VisualState x:Name="FocusedDropDown">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="00:00:00" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="PopupBorder">
+                                                <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ValidationStates">
+                                    <VisualState x:Name="Valid"/>
+                                    <VisualState x:Name="InvalidUnfocused"/>
+                                    <VisualState x:Name="InvalidFocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="ContentPresenterBorder">
+                                <Grid>
+                                    <ToggleButton x:Name="DropDownToggle" BorderBrush="#FFA6A6A6" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Right" Margin="0" Style="{StaticResource comboToggleStyle}" VerticalAlignment="Stretch">
+                                        <Path x:Name="BtnArrow" Width="7" Height="6" Stretch="Fill" Fill="#FF333333" Data="F1 M 100.728,11.5L 104.25,5.5L 97.2058,5.5L 100.728,11.5 Z " UseLayoutRounding="False" Margin="0,0,0,0.5" />
+                                    </ToggleButton>
+                                    <ContentPresenter x:Name="ContentPresenter" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="3,4,0,0">
+                                        <TextBlock Text=" "/>
+                                    </ContentPresenter>
+                                </Grid>
+                            </Border>
+                            <Rectangle x:Name="DisabledVisualElement" Fill="White" IsHitTestVisible="false" Opacity="0" RadiusY="3" RadiusX="3"/>
+                            <Rectangle x:Name="FocusVisualElement" IsHitTestVisible="false" Margin="1" Opacity="0" RadiusY="2" RadiusX="2" Stroke="#FF0096FF" StrokeThickness="1"/>
+
+                            <Popup x:Name="Popup">
+                                <Border x:Name="PopupBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3" HorizontalAlignment="Stretch" Height="Auto" Background="White">
+                                    <ScrollViewer x:Name="ScrollViewer" BorderThickness="0" Padding="1">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="DataSetPropertiesDataTemplate">
+            <local:DataSetPropertiesGrid>
+                <Border x:Name="PropertiesBorder" DataContext="{Binding ViewModel}" Background="White" 
+                        BorderBrush="{Binding IsSelected, Converter={StaticResource SelectedDatasetPropertiesGridBorderConverter}}" 
+                        BorderThickness="1" CornerRadius="2,0,0,2" Height="25" VerticalAlignment="Center">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Icon -->
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Image x:Name="TypeIconImage" Source="{Binding HardwareIconPath}" Margin="1,0" Stretch="Uniform" 
+                                   Width="20" Height="20" ToolTipService.ToolTip="{Binding ToolTipDisplayName}"
+                                   MouseLeftButtonDown="Icon_MouseLeftButtonDown"/>
+                            <Rectangle x:Name="IconControlsDivider" Fill="#FFA6A6A6" StrokeLineJoin="Round" Width="1" />
+                        </StackPanel>
+
+                        <Border Grid.Column="1" Padding="0,1" Background="{Binding IsSelected, Converter={StaticResource SelectedDatasetPropertiesGridBackgroundConverter}}">
+                            <StackPanel x:Name="PropertiesControlsPanel" Orientation="Horizontal">
+                                <!-- Units Box: If sensor supports unit conversion, the combobox is displayed.  If not, the border is. -->
+                                <ComboBox x:Name="UnitsComboBox" ItemsSource="{Binding Units}"
+                                          SelectedItem="{Binding SelectedUnit, Mode=TwoWay}" Style="{StaticResource UnitComboBoxStyle}" 
+                                          ItemContainerStyle="{StaticResource ComboBoxItemContainerStyle}" FontWeight="Bold"
+                                          Foreground="#FF686867" Margin="5,0,0,0" Width="40"
+                                          ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipSensorUnit'}"
+                                          ch:AttachedProperties.HelpId="DataLoggingDatasetTableSensorUnit"
+                                          Visibility="{Binding SupportsUnitConversion, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <ComboBox.Background>
+                                        <LinearGradientBrush StartPoint="0.477811,9.3588e-005" EndPoint="0.477811,1.0001">
+                                            <GradientStop Color="#FFFFFFFF" Offset="0.00961538" />
+                                            <GradientStop Color="#FFFBFBFB" Offset="0.496998" />
+                                            <GradientStop Color="#FFF8F8F8" Offset="0.497382" />
+                                            <GradientStop Color="#FFE4E4E4" Offset="0.513089" />
+                                            <GradientStop Color="#FFE4E4E4" Offset="0.513449" />
+                                            <GradientStop Color="#FFE5E5E5" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </ComboBox.Background>
+                                </ComboBox>
+                                <Border x:Name="UnitsBorder" BorderBrush="#FFA6A6A6" BorderThickness="1" HorizontalAlignment="Right" 
+                                        Margin="5,0,0,0" Width="40" CornerRadius="3" ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipSensorUnit'}"
+                                        ch:AttachedProperties.HelpId="DataLoggingDatasetTableSensorUnit"
+                                        Visibility="{Binding SupportsUnitConversion, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0.477811,9.3588e-005" EndPoint="0.477811,1.0001">
+                                            <GradientStop Color="#FFFFFFFF" Offset="0.00961538" />
+                                            <GradientStop Color="#FFFBFBFB" Offset="0.496998" />
+                                            <GradientStop Color="#FFF8F8F8" Offset="0.497382" />
+                                            <GradientStop Color="#FFE4E4E4" Offset="0.513089" />
+                                            <GradientStop Color="#FFE4E4E4" Offset="0.513449" />
+                                            <GradientStop Color="#FFE5E5E5" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Margin="3,0" TextWrapping="NoWrap" Text="{Binding Unit}" FontWeight="Bold" Foreground="#FF686867" 
+                                               HorizontalAlignment="Center" Padding="0,3,0,0"/>
+                                </Border>
+
+                                <!-- Axis Editor -->
+                                <local:AxisEditorControl Margin="5,0,0,0" Width="19"/>
+
+                                <!-- DataSet Name -->
+                                <TextBox x:Name="NameTextBox" FontSize="12" Width="165" Foreground="#FF686867" 
+                                         Text="{Binding Name, Mode=OneWay}" TextWrapping="NoWrap" KeyUp="TextBox_KeyUp" LostFocus="TextBox_LostFocus"
+                                         Style="{StaticResource CommonTextBoxStyle}" Margin="5,0,0,0" BorderBrush="#FFA6A6A6"
+                                         ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipDatasetName'}"/>
+
+                                <!-- Visibility -->
+                                <CheckBox x:Name="VisibilityCheckBox" Style="{StaticResource EyeCheckBoxStyle}"
+                                          IsChecked="{Binding PlotVisibility, Mode=TwoWay}" Margin="5,0,0,0" Width="22" 
+                                          ToolTipService.ToolTip="{Binding IsChecked, RelativeSource={RelativeSource Self}, Converter={StaticResource ShowHideDatasetTooltipConverter}}"
+                                          ch:AttachedProperties.HelpId="DataLoggingDatasetTableShowHideDataset"/>
+
+                                <!-- Plot Style -->
+                                <local:PlotStyleEditorControl Margin="5,0,0,0" Width="19" />
+
+                                <!-- Delete Button -->
+                                <Button x:Name="DeleteDataSetButton" Style="{StaticResource DeleteButtonStyle}"
+                                        Click="DeleteDataSetButton_Click" Margin="5,0" Width="22" 
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipRemoveDataset'}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </local:DataSetPropertiesGrid>
+        </DataTemplate>
+
+        <Style x:Key="DataPointListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <!-- Width="{Binding ColumnWidth, ElementName=ControlRoot, Converter={StaticResource ColumnToWidthDoubleConverter}, ConverterParameter={TemplateBinding Content}}" -->
+                        <Grid Background="{TemplateBinding Background}" Margin="1,0,0,0" Width="{Binding ColumnWidth}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="ContentBorder" Storyboard.TargetProperty="(BorderBrush).(SolidColorBrush.Color)" Duration="0" To="#FF6DBDD1" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected" />
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <ColorAnimation Storyboard.TargetName="ContentBorder" Storyboard.TargetProperty="(BorderBrush).(SolidColorBrush.Color)" Duration="0" To="#FF6DBDD1" />
+                                            <ColorAnimation Storyboard.TargetName="ContentDoubleBorder" Storyboard.TargetProperty="(BorderBrush).(SolidColorBrush.Color)" Duration="0" To="#FF6DBDD1" />
+                                            <ColorAnimation Storyboard.TargetName="ContentDoubleBorder" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" Duration="0" To="#66FFFFFF" />
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="SelectedUnfocused" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused" />
+                                    <VisualState x:Name="Unfocused" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="ContentBorder" BorderBrush="#FFA6A6A6" BorderThickness="1">
+                                <Border x:Name="ContentDoubleBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                    <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DataPointListBoxStyle" TargetType="local:DataTableRowListBox">
+            <Setter Property="BorderThickness" Value="0,1,0,1" />
+            <Setter Property="Height" Value="25" />
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource DataPointListBoxItemStyle}" />
+            <Setter Property="FlowDirection" Value="{StaticResource ApplicationFlowDirection}"/>
+            <Setter Property="ItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBox Text="{Binding Point.Value, Mode=TwoWay}" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" 
+                                 Foreground="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType=local:DataTableRowListBox}}" 
+                                 GotFocus="ListBoxItemTextBox_OnGotFocus" IsReadOnly="{Binding Point.IsReadOnly}" Margin="0" Padding="0" 
+                                 LostFocus="ListBoxItemTextBox_OnLostFocus" KeyUp="TextBoxCell_KeyUp">
+                            <TextBox.Template>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Grid x:Name="RootElement">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver" />
+                                                <VisualState x:Name="Disabled" />
+                                                <VisualState x:Name="ReadOnly" />
+                                            </VisualStateGroup>
+                                            <VisualStateGroup x:Name="FocusStates">
+                                                <VisualState x:Name="Focused" />
+                                                <VisualState x:Name="Unfocused" />
+                                            </VisualStateGroup>
+                                            <VisualStateGroup x:Name="ValidationStates">
+                                                <VisualState x:Name="Valid"/>
+                                                <VisualState x:Name="InvalidUnfocused" />
+                                                <VisualState x:Name="InvalidFocused" />
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Border x:Name="Border" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="1" Opacity="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                                            <Grid>
+                                                <Border x:Name="ReadOnlyVisualElement" Opacity="0" Background="Transparent"/>
+                                                <Border x:Name="MouseOverBorder" BorderThickness="1" BorderBrush="Transparent">
+                                                    <ScrollViewer x:Name="ContentElement" Padding="{TemplateBinding Padding}" BorderThickness="0" IsTabStop="False"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </ControlTemplate>
+                            </TextBox.Template>
+                        </TextBox>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="ValidationStates">
+                                    <VisualState x:Name="Valid"/>
+                                    <VisualState x:Name="InvalidUnfocused" />
+                                    <VisualState x:Name="InvalidFocused" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ItemsPresenter />
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="TimeDiscretizationDataTemplate">
+            <Border BorderBrush="{StaticResource DarkBrush}" BorderThickness="1,0,1,0" Margin="0,0,-1,0" Padding="0,0,0,0">
+                <Grid Width="{Binding ColumnWidth}" Margin="0,0,0,0">
+                    <TextBlock Text="{Binding Text}"  HorizontalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+        </ResourceDictionary>
+</UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" Background="Transparent" Margin="0,0,-1,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="15" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBox x:Name="InvisibleFocusTextBox" Margin="0" TextWrapping="Wrap" Text="TextBox" Width="1" Height="1" Opacity="0"/>
+
+        <!-- Displays the time value column headers for the current page. -->
+        <Grid Grid.Row="0" Grid.Column="1" Background="Transparent">
+            <Border x:Name="TimeDiscretizationBorder" Background="{StaticResource ColumnHeaderBrush}" BorderBrush="{StaticResource DarkBrush}"
+                    BorderThickness="0,1,1,0" CornerRadius="0,3,0,0">
+                <ItemsControl x:Name="TimeDiscretizationItemsControl" ItemTemplate="{StaticResource TimeDiscretizationDataTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Border>
+        </Grid>
+
+        <!-- Displays the properties and controls for each dataset. -->
+        <StackPanel Grid.Row="1" Grid.RowSpan="2" Grid.Column="0">
+            <ItemsControl x:Name="DataSetPropertiesItemsControl" ItemTemplate="{StaticResource DataSetPropertiesDataTemplate}" />
+            <ItemsControl x:Name="DisabledDataSetPropertiesItemsControl" IsEnabled="False" ItemTemplate="{StaticResource DataSetPropertiesDataTemplate}" Opacity="0.5" />
+        </StackPanel>
+
+        <!-- Sheet of Glass -->
+        <Rectangle x:Name="SheetOfGlass" Grid.Row="1" Grid.Column="0" Fill="#FFF0F0F0" Opacity="0.5" Visibility="Collapsed"
+                   ToolTipService.ToolTip="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='DatalogExperimentRunningTooltip'}"/>
+
+        <!-- Displays the data set for each visible time point on each visible data set. Each row of this itemscontrol is a listbox, which represents one visible data set's points.-->
+        <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource DarkBrush}" BorderThickness="0">
+            <ItemsControl x:Name="DataSetPointsItemsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <local:DataTableRowListBox ItemsSource="{Binding Path=Points}" Style="{StaticResource DataPointListBoxStyle}" Foreground="{Binding Path=ViewModel.Color}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <!-- Special white box to show there is more data in the table -->
+        <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right">
+            <Border x:Name="EmptyBox1" BorderBrush="#FFA6A6A6" BorderThickness="1,1,0,1" Height="23" Width="8" Margin="0,1,0,1" />
+            <Border x:Name="EmptyBox2" BorderBrush="#FFA6A6A6" BorderThickness="1,1,0,1" Height="23" Width="8" Margin="0,1,0,1"/>
+            <Border x:Name="EmptyBox3" BorderBrush="#FFA6A6A6" BorderThickness="1,1,0,1" Height="23" Width="8" Margin="0,1,0,1"/>
+        </StackPanel>
+
+        <ScrollBar x:Name="DataSetScrollBar" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Margin="0,1,0,1" Orientation="Vertical" Style="{StaticResource ScrollBarStyle}" />
+
+        <Grid Grid.Row="2" Grid.Column="1" Background="Transparent">
+            <ScrollBar x:Name="TimeScrollBar" Orientation="Horizontal" Style="{StaticResource ScrollBarStyle}" />
+        </Grid>
+    </Grid>
+</UserControl>

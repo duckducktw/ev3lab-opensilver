@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Graphs</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="cursorlegend.sl.xaml" />
+    <Resource Remove="graph.sl.xaml" />
+    <Resource Remove="graphinteractionpalette.sl.xaml" />
+    <Resource Remove="intensitygraph.sl.xaml" />
+    <Resource Remove="legend.sl.xaml" />
+    <Resource Remove="polargraph.sl.xaml" />
+    <Resource Remove="primitives/cartesianinputplotarea.xaml" />
+    <Resource Remove="primitives/cartesianplotarea.xaml" />
+    <Resource Remove="primitives/legendglyph.xaml" />
+    <Resource Remove="primitives/polarplotarea.xaml" />
+    <Resource Remove="resources/pan.png" />
+    <Resource Remove="resources/zoomhdrag.png" />
+    <Resource Remove="resources/zoominclick.png" />
+    <Resource Remove="resources/zoomindrag.png" />
+    <Resource Remove="resources/zoomoutclick.png" />
+    <Resource Remove="resources/zoomtofit.png" />
+    <Resource Remove="resources/zoomvdrag.png" />
+    <Resource Remove="themes/converters.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Remove="writablegraph.sl.xaml" />
+    <Resource Include="cursorlegend.sl.xaml" LogicalName="cursorlegend.sl.xaml" />
+    <Resource Include="graph.sl.xaml" LogicalName="graph.sl.xaml" />
+    <Resource Include="graphinteractionpalette.sl.xaml" LogicalName="graphinteractionpalette.sl.xaml" />
+    <Resource Include="intensitygraph.sl.xaml" LogicalName="intensitygraph.sl.xaml" />
+    <Resource Include="legend.sl.xaml" LogicalName="legend.sl.xaml" />
+    <Resource Include="polargraph.sl.xaml" LogicalName="polargraph.sl.xaml" />
+    <Resource Include="primitives/cartesianinputplotarea.xaml" LogicalName="primitives/cartesianinputplotarea.xaml" />
+    <Resource Include="primitives/cartesianplotarea.xaml" LogicalName="primitives/cartesianplotarea.xaml" />
+    <Resource Include="primitives/legendglyph.xaml" LogicalName="primitives/legendglyph.xaml" />
+    <Resource Include="primitives/polarplotarea.xaml" LogicalName="primitives/polarplotarea.xaml" />
+    <Resource Include="resources/pan.png" LogicalName="resources/pan.png" />
+    <Resource Include="resources/zoomhdrag.png" LogicalName="resources/zoomhdrag.png" />
+    <Resource Include="resources/zoominclick.png" LogicalName="resources/zoominclick.png" />
+    <Resource Include="resources/zoomindrag.png" LogicalName="resources/zoomindrag.png" />
+    <Resource Include="resources/zoomoutclick.png" LogicalName="resources/zoomoutclick.png" />
+    <Resource Include="resources/zoomtofit.png" LogicalName="resources/zoomtofit.png" />
+    <Resource Include="resources/zoomvdrag.png" LogicalName="resources/zoomvdrag.png" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="writablegraph.sl.xaml" LogicalName="writablegraph.sl.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Data">
+      <HintPath>xap/System.Windows.Controls.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

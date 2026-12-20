@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.PluginInterfaces</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Shared\NationalInstruments.X3.Shared.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="view/resources/full-screen-button-mouseover.png" LogicalName="view/resources/full-screen-button-mouseover.png" />
+    <Resource Include="view/resources/full-screen-button-pressed.png" LogicalName="view/resources/full-screen-button-pressed.png" />
+    <Resource Include="view/resources/full-screen-button.png" LogicalName="view/resources/full-screen-button.png" />
+    <Resource Include="view/resources/pause-button-mouseover.png" LogicalName="view/resources/pause-button-mouseover.png" />
+    <Resource Include="view/resources/pause-button-pressed.png" LogicalName="view/resources/pause-button-pressed.png" />
+    <Resource Include="view/resources/pause-button.png" LogicalName="view/resources/pause-button.png" />
+    <Resource Include="view/resources/play-button-big-mouseover.png" LogicalName="view/resources/play-button-big-mouseover.png" />
+    <Resource Include="view/resources/play-button-big-pressed.png" LogicalName="view/resources/play-button-big-pressed.png" />
+    <Resource Include="view/resources/play-button-big.png" LogicalName="view/resources/play-button-big.png" />
+    <Resource Include="view/resources/play-button-mouseover.png" LogicalName="view/resources/play-button-mouseover.png" />
+    <Resource Include="view/resources/play-button-pressed.png" LogicalName="view/resources/play-button-pressed.png" />
+    <Resource Include="view/resources/play-button.png" LogicalName="view/resources/play-button.png" />
+    <Resource Include="view/resources/restore-full-screen-button-mouseover.png" LogicalName="view/resources/restore-full-screen-button-mouseover.png" />
+    <Resource Include="view/resources/restore-full-screen-button-pressed.png" LogicalName="view/resources/restore-full-screen-button-pressed.png" />
+    <Resource Include="view/resources/restore-full-screen-button.png" LogicalName="view/resources/restore-full-screen-button.png" />
+    <Resource Include="view/resources/slider-bottom-center.png" LogicalName="view/resources/slider-bottom-center.png" />
+    <Resource Include="view/resources/slider-bottom.png" LogicalName="view/resources/slider-bottom.png" />
+    <Resource Include="view/resources/slider-left-center.png" LogicalName="view/resources/slider-left-center.png" />
+    <Resource Include="view/resources/slider-left.png" LogicalName="view/resources/slider-left.png" />
+    <Resource Include="view/resources/slider-right-center.png" LogicalName="view/resources/slider-right-center.png" />
+    <Resource Include="view/resources/slider-right.png" LogicalName="view/resources/slider-right.png" />
+    <Resource Include="view/resources/slider-thumb-button-mouseover.png" LogicalName="view/resources/slider-thumb-button-mouseover.png" />
+    <Resource Include="view/resources/slider-thumb-button-pressed.png" LogicalName="view/resources/slider-thumb-button-pressed.png" />
+    <Resource Include="view/resources/slider-thumb-button.png" LogicalName="view/resources/slider-thumb-button.png" />
+    <Resource Include="view/resources/slider-top-center.png" LogicalName="view/resources/slider-top-center.png" />
+    <Resource Include="view/resources/slider-top.png" LogicalName="view/resources/slider-top.png" />
+    <Resource Include="view/resources/video-bottom-border.png" LogicalName="view/resources/video-bottom-border.png" />
+    <Resource Include="view/resources/volume-bg.png" LogicalName="view/resources/volume-bg.png" />
+    <Resource Include="view/resources/volume-button-mouseover.png" LogicalName="view/resources/volume-button-mouseover.png" />
+    <Resource Include="view/resources/volume-button-pressed.png" LogicalName="view/resources/volume-button-pressed.png" />
+    <Resource Include="view/resources/volume-button.png" LogicalName="view/resources/volume-button.png" />
+    <Resource Include="view/resources/volume-minus.png" LogicalName="view/resources/volume-minus.png" />
+    <Resource Include="view/resources/volume-plus.png" LogicalName="view/resources/volume-plus.png" />
+    <Resource Include="view/videocontrol.xaml" LogicalName="view/videocontrol.xaml" />
+    <Resource Include="view/videocontrolinternal.xaml" LogicalName="view/videocontrolinternal.xaml" />
+  </ItemGroup>
+</Project>

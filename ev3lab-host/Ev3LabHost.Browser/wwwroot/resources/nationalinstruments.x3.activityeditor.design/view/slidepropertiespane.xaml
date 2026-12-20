@@ -1,0 +1,149 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SlidePropertiesPane"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:System="clr-namespace:System;assembly=mscorlib"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:ch="clr-namespace:NationalInstruments.ContextHelp;assembly=NationalInstruments.ContextHelp.Associations"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="100" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <sdkConverters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" Opacity="0" Height="25">
+        <!-- this is a stupid setup... think about how to do this without tons of rows later...-shane-->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="{loc:X3Localizer Resource='ActivityEditor', Key='SlidePropertiesNameLabel'}"
+                           Margin="5,0,0,0" VerticalAlignment="Center" Foreground="#4C4C4C"/>
+                <TextBox Text="{Binding CurrentSlide.SlideProperties.SlideName, Mode=TwoWay}"
+                         Width="96" VerticalAlignment="Center"
+                         Background="#FF353535" Foreground="#FF141414"
+                         ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipPageName'}"
+                         Style="{StaticResource CommonTextBoxStyle}"
+                         Height="19" Margin="2,0,4,0" Padding="1,0,0,0"/>
+            </StackPanel>
+
+            <Line Grid.Column="1" X1="0.5" Y1="0" X2="0.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"/>
+            <Line Grid.Column="1" X1="1.5" Y1="0" X2="1.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"/>
+
+            <Grid Grid.Column="2" Width="58">
+                <Grid Visibility="{Binding IsFirstSlide, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal"
+                                Visibility="{Binding CurrentParentStudentSlide, Converter={StaticResource NullToVisibilityConverter}}">
+                        <Image Source="Resources/previous-arrow-button.png" Margin="6,0,0,0"
+                               FlowDirection="{StaticResource ApplicationFlowDirection}"
+                               VerticalAlignment="Center" Width="22" Height="22"
+                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlidePropertiesPreviousButton'}"/>
+                        <CheckBox Margin="6,0,4,0" VerticalAlignment="Center"
+                                  IsChecked="{Binding PreviousSlideNextSlideButtonEnabled, Mode=TwoWay}"
+                                  Style="{StaticResource CustomCheckbox}"
+                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlidePropertiesPreviousButton'}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <Line Grid.Column="3" X1="0.5" Y1="0" X2="0.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"
+                  Visibility="{Binding CurrentParentStudentSlide, Converter={StaticResource NullToVisibilityConverter}}"/>
+            <Line Grid.Column="3" X1="1.5" Y1="0" X2="1.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"
+                  Visibility="{Binding CurrentParentStudentSlide, Converter={StaticResource NullToVisibilityConverter}}"/>
+
+            <Grid Grid.Column="4" Width="58">
+                <Grid Visibility="{Binding IsLastSlide, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal"
+                                Visibility="{Binding CurrentParentStudentSlide, Converter={StaticResource NullToVisibilityConverter}}">
+                        <Image Source="Resources/next-arrow-button.png" Margin="6,0,0,0"
+                               FlowDirection="{StaticResource ApplicationFlowDirection}"
+                                VerticalAlignment="Center" Width="22" Height="22"
+                                ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlidePropertiesNextButton'}"/>
+                        <CheckBox Margin="6,0,4,0" VerticalAlignment="Center"
+                                    IsChecked="{Binding CurrentSlide.SlideProperties.NextButtonEnabled, Mode=TwoWay}"
+                                    Style="{StaticResource CustomCheckbox}"
+                                    ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlidePropertiesNextButton'}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <Line Grid.Column="5" X1="0.5" Y1="0" X2="0.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"/>
+            <Line Grid.Column="5" X1="1.5" Y1="0" X2="1.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"/>
+            
+            <x3BaseView:ImageButton x:Name="SlideActionButton" Grid.Column="6" Height="22" Width="22"
+                                    VerticalAlignment="Center" HorizontalAlignment="Left" Margin="6,0,6,0"
+                                    ImageSource="Resources/slide-action-button.png"
+                                    ImageSourceDisabled="Resources/slide-action-button.png"
+                                    ImageSourcePressed="Resources/slide-action-button-pressed.png"
+                                    ImageSourceMouseOver="Resources/slide-action-button-mouseover.png"
+                                    Click="OnSlideChanged_Click"
+                                    ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlidePropertiesSlideAction'}"
+                                    ch:AttachedProperties.HelpId="ContentEditorSlideAction"/>
+
+            <Line Grid.Column="7" X1="0.5" Y1="0" X2="0.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"/>
+            <Line Grid.Column="7" X1="1.5" Y1="0" X2="1.5" Y2="25" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"/>
+
+            <StackPanel Grid.Column="8" Orientation="Horizontal">
+                <Image Source="Resources/content-size-icon.png" Margin="6,-2,0,0"
+                       VerticalAlignment="Center" Width="20" Height="21"
+                       ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipContentSize'}"
+                       ch:AttachedProperties.HelpId="ContentEditorSlideFormatPicker"/>
+                <ComboBox x:Name="_sizeComboBox" Margin="6,0,6,0" VerticalAlignment="Center" FlowDirection="LeftToRight"
+                          Style="{StaticResource CustomComboBox}" Padding="5,2,5,2"
+                          SelectionChanged="SizeComboBox_SelectionChanged" Width="48" Height="19"
+                          ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipContentSize'}"
+                          ch:AttachedProperties.HelpId="ContentEditorSlideFormatPicker"
+                          HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}">
+                    <x3BaseView:ImageComboBoxItem Tag="Large"
+                                                  ImageSource="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-large.png"
+                                                  ImageSourceMouseOver="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-large-mouseover.png"
+                                                  ImageSourceSelected="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-large-mouseover.png"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlideSizeLarge'}"
+                                                  Background="#EDEDED" HorizontalAlignment="{StaticResource ApplicationFlowAlignment}">
+                        <Image Source="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-large.png" Stretch="None"/>
+                    </x3BaseView:ImageComboBoxItem>
+                    <x3BaseView:ImageComboBoxItem Tag="SmallHorizontal"
+                                                  ImageSource="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-horizontal.png"
+                                                  ImageSourceMouseOver="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-horizontal-mouseover.png"
+                                                  ImageSourceSelected="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-horizontal-mouseover.png"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlideSizeSmallHorizontal'}"
+                                                  HorizontalAlignment="{StaticResource ApplicationFlowAlignment}">
+                        <Image Source="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-horizontal.png" Stretch="None"/>
+                    </x3BaseView:ImageComboBoxItem>
+                    <x3BaseView:ImageComboBoxItem Tag="SmallVertical"
+                                                  ImageSource="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-vertical.png"
+                                                  ImageSourceMouseOver="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-vertical-mouseover.png"
+                                                  ImageSourceSelected="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-vertical-mouseover.png"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlideSizeSmallVertical'}"
+                                                  Background="#EDEDED" HorizontalAlignment="{StaticResource ApplicationFlowAlignment}">
+                        <Image Source="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-small-vertical.png" Stretch="None"/>
+                    </x3BaseView:ImageComboBoxItem>
+                    <x3BaseView:ImageComboBoxItem Tag="Full"
+                                                  ImageSource="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-fullscreen.png"
+                                                  ImageSourceMouseOver="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-fullscreen-mouseover.png"
+                                                  ImageSourceSelected="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-fullscreen-mouseover.png"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SlideSizeFull'}"
+                                                  HorizontalAlignment="{StaticResource ApplicationFlowAlignment}">
+                        <Image Source="/NationalInstruments.X3.ActivityEditor.Design;component/View/Resources/content-size-fullscreen.png" Stretch="None"/>
+                    </x3BaseView:ImageComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

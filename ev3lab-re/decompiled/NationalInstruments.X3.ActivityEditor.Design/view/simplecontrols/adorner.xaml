@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.Adorner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    Width="400" Height="300">
+    <UserControl.Resources>
+        <Style TargetType="Thumb" x:Key="ThumbResizeStyle">
+            <Setter Property="Cursor" Value="None" />
+            <Setter Property="Margin" Value="-8" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Rectangle Fill="Transparent" Width="16" Height="16" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Thumb" x:Key="ThumbResizeNoEdgeStyle">
+            <Setter Property="Cursor" Value="None" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Rectangle Fill="Transparent" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid x:Name="_gridControl" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Border  x:Name="_border" BorderBrush="DarkGray" BorderThickness="1" Margin="0,0,0,0"
+                 HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Image Source="Resources/resize-image-adorner.png" Width="16" Height="16"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
+        </Border>
+
+        <Thumb x:Name="_resizeBottomRightThumb" Style="{StaticResource ThumbResizeStyle}"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom"
+               DragStarted="_thumb_DragStarted" DragCompleted="_thumb_DragCompleted" 
+               MouseMove="_thumb_MouseMove"/>
+    </Grid>
+</UserControl>

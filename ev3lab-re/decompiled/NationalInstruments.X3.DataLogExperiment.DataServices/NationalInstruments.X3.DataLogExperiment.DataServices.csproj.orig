@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.DataLogExperiment.DataServices</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Model">
+      <HintPath>xap/NationalInstruments.X3.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.VI.SourceModel">
+      <HintPath>xap/NationalInstruments.LabVIEW.VI.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.VirtualMachine.TextCompiler">
+      <HintPath>xap/NationalInstruments.VirtualMachine.TextCompiler.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.VirtualMachine.Runtime.Core">
+      <HintPath>xap/NationalInstruments.VirtualMachine.Runtime.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.BrickServerShared">
+      <HintPath>xap/NationalInstruments.X3.BrickServerShared.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Base">
+      <HintPath>xap/NationalInstruments.X3.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Localization">
+      <HintPath>xap/NationalInstruments.X3.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics">
+      <HintPath>xap/MathNet.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Shared">
+      <HintPath>xap/NationalInstruments.X3.Shared.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="NationalInstruments.SourceModel.Modeling.Proxy.UnknownControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Path=ReflectedType.Name}" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,14 @@
+﻿<ContentControl x:Class="NationalInstruments.LabVIEW.VI.Design.IconUnplacedElementDrawer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    >    
+    <viDesign:UnplacedElementDrawer x:Name="_unplacedItems" Margin="0,0,0,0">
+        <viDesign:UnplacedElementDrawer.ItemTemplate>
+            <DataTemplate>
+                <viDesign:UnplacedTerminalDisplayToolItem />
+            </DataTemplate>
+        </viDesign:UnplacedElementDrawer.ItemTemplate>
+    </viDesign:UnplacedElementDrawer>
+</ContentControl>

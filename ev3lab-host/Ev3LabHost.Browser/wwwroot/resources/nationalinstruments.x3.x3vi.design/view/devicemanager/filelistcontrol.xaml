@@ -1,0 +1,106 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.FileListControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View"
+             xmlns:data="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Data"
+             xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+             xmlns:pp="clr-namespace:NationalInstruments.X3.X3VI.Design.View.ProjectProperties"
+             xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+             xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+             mc:Ignorable="d"
+             d:DesignHeight="300">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <!-- Converters -->
+            <local:BytesInIntToStringConverter x:Key="BytesInIntToStringConverter" />
+            <local:DateTimeToStringConverter x:Key="DateTimeToStringConverter" />
+            <local:TabCountToMarginConverter x:Key="TabCountToMarginConverter" />
+            <local:FolderToVisibilityConverter x:Key="FolderToVisibilityConverter"/>
+            <local:FileToVisibilityConverter x:Key="FileToVisibilityConverter"/>
+            <local:FolderToIconConverter x:Key="FolderToIconConverter" />
+            <local:FolderToIconMouseOverConverter x:Key="FolderToIconMouseOverConverter" />
+            <local:FileToIconConverter x:Key="FileToIconConverter" />
+            <local:FileToIconMouseOverConverter x:Key="FileToIconMouseOverConverter" />
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/NationalInstruments.X3.X3VI.Design;component/View/ProjectProperties/ProjectPropertiesCustomDataGrid.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <X3BaseView:EnterSaneDataGrid x:Name="DataGrid"
+            		          HorizontalScrollBarVisibility="Disabled"
+            		          AlternatingRowBackground="Transparent" RowBackground="Transparent"
+            		          AutoGenerateColumns="False" Background="#FFFFFFFF"
+            		          CanUserSortColumns="True"
+            		          GridLinesVisibility="Vertical" VerticalGridLinesBrush="#FF4C4C4C"
+            		          CanUserReorderColumns="False" CanUserResizeColumns="True" IsReadOnly="True"
+                              Style="{StaticResource FileListDataGridStyle}"
+            		          ColumnHeaderStyle="{StaticResource FileListDataGridColumnHeaderStyle}"
+            		          RowStyle="{StaticResource FileListDataGridRowStyle}"
+            		          CellStyle="{StaticResource FileListDataGridCellStyle}"
+                              FontSize="12"
+                              MaxHeight="300"
+                              GridLineColor="#FF4C4C4C"
+                              VirtualizingStackPanel.VirtualizationMode="Standard"
+                              SelectionMode="Single"
+                              AlternatingRowHeight="18">
+            <data:DataGrid.Columns>
+                <data:DataGridTemplateColumn Header="{loc:X3Localizer Resource='DeviceManager', Key='NameHeader'}"
+                                             MinWidth="100" Width="*" CanUserSort="False" CanUserReorder="False">
+                    <data:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <pp:MouseOverDataGridHack Width="16" Height="16" Grid.Column="0"
+                                                          Margin="{Binding TabCount, Converter={StaticResource TabCountToMarginConverter}}"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                          IconSource="{Binding Converter={StaticResource FileToIconConverter}}"
+                                                          IconMouseOverSource="{Binding Converter={StaticResource FileToIconMouseOverConverter}}"
+                                                          Visibility="{Binding Converter={StaticResource FileToVisibilityConverter}}"/>
+                                <pp:MouseOverDataGridHack Width="16" Height="16" Grid.Column="0"
+                                                          Margin="{Binding TabCount, Converter={StaticResource TabCountToMarginConverter}}"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                          IconSource="{Binding Parent.Minimized, Converter={StaticResource FolderToIconConverter}}"
+                                                          IconMouseOverSource="{Binding Parent.Minimized, Converter={StaticResource FolderToIconMouseOverConverter}}"
+                                                          Visibility="{Binding Converter={StaticResource FolderToVisibilityConverter}}"/>
+                                <TextBlock Text="{Binding Name}" FontSize="12" Grid.Column="1"
+            							   Margin="3,0,0,0" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </data:DataGridTemplateColumn.CellTemplate>
+                </data:DataGridTemplateColumn>
+                <data:DataGridTemplateColumn Header="{loc:X3Localizer Resource='DeviceManager', Key='SizeHeader'}"
+                                             MinWidth="55" CanUserSort="False" CanUserReorder="False" >
+                    <data:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <TextBlock Text="{Binding Size, Converter={StaticResource BytesInIntToStringConverter}}"
+            							   FontSize="10.667" Margin="0,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           FontWeight="Bold"/>
+                            </Grid>
+                        </DataTemplate>
+                    </data:DataGridTemplateColumn.CellTemplate>
+                </data:DataGridTemplateColumn>
+                <data:DataGridTemplateColumn x:Name="DateColumn" Header="{loc:X3Localizer Resource='DeviceManager', Key='DateHeader'}"
+                                             MinWidth="170" CanUserSort="False" CanUserReorder="False">
+                    <data:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <TextBlock Text="{Binding DateCreated, Converter={StaticResource DateTimeToStringConverter}}"
+                                           FontSize="10.667" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                           FontWeight="Bold"/>
+                            </Grid>
+                        </DataTemplate>
+                    </data:DataGridTemplateColumn.CellTemplate>
+                </data:DataGridTemplateColumn>
+            </data:DataGrid.Columns>
+        </X3BaseView:EnterSaneDataGrid>
+    </Grid>
+</UserControl>

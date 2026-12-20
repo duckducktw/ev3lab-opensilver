@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="NationalInstruments.ProjectExplorer.Presentation.ProjectItemControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:presentation="clr-namespace:NationalInstruments.ProjectExplorer.Presentation"
+    Height="Auto" Width="Auto"
+    MouseLeftButtonDown="OnPreviewMouseLeftButtonDown"
+    Background="Transparent"
+    x:Name="ControlRoot">
+    <StackPanel x:Name="StackPanel" Orientation="Vertical" Background="Transparent">
+        <StackPanel Margin="2,2,2,0" Orientation="Horizontal" Background="Transparent">
+            <Grid x:Name="Grid">
+                <Grid.Resources>
+                    <presentation:ProjectItemOverlayConverter x:Key="OverlayOpacityConverter"/>
+                </Grid.Resources>
+                <Image Source="{Binding Path=Icon}" Width="16" Height="16" Opacity="{Binding Path=Opacity}" x:Name="Icon"/>
+                <Image Width="8" Height="8" Opacity="{Binding Path=TopLeftOverlay, Converter={StaticResource OverlayOpacityConverter}}"
+                       Source="{Binding Path=TopLeftOverlay}" HorizontalAlignment="Left" VerticalAlignment="Top" x:Name="TopLeftOverlay" />
+                <Image Width="8" Height="8" Opacity="{Binding Path=TopRightOverlay, Converter={StaticResource OverlayOpacityConverter}}"
+                       Source="{Binding Path=TopRightOverlay}" HorizontalAlignment="Right" VerticalAlignment="Top" x:Name="TopRightOverlay"/>
+                <Image Width="8" Height="8" Opacity="{Binding Path=BottomLeftOverlay, Converter={StaticResource OverlayOpacityConverter}}"
+                       Source="{Binding Path=BottomLeftOverlay}" HorizontalAlignment="Left" VerticalAlignment="Bottom" x:Name="BottomLeftOverlay"/>
+                <Image Width="8" Height="8" Opacity="{Binding Path=BottomRightOverlay, Converter={StaticResource OverlayOpacityConverter}}"
+                       Source="{Binding Path=BottomRightOverlay}" HorizontalAlignment="Right" VerticalAlignment="Bottom" x:Name="BottomRightOverlay"/>
+            </Grid>
+            <Grid>
+                <TextBox x:Name="TextBox" VerticalAlignment="Center" Margin="3,0,0,0" Visibility="Collapsed"
+                         LostFocus="TextBox_LostFocus" KeyUp="TextBox_KeyUp"/>
+                <TextBlock x:Name="TextBlock" VerticalAlignment="Center" Margin="3,0,0,0" Text="{Binding Path=DisplayName}"
+                         Visibility="{Binding Path=TextBlockVisible}" Opacity="{Binding Path=Opacity}" />
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

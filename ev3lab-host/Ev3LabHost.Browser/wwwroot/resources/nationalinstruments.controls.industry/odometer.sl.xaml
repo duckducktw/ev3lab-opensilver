@@ -1,0 +1,188 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niPrimitivesIndustry="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    >
+    <niPrimitives:DoubleToThicknessConverter x:Key="textblockMargin" BaseThickness="0.017,-0.1,0.017,-0.14" />
+
+    <niPrimitives:DoubleToThicknessConverter x:Key="odometerBorderThickness" BaseThickness="0.017,0.017,0.024,0.024" />
+
+    <niPrimitives:DoubleToThicknessConverter x:Key="digitContainerMargin" BaseThickness="0.013,0.026" />
+
+    <Style x:Key="OdometerIncrementDecrementButtonStyle" TargetType="ButtonBase">
+        <Setter Property="Background" Value="{x:Null}" />
+        <Setter Property="BorderThickness" Value="0.5" />
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.028,0.032" StartPoint="0.483,0.983">
+                    <GradientStop Color="#FF4F4F4F" Offset="0" />
+                    <GradientStop Color="#FFECECEC" Offset="0.786" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border Background="{TemplateBinding BorderBrush}" CornerRadius="1">
+                        <Grid Margin="{Binding FontSize, Mode=OneWay, Converter={StaticResource odometerBorderThickness}, RelativeSource={RelativeSource TemplatedParent}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="2*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Rectangle x:Name="BackgroundGradient_Copy" RadiusX="1" RadiusY="1" Fill="#FF1F3B53" Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                            <Rectangle x:Name="BackgroundGradient" RadiusX="1" RadiusY="1" Grid.RowSpan="3" Grid.ColumnSpan="3">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Color="#C6FFFFFF" Offset="0" />
+                                        <GradientStop Color="#F9FFFFFF" Offset="0.375" />
+                                        <GradientStop Color="#E5FFFFFF" Offset="0.625" />
+                                        <GradientStop Color="#C6FFFFFF" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <ContentPresenter Grid.Row="1" Grid.Column="1" Content="{TemplateBinding Content}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="niIndustry:Odometer">
+        <Setter Property="UseLayoutRounding" Value="False" />
+        <Setter Property="FontFamily" Value="Arial" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FractionForeground" Value="Black" />
+        <Setter Property="Background" Value="#FF1E1E1E" />
+        <Setter Property="FractionBackground" Value="White" />
+        <Setter Property="BorderThickness" Value="0.25" />
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0.515279,0.992775" EndPoint="1.51756,0.992775">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <SkewTransform CenterX="0.515279" CenterY="0.992775" AngleX="36.6028" AngleY="0" />
+                            <RotateTransform CenterX="0.515279" CenterY="0.992775" Angle="267.658" />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Color="#51FFFFFF" Offset="0" />
+                    <GradientStop Color="#517F7F7F" Offset="0.296431" />
+                    <GradientStop Color="#51000000" Offset="0.569558" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="DigitTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{Binding FontSize, Mode=OneWay, Converter={StaticResource textblockMargin}, RelativeSource={RelativeSource Self}}" Text="{Binding Mode=OneWay}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:Odometer">
+                    <Grid>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="ButtonsState">
+                                <VisualState x:Name="ButtonsStateEnabled" />
+                                <VisualState x:Name="ButtonsStateDisabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="IncrementDecrementContainer" Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0:0:0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Collapsed</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid Background="Black">
+                                <niPrimitivesIndustry:UniformGrid Margin="{Binding FontSize, Mode=OneWay, Converter={StaticResource digitContainerMargin}, RelativeSource={RelativeSource TemplatedParent}}" Name="PART_DigitColumns" Rows="1">
+                                    <Grid Grid.Column="1" Name="IncrementDecrementContainer">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <RepeatButton Grid.Row="0" x:Name="PART_IncrementButton" Style="{StaticResource OdometerIncrementDecrementButtonStyle}">
+                                            <RepeatButton.Content>
+                                                <Path Stretch="Fill" x:Name="UpTriangle" Fill="#FF1E1E1E" StrokeThickness="0">
+                                                    <Path.Data>
+                                                        <PathGeometry>
+                                                            <PathGeometry.Figures>
+                                                                <PathFigure StartPoint="2.5,0">
+                                                                    <PathFigure.Segments>
+                                                                        <LineSegment Point="5,2.5" />
+                                                                        <LineSegment Point="0,2.5" />
+                                                                    </PathFigure.Segments>
+                                                                </PathFigure>
+                                                            </PathGeometry.Figures>
+                                                        </PathGeometry>
+                                                    </Path.Data>
+                                                </Path>
+                                            </RepeatButton.Content>
+                                        </RepeatButton>
+                                        <RepeatButton Grid.Row="1" x:Name="PART_DecrementButton" Style="{StaticResource OdometerIncrementDecrementButtonStyle}">
+                                            <RepeatButton.Content>
+                                                <Path Stretch="Fill" x:Name="DownTriangle" Fill="#FF1E1E1E" StrokeThickness="0">
+                                                    <Path.Data>
+                                                        <PathGeometry>
+                                                            <PathGeometry.Figures>
+                                                                <PathFigure StartPoint="2.5,2.5">
+                                                                    <PathFigure.Segments>
+                                                                        <LineSegment Point="5,0" />
+                                                                        <LineSegment Point="0,0" />
+                                                                    </PathFigure.Segments>
+                                                                </PathFigure>
+                                                            </PathGeometry.Figures>
+                                                        </PathGeometry>
+                                                    </Path.Data>
+                                                </Path>
+                                            </RepeatButton.Content>
+                                        </RepeatButton>
+                                    </Grid>
+                                </niPrimitivesIndustry:UniformGrid>
+                                <Rectangle Name="COMMENT_TopShadow" IsHitTestVisible="False">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0.500328,1.00604" EndPoint="0.500328,-0.00906317">
+                                            <GradientStop Color="#00000000" Offset="0.890344" />
+                                            <GradientStop Color="#80000000" Offset="0.977087" />
+                                            <GradientStop Color="#FF000000" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Rectangle Name="COMMENT_BottomShadow" IsHitTestVisible="False">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0.499672,-0.00604276" EndPoint="0.499672,1.00906">
+                                            <GradientStop Color="#00000000" Offset="0.890344" />
+                                            <GradientStop Color="#80000000" Offset="0.977087" />
+                                            <GradientStop Color="#FF000000" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <!--
+                            <TextBox Name="PART_ValueEditor" Grid.ColumnSpan="2" Visibility="Collapsed" TextAlignment="Right"
+                                RenderTransformOrigin="1,0.5" Opacity="0.9" VerticalAlignment="Center" />
+                            <niPrimitives:UniformGrid Columns="1" Name="PART_UpDownButtonPanel" MaxHeight="50" VerticalAlignment="Top"
+                                Grid.Column="2">
+                                <RepeatButton Name="PART_UpButton" VerticalAlignment="Stretch" Width="10" Content="+" />
+                                <RepeatButton Name="PART_DownButton" VerticalAlignment="Stretch" Width="10" Content="-" />
+                            </niPrimitives:UniformGrid>
+                        -->
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

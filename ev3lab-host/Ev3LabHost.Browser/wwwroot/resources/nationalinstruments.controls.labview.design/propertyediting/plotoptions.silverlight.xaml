@@ -1,0 +1,222 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.PlotOptions"
+    xmlns:winControls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:property="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    Background="LightGray">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/GraphPropertyDialogResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.Resources>
+            <local:PointShapeToPathGeometryConverter x:Key="_pointShapeToPathGeometryConverter"/>
+
+            <local:FrameworkElementCollection x:Key="LineStyles">
+                <!--
+                Note that there is no "empty line" selection. This is because Silverlight
+                still renders some parts of a line even with StrokeDashArray=0. The line
+                can still be turned off by setting the thickness to 0 or the brush to
+                transparent.
+                -->
+                <Line StrokeThickness="5" Stroke="Blue" Height="10"
+                      X2="150" VerticalAlignment="Center"
+                      />
+                <Line StrokeThickness="5" Stroke="Blue" Height="10"
+                      X2="150" VerticalAlignment="Center"
+                      StrokeDashArray="2,1"/>
+                <Line StrokeThickness="5" Stroke="Blue" Height="10"
+                      X2="150" VerticalAlignment="Center" Stretch="Fill"
+                      StrokeDashArray="1,1"/>
+                <Line StrokeThickness="5" Stroke="Blue" Height="10"
+                      X2="150" VerticalAlignment="Center" Stretch="Fill"
+                      StrokeDashArray="2,1,1,1"/>
+            </local:FrameworkElementCollection>
+
+            <DataTemplate x:Key="AxesPropertyTemplate">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Name}" Foreground="Black"/>
+                </Grid>
+            </DataTemplate>
+        </Grid.Resources>
+
+        <winControls:TabControl HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="10,0">
+            <winControls:TabItem x:Name="Line_Options" Header="Line Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalAlignment="Stretch" BorderBrush="Transparent">
+                    <Grid Width="Auto" Margin="0,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MinWidth="200"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="Line Style" Foreground="Black" IsHitTestVisible="False" HorizontalAlignment="Left" Grid.Row="4"/>
+                            <ComboBox x:Name="_LineStyleSelector" ItemsSource="{StaticResource LineStyles}" Height="20" Width="100" HorizontalAlignment="Left" VerticalContentAlignment="Center" Grid.Row="5"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Width="Auto" Height="Auto" Text="Line Width" Foreground="Black" HorizontalAlignment="Stretch" Grid.Row="2"/>
+                            <controls:DoubleNumericTextBox x:Name="_LineWidth" Range="0, 100" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" Grid.Row="3"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" VerticalAlignment="Top">
+                            <TextBlock Width="Auto" Height="Auto" Text="Stroke" HorizontalAlignment="Stretch" Foreground="Black" Grid.Row="0"/>
+                            <toolkit:Expander Grid.Row="1" x:Name="_lineStroke"
+                                    HeaderTemplate="{StaticResource HeaderTemplate}"
+                                    ContentTemplate="{StaticResource ContentTemplate}" 
+                                    Style="{StaticResource ExpanderStyle}"
+                                    Margin="4" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </winControls:TabItem>
+            <winControls:TabItem x:Name="Point_Options" Header="Point Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalAlignment="Stretch" BorderBrush="Transparent">
+                    <Grid Width="Auto" Margin="0,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MinWidth="200"/>
+                            <ColumnDefinition MinWidth="200"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Width="Auto" Height="Auto" Text="Point Style" HorizontalAlignment="Left" Foreground="Black" Grid.Row="5"/>
+                            <ComboBox x:Name="_PointShapeSelector" ItemsSource="{Binding PointShapes}" Height="25" Width="52" HorizontalAlignment="Left" Grid.Row="6">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Viewbox Stretch="Fill" HorizontalAlignment="Left">
+                                            <Path Stroke="Black" Margin="10,7,2,4" StrokeThickness="2" Data="{Binding Converter=_pointShapeToPathGeometryConverter}"/>
+                                        </Viewbox>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <property:SizeEditor x:Name="_PointSize" Height="Auto" Width="Auto" Grid.Column="1"/>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Width="Auto" Height="Auto" Text="Fill" HorizontalAlignment="Left" Foreground="Black" Grid.Row="0"/>
+                            <toolkit:Expander Grid.Row="1" x:Name="_pointFill"
+                                    HeaderTemplate="{StaticResource HeaderTemplate}"
+                                    ContentTemplate="{StaticResource ContentTemplate}" 
+                                    Style="{StaticResource ExpanderStyle}"
+                                    Margin="4" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1">
+                            <TextBlock Width="Auto" Height="Auto" Text="Outline" HorizontalAlignment="Stretch" Foreground="Black" Grid.Row="2"/>
+                            <toolkit:Expander Grid.Row="3" x:Name="_pointOutline"
+                                    HeaderTemplate="{StaticResource HeaderTemplate}"
+                                    ContentTemplate="{StaticResource ContentTemplate}" 
+                                    Style="{StaticResource ExpanderStyle}"
+                                    Margin="4" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </winControls:TabItem>
+            <winControls:TabItem x:Name="Fill_Options" Header="Fill Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalAlignment="Stretch" BorderBrush="Transparent">
+                    <Grid Width="Auto" Margin="0,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition MinWidth="200"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Width="Auto" Height="Auto" Text="Fill" HorizontalAlignment="Left" Foreground="Black" Grid.Row="0"/>
+                            <toolkit:Expander Grid.Row="1" x:Name="_areaFill"
+                                      HeaderTemplate="{StaticResource HeaderTemplate}"
+                                      ContentTemplate="{StaticResource ContentTemplate}" 
+                                      Style="{StaticResource ExpanderStyle}"
+                                      Margin="4" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Fill Type" HorizontalAlignment="Left" Foreground="Black" Grid.Row="2"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="3">
+                                <ComboBox x:Name="_AreaFillTypeSelector" Height="20" Width="100" SelectionChanged="FillBaseline_SelectionChanged">
+                                    <ComboBoxItem Content="-Infinity"/>
+                                    <ComboBoxItem Content="Infinity"/>
+                                    <ComboBoxItem Content="Zero"/>
+                                </ComboBox>
+                                <controls:Int32NumericTextBox x:Name="_AreaPlotIndex" Visibility="Collapsed" Width="30" ValueChanged="_PlotIndex_ValueChanged"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </winControls:TabItem>
+            <winControls:TabItem x:Name="Bar_Options" Header="Bar Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalAlignment="Stretch" BorderBrush="Transparent">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MinWidth="200"/>
+                            <ColumnDefinition MinWidth="200"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="10">
+                            <TextBlock Width="Auto" Height="Auto" Text="Bar Width" Foreground="Black" HorizontalAlignment="Stretch"/>
+                            <controls:DoubleSlider x:Name="_BarWidth" Range="0,1" Margin="10,0" Width="100" Height="45" ValueChanged="_BarWidth_ValueChanged" Orientation="Horizontal" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Margin="10">
+                            <TextBlock Width="Auto" Height="Auto" Text="Outline Width" Foreground="Black" HorizontalAlignment="Stretch"/>
+                            <controls:DoubleNumericTextBox x:Name="_BarStrokeWidth" Range="0, 10" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" ValueChanged="_BarStrokeWidth_ValueChanged"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Grid.Row="1" Margin="10">
+                            <TextBlock Text="Fill Type" HorizontalAlignment="Left" Foreground="Black" Grid.Row="2"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="3">
+                                <ComboBox x:Name="_BarFillTypeSelector" Height="20" Width="100" SelectionChanged="FillBaseline_SelectionChanged">
+                                    <ComboBoxItem Content="-Infinity"/>
+                                    <ComboBoxItem Content="Infinity"/>
+                                    <ComboBoxItem Content="Zero"/>
+                                </ComboBox>
+                                <controls:Int32NumericTextBox x:Name="_BarPlotIndex" Visibility="Collapsed" Width="30" ValueChanged="_PlotIndex_ValueChanged"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Margin="10">
+                            <TextBlock Width="Auto" Height="Auto" Text="Outline" HorizontalAlignment="Stretch" Foreground="Black"/>
+                            <toolkit:Expander x:Name="_barStroke"
+                                      HeaderTemplate="{StaticResource HeaderTemplate}"
+                                      ContentTemplate="{StaticResource ContentTemplate}" 
+                                      Style="{StaticResource ExpanderStyle}"
+                                      Margin="4" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="10">
+                            <TextBlock Width="Auto" Height="Auto" Text="Fill" HorizontalAlignment="Left" Foreground="Black"/>
+                            <toolkit:Expander x:Name="_barFill"
+                                      HeaderTemplate="{StaticResource HeaderTemplate}"
+                                      ContentTemplate="{StaticResource ContentTemplate}" 
+                                      Style="{StaticResource ExpanderStyle}"
+                                      Margin="4" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </winControls:TabItem>
+            <winControls:TabItem x:Name="Misc_Options" Header="Axis Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalAlignment="Stretch" BorderBrush="Transparent">
+                    <StackPanel>
+                        <TextBlock Text="XAxis" HorizontalAlignment="Left" Foreground="Black"/>
+                        <ComboBox x:Name="_XAxisSelector" Height="20" Width="100" HorizontalAlignment="Left" Grid.Row="1" ItemTemplate="{StaticResource AxesPropertyTemplate}"/>
+                        <TextBlock Text="YAxis" HorizontalAlignment="Left" Foreground="Black" Grid.Row="2"/>
+                        <ComboBox x:Name="_YAxisSelector" Height="20" Width="100" HorizontalAlignment="Left" Grid.Row="3" ItemTemplate="{StaticResource AxesPropertyTemplate}"/>
+                    </StackPanel>
+				</ScrollViewer>
+			</winControls:TabItem>
+        </winControls:TabControl>
+    </Grid>
+</UserControl>

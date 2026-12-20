@@ -1,0 +1,540 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"  
+    xmlns:prim="clr-namespace:System.Windows.Controls.Primitives;assembly=System.Windows.Controls"
+    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    xmlns:local="clr-namespace:NationalInstruments.ShellControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="d" 
+    xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls" 
+    x:Class="NationalInstruments.ShellControls.BrushEditor"
+    FontSize="10"
+    >
+
+    <UserControl.Resources>
+        <local:ColorToSolidColorBrushConverter x:Key="ColorToSolidColorBrush" />
+        <SolidColorBrush x:Key="thumbSelectedBrush" Color="#FF78C8FF" />
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#FFF0F0F0"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#FFCCCCCC"/>
+        <SolidColorBrush x:Key="CaptionBrush" Color="#FF000000"/>
+
+        <Style x:Key="GradientEditorThumbStyle" TargetType="local:NIThumb">
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="Background" Value="#FFF0F0F0" />
+            <Setter Property="Template" >
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Grid Height="21" Width="13">
+                            <Grid.RenderTransform>
+                                <TranslateTransform X="-7" />
+                            </Grid.RenderTransform>
+                            <Polygon Points="0,1 1,1 1,.33 .5,0 0,.33" Stroke="{TemplateBinding BorderBrush}" Stretch="Fill" Fill="{TemplateBinding Background}" />
+                            <Rectangle Stroke="Black" Margin="3,7,3,2" RadiusX="1" RadiusY="1" Fill="{TemplateBinding Foreground}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TabItemStyle" TargetType="controls:TabItem">
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,2,6,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="MinWidth" Value="5"/>
+            <Setter Property="MinHeight" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="controls:TabItem">
+                        <Grid x:Name="Root">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0"/>
+                                        <VisualTransition GeneratedDuration="0:0:0.1" To="MouseOver"/>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused" />
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid x:Name="TemplateTopSelected" Visibility="Collapsed" Canvas.ZIndex="1">
+                                <Border Margin="-2,-2,-2,0" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" CornerRadius="3,3,0,0">
+                                    <Grid>
+                                        <Rectangle Fill="#00FFFFFF" Margin="0,0,0,-2"/>
+                                        <ContentControl x:Name="HeaderTopSelected" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" IsTabStop="False" Cursor="{TemplateBinding Cursor}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalAlignment}"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <Grid x:Name="TemplateTopUnselected" Visibility="Collapsed">
+                                <Border x:Name="BorderTop" Background="{StaticResource BorderBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="3,3,0,0">
+                                    <Grid>
+                                        <ContentControl x:Name="HeaderTopUnselected" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" IsTabStop="False" Cursor="{TemplateBinding Cursor}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalAlignment}"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GradientThumbContainerStyle" TargetType="ListBoxItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="Disabled" />
+                                    <VisualState x:Name="MouseOver" >
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="Thumb" Storyboard.TargetProperty="BorderBrush" >
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource thumbSelectedBrush}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected" />
+                                    <VisualState x:Name="Selected" >
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="Thumb" Storyboard.TargetProperty="Background" >
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource thumbSelectedBrush}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="SelectedUnfocused" >
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="Thumb" Storyboard.TargetProperty="Background" >
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource thumbSelectedBrush}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <local:NIThumb x:Name="Thumb" Style="{StaticResource GradientEditorThumbStyle}" 
+                            DragStarted="OnThumbDragStarted" 
+                            DragDelta="OnThumbContinueDrag" 
+                            DragCompleted="OnThumbEndDrag" 
+                            Foreground="{Binding Color, Converter={StaticResource ColorToSolidColorBrush}}" ToolTipService.ToolTip="{Binding Offset}"                        
+                            />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GradientChooseRadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver" >
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="mouseoverborder" Storyboard.TargetProperty="Opacity">
+                                                <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed" />
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Checked" >
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="checkborder" Storyboard.TargetProperty="Opacity">
+                                                <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Unchecked" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Unfocused"/>
+                                    <VisualState x:Name="Focused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle x:Name="mouseoverborder" Stroke="{StaticResource thumbSelectedBrush}" Opacity="0" />
+                            <Rectangle x:Name="checkborder" Stroke="{StaticResource thumbSelectedBrush}" Opacity="0" />
+                            <Rectangle Fill="{TemplateBinding Background}" Margin="2" />
+                            <Rectangle x:Name="disabledoverlay" Fill="Wheat" Opacity="0" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ExpanderStyle" TargetType="toolkit:Expander">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="toolkit:Expander">
+                        <Grid Background="Transparent">
+                            <Grid.Resources>
+                                <SolidColorBrush x:Key="ExpanderArrowHoverBrush" Color="#FF78C8FF" />
+                                <SolidColorBrush x:Key="ArrowNormalBrush" Color="#FF666666" />
+                                <SolidColorBrush x:Key="Transparent" Color="Transparent" />
+                                <ControlTemplate x:Key="ExpanderDownHeaderTemplate" TargetType="ToggleButton">
+                                    <Grid Background="Transparent" >
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal"/>
+                                                <VisualState x:Name="MouseOver">
+                                                    <Storyboard>
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="arrow" Storyboard.TargetProperty="Fill">
+                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ExpanderArrowHoverBrush}" />
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="arrow" Storyboard.TargetProperty="Stroke">
+                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ExpanderArrowHoverBrush}" />
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed" />
+                                                <VisualState x:Name="Disabled" />
+                                            </VisualStateGroup>
+                                            <VisualStateGroup x:Name="CheckStates">
+                                                <VisualState x:Name="Checked">
+                                                    <Storyboard>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="arrow" Storyboard.TargetProperty="Data">
+                                                            <DiscreteObjectKeyFrame KeyTime="0" >
+                                                                <DiscreteObjectKeyFrame.Value>
+                                                                    <GeometryGroup>
+                                                                        <PathGeometry FillRule="EvenOdd">
+                                                                            <PathFigure IsClosed="True" StartPoint="2.78072166442871,0">
+                                                                                <LineSegment Point="6,6"/>
+                                                                                <LineSegment Point="0,6"/>
+                                                                            </PathFigure>
+                                                                        </PathGeometry>
+                                                                    </GeometryGroup>
+                                                                </DiscreteObjectKeyFrame.Value>
+                                                            </DiscreteObjectKeyFrame>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Unchecked"/>
+                                            </VisualStateGroup>
+                                            <VisualStateGroup x:Name="FocusStates">
+                                                <VisualState x:Name="Focused" />
+                                                <VisualState x:Name="Unfocused"/>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <Rectangle Fill="#FFE2E2E2" Height="13"/>
+                                        <Path x:Name="arrow" Fill="{StaticResource ArrowNormalBrush}" Stretch="Fill" HorizontalAlignment="Center" Width="6" Height="6" UseLayoutRounding="False" Margin="0,4,0,0">
+                                            <Path.Data>
+                                                <GeometryGroup>
+                                                    <PathGeometry FillRule="EvenOdd">
+                                                        <PathFigure IsClosed="True" StartPoint="3.22619223594666,6">
+                                                            <LineSegment Point="0,0"/>
+                                                            <LineSegment Point="6,0"/>
+                                                        </PathFigure>
+                                                    </PathGeometry>
+                                                </GeometryGroup>
+                                            </Path.Data>
+                                        </Path>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Grid.Resources>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0"/>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused" />
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ExpansionStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0"/>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="Collapsed"/>
+                                    <VisualState x:Name="Expanded">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="ExpandSite" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Background" Storyboard.TargetProperty="BorderBrush">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource Transparent}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ExpandDirectionStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0"/>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="ExpandDown">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="rd1" Storyboard.TargetProperty="Height">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="*"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="cd0" Storyboard.TargetProperty="Width">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="*"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="ExpandUp" />
+                                    <VisualState x:Name="ExpandLeft" />
+                                    <VisualState x:Name="ExpandRight" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Background" 
+                                    Background="{StaticResource BackgroundBrush}" BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="0" 
+                                    Padding="{TemplateBinding Padding}">
+                                <Grid Margin="1,1,1,1" >
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition x:Name="cd0" Width="Auto"/>
+                                        <ColumnDefinition x:Name="cd1" Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition x:Name="rd0" Height="Auto"/>
+                                        <RowDefinition x:Name="rd1" Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <ToggleButton x:Name="ExpanderButton" FontFamily="{TemplateBinding FontFamily}" FontSize="11" FontStretch="{TemplateBinding FontStretch}" FontStyle="{TemplateBinding FontStyle}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" Template="{StaticResource ExpanderDownHeaderTemplate}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Margin="1" MinHeight="0" MinWidth="0" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Grid.Column="0" Grid.Row="0" IsChecked="{TemplateBinding IsExpanded}"/>
+                                    <ContentControl x:Name="ExpandSite" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" FontStretch="{TemplateBinding FontStretch}" FontStyle="{TemplateBinding FontStyle}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Visibility="Collapsed" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Grid.Column="0" Grid.Row="1"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot" >
+        <controls:TabControl x:Name="_brushTypeSelector" 
+                         VerticalAlignment="Bottom"
+                         HorizontalAlignment="Stretch"
+                         SelectionChanged="OnBrushTypeSelectionChanged" 
+                         HorizontalContentAlignment="Stretch" 
+                         Background="Transparent"
+                         BorderBrush="#FFCCCCCC"
+                         BorderThickness="0,1,0,0" >
+                    <controls:TabItem x:Name="_nullBrushItem" Style="{StaticResource TabItemStyle}" Visibility="{Binding NullBrushEditorVisibility}">
+                        <controls:TabItem.Header>
+                            <Grid Height="15" Width="20">
+                                <Rectangle HorizontalAlignment="Stretch" Stroke="#FF000000" Fill="#FFFFFFFF"/>
+                                <Path Fill="Black">
+                                    <Path.Data>
+                                        <PathGeometry>
+                                            <PathFigure StartPoint="2,12" IsClosed="True" >
+                                                <LineSegment Point="2,2" />
+                                                <LineSegment Point="15,2" />
+                                            </PathFigure>
+                                            <PathFigure StartPoint="5,13" IsClosed="True" >
+                                                <LineSegment Point="18,13" />
+                                                <LineSegment Point="18,3" />
+                                            </PathFigure>
+                                        </PathGeometry>
+                                    </Path.Data>
+                                </Path>
+                            </Grid>
+                        </controls:TabItem.Header>
+                        <Grid/>
+                    </controls:TabItem>
+                    <controls:TabItem x:Name="_solidBrushItem" Style="{StaticResource TabItemStyle}">
+                        <controls:TabItem.Header>
+                            <Grid Height="15" Width="20">
+                                <Rectangle HorizontalAlignment="Stretch" Stroke="#FF000000" Fill="#FFFFFFFF"/>
+                                <Rectangle HorizontalAlignment="Stretch" Margin="2,2,2,2" Stroke="#FF000000" Fill="#FF7C98FF" Height="11" VerticalAlignment="Top"/>
+                            </Grid>
+                        </controls:TabItem.Header>
+                        <local:ColorPicker x:Name="_solidBrushColorPicker" Color="{Binding Color, Mode=TwoWay}" Height="130" MinWidth="130" />
+                    </controls:TabItem>
+                    <controls:TabItem x:Name="_gradientBrushItem" Style="{StaticResource TabItemStyle}" Visibility="{Binding GradientEditorVisibility}">
+                        <controls:TabItem.Header>
+                            <Grid Height="15" Width="20">
+                                <Rectangle Stroke="#FF000000" >
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush EndPoint="1,.5" StartPoint="0,.5">
+                                            <GradientStop Color="#FFFFFFFF"/>
+                                            <GradientStop Color="#FF7C98FF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                            </Grid>
+                        </controls:TabItem.Header>
+                        <Grid>
+                            <StackPanel>
+                                <local:ColorPicker x:Name="_gradientColorPicker" Color="{Binding Color, Mode=TwoWay}" Height="130" MinWidth="130"/>
+                                <Grid Height="47" Margin="0,10,0,0" >
+                                    <local:GradientStopListBox x:Name="GradientStopsDisplay"
+							ItemsSource="{Binding GradientStops}" 
+							SelectionChanged="OnGradientStopsDisplaySelectionChanged"
+                            ItemContainerStyle="{StaticResource GradientThumbContainerStyle}">
+                                        <local:GradientStopListBox.Template>
+                                            <ControlTemplate TargetType="local:GradientStopListBox" >
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="22" />
+                                                        <RowDefinition Height="*" />
+                                                    </Grid.RowDefinitions>
+                                                    <Rectangle Fill="{TemplateBinding Background}" Stroke="Black" 
+										MouseLeftButtonDown="OnAddGradientStopClick"/>
+                                                    <ItemsPresenter Grid.Row="1"  />
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </local:GradientStopListBox.Template>
+                                        <local:GradientStopListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <local:PercentCanvas Loaded="OnDragAreaLoaded" />
+                                            </ItemsPanelTemplate>
+                                        </local:GradientStopListBox.ItemsPanel>
+                                    </local:GradientStopListBox>
+                                    <Canvas IsHitTestVisible="False" x:Name="GradientStopAdornerLayer" Visibility="Collapsed">
+                                        <ContentControl x:Name="ThumbCursor" Opacity=".5" >
+                                            <ContentControl.ContentTemplate>
+                                                <DataTemplate>
+                                                    <local:NIThumb Style="{StaticResource GradientEditorThumbStyle}" 
+                                                       Foreground="{Binding Color, Converter={StaticResource ColorToSolidColorBrush}}" Background="{StaticResource thumbSelectedBrush}" />
+                                                </DataTemplate>
+                                            </ContentControl.ContentTemplate>
+                                        </ContentControl>
+                                        <Image x:Name="TrashCursor" Source="Resources/Delete_16x16.png" Width="16" Height="16" />
+                                    </Canvas>
+                                </Grid>
+                                <Grid>
+                                    <toolkit:Expander Style="{StaticResource ExpanderStyle}">
+                                        <Grid>
+                                            <StackPanel x:Name="_radialBrushParams" Visibility="Collapsed">
+                                                <Grid Margin="0,0,0,7">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="4*" />
+                                                        <ColumnDefinition Width="6*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Foreground="{StaticResource CaptionBrush}" 
+                                               Text="Center" VerticalAlignment="Center" HorizontalAlignment="Right"  Margin="0,0,7,0"/>
+                                                    <Grid Grid.Column="1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <local:NumericEditor NumericValue="{Binding CenterX, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,3.5,0"/>
+                                                        <local:NumericEditor Grid.Column="1" NumericValue="{Binding CenterY, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Grid>
+                                                <Grid Margin="0,0,0,7">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="4*" />
+                                                        <ColumnDefinition Width="6*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Foreground="{StaticResource CaptionBrush}" Text="Origin" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <Grid Grid.Column="1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <local:NumericEditor NumericValue="{Binding GradientOriginX, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,3.5,0"/>
+                                                        <local:NumericEditor Grid.Column="1" NumericValue="{Binding GradientOriginY, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Grid>
+                                                <Grid Margin="0,0,0,7">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="4*" />
+                                                        <ColumnDefinition Width="6*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Foreground="{StaticResource CaptionBrush}" Text="RadiusX" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <local:NumericEditor Grid.Column="1" NumericValue="{Binding RadiusX, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="4*" />
+                                                        <ColumnDefinition Width="6*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Foreground="{StaticResource CaptionBrush}" Text="RadiusY" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <local:NumericEditor Grid.Column="1" NumericValue="{Binding RadiusY, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </StackPanel>
+                                            <StackPanel x:Name="_linearBrushParams" Visibility="Collapsed">
+                                                <Grid Margin="0,0,0,7">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="4*" />
+                                                        <ColumnDefinition Width="6*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Foreground="{StaticResource CaptionBrush}" 
+                                           Text="Start Point" 
+                                           VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,7,0"/>
+                                                    <Grid Grid.Column="1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <local:NumericEditor NumericValue="{Binding StartPointX, Mode=TwoWay}"
+                                                             VerticalAlignment="Center" Margin="0,0,3.5,0"/>
+                                                        <local:NumericEditor Grid.Column="1" NumericValue="{Binding StartPointY, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="4*" />
+                                                        <ColumnDefinition Width="6*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Foreground="{StaticResource CaptionBrush}" Text="End Point" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <Grid Grid.Column="1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <local:NumericEditor NumericValue="{Binding EndPointX, Mode=TwoWay}" 
+                                                             VerticalAlignment="Center" Margin="0,0,3.5,0" />
+                                                        <local:NumericEditor Grid.Column="1" NumericValue="{Binding EndPointY, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                    </Grid>
+                                                </Grid>
+                                            </StackPanel>
+                                        </Grid>
+                                    </toolkit:Expander>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,115,7,0" VerticalAlignment="Top">
+                                <RadioButton x:Name="_linearGradientRadio" Height="16" Width="16" Style="{StaticResource GradientChooseRadioButtonStyle}" IsChecked="True" Checked="OnLinearRadioChecked">
+                                    <RadioButton.Background>
+                                        <LinearGradientBrush EndPoint="1,0.5" StartPoint="0,0.5">
+                                            <GradientStop Color="Black" Offset="0"/>
+                                            <GradientStop Color="White" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </RadioButton.Background>
+                                </RadioButton>
+                                <RadioButton x:Name="_radialGradientRadio" Height="16" Width="16" Style="{StaticResource GradientChooseRadioButtonStyle}" Checked="OnRadialRadioChecked" >
+                                    <RadioButton.Background>
+                                        <RadialGradientBrush>
+                                            <GradientStop Color="Black" Offset="0.148"/>
+                                            <GradientStop Color="White" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </RadioButton.Background>
+                                </RadioButton>
+                            </StackPanel>
+                        </Grid>
+                    </controls:TabItem>
+                </controls:TabControl>
+    </Grid>
+</UserControl>

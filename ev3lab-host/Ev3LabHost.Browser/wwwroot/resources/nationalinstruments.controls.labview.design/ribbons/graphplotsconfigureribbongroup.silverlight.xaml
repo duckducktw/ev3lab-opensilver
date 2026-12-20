@@ -1,0 +1,39 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphPlotsConfigureRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="2"
+    Header="Configure" ShowDialogLauncher="True" LaunchDialog="RibbonGroupLaunchDialog">
+    <smRibbon:RibbonGroup.Resources>
+        <DataTemplate x:Key="AxesPropertyTemplate">
+            <TextBlock Text="{Binding Label}" Foreground="Black"/>
+        </DataTemplate>
+    </smRibbon:RibbonGroup.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+			<ColumnDefinition Width="5" />
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+		
+		
+        <smRibbon:RibbonLabel Text="Name" 	Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <smRibbon:RibbonTextBox x:Name="_PlotName" Width="80" Height="18" Grid.Row="0" Grid.Column="2" Margin="0,0,0,3" Text="{Binding SelectedItem.Name, Mode=TwoWay}"/>
+
+        <smRibbon:RibbonLabel Text="X Axis" 	Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <smRibbon:RibbonComboBox x:Name="_xAxesList" Grid.Row="1" Grid.Column="2" Margin="0,0,0,3" ItemTemplate="{StaticResource AxesPropertyTemplate}"/>
+
+        <smRibbon:RibbonLabel Text="Y Axis" 	Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <smRibbon:RibbonComboBox x:Name="_yAxesList" Grid.Row="2" Grid.Column="2" Margin="0,0,0,3" ItemTemplate="{StaticResource AxesPropertyTemplate}"/>
+							   
+    </Grid>
+</smRibbon:RibbonGroup>

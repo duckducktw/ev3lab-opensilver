@@ -1,0 +1,12 @@
+﻿<propEdit:ExtendedPropertyValueEditor x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.UInt64RangePropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:propEdit="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing"
+    >
+    <propEdit:ExtendedPropertyValueEditor.ExtendedEditorTemplate>
+        <DataTemplate>
+            <local:UInt64NullableRangeEditor Range="{Binding Path=Value, Mode=TwoWay}"/>
+        </DataTemplate>
+    </propEdit:ExtendedPropertyValueEditor.ExtendedEditorTemplate>
+</propEdit:ExtendedPropertyValueEditor>

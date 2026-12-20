@@ -1,0 +1,112 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:SilverlightSupport="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    xmlns:shell="clr-namespace:NationalInstruments.Shell"
+    xmlns:sandDock="clr-namespace:Divelements.SandDock;assembly=Divelements.SandDock"
+    xmlns:sandRibbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:Shell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:Restricted="clr-namespace:NationalInstruments.Core.Platform.Restricted;assembly=NationalInstruments.Core" 
+    xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core">
+    
+    <Style TargetType="shell:StudioWindow">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="shell:StudioWindow">
+                    <Grid x:Name="Part_layoutRoot">
+                        <Grid.Resources>
+                            <SilverlightSupport:BindingHelper x:Key="StudioWindowReference"/>
+                            <SilverlightSupport:BindingHelper x:Key="ActiveEditorReference"/>
+                        </Grid.Resources>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!--Title="{Binding Source={StaticResource StudioWindowReference}, Path=Value.DocumentManager.ActiveProject.StoragePath}" 
+                            ApplicationName="NationalInstruments Shell"-->
+                        <smRibbon:Ribbon Grid.Row="0"  x:Name="Part_ribbon"
+                            ApplicationButtonImage="/NationalInstruments.Shell;component/Resources/NILogo.png" ShowHelp="True"
+                            >
+
+                            <sandRibbon:Ribbon.ApplicationPopup>
+                                <shell:StudioRibbonApplicationMenu />
+                            </sandRibbon:Ribbon.ApplicationPopup>
+                            <sandRibbon:Ribbon.ToolBar>
+                                <shell:StudioRibbonQuickAccessToolBar DataContext="{StaticResource StudioWindowReference}"/>
+                            </sandRibbon:Ribbon.ToolBar>
+                        </smRibbon:Ribbon>
+
+                        <shell:StudioWindowTitleOverlay Visibility="Visible" Grid.Row="0" VerticalAlignment="Top" DataContext="{Binding Source={StaticResource StudioWindowReference}}" />
+
+                        <Grid Grid.Row="1">
+                            <sandDock:DockSite Name="Part_dockSite">
+                                <sandDock:DocumentContainer WindowOpenPosition="Last">
+                                    <sandDock:WindowGroup>
+                                    </sandDock:WindowGroup>
+                                </sandDock:DocumentContainer>
+                            </sandDock:DockSite>
+                        </Grid>
+
+                        <shell:StudioWindowStatusBar Grid.Row="2" DataContext="{Binding Source={StaticResource StudioWindowReference}}" />
+                        <shell:ContentOverlayHost x:Name="Part_contentOverlayHost" IsHitTestVisible="False"  Visibility="Collapsed" Grid.RowSpan="3" />
+                        <Shell:PopupOverlay x:Name="Part_popupOverlay" Grid.RowSpan="3"/>
+                        <Restricted:DragDropOverlay x:Name="Part_dragDropOverlay" Grid.RowSpan="3"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="shell:StudioWindowStatusBar">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="shell:StudioWindowStatusBar">
+                    <Border Height="24" BorderBrush="#999" BorderThickness="0,1,0,0" >
+                        <Border BorderBrush="#FFF" BorderThickness="0,1,0,0" >
+                            <Grid x:Name="LayoutRoot" >
+                                <Grid.Resources>
+                                    <coreConverters:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+                                </Grid.Resources>
+
+                                <Grid.Background>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="#E2E2E2"/>
+                                        <GradientStop Color="#E2E2E2" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Grid.Background>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,2,0,2" Orientation="Horizontal" Background="Transparent" Grid.Row="3" Height="24">
+                                    <StackPanel Orientation="Horizontal" Margin="10,2,0,2" Visibility="{Binding Path=Value.DocumentManager.ActiveProject.StorageManager.HasActiveReadOperations, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}">
+                                        <TextBlock VerticalAlignment="Center" Text="Opening Documents: " />
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding  Path=Value.DocumentManager.ActiveProject.StorageManager.OpenReadStreamQueueCount}" />
+                                        <TextBlock VerticalAlignment="Center" Text= " Remaining" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Column="1">
+                                    <TextBlock VerticalAlignment="Center" Text="{Binding Path=Value.ActiveEditor.DocumentMousePosition}" Width="100" TextAlignment="Left" Height="20"/>
+                                    <shell:ZoomControl Height="18" Grid.Column="1" HorizontalAlignment="Right" Margin="0,0,24,0"
+                    ZoomValue="{Binding Path=Value.ActiveEditor.ActiveDocumentEditControl.WindowZoom, Mode=TwoWay}"
+                    ZoomEnabled="{Binding Path=Value.ActiveEditor.ActiveDocumentEditControl.ZoomEnabled, Mode=OneWay, FallbackValue=false}"                                                  
+                />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Shell;component/Restricted/X3TextBoxDictionary.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

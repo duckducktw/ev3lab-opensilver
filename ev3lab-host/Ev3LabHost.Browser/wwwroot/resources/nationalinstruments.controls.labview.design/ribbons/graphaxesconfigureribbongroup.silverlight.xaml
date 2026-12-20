@@ -1,0 +1,34 @@
+﻿<local:GraphAxesRibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphAxesConfigureRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Ribbons"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"
+    Header="Configure" ShowDialogLauncher="True" LaunchDialog="RibbonGroupLaunchDialog">
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+			<ColumnDefinition Width="5" />
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+
+      <smRibbon:RibbonLabel Text="Name"		Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <smRibbon:RibbonTextBox x:Name="_AxisName" Width="80" Height="18" Grid.Column="2" Margin="0,0,0,3" Text="{Binding SelectedItem.Label, Mode=TwoWay}"/>
+
+      <smRibbon:RibbonLabel Text="Minimum" 	Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <controls:DoubleNumericTextBox Grid.Row="1" Height="18" Grid.Column="2"  Margin="0,0,0,3" Value="{Binding SelectedItem.Minimum, Mode=TwoWay}"/>
+
+      <smRibbon:RibbonLabel Text="Maximum" 	Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <controls:DoubleNumericTextBox Grid.Row="2" Height="18" Grid.Column="2" Margin="0,0,0,3" Value="{Binding SelectedItem.Maximum, Mode=TwoWay}"/>
+    </Grid>
+</local:GraphAxesRibbonGroup>

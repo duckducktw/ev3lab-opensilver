@@ -1,0 +1,82 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Industry</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="attitudeindicator.xaml" />
+    <Resource Remove="beaker.xaml" />
+    <Resource Remove="bitswitchnumeric_tdata.xaml" />
+    <Resource Remove="bunsenburner.xaml" />
+    <Resource Remove="compass.sl.xaml" />
+    <Resource Remove="condenser.xaml" />
+    <Resource Remove="flame.sl.xaml" />
+    <Resource Remove="flare.sl.xaml" />
+    <Resource Remove="fuelgauge.xaml" />
+    <Resource Remove="glasspipe.xaml" />
+    <Resource Remove="glasspipebend.xaml" />
+    <Resource Remove="glasstank_tdata.xaml" />
+    <Resource Remove="odometer.sl.xaml" />
+    <Resource Remove="primitives/attitudenumberstrip.sl.xaml" />
+    <Resource Remove="primitives/digitwheel.xaml" />
+    <Resource Remove="retort.xaml" />
+    <Resource Remove="speedometer.xaml" />
+    <Resource Remove="tachometer.xaml" />
+    <Resource Remove="testtube.xaml" />
+    <Resource Remove="themes/brushes.xaml" />
+    <Resource Remove="themes/converters.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="attitudeindicator.xaml" LogicalName="attitudeindicator.xaml" />
+    <Resource Include="beaker.xaml" LogicalName="beaker.xaml" />
+    <Resource Include="bitswitchnumeric_tdata.xaml" LogicalName="bitswitchnumeric_tdata.xaml" />
+    <Resource Include="bunsenburner.xaml" LogicalName="bunsenburner.xaml" />
+    <Resource Include="compass.sl.xaml" LogicalName="compass.sl.xaml" />
+    <Resource Include="condenser.xaml" LogicalName="condenser.xaml" />
+    <Resource Include="flame.sl.xaml" LogicalName="flame.sl.xaml" />
+    <Resource Include="flare.sl.xaml" LogicalName="flare.sl.xaml" />
+    <Resource Include="fuelgauge.xaml" LogicalName="fuelgauge.xaml" />
+    <Resource Include="glasspipe.xaml" LogicalName="glasspipe.xaml" />
+    <Resource Include="glasspipebend.xaml" LogicalName="glasspipebend.xaml" />
+    <Resource Include="glasstank_tdata.xaml" LogicalName="glasstank_tdata.xaml" />
+    <Resource Include="odometer.sl.xaml" LogicalName="odometer.sl.xaml" />
+    <Resource Include="primitives/attitudenumberstrip.sl.xaml" LogicalName="primitives/attitudenumberstrip.sl.xaml" />
+    <Resource Include="primitives/digitwheel.xaml" LogicalName="primitives/digitwheel.xaml" />
+    <Resource Include="retort.xaml" LogicalName="retort.xaml" />
+    <Resource Include="speedometer.xaml" LogicalName="speedometer.xaml" />
+    <Resource Include="tachometer.xaml" LogicalName="tachometer.xaml" />
+    <Resource Include="testtube.xaml" LogicalName="testtube.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Numerics">
+      <HintPath>xap/NationalInstruments.Controls.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Booleans">
+      <HintPath>xap/NationalInstruments.Controls.Booleans.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

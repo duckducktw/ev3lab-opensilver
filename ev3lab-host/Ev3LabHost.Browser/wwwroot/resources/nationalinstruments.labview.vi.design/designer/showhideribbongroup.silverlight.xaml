@@ -1,0 +1,43 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.ShowHideRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smProps="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    Header="Show"
+    >
+    <smRibbon:RibbonGroup.Resources>
+        <local:VisibliityToBooleanConverter x:Key="VisibliityToBooleanConverter" />
+
+        <DataTemplate x:Key="CheckBoolTemplate">
+            <smRibbon:RibbonCheckBox IsChecked="{Binding DataModel.Value, Mode=TwoWay}" Margin="2,0,2,0" 
+                                     Content="{Binding DisplayName}"/>
+        </DataTemplate>
+        <DataTemplate x:Key="CheckVisTemplate">
+            <smRibbon:RibbonCheckBox Margin="2,0,2,0" 
+                IsChecked="{Binding DataModel.Value, Mode=TwoWay, Converter={StaticResource VisibliityToBooleanConverter}, FallbackValue={x:Null}}"
+                IsEnabled="{Binding DataModel.IsRadixEnabled, FallbackValue=True}"
+                Content="{Binding DisplayName}"/>
+        </DataTemplate>
+        <DataTemplate x:Key="CheckScrollbarVisTemplate">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                <smRibbon:RibbonComboBox SelectedItem="{Binding DataModel.Value, Mode=TwoWay}" Grid.Column="1"
+                                         VerticalAlignment="Center" HorizontalAlignment="Left" Margin="4,0,0,0" Height="18" Width="70" Padding="2,1,2,1">
+                    <ScrollBarVisibility>Auto</ScrollBarVisibility>
+                    <ScrollBarVisibility>Disabled</ScrollBarVisibility>
+                    <ScrollBarVisibility>Hidden</ScrollBarVisibility>
+                    <ScrollBarVisibility>Visible</ScrollBarVisibility>
+                </smRibbon:RibbonComboBox>
+            </Grid>
+        </DataTemplate>
+    </smRibbon:RibbonGroup.Resources>
+  <smRibbon:RibbonCheckBox x:Name="_showLabelCheckBox" Margin="2,4,2,4" Content="Label" Checked="ShowLabelChecked" Unchecked="ShowLabelUnchecked"/>
+  <toolkit:WrapPanel x:Name="_panel" Orientation="Vertical" ItemHeight="22" Margin="2,4,2,4"/>
+</smRibbon:RibbonGroup>

@@ -1,0 +1,254 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niPrimitivesIndustry="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.Industry;component/Themes/Brushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="niIndustry:AttitudeIndicator">
+        <Setter Property="UseLayoutRounding" Value="False" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BorderBrush" Value="Blue" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="{StaticResource AviationBrush1}" />
+        <Setter Property="UpperBackground" Value="#FFE6E3D4" />
+        <Setter Property="LowerBackground" Value="#FF1F1F1F" />
+        <Setter Property="UpperForeground" Value="Black" />
+        <Setter Property="LowerForeground" Value="White" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:AttitudeIndicator">
+                    <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <Grid>
+                            <Grid x:Name="faceplate">
+                                <Path x:Name="Path"
+                                      Stretch="Fill"
+                                      Data="F1 M 1.99999,1.52588e-005L 197.975,1.52588e-005C 199.08,1.52588e-005 199.975,0.895447 199.975,2.00002L 199.975,197.975C 199.975,199.08 199.08,199.975 197.975,199.975L 1.99999,199.975C 0.89542,199.975 -5.66555e-006,199.08 -5.66555e-006,197.975L -5.66555e-006,2.00002C -5.66555e-006,0.895447 0.89542,1.52588e-005 1.99999,1.52588e-005 Z "
+                                      Margin="0,0,0.025,0.025"
+                                      Fill="{StaticResource AviationBrush3}" />
+                                <Path x:Name="Path_0"
+                                      Stretch="Fill"
+                                      Data="F1 M 3.95619,1.95607L 196.019,1.95607C 197.124,1.95607 198.019,2.8515 198.019,3.95607L 198.019,196.019C 198.019,197.124 197.124,198.019 196.019,198.019L 3.95619,198.019C 2.85161,198.019 1.95619,197.124 1.95619,196.019L 1.95619,3.95607C 1.95619,2.8515 2.85161,1.95607 3.95619,1.95607 Z "
+                                      Margin="1.956,1.956,1.981,1.981"
+                                      Fill="{TemplateBinding Background}" />
+                                <Ellipse x:Name="Ellipse_2"
+                                         Width="16.237"
+                                         Height="16.237"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Left"
+                                         Margin="1.2,2.039,0,0"
+                                         VerticalAlignment="Top"
+                                         Fill="{StaticResource AviationBrush4}" />
+                                <Ellipse x:Name="Ellipse_3"
+                                         Width="14.39"
+                                         Height="14.39"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Left"
+                                         Margin="1.811,2.324,0,0"
+                                         VerticalAlignment="Top"
+                                         Fill="{StaticResource AviationBrush2}" />
+                                <Path x:Name="Path_4" Width="2.656" Height="9.306" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 8.88879,4.88567L 10.5129,5.06938L 9.48097,14.1922L 7.85689,14.0085L 8.88879,4.88567 Z " HorizontalAlignment="Left" Margin="7.857,4.886,0,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_5" Width="9.184" Height="2.642" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 13.5777,9.39439L 13.394,11.0185L 4.39421,10.0005L 4.57791,8.37642L 13.5777,9.39439 Z " HorizontalAlignment="Left" Margin="4.394,8.376,0,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_6" Width="2.656" Height="9.307" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 8.71005,4.86543L 10.3341,5.04915L 9.30222,14.172L 7.67814,13.9883L 8.71005,4.86543 Z " HorizontalAlignment="Left" Margin="7.678,4.865,0,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_7" Width="9.184" Height="2.642" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 13.5979,9.21568L 13.4142,10.8398L 4.41445,9.82179L 4.59816,8.19771L 13.5979,9.21568 Z " HorizontalAlignment="Left" Margin="4.414,8.198,0,0" VerticalAlignment="Top" />
+                                <Ellipse x:Name="Ellipse_8"
+                                         Width="16.237"
+                                         Height="16.237"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Right"
+                                         Margin="0,1.627,1.034,0"
+                                         VerticalAlignment="Top"
+                                         Fill="{StaticResource AviationBrush4}" />
+                                <Ellipse x:Name="Ellipse_9"
+                                         Width="16.237"
+                                         Height="16.237"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Right"
+                                         Margin="0,0,0.873,0.332"
+                                         VerticalAlignment="Bottom"
+                                         Fill="{StaticResource AviationBrush4}" />
+                                <Ellipse x:Name="Ellipse_10"
+                                         Width="16.237"
+                                         Height="16.237"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Left"
+                                         Margin="1.29,0,0,0.482"
+                                         VerticalAlignment="Bottom"
+                                         Fill="{StaticResource AviationBrush4}" />
+                                <Ellipse x:Name="Ellipse_11"
+                                         Width="14.39"
+                                         Height="14.39"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Right"
+                                         Margin="0,1.911,2.27,0"
+                                         VerticalAlignment="Top"
+                                         Fill="{StaticResource AviationBrush2}" />
+                                <Ellipse x:Name="Ellipse_12"
+                                         Width="14.39"
+                                         Height="14.39"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Right"
+                                         Margin="0,0,2.109,1.894"
+                                         VerticalAlignment="Bottom"
+                                         Fill="{StaticResource AviationBrush2}" />
+                                <Ellipse x:Name="Ellipse_13"
+                                         Width="14.39"
+                                         Height="14.39"
+                                         Stretch="Fill"
+                                         HorizontalAlignment="Left"
+                                         Margin="1.901,0,0,2.044"
+                                         VerticalAlignment="Bottom"
+                                         Fill="{StaticResource AviationBrush2}" />
+                                <Path x:Name="Path_14" Width="5.223" Height="9.053" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 191.806,4.63496L 193.299,5.29895L 189.57,13.6883L 188.076,13.0243L 191.806,4.63496 Z " HorizontalAlignment="Right" Margin="0,4.635,6.701,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_15" Width="3.041" Height="9.323" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 189.316,186.443L 190.931,186.189L 192.357,195.259L 190.742,195.513L 189.316,186.443 Z " HorizontalAlignment="Right" Margin="0,0,7.643,4.488" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_16" Width="6.226" Height="8.665" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 10.9294,186.478L 12.3187,187.339L 7.48279,195.144L 6.09346,194.283L 10.9294,186.478 Z " HorizontalAlignment="Left" Margin="6.093,0,0,4.857" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_17" Width="8.94" Height="5.173" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 194.92,10.3458L 194.256,11.8393L 185.98,8.15993L 186.644,6.66644L 194.92,10.3458 Z " HorizontalAlignment="Right" Margin="0,6.666,5.08,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_18" Width="9.201" Height="3.021" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 195.034,189.546L 195.287,191.16L 186.34,192.567L 186.086,190.953L 195.034,189.546 Z " HorizontalAlignment="Right" Margin="0,0,4.713,7.433" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_19" Width="8.559" Height="6.16" Stretch="Fill" Fill="#67FFFFFF" Data="F1 M 13.2384,192.56L 12.3774,193.949L 4.67858,189.179L 5.53948,187.789L 13.2384,192.56 Z " HorizontalAlignment="Left" Margin="4.679,0,0,6.051" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_20" Width="5.223" Height="9.053" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 191.642,4.56189L 193.135,5.22588L 189.405,13.6152L 187.912,12.9512L 191.642,4.56189 Z " HorizontalAlignment="Right" Margin="0,4.562,6.865,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_21" Width="3.041" Height="9.3235" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 189.139,186.471L 190.753,186.217L 192.179,195.287L 190.565,195.541L 189.139,186.471 Z " HorizontalAlignment="Right" Margin="0,0,7.82,4.459" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_22" Width="6.225" Height="8.665" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 10.7765,186.384L 12.1658,187.245L 7.32987,195.049L 5.94054,194.188L 10.7765,186.384 Z " HorizontalAlignment="Left" Margin="5.941,0,0,4.951" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_23" Width="8.94" Height="5.173" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 194.994,10.1815L 194.33,11.675L 186.053,7.99561L 186.717,6.50212L 194.994,10.1815 Z " HorizontalAlignment="Right" Margin="0,6.502,5.007,0" VerticalAlignment="Top" />
+                                <Path x:Name="Path_24" Width="9.201" Height="3.021" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 195.006,189.368L 195.259,190.983L 186.312,192.39L 186.058,190.775L 195.006,189.368 Z " HorizontalAlignment="Right" Margin="0,0,4.741,7.611" VerticalAlignment="Bottom" />
+                                <Path x:Name="Path_25" Width="8.56" Height="6.16" Stretch="Fill" Fill="#FF0A0A0A" Data="F1 M 13.3331,192.407L 12.4722,193.796L 4.77329,189.026L 5.6342,187.636L 13.3331,192.407 Z " HorizontalAlignment="Left" Margin="4.773,0,0,6.204" VerticalAlignment="Bottom" />
+                            </Grid>
+                            <niPrimitives:AspectRatioContainer Name="Face" Margin="19">
+                                <Grid>
+                                    <Viewbox>
+                                        <Grid Width="200" Height="200" Margin="-19">
+                                            <Ellipse x:Name="Ellipse" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#FF181818" Fill="#FF1F1F1F" Margin="14.734,14.734,14.76,14.76" />
+                                            <Ellipse x:Name="Ellipse_1" Stretch="Fill" Fill="#FF000000" Margin="17.965,17.965,17.99,17.991" />
+                                        </Grid>
+                                    </Viewbox>
+                                    <niPrimitivesIndustry:AttitudeNumberStrip
+                                            niPrimitivesIndustry:AttitudeIndicatorViewModel.Source="{Binding RelativeSource={RelativeSource TemplatedParent}, Mode=OneTime}"
+                                            Foreground="{Binding ActualUpperForeground}"
+                                            Background="{TemplateBinding UpperBackground}"
+                                            LowerForeground="{TemplateBinding LowerForeground}"
+                                            LowerBackground="{TemplateBinding LowerBackground}"
+                                            SourceValue="{TemplateBinding CoercedPitch}"
+                                            Margin="1" RenderTransformOrigin="0.5,0.5">
+                                        <niPrimitivesIndustry:AttitudeNumberStrip.RenderTransform>
+                                            <RotateTransform Angle="{Binding CoercedRoll, RelativeSource={RelativeSource TemplatedParent}}" />
+                                        </niPrimitivesIndustry:AttitudeNumberStrip.RenderTransform>
+                                    </niPrimitivesIndustry:AttitudeNumberStrip>
+                                    <Viewbox>
+                                        <Grid Width="200" Height="200" Margin="-19">
+                                            <Grid Name="FixedBallShading">
+                                                <Ellipse x:Name="Ellipse_58" Stretch="Fill" Margin="23.766,23.766,23.79,23.79">
+                                                    <Ellipse.Fill>
+                                                        <RadialGradientBrush RadiusX="0.508103" RadiusY="0.508103" Center="0.380531,0.359882" GradientOrigin="0.380531,0.359882">
+                                                            <RadialGradientBrush.RelativeTransform>
+                                                                <TransformGroup>
+                                                                    <RotateTransform CenterX="0.380531" CenterY="0.359882" Angle="49.0018" />
+                                                                </TransformGroup>
+                                                            </RadialGradientBrush.RelativeTransform>
+                                                            <GradientStop Color="#4DFFFFFF" Offset="0" />
+                                                            <GradientStop Color="#4D000000" Offset="1" />
+                                                        </RadialGradientBrush>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                            </Grid>
+                                            <Grid Name="RollIndicator" RenderTransformOrigin="0.5,0.5">
+                                                <Grid.RenderTransform>
+                                                    <RotateTransform Angle="{Binding CoercedRoll, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                </Grid.RenderTransform>
+                                                <Path x:Name="Path_72" Height="15.379" Stretch="Fill" Fill="#4D1F1F1F" Data="F1 M 99.2445,36.2057L 99.2391,32.9957L 102.05,32.9958L 102.059,36.2144L 105.647,48.3753L 95.7259,48.3753L 99.2445,36.2057 Z " Margin="95.726,32.996,94.353,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Path_73" Height="14.165" Stretch="Fill" Fill="#FF1F1F1F" Data="F1 M 98.5249,35.6661L 98.5196,33.6706L 101.33,33.6706L 101.339,35.6748L 104.928,47.8357L 95.0064,47.8357L 98.5249,35.6661 Z " Margin="95.006,33.671,95.072,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Path_74" Height="11.354" Stretch="Fill" Fill="#FFFFFFFF" Data="F1 M 101.227,36.1907L 104.599,47.5453L 95.3759,47.5453L 98.641,36.1907" Margin="95.376,36.191,95.401,0" VerticalAlignment="Top" />
+                                            </Grid>
+                                            <Grid Name="FixedIndicators">
+                                                <Path x:Name="Path_59" Width="22.704" Height="15.761" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#4D000000" Data="M 145.554,100.887C 145.554,100.887 144.751,109.377 149.698,111.176C 154.644,112.975 167.46,115.897 167.46,115.897" HorizontalAlignment="Right" Margin="0,0,32.165,83.727" VerticalAlignment="Bottom" />
+                                                <Path x:Name="Path_60" Width="22.654" Stretch="Fill" StrokeThickness="0.700002" StrokeLineJoin="Round" Stroke="#FF2B2B2B" Data="M 144.655,99.8077C 144.655,99.8077 143.852,108.298 148.798,110.097C 153.745,111.895 166.561,114.818 166.561,114.818" HorizontalAlignment="Right" Margin="0,99.458,33.09,84.832" />
+                                                <Path x:Name="Path_61" Width="22.654" Stretch="Fill" StrokeThickness="0.700002" StrokeLineJoin="Round" Stroke="#FF000000" Data="M 145.014,100.167C 145.014,100.167 144.211,108.658 149.158,110.456C 154.104,112.255 166.921,115.178 166.921,115.178" HorizontalAlignment="Right" Margin="0,99.817,32.73,84.472" />
+                                                <Path x:Name="Path_62" Width="22.704" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#FF1F1F1F" Data="M 144.834,99.9876C 144.834,99.9876 144.032,108.478 148.978,110.276C 153.925,112.075 166.741,114.998 166.741,114.998" HorizontalAlignment="Right" Margin="0,99.613,32.885,84.627" />
+                                                <Path x:Name="Path_63" Width="22.705" Height="15.761" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#4D000000" Data="M 55.3888,100.707C 55.3888,100.707 56.1916,109.197 51.2451,110.996C 46.2986,112.795 33.4825,115.718 33.4825,115.718" HorizontalAlignment="Left" Margin="33.107,0,0,83.907" VerticalAlignment="Bottom" />
+                                                <Path x:Name="Path_64" Width="22.554" Height="15.6105" Stretch="Fill" StrokeThickness="0.599996" StrokeLineJoin="Round" Stroke="#FF4D4C4C" Data="M 54.6693,99.8077C 54.6693,99.8077 55.4721,108.298 50.5256,110.097C 45.5791,111.895 32.763,114.818 32.763,114.818" HorizontalAlignment="Left" Margin="32.463,99.507,0,84.881" />
+                                                <Path x:Name="Path_65" Width="22.554" Height="15.6105" Stretch="Fill" StrokeThickness="0.599996" StrokeLineJoin="Round" Stroke="#FF000000" Data="M 55.029,100.167C 55.029,100.167 55.8319,108.658 50.8853,110.456C 45.9388,112.255 33.1228,115.178 33.1228,115.178" HorizontalAlignment="Left" Margin="32.823,99.867,0,84.522" />
+                                                <Path x:Name="Path_66" Width="22.704" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#FF2B2B2B" Data="M 54.8491,99.9876C 54.8491,99.9876 55.652,108.478 50.7055,110.276C 45.759,112.075 32.9429,114.998 32.9429,114.998" HorizontalAlignment="Left" Margin="32.568,99.613,0,84.627" />
+                                                <Path x:Name="Path_67" Width="22.178" Height="11.414" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#4D1F1F1F" Data="M 100.527,100.527L 110.938,111.191L 121.956,100.527" HorizontalAlignment="Right" Margin="0,0,77.67,88.434" VerticalAlignment="Bottom" />
+                                                <Path x:Name="Path_68" Height="11.414" Stretch="Fill" StrokeThickness="0.75" StrokeLineJoin="Round" Stroke="#4D1F1F1F" Data="F1 M 100.527,100.527L 90.1161,111.191L 79.0988,100.527" Margin="78.724,0,99.098,88.434" VerticalAlignment="Bottom" />
+                                                <Path x:Name="Path_69" Width="33.755" Stretch="Fill" Fill="#4D1F1F1F" Data="F1 M 116.941,98.9674L 150.096,98.9674C 150.262,98.9674 150.396,99.1017 150.396,99.2674L 150.396,101.787C 150.396,101.953 150.262,102.087 150.096,102.087L 116.941,102.087C 116.776,102.087 116.641,101.953 116.641,101.787L 116.641,99.2674C 116.641,99.1017 116.776,98.9674 116.941,98.9674 Z " HorizontalAlignment="Right" Margin="0,98.967,49.604,97.913" />
+                                                <Path x:Name="Path_70" Width="33.754" Stretch="Fill" Fill="#4D1F1F1F" Data="F1 M 50.9585,98.9674L 84.1131,98.9674C 84.2788,98.9674 84.4131,99.1017 84.4131,99.2674L 84.4131,101.787C 84.4131,101.953 84.2788,102.087 84.1131,102.087L 50.9585,102.087C 50.7928,102.087 50.6585,101.953 50.6585,101.787L 50.6585,99.2674C 50.6585,99.1017 50.7928,98.9674 50.9585,98.9674 Z " HorizontalAlignment="Left" Margin="50.659,98.967,0,97.913" />
+                                                <Path x:Name="Path_71" Stretch="Fill" Fill="#4D1F1F1F" Data="F1 M 100.527,98.9392C 101.404,98.9392 102.115,99.6502 102.115,100.527C 102.115,101.404 101.404,102.115 100.527,102.115C 99.6503,102.115 98.9393,101.404 98.9393,100.527C 98.9393,99.6502 99.6503,98.9392 100.527,98.9392 Z " Margin="98.939,98.939,97.885,97.885" />
+                                                <Path x:Name="Path_75" Stretch="Fill" StrokeThickness="0.799998" StrokeLineJoin="Round" Stroke="#FF1F1F1F" Data="M 99.9877,99.9876L 110.399,110.651L 121.416,99.9876" Margin="99.588,99.588,78.184,88.949" />
+                                                <Path x:Name="Path_76" Stretch="Fill" StrokeThickness="0.5" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 99.9877,99.9876L 110.399,110.651L 121.416,99.9876" Margin="99.738,99.738,78.334,89.099" />
+                                                <Path x:Name="Path_77" Stretch="Fill" StrokeThickness="0.799998" StrokeLineJoin="Round" Stroke="#FF1F1F1F" Data="F1 M 99.9876,99.9876L 89.5765,110.651L 78.5592,99.9876" Margin="78.159,99.588,99.612,88.949" />
+                                                <Path x:Name="Path_78" Stretch="Fill" StrokeThickness="0.5" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 99.9876,99.9876L 89.5765,110.651L 78.5592,99.9876" Margin="78.309,99.738,99.762,89.099" />
+                                                <Path x:Name="Path_79" Width="34.007" Stretch="Fill" Fill="#FF1F1F1F" Data="F1 M 116.273,98.2942L 149.681,98.2942C 149.846,98.2942 149.981,98.4285 149.981,98.5942L 149.981,101.395C 149.981,101.561 149.846,101.695 149.681,101.695L 116.273,101.695C 116.107,101.695 115.973,101.561 115.973,101.395L 115.973,98.5942C 115.973,98.4285 116.107,98.2942 116.273,98.2942 Z " HorizontalAlignment="Right" Margin="0,98.294,50.02,98.305" />
+                                                <Path x:Name="Path_80" Width="34.008" Stretch="Fill" Fill="#FF1F1F1F" Data="F1 M 50.2813,98.2941L 83.6887,98.2941C 83.8544,98.2941 83.9887,98.4285 83.9887,98.5941L 83.9887,101.395C 83.9887,101.561 83.8544,101.695 83.6887,101.695L 50.2813,101.695C 50.1156,101.695 49.9813,101.561 49.9813,101.395L 49.9813,98.5941C 49.9813,98.4285 50.1156,98.2941 50.2813,98.2941 Z " HorizontalAlignment="Left" Margin="49.981,98.294,0,98.305" />
+                                                <Path x:Name="Path_81" Width="33.445" Stretch="Fill" Fill="#FFFFFFFF" Data="F1 M 116.506,98.5636L 149.452,98.5636C 149.59,98.5636 149.702,98.6755 149.702,98.8136L 149.702,101.162C 149.702,101.3 149.59,101.412 149.452,101.412L 116.506,101.412C 116.368,101.412 116.256,101.3 116.256,101.162L 116.256,98.8136C 116.256,98.6755 116.368,98.5636 116.506,98.5636 Z " HorizontalAlignment="Right" Margin="0,98.564,50.299,98.588" />
+                                                <Path x:Name="Path_82" Width="33.446" Stretch="Fill" Fill="#FFFFFFFF" Data="F1 M 50.5235,98.5635L 83.4688,98.5635C 83.6069,98.5635 83.7188,98.6755 83.7188,98.8135L 83.7188,101.162C 83.7188,101.3 83.6069,101.412 83.4688,101.412L 50.5235,101.412C 50.3854,101.412 50.2735,101.3 50.2735,101.162L 50.2735,98.8135C 50.2735,98.6755 50.3854,98.5635 50.5235,98.5635 Z " HorizontalAlignment="Left" Margin="50.273,98.563,0,98.589" />
+                                                <Path x:Name="Path_83" Stretch="Fill" Fill="#FF1F1F1F" Data="F1 M 99.9876,98.335C 100.9,98.335 101.64,99.0749 101.64,99.9876C 101.64,100.9 100.9,101.64 99.9876,101.64C 99.0749,101.64 98.335,100.9 98.335,99.9876C 98.335,99.0749 99.0749,98.335 99.9876,98.335 Z " Margin="98.335,98.335,98.36,98.36" />
+                                                <Path x:Name="Path_84" Stretch="Fill" Fill="#FFFFFFFF" Data="F1 M 99.9877,98.5823C 100.764,98.5823 101.393,99.2114 101.393,99.9875C 101.393,100.764 100.764,101.393 99.9877,101.393C 99.2116,101.393 98.5824,100.764 98.5824,99.9875C 98.5824,99.2114 99.2116,98.5823 99.9877,98.5823 Z " Margin="98.582,98.582,98.607,98.607" />
+                                            </Grid>
+                                            <Grid x:Name="roll_markings">
+                                                <Ellipse Visibility="Collapsed" x:Name="Ellipse_85" Stretch="Fill" Margin="25.565,25.565,25.589,25.59">
+                                                    <Ellipse.Fill>
+                                                        <RadialGradientBrush RadiusX="0.5" RadiusY="0.5" Center="0.5,0.5" GradientOrigin="0.5,0.5">
+                                                            <RadialGradientBrush.RelativeTransform>
+                                                                <TransformGroup />
+                                                            </RadialGradientBrush.RelativeTransform>
+                                                            <GradientStop Color="#00000000" Offset="0.855678" />
+                                                            <GradientStop Color="#80000000" Offset="0.926656" />
+                                                            <GradientStop Color="#FF000000" Offset="1" />
+                                                        </RadialGradientBrush>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                                <Path x:Name="Path_86" Stretch="Fill" Data="F1 M 99.8499,33.8894C 63.3448,33.8894 33.7517,63.4826 33.7517,99.9876C 33.7517,136.493 63.3448,166.086 99.8499,166.086C 136.355,166.086 165.948,136.493 165.948,99.9876C 165.948,63.4826 136.355,33.8894 99.8499,33.8894 Z M 99.8499,19.8686C 144.098,19.8686 179.969,55.7391 179.969,99.9876C 179.969,144.236 144.098,180.107 99.8499,180.107C 55.6014,180.107 19.7309,144.236 19.7309,99.9876C 19.7309,55.7391 55.6014,19.8686 99.8499,19.8686 Z " Margin="19.731,19.869,20.031,19.893">
+                                                    <Path.Fill>
+                                                        <LinearGradientBrush StartPoint="0.853602,0.857182" EndPoint="0.167446,0.123318">
+                                                            <GradientStop Color="#FF434343" Offset="0" />
+                                                            <GradientStop Color="#FF212121" Offset="0.491803" />
+                                                            <GradientStop Color="#FF000000" Offset="1" />
+                                                        </LinearGradientBrush>
+                                                    </Path.Fill>
+                                                </Path>
+                                                <Path x:Name="Path_87" Stretch="Fill" Fill="#FF1F1F1F" Data="F1 M 99.9877,33.2092C 63.107,33.2092 33.2093,63.1069 33.2093,99.9876C 33.2093,136.868 63.107,166.766 99.9877,166.766C 136.868,166.766 166.766,136.868 166.766,99.9876C 166.766,63.1069 136.868,33.2092 99.9877,33.2092 Z M 99.9877,19.0441C 144.691,19.0441 180.931,55.2838 180.931,99.9876C 180.931,144.691 144.691,180.931 99.9877,180.931C 55.2838,180.931 19.0442,144.691 19.0442,99.9876C 19.0442,55.2838 55.2838,19.0441 99.9877,19.0441 Z " Margin="19.044,19.044,19.069,19.069" />
+                                                <Ellipse x:Name="Ellipse_88" Stretch="Fill" Margin="18.969,18.969,18.994,18.994">
+                                                    <Ellipse.Fill>
+                                                        <RadialGradientBrush RadiusX="0.5" RadiusY="0.5" Center="0.5,0.5" GradientOrigin="0.5,0.5">
+                                                            <RadialGradientBrush.RelativeTransform>
+                                                                <TransformGroup />
+                                                            </RadialGradientBrush.RelativeTransform>
+                                                            <GradientStop Color="#00FFFFFF" Offset="0.962934" />
+                                                            <GradientStop Color="#17FFFFFF" Offset="0.990201" />
+                                                            <GradientStop Color="#2DFFFFFF" Offset="1" />
+                                                        </RadialGradientBrush>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                                <Path x:Name="Path_89" Height="11.355" Stretch="Fill" Fill="#FFFFFFFF" Data="F1 M 98.7486,33.0991L 95.376,21.7445L 104.599,21.7445L 101.334,33.0991" Margin="95.376,21.744,95.401,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_90" Width="13.192" Stretch="Fill" StrokeThickness="1.75" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 21.7423,99.9876L 33.184,99.9876" HorizontalAlignment="Left" Margin="20.867,99.113,0,99.137" />
+                                                <Path x:Name="Line_91" Width="13.195" Stretch="Fill" StrokeThickness="1.75" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 166.788,99.9876L 178.233,99.9876" HorizontalAlignment="Right" Margin="0,99.113,20.892,99.137" />
+                                                <Path x:Name="Line_92" Width="4.288" Height="9.438" Stretch="Fill" StrokeThickness="1.25" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 123.249,37.2896L 126.287,29.1016" HorizontalAlignment="Right" Margin="0,28.477,73.088,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_93" Width="2.955" Height="9.788" Stretch="Fill" StrokeThickness="1.25" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 113.07,34.4636L 114.775,25.9257" HorizontalAlignment="Right" Margin="0,25.301,84.6,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_94" Width="4.227" Height="9.275" Stretch="Fill" StrokeThickness="1.25" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 76.7242,37.2843L 73.7466,29.2587" HorizontalAlignment="Left" Margin="73.122,28.634,0,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_95" Width="2.96" Height="9.816" Stretch="Fill" StrokeThickness="1.25" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 86.908,34.477L 85.1977,25.9108" HorizontalAlignment="Left" Margin="84.573,25.286,0,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_96" Width="11.743" Height="7.293" Stretch="Fill" StrokeThickness="1.75" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 158.419,67.5777L 168.412,62.0348" HorizontalAlignment="Right" Margin="0,61.16,30.713,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_97" Width="7.448" Height="11.7425" Stretch="Fill" StrokeThickness="1.75" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 133.05,42.0101L 138.749,32.0176" HorizontalAlignment="Right" Margin="0,31.142,60.377,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_98" Width="11.778" Height="7.312" Stretch="Fill" StrokeThickness="1.75" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 41.5909,67.5969L 31.563,62.0348" HorizontalAlignment="Left" Margin="30.688,61.16,0,0" VerticalAlignment="Top" />
+                                                <Path x:Name="Line_99" Width="7.388" Height="11.637" Stretch="Fill" StrokeThickness="1.75" StrokeLineJoin="Round" Stroke="#FFFFFFFF" Data="F1 M 66.8648,41.9047L 61.2266,32.0177" HorizontalAlignment="Left" Margin="60.352,31.143,0,0" VerticalAlignment="Top" />
+                                            </Grid>
+                                        </Grid>
+                                    </Viewbox>
+                                    <Thumb Name="PART_MouseInteractionArea">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Grid>
+                                                    <Ellipse Stretch="Fill" Fill="Transparent" />
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Grid>
+                            </niPrimitives:AspectRatioContainer>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

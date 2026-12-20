@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niGraphs="clr-namespace:NationalInstruments.Controls"
+                    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+                    >
+    
+    <DataTemplate x:Key="buttonTemplate">
+        <Image Source="{Binding StringFormat=\/NationalInstruments.Controls.Graphs;Component\/Resources\/\{0\}.png}" Stretch="Fill" Margin="2" />
+    </DataTemplate>
+    
+    <Style TargetType="niGraphs:GraphInteractionPalette">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niGraphs:GraphInteractionPalette">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Height="Auto" VerticalAlignment="Top">
+                        <ToggleButton Content="Pan" x:Name="PART_PanButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="Pan" />
+                        <ToggleButton Content="ZoomInClick" x:Name="PART_ZoomInClickButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="ZoomInClick" />
+                        <ToggleButton Content="ZoomOutClick" x:Name="PART_ZoomOutClickButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="ZoomOutClick" />
+                        <ToggleButton Content="ZoomInDrag" x:Name="PART_ZoomInDragButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="ZoomInDrag" />
+                        <ToggleButton Content="ZoomHDrag" x:Name="PART_ZoomHDragButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="ZoomHorizontalDrag" />
+                        <ToggleButton Content="ZoomVDrag" x:Name="PART_ZoomVDragButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="ZoomVerticalDrag" />
+                        <Button Content="ZoomToFit" x:Name="PART_ZoomToFitButton" ContentTemplate="{StaticResource buttonTemplate}" HorizontalAlignment="Left" Height="20" Padding="1" Width="20" ToolTipService.ToolTip="ZoomToFit" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

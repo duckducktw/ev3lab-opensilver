@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls.DisplayAdorner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- NOTE: POSITIONING IS DONE IN THE CODE BEHIND 
+    -->
+    <Grid x:Name="LayoutRoot">
+        <Grid>
+            <!-- 9grid background -->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="6"/>
+                <RowDefinition Height="*" MinHeight="5"/>
+                <RowDefinition Height="6"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*" MinWidth="41"/>
+                <ColumnDefinition Width="7"/>
+            </Grid.ColumnDefinitions>
+            <Image Grid.Row="0" Grid.Column="0" Source="Resources/display-adorner-bg-top-left.png"/>
+            <Image Grid.Row="0" Grid.Column="1" Source="Resources/display-adorner-bg-top-center.png" Stretch="Fill"/>
+            <Image Grid.Row="0" Grid.Column="2" Source="Resources/display-adorner-bg-top-right.png"/>
+            <Image Grid.Row="1" Grid.Column="0" Source="Resources/display-adorner-bg-center-left.png" Stretch="Fill"/>
+            <Image Grid.Row="1" Grid.Column="1" Source="Resources/display-adorner-bg-center-center.png" Stretch="Fill"/>
+            <Image Grid.Row="1" Grid.Column="2" Source="Resources/display-adorner-bg-center-right.png" Stretch="Fill"/>
+            <!--<Image Grid.Row="2" Grid.Column="0" Source="Resources/display-adorner-bg-bottom-left.png"/>-->
+            <Image Grid.Row="2" Grid.Column="1" Source="Resources/display-adorner-bg-bottom-center.png" Stretch="Fill"/>
+            <Image Grid.Row="2" Grid.Column="2" Source="Resources/display-adorner-bg-bottom-right.png"/>
+            <!-- nub height = 25, bottom height = 6, 6-25 = margin -19-->
+            <Image Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Source="Resources/display-adorner-bg-bottom-nub.png" 
+                   Margin="0,0,0,-18" Height="24" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="None"/>
+        </Grid>
+        
+        <!-- image and border -->
+        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="1" Margin="4,4,6,6"/>
+        <Image x:Name="_displayImage" Margin="5,5,7,7"/>
+    </Grid>
+</UserControl>

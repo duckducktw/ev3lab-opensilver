@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.ProjectExplorer</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Remove="images/addexistingitem.png" />
+    <Resource Remove="images/deletedocument_16x16.png" />
+    <Resource Remove="images/deletedocument_32x32.png" />
+    <Resource Remove="images/explorer.png" />
+    <Resource Remove="images/exportdocument_16x16.png" />
+    <Resource Remove="images/exportdocument_32x32.png" />
+    <Resource Remove="images/folder.png" />
+    <Resource Remove="images/folderopen.png" />
+    <Resource Remove="images/opendocument_32x32.png" />
+    <Resource Remove="images/removefromproject_32x32.png" />
+    <Resource Remove="images/renameitem.png" />
+    <Resource Remove="images/save_16x16.png" />
+    <Resource Remove="images/save_32x32.png" />
+    <Resource Remove="images/typefilteredfolder.png" />
+    <Resource Remove="images/typefilteredfolderopen.png" />
+    <Resource Remove="presentation/projectexplorerfileribbongroup.xaml" />
+    <Resource Remove="presentation/projectexplorerribbongroup.xaml" />
+    <Resource Remove="presentation/projectexplorerwindowcontrol.xaml" />
+    <Resource Remove="presentation/projectinsertionadorner.xaml" />
+    <Resource Remove="presentation/projectitemcontrol.xaml" />
+    <Resource Remove="themes/generic.silverlight.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="images/addexistingitem.png" LogicalName="images/addexistingitem.png" />
+    <Resource Include="images/deletedocument_16x16.png" LogicalName="images/deletedocument_16x16.png" />
+    <Resource Include="images/deletedocument_32x32.png" LogicalName="images/deletedocument_32x32.png" />
+    <Resource Include="images/explorer.png" LogicalName="images/explorer.png" />
+    <Resource Include="images/exportdocument_16x16.png" LogicalName="images/exportdocument_16x16.png" />
+    <Resource Include="images/exportdocument_32x32.png" LogicalName="images/exportdocument_32x32.png" />
+    <Resource Include="images/folder.png" LogicalName="images/folder.png" />
+    <Resource Include="images/folderopen.png" LogicalName="images/folderopen.png" />
+    <Resource Include="images/opendocument_32x32.png" LogicalName="images/opendocument_32x32.png" />
+    <Resource Include="images/removefromproject_32x32.png" LogicalName="images/removefromproject_32x32.png" />
+    <Resource Include="images/renameitem.png" LogicalName="images/renameitem.png" />
+    <Resource Include="images/save_16x16.png" LogicalName="images/save_16x16.png" />
+    <Resource Include="images/save_32x32.png" LogicalName="images/save_32x32.png" />
+    <Resource Include="images/typefilteredfolder.png" LogicalName="images/typefilteredfolder.png" />
+    <Resource Include="images/typefilteredfolderopen.png" LogicalName="images/typefilteredfolderopen.png" />
+    <Resource Include="presentation/projectexplorerfileribbongroup.xaml" LogicalName="presentation/projectexplorerfileribbongroup.xaml" />
+    <Resource Include="presentation/projectexplorerribbongroup.xaml" LogicalName="presentation/projectexplorerribbongroup.xaml" />
+    <Resource Include="presentation/projectexplorerwindowcontrol.xaml" LogicalName="presentation/projectexplorerwindowcontrol.xaml" />
+    <Resource Include="presentation/projectinsertionadorner.xaml" LogicalName="presentation/projectinsertionadorner.xaml" />
+    <Resource Include="presentation/projectitemcontrol.xaml" LogicalName="presentation/projectitemcontrol.xaml" />
+    <Resource Include="themes/generic.silverlight.xaml" LogicalName="themes/generic.silverlight.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ShellControls">
+      <HintPath>xap/NationalInstruments.ShellControls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Shell">
+      <HintPath>xap/NationalInstruments.Shell.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

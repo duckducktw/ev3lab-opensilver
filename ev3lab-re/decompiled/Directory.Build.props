@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+    <Page Include="**/*.xaml" Exclude="obj/**;bin/**;NationalInstruments.X3.TestApp/App.xaml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.ProbeControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    
+    <Grid x:Name="LayoutRoot">
+        <Canvas>
+            <Border x:Name="_probeBorder"
+                    BorderThickness="2" CornerRadius="3" MinWidth="80" Margin="8,20,0,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Color="#fffefefe" Offset="0"/>
+                        <GradientStop Color="#ff9e9fa2" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#ffd7d7d7" Offset="0"/>
+                        <GradientStop Color="#ff919294" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+                <Border Height="25" Background="#ff26a9e0" CornerRadius="3" Margin="3">
+                    <TextBlock x:Name="ProbeValue" FontSize="16" Margin="2" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </Border>
+        </Canvas>
+    </Grid>
+</UserControl>

@@ -1,0 +1,175 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.RichTextButtonAddingControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:shellrestricted="clr-namespace:NationalInstruments.Shell.Restricted;assembly=NationalInstruments.Shell"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+
+    <Grid x:Name="LayoutRoot" HorizontalAlignment="Left" MinWidth="300">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ComboBox x:Name="_buttonTypesComboBox" Grid.Row="0" Width="180"
+                      SelectionChanged="_buttonTypesComboBox_SelectionChanged"
+                      DisplayMemberPath="Text" VerticalAlignment="Center" HorizontalAlignment="Left"
+                      Margin="0,0,0,5"
+                      Style="{StaticResource CustomComboBox}"
+                      ItemContainerStyle="{StaticResource CustomComboBoxItemStyle}"
+                      DropDownOpened="_buttonTypesComboBox_DropDownOpened"
+                      DropDownClosed="_buttonTypesComboBox_DropDownClosed"
+                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}"
+                      Padding="{StaticResource ApplicationComboBoxPadding}"/>
+
+            <!-- RadioButton -->
+            <StackPanel x:Name="_radioButtonStackPanel" Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,5">
+                <RadioButton x:Name="_textRadioButton" Checked="_textRadioButton_Checked"
+                             Content="{loc:X3Localizer Resource='ActivityEditor', Key='ActionOptionText'}" Margin="0,0,0,0"
+                             Style="{StaticResource CommonBlueRadioButtonStyle}"/>
+                <RadioButton x:Name="_textButtonRadioButton" Checked="_textButtonRadioButton_Checked"
+                             Content="{loc:X3Localizer Resource='ActivityEditor', Key='ActionOptionTextButton'}" Margin="10,0,0,0"
+                             Style="{StaticResource CommonBlueRadioButtonStyle}"/>
+                <RadioButton x:Name="_imageRadioButton" Checked="_imageRadioButton_Checked"
+                             Content="{loc:X3Localizer Resource='ActivityEditor', Key='ActionOptionImageButton'}" Margin="10,0,0,0"
+                             Style="{StaticResource CommonBlueRadioButtonStyle}"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Image -->
+            <Button x:Name="_selectImageButton" Click="_selectImageButton_Click"
+                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='ActionDialogSelectImage'}"
+                    Grid.Row="0" Grid.Column="0" Margin="0,0,5,5"
+                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                    Style="{StaticResource CommonTextButtonStyle}"/>
+            <Grid x:Name="_imagePreviewBorder" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Grid.ColumnSpan="2" Height="69" Width="90" Margin="0,0,0,5"
+                  HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border Background="White" BorderBrush="#FF7B797B" BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="2" Color="#000000" Direction="315" Opacity="0.2" ShadowDepth="3"/>
+                    </Border.Effect>
+                </Border>
+                <Image x:Name="_imagePreview" Margin="1"/>
+            </Grid>
+
+            <Rectangle x:Name="_imageSeperator1" Fill="#73757B" Height="1" Grid.Row="2" Grid.Column="0" Margin="4,0,0,5"/>
+            <Rectangle x:Name="_imageSeperator2" Fill="#73757B" Height="1" Grid.Row="2" Grid.Column="0" Margin="0,0,4,5"/>
+
+            <Button x:Name="_selectImageScrollOverButton" Click="_selectImageScrollOverButton_Click"
+                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='ActionDialogSelectImageScrollOver'}"
+                    Grid.Row="3" Grid.Column="0" Margin="0,0,5,5"
+                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                    Style="{StaticResource CommonTextButtonStyle}"/>
+            <Grid x:Name="_imageScrollOverPreviewBorder" Grid.Row="3" Grid.RowSpan="2" Grid.Column="1"  Grid.ColumnSpan="2" Height="69" Width="90" Margin="0,0,0,5" 
+                  HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border Background="White" BorderBrush="#FF7B797B" BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="2" Color="#000000" Direction="315" Opacity="0.2" ShadowDepth="3"/>
+                    </Border.Effect>
+                </Border>
+                <Image x:Name="_imageScrollOverPreview" Margin="1"/>
+            </Grid>
+
+            <!-- Button Text -->
+            <TextBlock x:Name="_textBoxButtonLabel" Grid.Row="0" Grid.Column="0" Margin="0,0,5,5" FontSize="12"
+                        Text="{loc:X3Localizer Resource='ActivityEditor', Key='ActionDialogButtonTextLabel'}"
+                        VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <TextBox x:Name="_textBoxButtonText" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5"
+                        VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                        Style="{StaticResource CommonTextBoxStyle}"/>
+
+            <!-- Font Size -->
+            <TextBlock x:Name="_fontSizeLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,5,5" FontSize="12"
+                        Text="{loc:X3Localizer Resource='ActivityEditor', Key='ActionDialogFontSizeLabel'}"
+                        VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <ComboBox x:Name="_fontSizeCombo"  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5"
+                      Width="50" Height="22" FontSize="12" HorizontalAlignment="Left"
+                      Style="{StaticResource CustomComboBox}"
+                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}"
+                      Padding="{StaticResource ApplicationComboBoxPadding}">
+                <ComboBoxItem Content="8" Tag="8" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="9" Tag="9" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="10" Tag="10" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="11" Tag="11" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="12" Tag="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="14" Tag="14" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="16" Tag="16" IsSelected="True" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="18" Tag="18" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="20" Tag="20" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="22" Tag="22" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="24" Tag="24" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="26" Tag="26" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="28" Tag="28" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="36" Tag="36" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="48" Tag="48" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                <ComboBoxItem Content="72" Tag="72" Style="{StaticResource CustomComboBoxItemStyle}"/>
+            </ComboBox>
+
+            <!-- Argument 1 -->
+            <TextBlock x:Name="_textBoxArg1Label" Grid.Row="5" Grid.Column="0" Margin="0,0,5,5" FontSize="12"
+                       VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <shellrestricted:WatermarkTextBox x:Name="_textBoxArg1" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5"
+                                         VerticalAlignment="Center" HorizontalAlignment="Stretch" Visibility="Collapsed"
+                                         Style="{StaticResource CommonTextBoxStyle}"/>
+            <ComboBox x:Name="_comboBoxArg1" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5"
+                      VerticalAlignment="Center" HorizontalAlignment="Stretch" Visibility="Collapsed"
+                      Style="{StaticResource CustomComboBox}"
+                      ItemContainerStyle="{StaticResource CustomComboBoxItemStyle}"
+                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}"
+                      Padding="{StaticResource ApplicationComboBoxPadding}"/>
+
+            <!-- Argument 2 -->
+            <TextBlock x:Name="_textBoxArg2Label" Grid.Row="6" Grid.Column="0" Margin="0,0,5,5" FontSize="12"
+                        VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <shellrestricted:WatermarkTextBox x:Name="_textBoxArg2" Margin="2" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
+                                         VerticalAlignment="Center" HorizontalAlignment="Stretch" Visibility="Collapsed"
+                                         Style="{StaticResource CommonTextBoxStyle}"/>
+            <ComboBox x:Name="_comboBoxArg2" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5"
+                      VerticalAlignment="Center" HorizontalAlignment="Stretch" Visibility="Collapsed"
+                      Style="{StaticResource CustomComboBox}"
+                      ItemContainerStyle="{StaticResource CustomComboBoxItemStyle}"
+                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}"
+                      Padding="{StaticResource ApplicationComboBoxPadding}"/>
+
+            <Grid Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" x:Name="_doneCancelButtonGrid" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="_cancelButton" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,5,0"
+                        Content="{loc:X3Localizer Key='CancelButton'}" Click="_cancelButton_Click" Grid.Column="0"
+                        Style="{StaticResource CommonTextButtonStyle}"/>
+                <Button x:Name="_doneButton" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,0,0"
+                        Content="{loc:X3Localizer Key='DoneButton'}" Click="_doneButton_Click" Grid.Column="1"
+                        Style="{StaticResource CommonTextButtonStyle}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

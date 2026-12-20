@@ -1,0 +1,16 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls.TerminalDisplayTextBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:System="clr-namespace:System;assembly=mscorlib"
+    mc:Ignorable="d">
+    <Grid>
+        <TextBlock x:Name="TextBlock" FontSize="10" FlowDirection="LeftToRight"
+                     VerticalAlignment="Center" HorizontalAlignment="Stretch" TextAlignment="Center"
+                     Width="28"/>
+
+            <!-- This is here so user can click anywhere on the terminal to get the popup-->
+            <Rectangle Fill="Transparent" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+    </Grid>
+</UserControl>

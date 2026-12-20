@@ -1,0 +1,39 @@
+﻿<smRibbon:RibbonTab x:Class="NationalInstruments.Shell.ViewRibbonTab"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel" 
+    xmlns:UserInterfaceCore="clr-namespace:NationalInstruments.Shell"                  
+    Text="View"
+    >
+
+    <smShell:StandardDocumentEditorSelectorRibbonBar smShell:RibbonPlacementProperties.RibbonGroupWeight=".1"/>
+
+    <UserInterfaceCore:ZoomRibbonGroup smShell:RibbonPlacementProperties.RibbonGroupWeight=".2"/>
+
+    <smRibbon:RibbonGroup Header="Window" x:Name="_windowGroup" smShell:RibbonPlacementProperties.RibbonGroupWeight=".3">
+        <smRibbon:RibbonButton IsEnabled="False" x:Name="_switchDocumentButton" Size="Large" LargeImage="/NationalInstruments.Shell;component/Images/SwitchTo_32x32.png" Text="Switch To">
+            <smRibbon:RibbonButton.Popup>
+                <smRibbon:RibbonPopup/>
+            </smRibbon:RibbonButton.Popup>
+        </smRibbon:RibbonButton>
+
+        <smRibbon:RibbonButton x:Name="_splitButton" Size="Large"/>
+
+        <smRibbon:RibbonButton x:Name="_closeButton" Size="Medium"/>
+        <smRibbon:RibbonButton x:Name="_closeAllButton" Size="Medium"/>
+        <smRibbon:RibbonButton x:Name="_closeAllButCurrentButton" Size="Medium"/>
+
+        <smRibbon:RibbonButton x:Name="_newTab" Size="Medium"/>
+    </smRibbon:RibbonGroup>
+
+    <smShell:StandardAlignmentRibbonGroup smShell:RibbonPlacementProperties.RibbonGroupWeight=".4"/>
+
+    <smRibbon:RibbonGroup Header="Workspace" smShell:RibbonPlacementProperties.RibbonGroupWeight=".5">
+        <smRibbon:RibbonButton Text="View Panes" Size="Large" LargeImage="/NationalInstruments.Shell;component/Images/ViewPanes_32x32.png">
+            <smRibbon:RibbonPopup x:Name="_viewPanesDropDown"/>
+        </smRibbon:RibbonButton>
+        <smRibbon:RibbonButton x:Name="_resetWorkspaceButton" Size="Large"/>
+    </smRibbon:RibbonGroup>
+
+</smRibbon:RibbonTab>

@@ -1,0 +1,16 @@
+namespace NationalInstruments.Controls.Internal;
+
+internal static class Config
+{
+	public const string ControlsXmlPrefix = "ni";
+
+	public const string ControlsXmlNamespace = "http://schemas.ni.com/controls/2009/xaml/presentation";
+
+	public const string ControlsPrimitivesXmlPrefix = "niPrimitives";
+
+	public const string ControlsPrimitivesXmlNamespace = "http://schemas.ni.com/controls/2009/xaml/presentation/primitives";
+
+	public const string PublicKey = "00240000048000009400000006020000002400005253413100040000010001000156435eec0ea4e2bcdae0f63acbee1995e1d30d4ed7101fa46a96a6e170892d2c3834bc736638eb21b6ba1da36a29df90c47702454fcb421389c2658cbf0fbabd85042ac1b0fcec72c235ec2f10566d3b7d0898237dac7914a4800f0a2861a8973fffe128a9b2def1be67ba17ba17850496393fb3fe75f7db62efdf481fe6b8";
+
+	public const string PublicKeyIdentifier = ", PublicKey=00240000048000009400000006020000002400005253413100040000010001000156435eec0ea4e2bcdae0f63acbee1995e1d30d4ed7101fa46a96a6e170892d2c3834bc736638eb21b6ba1da36a29df90c47702454fcb421389c2658cbf0fbabd85042ac1b0fcec72c235ec2f10566d3b7d0898237dac7914a4800f0a2861a8973fffe128a9b2def1be67ba17ba17850496393fb3fe75f7db62efdf481fe6b8";
+}

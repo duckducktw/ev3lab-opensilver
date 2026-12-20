@@ -1,0 +1,61 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.FrontPanelMarginGrid"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+             IsHitTestVisible="True"
+             Background="Transparent">
+    
+    <Grid x:Name="_editPanel">        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="_frontPanelGrid"
+              Grid.Row="1"
+              Grid.Column="1"/>
+        
+        <!-- top -->
+        <Rectangle MinHeight="32" IsHitTestVisible="False" Grid.Row="0" Grid.Column="1" x:Name="_topRect" StrokeThickness="0" UseLayoutRounding="True">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" x:Name="_topBrush">
+                    <GradientStop Color="#E0D2D2D2" Offset="0"/>
+                    <GradientStop Color="#E0D2D2D2" Offset="1" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <!-- left -->
+        <Rectangle MinWidth="32" IsHitTestVisible="False" Grid.Row="0" Grid.RowSpan="3" Grid.Column="0" UseLayoutRounding="True">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#E0D2D2D2" Offset="0"/>
+                    <GradientStop Color="#E0D2D2D2" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <!-- bottom -->
+        <Rectangle MinHeight="32" IsHitTestVisible="False" Grid.Row="2" Grid.Column="1" x:Name="_bottomRect" UseLayoutRounding="True">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" x:Name="_bottomBrush">
+                    <GradientStop Color="#E0D2D2D2" Offset="0" />
+                    <GradientStop Color="#E0D2D2D2" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <!-- right -->
+        <Rectangle MinWidth="32" IsHitTestVisible="False" Grid.Row="0" Grid.RowSpan="3" Grid.Column="2" UseLayoutRounding="True">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#E0D2D2D2" Offset="0"/>
+                    <GradientStop Color="#E0D2D2D2" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</Grid>

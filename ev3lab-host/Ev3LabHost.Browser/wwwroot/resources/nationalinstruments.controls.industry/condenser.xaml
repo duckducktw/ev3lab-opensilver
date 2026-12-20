@@ -1,0 +1,483 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    >
+    <Style TargetType="niIndustry:Condenser">
+        <Setter Property="Background" Value="Red" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:Condenser">
+                    <Viewbox Stretch="Fill">
+                        <Grid Width="276.375" Height="323.2">
+                            <Grid.Resources>
+                                <LinearGradientBrush x:Key="CondenserBrush1"
+                                                     StartPoint="0,0"
+                                                     EndPoint="0,1">
+                                    <GradientStop Color="#FF949398" Offset="0.0" />
+                                    <GradientStop Color="#FFC6C5C8" Offset="0.22" />
+                                    <GradientStop Color="#FFF4F4F5" Offset="0.24" />
+                                    <GradientStop Color="#FFD4D4D6" Offset="0.37" />
+                                    <GradientStop Color="#FF8B8B8D" Offset="1.0" />
+                                </LinearGradientBrush>
+
+                                <LinearGradientBrush x:Key="CondenserBrush2"
+                                                     StartPoint="0,0"
+                                                     EndPoint="0,1">
+                                    <GradientStop Color="#FF9B9A9F" Offset="0.0" />
+                                    <GradientStop Color="#FFC4C3C6" Offset="0.22" />
+                                    <GradientStop Color="#FFE8E8E8" Offset="0.25" />
+                                    <GradientStop Color="#FFC6C6C8" Offset="0.5" />
+                                    <GradientStop Color="#FF919193" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Grid.Resources>
+
+                            <Grid>
+                                <Path Fill="{TemplateBinding Background}" Stretch="Fill" Margin="52.894,10.576,0,0" RenderTransformOrigin="0.674650245291433,0.866955216099091" Data="M99.338959,253.46805 L99.448921,254.31181 101.49355,253.46805 z M95.28862,222.38844 L95.394371,223.19991 97.360702,222.38844 z M91.229866,191.2442 L91.331169,192.02155 93.214821,191.2442 z M87.147224,159.91667 L87.285278,160.97603 89.852325,159.91667 z M83.092674,128.80475 L83.189766,129.54977 84.995117,128.80475 z M79.042335,97.725113 L79.135216,98.437836 80.862289,97.725113 z M74.983574,66.580879 L75.072014,67.259483 76.716423,66.580879 z M60.83456,0.0042193082 C63.949405,0.10372753 66.523849,1.9536886 66.859512,4.5293764 66.883491,4.713355 66.895477,4.8966822 66.895981,5.0788402 L66.893555,5.1194052 67.016487,5.6267347 C67.059303,5.8360776 67.095024,6.0492582 67.12326,6.2658567 L69.77166,26.588039 105.4331,21.940615 C109.12978,21.45886 112.43752,23.454618 112.82114,26.398262 L112.85283,26.875877 112.89178,26.985683 C113.87069,30.263884 112.22675,33.815723 108.9961,35.148945 L72.83226,50.073025 73.224243,53.080864 110.32412,53.080864 C114.05206,53.080868 117.07415,56.102947 117.07415,59.830872 117.07415,60.762848 116.88527,61.650711 116.5437,62.458263 L116.48094,62.588562 116.46062,62.644901 C115.79744,64.240005 114.52576,65.582138 112.80275,66.293182 L76.878151,81.11853 77.282997,84.225113 114.13077,84.225113 C115.06275,84.225113 115.95062,84.413979 116.75819,84.755562 L116.9765,84.860733 117.41756,85.031868 C118.88194,85.724327 120.10321,86.94297 120.76983,88.558289 122.19194,92.004295 120.55122,95.950699 117.10521,97.372803 L80.941353,112.29688 81.333343,115.30473 118.43323,115.30473 C120.53018,115.30473 122.40382,116.26094 123.64187,117.76111 L123.73531,117.88605 123.77814,117.93053 123.962,118.18921 124.03045,118.28075 124.05041,118.3136 124.36034,118.74966 C124.53554,119.03996 124.69105,119.34715 124.82437,119.67022 126.24649,123.11623 124.60577,127.06264 121.15976,128.48473 L84.995895,143.4088 85.387878,146.41666 122.48778,146.41666 C124.35174,146.41666 126.03925,147.1722 127.26076,148.39369 L127.33415,148.47444 127.4275,148.54655 C128.15952,149.20216 128.75916,150.02855 129.15912,150.99773 130.58124,154.44376 128.94052,158.39015 125.49451,159.81226 L89.091408,174.83508 89.470527,177.7442 126.82254,177.7442 C130.55046,177.7442 133.57257,180.76627 133.57257,184.49419 133.57257,185.42616 133.38368,186.31403 133.04211,187.1216 L132.97937,187.25186 132.95903,187.30821 C132.29585,188.90332 131.02415,190.24544 129.30115,190.9565 L93.137291,205.88057 93.529281,208.88843 130.62917,208.88843 C131.56116,208.88843 132.44904,209.0773 133.25659,209.41887 L133.4749,209.52403 133.91597,209.69519 C135.38037,210.38763 136.60162,211.60628 137.26825,213.2216 138.69034,216.66762 137.04964,220.61401 133.60362,222.03613 L97.200508,237.05893 97.57962,239.96805 134.93164,239.96805 C137.02859,239.96805 138.90224,240.92426 140.14029,242.42442 L140.22469,242.53729 140.27655,242.59384 C140.70074,243.10475 141.05614,243.68739 141.32277,244.33353 142.7449,247.77956 141.10419,251.72595 137.65816,253.14807 L101.55356,268.04767 101.94873,271.07999 102.09097,272.1701 102.64724,276.43991 102.7291,276.91599 C102.75817,277.17032 102.77311,277.42896 102.77311,277.69107 102.77311,281.41898 99.75103,284.44107 96.023109,284.44107 L83.26873,284.44107 83.286835,284.57999 60.500923,284.57999 C57.471973,284.57999 54.908996,282.5849 54.054367,279.83722 L54.054237,279.8367 54.003582,279.6983 C53.806358,279.06421 53.700115,278.39005 53.700115,277.69107 53.700115,274.89511 55.400032,272.49622 57.822704,271.47153 L58.221355,271.32562 89.639747,258.35983 89.00225,253.46805 56.446377,253.46805 C52.718429,253.46805 49.696342,250.44597 49.696342,246.71805 49.696342,246.48505 49.708149,246.25482 49.73119,246.02789 L49.738987,245.97682 49.745735,245.8597 C49.999664,243.47862 51.515518,241.3078 53.884659,240.33011 L85.585205,227.24794 84.951912,222.38844 52.143905,222.38844 C48.415977,222.38844 45.393886,219.36636 45.393883,215.63843 45.393886,215.40543 45.405689,215.1752 45.428734,214.94827 L45.436535,214.89714 45.443279,214.78006 C45.697208,212.39899 47.213054,210.22818 49.582207,209.25049 L81.522011,196.06958 80.89315,191.2442 48.337265,191.2442 C44.609329,191.2442 41.587238,188.22212 41.587242,184.49419 41.587238,184.26118 41.599041,184.03094 41.622093,183.80405 L41.629886,183.75294 41.636638,183.63583 C41.89056,181.25476 43.40641,179.08394 45.775554,178.10623 L77.47612,165.02406 76.810516,159.91667 44.002495,159.91667 C40.274563,159.91667 37.252472,156.89459 37.252476,153.16666 37.252472,152.93367 37.264278,152.70343 37.287319,152.47652 L37.295112,152.42541 37.301861,152.30829 C37.555797,149.92725 39.071647,147.75642 41.440792,146.77872 L73.3806,133.59782 72.755958,128.80475 39.947948,128.80475 C36.220012,128.80475 33.197925,125.78266 33.197922,122.05473 33.197925,121.82174 33.209728,121.5915 33.232776,121.36459 L33.240574,121.3135 33.247322,121.19638 C33.501247,118.81531 35.01709,116.64449 37.386234,115.66679 L69.326057,102.48589 68.705627,97.725113 35.645489,97.725113 C31.917557,97.725113 28.895468,94.703033 28.895468,90.975113 28.895468,90.742111 28.907272,90.511887 28.930309,90.284958 L28.938116,90.233871 28.944862,90.11676 C29.198791,87.73568 30.714639,85.564857 33.083778,84.587173 L65.262848,71.307526 64.646866,66.580879 31.838836,66.580879 C28.110908,66.580879 25.088819,63.558792 25.088821,59.830872 25.088819,59.597866 25.100624,59.367641 25.123674,59.140716 L25.131477,59.089603 25.13822,58.972511 C25.392141,56.591442 26.907989,54.42062 29.277124,53.442928 L61.216968,40.262012 60.996792,38.572514 10.99444,45.088856 C7.2977708,45.57061 3.990038,43.574848 3.6064215,40.631206 3.2227989,37.687565 5.9085615,34.910732 9.6052321,34.428986 L59.607586,27.912634 57.426834,11.179107 7.4245012,17.695454 C3.7278281,18.177208 0.42009511,16.181452 0.036478761,13.237807 -0.34714411,10.294166 2.3386195,7.5173325 6.0352939,7.0355758 L59.471481,0.071733458 C59.933567,0.011512823 60.389583,-0.0099963786 60.83456,0.0042193082 z" HorizontalAlignment="Left" Width="140.746" VerticalAlignment="Top" UseLayoutRounding="False" Height="284.777">
+                                    <Path.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform />
+                                            <SkewTransform />
+                                            <RotateTransform Angle="7.4249999999999972" />
+                                            <TranslateTransform />
+                                        </TransformGroup>
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Grid>
+                            <Grid Margin="8,8,0,0" HorizontalAlignment="Left" Width="276.375">
+                                <Grid>
+                                    <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Width="276.375" Height="323.279">
+                                        <Path Stretch="Fill" Stroke="Black" StrokeThickness="0.5" Margin="92.062,17.522,75.938,23.478" Data="M7.0000283,0.25 L88.999346,0.25 C92.028292,0.25 94.591273,2.2450438 95.445902,4.9927597 L95.584147,5.5304241 102.03972,3.8006601 108.122,26.499924 95.749369,29.815149 95.749369,265.32697 61.886614,273.83899 59.806002,273.83899 59.806002,281.83899 36.306002,281.83899 36.306002,273.83899 36.121538,273.83899 36.164877,273.66656 0.25,264.6387 0.25,7.0000019 C0.2500056,3.2720781 3.2720954,0.25 7.0000283,0.25 z" UseLayoutRounding="False">
+                                            <Path.Fill>
+                                                <LinearGradientBrush EndPoint="0.935,0.443" StartPoint="0.04,0.439">
+                                                    <GradientStop Color="#FFDADADA" Offset="1" />
+                                                    <GradientStop Offset="0.807" />
+                                                </LinearGradientBrush>
+                                            </Path.Fill>
+                                        </Path>
+                                        <Grid Margin="0,38.58,0,35.668">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="0.637*" />
+                                                <ColumnDefinition Width="0.363*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,0,-10.896,0"
+                                                       VerticalAlignment="Top"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,31.375,-10.646,0"
+                                                       VerticalAlignment="Top"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,62.75,-10.896,0"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       VerticalAlignment="Top"
+                                                       Height="13.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,94.125,-10.896,0"
+                                                       VerticalAlignment="Top"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,0,-11.146,109.781"
+                                                       VerticalAlignment="Bottom"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,0,-10.896,78.406"
+                                                       VerticalAlignment="Bottom"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,0,-11.146,47.031"
+                                                       VerticalAlignment="Bottom"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="0,0,-11.146,15.656"
+                                                       VerticalAlignment="Bottom"
+                                                       Height="13.5"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Width="94.169"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-14.999999999999998" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="-5,99.819,-5.001,0"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       VerticalAlignment="Top"
+                                                       Height="10.25"
+                                                       Grid.ColumnSpan="2"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}">
+                                                <Rectangle.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="-90" />
+                                                        <TranslateTransform />
+                                                    </TransformGroup>
+                                                </Rectangle.RenderTransform>
+                                            </Rectangle>
+                                            <Grid Margin="0,15.656,-9.975,0" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Width="92.485">
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0.68,0,42.732,2.773"
+                                                           VerticalAlignment="Bottom"
+                                                           Height="13.5"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0.25,0"
+                                                           VerticalAlignment="Top"
+                                                           Height="13.5"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0,31.375,0.5,0"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           VerticalAlignment="Top"
+                                                           Height="13.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0,62.75,0.25,0"
+                                                           VerticalAlignment="Top"
+                                                           Height="13.5"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           Opacity="0.505"
+                                                           HorizontalAlignment="Right"
+                                                           Width="91.985"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0.25,94.125,0.25,0"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           VerticalAlignment="Top"
+                                                           Height="13.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0.5,0,0,94.125"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           VerticalAlignment="Bottom"
+                                                           Height="13.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0.25,0,0.25,62.75"
+                                                           VerticalAlignment="Bottom"
+                                                           Height="13.5"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                                <Rectangle RadiusX="6.75"
+                                                           RadiusY="6.75"
+                                                           Margin="0.5,0,0,31.375"
+                                                           VerticalAlignment="Bottom"
+                                                           Height="13.5"
+                                                           RenderTransformOrigin="0.5,0.5"
+                                                           Opacity="0.505"
+                                                           Fill="{StaticResource CondenserBrush1}">
+                                                    <Rectangle.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform />
+                                                            <SkewTransform />
+                                                            <RotateTransform Angle="7.4249999999999972" />
+                                                            <TranslateTransform />
+                                                        </TransformGroup>
+                                                    </Rectangle.RenderTransform>
+                                                </Rectangle>
+                                            </Grid>
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="75.888,-11,-9.975,0"
+                                                       VerticalAlignment="Top"
+                                                       Height="10.75"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}" />
+                                            <Rectangle RadiusX="6.75"
+                                                       RadiusY="6.75"
+                                                       Margin="75.888,-38.625,32.775,0"
+                                                       VerticalAlignment="Top"
+                                                       Height="10.75"
+                                                       RenderTransformOrigin="0.5,0.5"
+                                                       Opacity="0.505"
+                                                       Fill="{StaticResource CondenserBrush1}" />
+                                        </Grid>
+                                        <Grid Margin="127.951,0,124.424,11" VerticalAlignment="Bottom" Height="20.668">
+                                            <Rectangle Stroke="#FF828282" StrokeThickness="0.5" Margin="1.604,7.499,1.396,0">
+                                                <Rectangle.Fill>
+                                                    <LinearGradientBrush EndPoint="0.935,0.443" StartPoint="0.04,0.439">
+                                                        <GradientStop Color="#FFDADADA" Offset="0" />
+                                                        <GradientStop Color="#FFDED7CA" Offset="0.123" />
+                                                    </LinearGradientBrush>
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+                                        </Grid>
+                                        <Grid HorizontalAlignment="Right" Margin="0,14.746,59.424,0" VerticalAlignment="Top" Width="24" Height="31.668" RenderTransformOrigin="0.5,0.5">
+                                            <Grid.RenderTransform>
+                                                <TransformGroup>
+                                                    <ScaleTransform />
+                                                    <SkewTransform />
+                                                    <RotateTransform Angle="-105" />
+                                                    <TranslateTransform />
+                                                </TransformGroup>
+                                            </Grid.RenderTransform>
+                                            <Rectangle Stroke="#FF828282" StrokeThickness="0.5" Margin="1.437,7.499,1.563,0">
+                                                <Rectangle.Fill>
+                                                    <LinearGradientBrush EndPoint="0.935,0.443" StartPoint="0.04,0.439">
+                                                        <GradientStop Color="#FFDADADA" Offset="0" />
+                                                        <GradientStop Color="#FFDBD4C5" Offset="0.123" />
+                                                    </LinearGradientBrush>
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+                                            <Rectangle Stroke="#FF828282" StrokeThickness="0.5" Margin="0.001,0,0.126,-5.419" Fill="#FFD9D1C1" VerticalAlignment="Bottom" Height="5.924" />
+                                        </Grid>
+                                        <Path Stretch="Fill"
+                                              StrokeThickness="0.5"
+                                              HorizontalAlignment="Left"
+                                              Margin="81.958,0,0,0"
+                                              VerticalAlignment="Top"
+                                              Width="0"
+                                              Height="10.905"
+                                              Data="M286.563,52.978 L286.563,63.883"
+                                              Fill="{StaticResource CondenserBrush2}" />
+                                        <Path Stretch="Fill"
+                                              Stroke="Black"
+                                              StrokeThickness="0.5"
+                                              HorizontalAlignment="Left"
+                                              Margin="77.145,1.522,0,0"
+                                              VerticalAlignment="Top"
+                                              Width="0"
+                                              Height="7.792"
+                                              Data="M281.75,54.5 L281.75,62.291667"
+                                              Fill="{StaticResource CondenserBrush2}" />
+                                        <Grid HorizontalAlignment="Left" Margin="64.728,0,0,0" VerticalAlignment="Top" Width="17.23" Height="10.905">
+                                            <Path Stretch="Fill"
+                                                  Data="M9.6260561,0.5 L13.063003,0.5 12.822257,3.2081377 13.062002,5.9050027 9.6250538,5.9050027 9.562055,5.155265 2.3746697,5.155265 2.3746697,4.7803961 2.0624389,4.4682557 0.5,4.4682557 0.5,3.093001 0.50100264,3.093001 0.50100264,1.9367452 2.0634419,1.9367452 2.3756742,1.6246063 2.3756742,1.2497375 9.5630583,1.2497375 z"
+                                                  StrokeThickness="0.5"
+                                                  Fill="{StaticResource CondenserBrush2}" />
+                                            <Rectangle Stroke="Black"
+                                                       StrokeThickness="0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Margin="0,1.522,4.813,1.591"
+                                                       Width="0.708"
+                                                       Fill="{StaticResource CondenserBrush2}" />
+                                            <Rectangle Stroke="Black"
+                                                       StrokeThickness="0.5"
+                                                       HorizontalAlignment="Left"
+                                                       Margin="0,2.91,0,2.917"
+                                                       Width="0.458"
+                                                       Fill="{StaticResource CondenserBrush2}" />
+                                        </Grid>
+                                        <Grid HorizontalAlignment="Left" Margin="64.728,27.583,0,0" VerticalAlignment="Top" Width="17.23" Height="10.905">
+                                            <Path Stretch="Fill"
+                                                  Data="M9.6260561,0.5 L13.063003,0.5 12.822257,3.2081377 13.062002,5.9050027 9.6250538,5.9050027 9.562055,5.155265 2.3746697,5.155265 2.3746697,4.7803961 2.0624389,4.4682557 0.5,4.4682557 0.5,3.093001 0.50100264,3.093001 0.50100264,1.9367452 2.0634419,1.9367452 2.3756742,1.6246063 2.3756742,1.2497375 9.5630583,1.2497375 z"
+                                                  StrokeThickness="0.5"
+                                                  Margin="0,-0.141,0,0.141"
+                                                  Fill="{StaticResource CondenserBrush2}" />
+                                            <Rectangle Stroke="Black"
+                                                       StrokeThickness="0.5"
+                                                       HorizontalAlignment="Right"
+                                                       Margin="0,1.522,4.813,1.591"
+                                                       Width="0.708"
+                                                       Fill="{StaticResource CondenserBrush2}" />
+                                            <Rectangle Stroke="Black"
+                                                       StrokeThickness="0.5"
+                                                       HorizontalAlignment="Left"
+                                                       Margin="0,2.91,0,2.917"
+                                                       Width="0.458"
+                                                       Fill="{StaticResource CondenserBrush2}" />
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Viewbox>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

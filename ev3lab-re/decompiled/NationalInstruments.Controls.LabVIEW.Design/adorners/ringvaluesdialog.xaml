@@ -1,0 +1,164 @@
+﻿<coreSupport:BaseWindow x:Class="NationalInstruments.Controls.LabVIEW.Design.Adorners.RingValuesDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    xmlns:coreSupport="clr-namespace:NationalInstruments.Core.Platform;assembly=NationalInstruments.Core"                      
+    Height="300" Width="300" Loaded="OnLoaded" Title="Items">
+    <Grid x:Name="_layoutRoot" Background="#F8F8F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>    
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="8*"/>
+            </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5*"/>
+            <ColumnDefinition/>
+          </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.ColumnSpan="2">
+                <TextBlock Text="Name" Width="160" VerticalAlignment="Center"/>
+                <TextBlock Text="Value" Width="80" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ListBox x:Name="_itemsListBox" Grid.Row="1" Grid.Column="0" SelectionChanged="NewSelection">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                <StackPanel Orientation="Vertical"/>
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Loaded="ItemGridLoaded">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                          <ColumnDefinition Width="5"/>
+                          <ColumnDefinition Width="80"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" 
+                                   Margin="4" 
+                                   VerticalAlignment="Center"
+                                   MouseLeftButtonDown="TextBlockClick" />
+                        <Path Margin="0,-4, 0,-4" Grid.Column="1" HorizontalAlignment="Center" Stretch="Fill" Stroke="Black" Data="M5,0 L5,10"/>
+                        <TextBlock Grid.Column="2" 
+                                   Margin="4" 
+                                   VerticalAlignment="Center"
+                                   Text="{Binding Value}" 
+                                   Width="100" 
+                                   MouseLeftButtonDown="TextBlockClick"/>
+                        <!--Focusable="False"/-->
+                        <TextBox  
+                                  Text="{Binding Name, Mode=TwoWay}" 
+                                  VerticalAlignment="Center"
+                                  IsHitTestVisible="False"
+                                  Opacity="0.0"
+                                  KeyDown="TextKeyDown"
+                                  LostFocus="TextLostFocus"/>
+                        <!--Focusable="False"/-->
+                        <TextBox  
+                              Text="{Binding Value, Mode=TwoWay}" 
+                              Grid.Column="2"
+                              VerticalAlignment="Center"
+                              IsHitTestVisible="False"
+                              Opacity="0.0"
+                              KeyDown="TextKeyDown"
+                              LostFocus="TextLostFocus"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+          <Grid Grid.Column="1" Grid.Row="1">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="0.25*"/>
+              <RowDefinition Height="0.25*"/>
+              <RowDefinition Height="0.25*"/>
+              <RowDefinition Height="0.25*"/>
+            </Grid.RowDefinitions>
+            <Button Margin="6,4,6,4" Click="AddClick" Grid.Row="0" VerticalAlignment="Top" Content="+">
+              <!--<Grid>
+                    <Rectangle HorizontalAlignment="Center" VerticalAlignment="Center" Width="13" Height="13" Stroke="{x:Null}">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush EndPoint="1.023,0.5" StartPoint="0.057,0.487">
+                                <GradientStop Color="#FFFBF8F8" Offset="0"/>
+                                <GradientStop Color="#FF080808" Offset="0.991"/>
+                                <GradientStop Color="#FEEAE1E1" Offset="0.089"/>
+                                <GradientStop Color="#FFEAE1E1" Offset="0.871"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <Path HorizontalAlignment="Center" VerticalAlignment="Center" Width="10" Height="10" Fill="Green" Stretch="Fill" Stroke="{x:Null}" Data="M280.27744,197.99689 L286.25042,198.00061 286.33299,202.6707 291.58329,202.75445 291.66696,208.09272 286.33332,208.09205 286.41708,212.84671 280.58388,212.92978 280.41722,207.8423 274.66736,207.8423 274.66736,202.75482 280.361,202.7513 z"/>
+                </Grid>-->
+            </Button>
+            <Button Margin="6,4,6,4" Click="DelClick" Grid.Row="3" VerticalAlignment="Bottom" Content="x" Foreground="Red">
+              <!--<Grid>
+                    <Rectangle RadiusX="0.984" RadiusY="0.984" StrokeThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top" Width="13" Height="13">
+                        <Rectangle.Stroke>
+                            <LinearGradientBrush EndPoint="0.854,0.854" StartPoint="0.146,0.146">
+                                <GradientStop Color="#FF915245" Offset="0"/>
+                                <GradientStop Color="#FF53291F" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Stroke>
+                        <Rectangle.Fill>
+                            <LinearGradientBrush EndPoint="0.854,0.854" StartPoint="0.146,0.146">
+                                <GradientStop Color="#FFDBAA9D" Offset="0"/>
+                                <GradientStop Color="#FF8A5444" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <Path Margin="3,3,0,0" Stretch="Fill" Data="M9,62 L11,62 12.5,60 14,62 16,62 13.5,59 16,56 14,56 12.5,58 11,56 9,56 11.5,59 z" Fill="#FFFFFFFF" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="7" Height="7"/>
+                </Grid>-->
+            </Button>
+            <Button Margin="6,4,6,4" Click="UpClick" Grid.Row="1" VerticalAlignment="Bottom">
+              <Path HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="12" Height="12" Stretch="Fill" Data="M6,40L18,40 12,26z" StrokeThickness="1">
+                <Path.Fill>
+                  <LinearGradientBrush EndPoint="0.75,0.934" StartPoint="0.25,0.066">
+                    <GradientStop Color="#FFC4C4C4" Offset="0"/>
+                    <GradientStop Color="#FF7A7A7A" Offset="1"/>
+                  </LinearGradientBrush>
+                </Path.Fill>
+                <Path.Stroke>
+                  <LinearGradientBrush EndPoint="0.723,0.871" StartPoint="0.295,-0.033">
+                    <GradientStop Color="#FF404040" Offset="1"/>
+                    <GradientStop Color="#FF808080" Offset="0"/>
+                  </LinearGradientBrush>
+                </Path.Stroke>
+              </Path>
+            </Button>
+            <Button Margin="6,4,6,4" Click="DnClick" Grid.Row="2" VerticalAlignment="Top">
+              <Path HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="12" Height="12" Stretch="Fill" Data="M6,40L18,40 12,26z" RenderTransformOrigin="0.5,0.5" StrokeThickness="1">
+                <Path.RenderTransform>
+                  <TransformGroup>
+                    <ScaleTransform ScaleX="1" ScaleY="-1"/>
+                    <SkewTransform AngleX="0" AngleY="0"/>
+                    <RotateTransform Angle="0"/>
+                    <TranslateTransform X="0" Y="0"/>
+                  </TransformGroup>
+                </Path.RenderTransform>
+                <Path.Fill>
+                  <LinearGradientBrush EndPoint="0.758,0.152" StartPoint="0.258,1.02">
+                    <GradientStop Color="#FFC4C4C4" Offset="0"/>
+                    <GradientStop Color="#FF7A7A7A" Offset="1"/>
+                  </LinearGradientBrush>
+                </Path.Fill>
+                <Path.Stroke>
+                  <LinearGradientBrush EndPoint="0.727,0.199" StartPoint="0.273,1.089">
+                    <GradientStop Color="#FF404040" Offset="1"/>
+                    <GradientStop Color="#FF808080" Offset="0"/>
+                  </LinearGradientBrush>
+                </Path.Stroke>
+              </Path>
+            </Button>
+          </Grid>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="0.5*"/>
+              <ColumnDefinition Width="0.25*"/>
+              <ColumnDefinition Width="0.25*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="OK" Click="OKClick" Margin="10, 15, 10, 12" Grid.Column="1"/>
+            <Button Content="Cancel" Click="CancelClick" Grid.Column="2" Margin="10, 15, 10, 12"/>
+        </Grid>
+    </Grid>
+</coreSupport:BaseWindow>

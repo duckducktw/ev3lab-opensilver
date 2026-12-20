@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="NationalInstruments.X3.PluginInterfaces.View.VideoControlInternal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:localView="clr-namespace:NationalInstruments.X3.PluginInterfaces.View"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <Storyboard x:Name="HideControlsGridAnimation">
+            <DoubleAnimation Storyboard.TargetName="ControlsGrid" Storyboard.TargetProperty="Opacity" From="1.0" To="0.0" Duration="0:0:0.5"/>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <Grid MouseMove="RootVideoGrid_MouseMove" MouseLeave="RootVideoGrid_MouseLeave">
+        <Rectangle Grid.RowSpan="2" Fill="White" RadiusX="2" RadiusY="2" Margin="0"/>
+        <Grid x:Name="_videoGrid" Margin="1,1,1,0" MouseLeftButtonDown="PlayPause_Click"/>
+        <localView:PluginImageButton x:Name="_playButtonBig"  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0,0,0,31"
+                                     Click="Play_Click" Visibility="Collapsed"
+                                     ImageSource="Resources/play-button-big.png"
+                                     ImageSourceMouseOver="Resources/play-button-big-mouseover.png"
+                                     ImageSourcePressed="Resources/play-button-big-pressed.png"/>
+        <Grid x:Name="ControlsGrid" Height="31" VerticalAlignment="Bottom" MouseMove="ControlsGrid_MouseMove">
+            <Border Background="White" Opacity="0.5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <localView:PluginImageButton Grid.Column="0" x:Name="_pauseButton" Visibility="Collapsed"
+                                             Height="23" Width="23" Margin="4,0,0,0"
+                                             Click="Pause_Click"
+                                             ImageSource="Resources/pause-button.png"
+                                             ImageSourceMouseOver="Resources/pause-button-mouseover.png"
+                                             ImageSourcePressed="Resources/pause-button-pressed.png"/>
+                <localView:PluginImageButton Grid.Column="0" x:Name="_playButton"  Visibility="Visible"
+                                             Height="23" Width="23" Margin="4,0,0,0"
+                                             Click="Play_Click"
+                                             ImageSource="Resources/play-button.png"
+                                             ImageSourceMouseOver="Resources/play-button-mouseover.png"
+                                             ImageSourcePressed="Resources/play-button-pressed.png"/>
+                <localView:ClickMoveSlider Grid.Column="1" x:Name="_videoSlider" Orientation="Horizontal"
+                                           Margin="3,0,0,0"/>
+
+                <TextBlock Grid.Column="2" x:Name="_totalTimeTextBlock" Text="0:00" Foreground="#FF5C5C5C" VerticalAlignment="Center"
+                           Margin="5,0,0,0"/>
+                <!-- _fullScreenButton -->
+                <localView:PluginImageButton Name="_fullScreenButton"
+                                             Grid.Column="3"
+                                             Height="22" Width="22" Margin="4,0,0,0"
+                                             Click="_fullScreenButton_Click"
+                                             ImageSource="Resources/full-screen-button.png"
+                                             ImageSourceMouseOver="Resources/full-screen-button-mouseover.png"
+                                             ImageSourcePressed="Resources/full-screen-button-pressed.png"
+                                             ModifyZIndexOnMouseOver="False"/>
+                <Grid x:Name="_volumeSliderGrid" Grid.Column="4" Height="119" Width="25" Margin="0,-119,0,0" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Image Grid.RowSpan="4" Source="Resources/volume-bg.png"/>
+                    <Image Grid.Row="0" Height="7" Width="7" Source="Resources/volume-plus.png"
+                           Margin="0,4,0,0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <Image Grid.Row="2" Height="7" Width="7" Source="Resources/volume-minus.png"
+                           Margin="0,4,0,0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <localView:ClickMoveSlider Grid.Row="1" x:Name="_volumeSlider" Orientation="Vertical"
+                                               Height="76" Margin="-1,1,0,0" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+                </Grid>
+                <!-- _volumeButton -->
+                <localView:PluginImageButton Grid.Column="4"
+                                             Click="_volumeButton_Click"
+                                             Height="23" Width="23" Margin="4,0,4,0"
+                                             ImageSource="Resources/volume-button.png"
+                                             ImageSourceMouseOver="Resources/volume-button-mouseover.png"
+                                             ImageSourcePressed="Resources/volume-button-pressed.png"/>
+            </Grid>
+        </Grid>
+        <TextBox x:Name="FPSDebuggingInfo" IsReadOnly="True" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,0,0,0" Foreground="Red" Background="Black" Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

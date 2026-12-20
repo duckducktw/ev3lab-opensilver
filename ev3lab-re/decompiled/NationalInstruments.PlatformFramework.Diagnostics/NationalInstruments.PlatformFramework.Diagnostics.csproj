@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.PlatformFramework.Diagnostics</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\Divelements.SandRibbon\Divelements.SandRibbon.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Booleans\NationalInstruments.Controls.Booleans.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.PropertyEditing.Design\NationalInstruments.PropertyEditing.Design.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Shell\NationalInstruments.Shell.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel.PropertyEditing\NationalInstruments.SourceModel.PropertyEditing.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="debugging/debuggingmessageribbongroup.xaml" LogicalName="debugging/debuggingmessageribbongroup.xaml" />
+    <Resource Include="debugging/gc/gcinfo.xaml" LogicalName="debugging/gc/gcinfo.xaml" />
+    <Resource Include="debugging/gpu/gpuperformancecounters.silverlight.xaml" LogicalName="debugging/gpu/gpuperformancecounters.silverlight.xaml" />
+    <Resource Include="debugging/images/showdiagnosticswindow_32x32.png" LogicalName="debugging/images/showdiagnosticswindow_32x32.png" />
+    <Resource Include="debugging/toolwindow/debuggingmessagecontrol.xaml" LogicalName="debugging/toolwindow/debuggingmessagecontrol.xaml" />
+    <Resource Include="debugging/toolwindow/generaloperationcontainer.xaml" LogicalName="debugging/toolwindow/generaloperationcontainer.xaml" />
+    <Resource Include="images/down_arrow.png" LogicalName="images/down_arrow.png" />
+    <Resource Include="images/refresh.png" LogicalName="images/refresh.png" />
+    <Resource Include="images/spy.png" LogicalName="images/spy.png" />
+    <Resource Include="images/up_arrow.png" LogicalName="images/up_arrow.png" />
+    <Resource Include="projectwindow/fallbackprojectribbongroup.silverlight.xaml" LogicalName="projectwindow/fallbackprojectribbongroup.silverlight.xaml" />
+    <Resource Include="projectwindow/projectcontextualgroup.xaml" LogicalName="projectwindow/projectcontextualgroup.xaml" />
+    <Resource Include="projectwindow/projectitemcontrol.xaml" LogicalName="projectwindow/projectitemcontrol.xaml" />
+    <Resource Include="projectwindow/projectwindowcontrol.silverlight.xaml" LogicalName="projectwindow/projectwindowcontrol.silverlight.xaml" />
+    <Resource Include="transactionloggerconfigurationcontrol.silverlight.xaml" LogicalName="transactionloggerconfigurationcontrol.silverlight.xaml" />
+    <Resource Include="treeinspectorwindow/treeinspectorwindowcontrol.xaml" LogicalName="treeinspectorwindow/treeinspectorwindowcontrol.xaml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.ExternalFileSupport</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Remove="images/question_16x16.png" />
+    <Resource Include="images/question_16x16.png" LogicalName="images/question_16x16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ProjectExplorer">
+      <HintPath>xap/NationalInstruments.ProjectExplorer.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp">
+      <HintPath>xap/Microsoft.CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

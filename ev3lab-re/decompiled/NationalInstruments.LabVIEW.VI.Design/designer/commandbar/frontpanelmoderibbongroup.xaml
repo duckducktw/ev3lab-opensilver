@@ -1,0 +1,14 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.CommandBar.FrontPanelModeRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"               
+    mc:Ignorable="d"
+    Header="Mode">
+
+    <smRibbon:RibbonToggleButton x:Name="_editButton" Size="Large"/>
+    <smRibbon:RibbonToggleButton x:Name="_operateButton" Size="Large"/>
+
+</smRibbon:RibbonGroup>

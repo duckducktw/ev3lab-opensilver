@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.X3PlugVisual"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design"
+    xmlns:terminalView="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block;assembly=NationalInstruments.X3.X3VI.Design"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:SilverlightSupport="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    >
+
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Canvas Visibility="{Binding Path=Visibility}">
+        <Canvas Canvas.Left="{Binding CanvasOffsetLeft}" Canvas.Top="{Binding CanvasOffsetTop}">
+            <Grid x:Name="_gridRoot" Canvas.Left="{Binding Path=Left}" Canvas.Top="{Binding Path=Top}" RenderTransform="{Binding Path=RenderTransform}">
+                <local:X3DataPlugControl x:Name ="X3DataPlugControl" X3Type="{Binding Path=X3Type}" NubSide="{Binding Path=NubSide}"
+                                     Visibility="{Binding Path=IsSequencePlug, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" Shadow="{Binding Path=Disconnected}"/>
+                <terminalView:SequenceOutWiringBump x:Name="SequenceOutWiringBump" 
+                                                Visibility="{Binding Path=IsSequencePlug, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                Connected="{Binding Path=Connected}" FullShadow="True"/>
+            </Grid>
+        </Canvas>
+    </Canvas>
+</UserControl>

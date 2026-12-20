@@ -1,0 +1,232 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    xmlns:niPrimitivesNumerics="clr-namespace:NationalInstruments.Controls.Primitives;assembly=NationalInstruments.Controls.Numerics"
+                    xmlns:niRegions="clr-namespace:NationalInstruments.Controls.Primitives.Regions;assembly=NationalInstruments.Controls"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.Industry;component/Themes/Brushes.xaml" />
+        <ResourceDictionary Source="/NationalInstruments.Controls.Industry;component/Themes/Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="DefaultTachometerPointer">        
+        <Grid niRegions:RegionPanel.RelativeWidth="0.2"
+              niRegions:RegionPanel.RelativeHeight="0.79"
+              niRegions:RegionPanel.RelativeHorizontalAlignment="Center"
+              niRegions:RegionPanel.RelativeHorizontalPosition="{Binding RelativeValue}"
+              >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.343*" />
+                <ColumnDefinition Width="0.07*" />
+                <ColumnDefinition Width="0.176*" />
+                <ColumnDefinition Width="0.07*" />
+                <ColumnDefinition Width="0.343*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.019*" />
+                <RowDefinition Height="0.96*" />
+                <RowDefinition Height="0.021*" />
+            </Grid.RowDefinitions>
+            <Path x:Name="pointer_needle_bevel" Grid.ColumnSpan="3" Grid.Column="1" Data="F1 M 9.73741,13.8011L 10.2615,13.8011L 10.0973,5.3502L 9.89246,5.3502L 9.73741,13.8011 Z " Fill="{Binding PointerBrush}" HorizontalAlignment="Stretch" Margin="0" Grid.RowSpan="3" RenderTransformOrigin="0.5,0.5" Stretch="Fill" VerticalAlignment="Stretch" />
+            <Path x:Name="pointer_needle_bevel_wash" Grid.ColumnSpan="3" Grid.Column="1" Data="F1 M 9.73741,13.8011L 10.2615,13.8011L 10.0973,5.3502L 9.89246,5.3502L 9.73741,13.8011 Z " Fill="White" HorizontalAlignment="Stretch" Margin="0" Opacity="0.35" Grid.RowSpan="3" RenderTransformOrigin="0.5,0.5" Stretch="Fill" VerticalAlignment="Stretch" />
+            <Path x:Name="pointer_needle_body" Grid.Column="2" Data="F1 M 9.78036,13.8011L 10.2186,13.8011L 10.0813,5.35019L 9.91001,5.35019L 9.78036,13.8011 Z " Fill="{Binding PointerBrush}" Margin="0" Grid.Row="1" RenderTransformOrigin="0.5,0.5" Stretch="Fill" VerticalAlignment="Stretch" />
+        </Grid>
+    </DataTemplate>
+    
+    <Style TargetType="niIndustry:Tachometer">
+        <Setter Property="FontFamily" Value="Arial" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Value" Value="0" />
+        <Setter Property="MaximumValue" Value="8" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Background" Value="{StaticResource AutomotiveBrush8}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="PointerBrush" Value="#FFFF8C1E" />
+        <Setter Property="WarningArcThreshold" Value="6" />
+        <Setter Property="WarningArcBrush" Value="#FFFFA34B" />
+        <Setter Property="WarningArcVisibility" Value="Visible" />
+        <Setter Property="BorderBrush" Value="{StaticResource AutomotiveBrush9}" />
+        <Setter Property="Scale">
+            <Setter.Value>
+                <ni:NumericScale Label="RPM">
+                    <ni:NumericScale.MajorDivisions>
+                        <ni:RangeLabeledDivisions BaselineAlignment="Near" TickSize="2,11" />
+                    </ni:NumericScale.MajorDivisions>
+                    <ni:NumericScale.MinorDivisions>
+                        <ni:RangeDivisions BaselineAlignment="Near" TickVisibility="Visible" TickSize="1,8" />
+                    </ni:NumericScale.MinorDivisions>
+                </ni:NumericScale>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:Tachometer">
+                    <ni:DoubleGauge
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Background="{TemplateBinding Background}"
+                            Foreground="{TemplateBinding Foreground}"
+                            InteractionMode="ReadOnly"
+                            IsEnabled="{TemplateBinding IsEnabled}"
+                            Interval="{TemplateBinding Interval}"
+                            Margin="1,0,-1,0"
+                            OpacityMask="{Binding WarningArcBrush, RelativeSource={RelativeSource TemplatedParent}}"
+                            PointerBrush="{TemplateBinding PointerBrush}"
+                            PointerTemplate="{StaticResource DefaultTachometerPointer}"
+                            Scale="{TemplateBinding Scale}"
+                            Range="{Binding MaximumValue, Converter={StaticResource VehicleMaximumToRangeConverter}, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                            ScaleArc="{TemplateBinding ScaleArc}"
+                            Tag="{Binding WarningArcVisibility, RelativeSource={RelativeSource TemplatedParent}}"
+                            Value="{TemplateBinding Value}"
+                            >
+                        <ni:DoubleGauge.Template>
+                            <ControlTemplate TargetType="ni:DoubleGauge">
+                                <niRegions:RegionPanel x:Name="PART_RootPanel"
+                                                        Background="Transparent"
+                                                        niPrimitivesNumerics:NumericPointerViewModel.Source="{Binding RelativeSource={RelativeSource TemplatedParent}, Mode=OneTime}"
+                                                        >
+                                    
+                                    <niRegions:RegionPanel.Layout>
+                                        <niRegions:RadialLayout />
+                                    </niRegions:RegionPanel.Layout>                                    
+
+                                    <!-- Border -->                                    
+                                    <niRegions:RegionFigure Fill="{StaticResource AutomotiveBrush9}"
+                                                            Stroke="{TemplateBinding BorderBrush}"
+                                                            StrokeThickness="1"
+                                                            />
+
+                                    <niRegions:RegionFigure Fill="{StaticResource AutomotiveBrush1}"
+                                                            RelativeHeight="0.95"
+                                                            />
+
+                                    <niRegions:RegionFigure Fill="{StaticResource AutomotiveBrush7}"
+                                                            RelativeHeight="0.945"
+                                                            />
+
+                                    <niRegions:RegionFigure Fill="{StaticResource AutomotiveBrush1}"
+                                                            RelativeHeight="0.94"
+                                                            />
+
+                                    <niRegions:RegionFigure Fill="{StaticResource AutomotiveBrush8}"
+                                                            Stroke="{TemplateBinding Foreground}"                                                            
+                                                            StrokeThickness="1"
+                                                            RelativeHeight="0.92"
+                                                            />
+                                    
+                                    <niRegions:RegionPanel x:Name="InteriorRegionPanel"                                                               
+                                                            >
+                                        <niRegions:RegionPanel.Resources>
+                                            <niPrimitives:DoubleToScaledDouble x:Key="ScaleUpFontSizeConverter" ScaleFactor="1.5" />
+                                        </niRegions:RegionPanel.Resources>
+                                        <niRegions:RegionPanel.Layout>
+                                            <niRegions:RadialLayout />
+                                        </niRegions:RegionPanel.Layout>
+
+                                        <niRegions:RegionPanel.LayoutDefinitions>
+                                            <niRegions:ContentDefinition x:Name="PART_Track"
+                                                            RelativeOffset="{Binding RelativeOffset}"
+                                                            RelativeLength="{Binding RelativeLength}"                                                                     
+                                                            />
+
+                                            <niRegions:EdgeDefinition x:Name="Scale"
+                                                        Parent="PART_Track"
+                                                        Location="Inside"
+                                                        From="0,1"
+                                                        To="1,1"
+                                                        Margin="10"
+                                                        />
+                                        </niRegions:RegionPanel.LayoutDefinitions>
+
+                                        <!-- Warning Arc -->                                        
+                                        <!--<Canvas x:Name="Layer_1" Height="200" Canvas.Left="0" Canvas.Top="0" Width="200" 
+                                                    niRegions:RegionPanel.Region="Scale"
+                                                    niRegions:RegionPanel.RelativeOrientation="None"
+                                                    niRegions:RegionPanel.RelativeHeight="1.0"
+                                                    niRegions:RegionPanel.RelativeWidth="1.0"
+                                                    niRegions:RegionPanel.RelativeHorizontalAlignment="Center"
+                                                    niRegions:RegionPanel.RelativeVerticalAlignment="Center"
+                                                >
+                                            <Path Data="F1 M142.41139,163.09274 L139.27315,157.48587 C151.48448,149.45016 163.53812,137.39659 170.39212,121.58776 L176.52434,124.12215 C169.21039,141.91339 154.53064,156.06779 142.41139,163.09274 z" Fill="{Binding OpacityMask, RelativeSource={RelativeSource TemplatedParent}}"  Canvas.Left="139.128" Stretch="Fill" Canvas.Top="130.042" Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                            <Path Data="F1 M142.41139,163.09274 L139.27315,157.48587 C151.48448,149.45016 163.53812,137.39659 170.39212,121.58776 L176.52434,124.12215 C169.21039,141.91339 154.53064,156.06779 142.41139,163.09274 z" Fill="{Binding OpacityMask, RelativeSource={RelativeSource TemplatedParent}}" Canvas.Left="139.128" Opacity="0.5" RenderTransformOrigin="-1.05,-0.724" Stretch="Fill" Canvas.Top="129.875" Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" >
+                                                <Path.RenderTransform>
+                                                    <RotateTransform Angle="-37.508" />
+                                                </Path.RenderTransform>
+                                            </Path>
+                                        </Canvas>-->
+                                        
+
+                                        <!--<Viewbox Stretch="Uniform"
+                                                    niRegions:RegionPanel.Region="PART_Track"
+                                                    niRegions:RegionPanel.RelativeOrientation="None"
+                                                    niRegions:RegionPanel.RelativeHeight="2.0"
+                                                    niRegions:RegionPanel.RelativeWidth="1.0"
+                                                    niRegions:RegionPanel.RelativeHorizontalAlignment="Center"
+                                                    niRegions:RegionPanel.RelativeVerticalAlignment="Center">
+                                            <Viewbox Height="1" Stretch="Uniform" Width="1">
+                                                <Canvas x:Name="Layer_1" Height="200" Canvas.Left="0" Canvas.Top="0" Width="200">
+                                                    <Path Data="F1 M142.41139,163.09274 L139.27315,157.48587 C151.48448,149.45016 163.53812,137.39659 170.39212,121.58776 L176.52434,124.12215 C169.21039,141.91339 154.53064,156.06779 142.41139,163.09274 z" Fill="{Binding OpacityMask, RelativeSource={RelativeSource TemplatedParent}}" Height="41.505" Canvas.Left="139.128" Stretch="Fill" Canvas.Top="130.042" Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="37.251" />
+                                                    <Path Data="F1 M142.41139,163.09274 L139.27315,157.48587 C151.48448,149.45016 163.53812,137.39659 170.39212,121.58776 L176.52434,124.12215 C169.21039,141.91339 154.53064,156.06779 142.41139,163.09274 z" Fill="{Binding OpacityMask, RelativeSource={RelativeSource TemplatedParent}}" Height="41.505" Canvas.Left="139.128" Opacity="0.5" RenderTransformOrigin="-1.05,-0.724" Stretch="Fill" Canvas.Top="129.875" Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="37.251">
+                                                        <Path.RenderTransform>
+                                                            <RotateTransform Angle="-37.508" />
+                                                        </Path.RenderTransform>
+                                                    </Path>
+                                                </Canvas>
+                                            </Viewbox>
+                                        </Viewbox>-->
+
+                                        <!-- Scale -->
+                                        <niPrimitives:ScalePresenter niRegions:RegionPanel.Region="Scale"
+                                                                    Scale="{Binding Scale, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                    niPrimitivesNumerics:NumericPointerScale.Range="{Binding Range, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                    niPrimitivesNumerics:NumericPointerScale.StartAngle="{Binding ScaleArc.StartAngle, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                    niPrimitivesNumerics:NumericPointerScale.SweepAngle="{Binding ScaleArc.SweepAngle, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                    niPrimitivesNumerics:NumericPointerScale.IsRangeEditable="{Binding InteractionMode, Converter={StaticResource IsRangeEditable}, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                    niPrimitivesNumerics:NumericPointerScale.ParentControl="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                                    niRegions:RegionPanel.RelativeVerticalAlignment="Far"
+                                                                    />
+
+                                        <!-- Pointer -->
+                                        <niRegions:RegionPanel x:Name="PART_PointerContainer"
+                                                                niRegions:RegionPanel.Region="PART_Track"
+                                                                niRegions:RegionPanel.RelativeHeight="0.95"
+                                                                />
+
+                                        <!-- Spindle -->
+                                        <Ellipse x:Name="Core1" Fill="{StaticResource AutomotiveBrush4}" 
+                                                            niRegions:RegionPanel.Region="PART_Track"
+                                                            niRegions:RegionPanel.RelativeOrientation="None"
+                                                            niRegions:RegionPanel.RelativeHeight="0.32"
+                                                            niRegions:RegionPanel.RelativeWidth="0.32"
+                                                            niRegions:RegionPanel.RelativeHorizontalAlignment="Center"
+                                                            niRegions:RegionPanel.RelativeVerticalAlignment="Center"
+                                                            />
+
+                                        <Ellipse x:Name="Core2" Fill="{StaticResource AutomotiveBrush2}"
+                                                            niRegions:RegionPanel.Region="PART_Track"
+                                                            niRegions:RegionPanel.RelativeOrientation="None"
+                                                            niRegions:RegionPanel.RelativeHeight="0.31"
+                                                            niRegions:RegionPanel.RelativeWidth="0.31"
+                                                            niRegions:RegionPanel.RelativeHorizontalAlignment="Center"
+                                                            niRegions:RegionPanel.RelativeVerticalAlignment="Center"
+                                                            />
+                                            
+                                    </niRegions:RegionPanel>
+                                    
+                                    <niRegions:RegionFigure x:Name="GlossOverTop"
+                                                            Fill="{StaticResource AutomotiveBrush3}"
+                                                            RelativeHeight="1"
+                                                            RelativeWidth="1"
+                                                            />
+
+                                </niRegions:RegionPanel>
+                            </ControlTemplate>
+                        </ni:DoubleGauge.Template>
+                    </ni:DoubleGauge>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

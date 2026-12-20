@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SnapToGrid" xml:space="preserve"><value>Snap To Grid</value></data>
+  <data name="NextDocumentEditor" xml:space="preserve"><value>Next Document Window</value></data>
+  <data name="MoveToBack" xml:space="preserve"><value>Move To Back</value></data>
+  <data name="BringForward" xml:space="preserve"><value>Bring Forward</value></data>
+  <data name="NavigateToolCommand" xml:space="preserve"><value>Pan</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="NewTab" xml:space="preserve"><value>New Tab</value></data>
+  <data name="ZoomOut" xml:space="preserve"><value>Zoom Out</value></data>
+  <data name="Undo_Help" xml:space="preserve"><value>Reverts the most recent change. (Ctrl+Z)</value></data>
+  <data name="AutoFitZoom" xml:space="preserve"><value>Zoom To Fit</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Save As</value></data>
+  <data name="Ungroup" xml:space="preserve"><value>Ungroup</value></data>
+  <data name="Copy_Help" xml:space="preserve"><value>Copies the object you select to the clipboard. (Ctrl+C)</value></data>
+  <data name="ZoomIn" xml:space="preserve"><value>Zoom In</value></data>
+  <data name="OpenDocument" xml:space="preserve"><value>Open</value></data>
+  <data name="ShowSnaplines" xml:space="preserve"><value>Show Snaplines</value></data>
+  <data name="MoveSelectedRight" xml:space="preserve"><value>Move Selection Right</value></data>
+  <data name="MoveSelectedLeft" xml:space="preserve"><value>Move Selection Left</value></data>
+  <data name="MoveSelectedDown" xml:space="preserve"><value>Move Selection Down</value></data>
+  <data name="RunDocument" xml:space="preserve"><value>Run</value></data>
+  <data name="ExportDocument" xml:space="preserve"><value>Export...</value></data>
+  <data name="SaveDocument" xml:space="preserve"><value>Save</value></data>
+  <data name="OperateToolCommand" xml:space="preserve"><value>Operate</value></data>
+  <data name="CleanupDiagram" xml:space="preserve"><value>Layout Diagram</value></data>
+  <data name="PlacementToolCommand" xml:space="preserve"><value>Multi-Drop</value></data>
+  <data name="Paste_Help" xml:space="preserve"><value>Pastes last cut or copied object. (Ctrl+V)</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+  <data name="MoveSelectedUp" xml:space="preserve"><value>Move Selection Up</value></data>
+  <data name="RemoveFromProject" xml:space="preserve"><value>Remove From Project</value></data>
+  <data name="Cut" xml:space="preserve"><value>Cut</value></data>
+  <data name="SendBackwards" xml:space="preserve"><value>Send Backward</value></data>
+  <data name="Group" xml:space="preserve"><value>Group</value></data>
+  <data name="Paste" xml:space="preserve"><value>Paste</value></data>
+  <data name="DocumentToolCommand" xml:space="preserve"><value>Document</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Select All</value></data>
+  <data name="SaveDocument_Help" xml:space="preserve"><value>Saves the current document. (Ctrl+S)</value></data>
+  <data name="SnapToObjects" xml:space="preserve"><value>Snap To Edges</value></data>
+  <data name="Redo_Help" xml:space="preserve"><value>Reapplies the most recently undone change. (Ctrl+Shift+Z)</value></data>
+  <data name="MoveToFront" xml:space="preserve"><value>Move To Front</value></data>
+  <data name="Cut_Help" xml:space="preserve"><value>Cuts the selected object and places the object on the clipboard. (Ctrl+X)</value></data>
+  <data name="DeleteDocument" xml:space="preserve"><value>Delete</value></data>
+  <data name="EditToolCommand" xml:space="preserve"><value>Edit</value></data>
+  <data name="AutoFitZoom_Help" xml:space="preserve"><value>Resizes the front panel, block diagram, or VI icon to fit in the working area (F8)</value></data>
+  <data name="SelectAll_Help" xml:space="preserve"><value>Selects all items. (Ctrl+A)</value></data>
+  <data name="MakeSpaceToolCommand" xml:space="preserve"><value>Make Space</value></data>
+  <data name="ShowProperties" xml:space="preserve"><value>Properties</value></data>
+  <data name="Magnify" xml:space="preserve"><value>Magnify</value></data>
+  <data name="Delete_Help" xml:space="preserve"><value>Deletes the selected object. (Delete)</value></data>
+  <data name="ShowGridlines" xml:space="preserve"><value>Show Gridlines</value></data>
+  <data name="Zoom100Percent" xml:space="preserve"><value>100%</value></data>
+  <data name="PrintCommand" xml:space="preserve"><value>Print</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Redo" xml:space="preserve"><value>Redo</value></data>
+  </root>

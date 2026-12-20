@@ -1,0 +1,117 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.SimpleVideoControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:view="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:thirdPartyInterfaces="clr-namespace:NationalInstruments.X3.PluginInterfaces.View;assembly=NationalInstruments.X3.PluginInterfaces"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="EditMode"/>
+                <VisualState x:Name="ViewMode">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_simpleControlOptionsOverlay">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editModeBorder">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_userEditableToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid x:Name="_mainGrid" Visibility="Collapsed">
+            <Border x:Name="_editModeBorder" BorderBrush="{StaticResource ActivityEditorBorderBrush}" BorderThickness="1" Background="Transparent"/>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <thirdPartyInterfaces:VideoControl x:Name="_videoControl" Margin="1,0,1,0"/>
+                </Grid>
+                <Grid x:Name="_editToolBar" Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <x3BaseView:ImageButton Grid.Column="0" x:Name="BrowseButton" Click="SelectVideo_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SelectVideo'}"
+                                            ImageSource="Resources/browse.png"
+                                            ImageSourceDisabled="Resources/browse.png"
+                                            ImageSourceMouseOver="Resources/browse-mouseover.png"
+                                            ImageSourcePressed="Resources/browse-pressed.png"/>
+                    <x3BaseView:ImageButton Grid.Column="1" x:Name="ImageOverlayBrowseButton" Click="SelectImageOverlay_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SelectImageOverlay'}"
+                                            ImageSource="Resources/image-button.png"
+                                            ImageSourceDisabled="Resources/image-button.png"
+                                            ImageSourceMouseOver="Resources/image-button-mouseover.png"
+                                            ImageSourcePressed="Resources/image-button-pressed.png"/>
+                    <x3BaseView:ImageButton Grid.Column="2" x:Name="DiskBrowseButton" Click="SelectDiskVideo_Click" Visibility="Collapsed"
+                                            HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="Target Video On Disk"
+                                            ImageSource="Resources/browse-disk.png"
+                                            ImageSourceDisabled="Resources/browse-disk.png"
+                                            ImageSourceMouseOver="Resources/browse-disk-mouseover.png"
+                                            ImageSourcePressed="Resources/browse-disk-pressed.png"/>
+                    <x3BaseView:ImageButton Grid.Column="3" x:Name="DiskImageOverlayBrowseButton" Click="SelectDiskImageOverlay_Click" Visibility="Collapsed"
+                                            HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="Target Image Overlay On Disk"
+                                            ImageSource="Resources/browse-disk.png"
+                                            ImageSourceDisabled="Resources/browse-disk.png"
+                                            ImageSourceMouseOver="Resources/browse-disk-mouseover.png"
+                                            ImageSourcePressed="Resources/browse-disk-pressed.png"/>
+                    
+                    <Grid x:Name="_simpleControlOptionsOverlay" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,2">
+                        <local:SimpleControlOptionsOverlay/>
+                    </Grid>
+                </Grid>
+                <Grid x:Name="_userEditableToolBar" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Left">
+                    <Grid Visibility="{Binding UserEditable, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <x3BaseView:ImageButton Grid.Column="0" Click="SelectVideo_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SelectVideo'}"
+                                                ImageSource="Resources/browse.png"
+                                                ImageSourceDisabled="Resources/browse.png"
+                                                ImageSourceMouseOver="Resources/browse-mouseover.png"
+                                                ImageSourcePressed="Resources/browse-pressed.png"/>
+                        <x3BaseView:ImageButton Grid.Column="1" Click="SelectImageOverlay_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SelectImageOverlay'}"
+                                                ImageSource="Resources/image-button.png"
+                                                ImageSourceDisabled="Resources/image-button.png"
+                                                ImageSourceMouseOver="Resources/image-button-mouseover.png"
+                                                ImageSourcePressed="Resources/image-button-pressed.png"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Image x:Name="_fakeThumbnailImage"/>
+    </Grid>
+</UserControl>

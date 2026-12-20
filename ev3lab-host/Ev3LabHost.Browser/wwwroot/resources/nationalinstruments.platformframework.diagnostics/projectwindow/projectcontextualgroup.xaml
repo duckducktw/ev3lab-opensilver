@@ -1,0 +1,13 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.PlatformFramework.Diagnostics.ProjectContextualGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    Header="Project"
+    smShell:RibbonPlacementProperties.ContextualTabName="PROJECT_CONTEXT"
+    >
+    <smRibbon:RibbonButton x:Name="_saveAllButton" Size="Large" />
+    <smRibbon:RibbonButton x:Name="_saveProjectAsButton" Size="Medium" />
+    <smRibbon:RibbonButton x:Name="_closeProjectButton" Size="Medium" />
+    <smRibbon:RibbonButton x:Name="_exportProjectButton" Size="Medium" />
+</smRibbon:RibbonGroup>

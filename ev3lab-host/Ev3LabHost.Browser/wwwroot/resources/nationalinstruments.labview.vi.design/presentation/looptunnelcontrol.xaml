@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.LoopTunnelControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"                
+    Width="{Binding Path=Width}" Height="{Binding Path=Height}"
+    >
+    <Grid>
+        <Rectangle Fill="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" Stroke="Black" StrokeThickness="1"/>
+        <Grid Background="#FFF8F8C8" Visibility="{Binding Path=AutoIndex, Converter={StaticResource BooleanToVisibility}}">
+            <Rectangle Stroke="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" />
+            <Rectangle Stroke="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" Margin="3"/>
+            <Rectangle Width="2" Stroke="#FFF8F8C8" HorizontalAlignment="Center" Margin="0,1,0,1"/>
+        </Grid>
+    </Grid>
+</UserControl>

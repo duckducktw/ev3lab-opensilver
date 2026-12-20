@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.DocumentEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shell="clr-namespace:NationalInstruments.Shell"
+    xmlns:SilverlightSupport="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    >
+    <UserControl.Resources>
+        <shell:BooleanToVisibilityConverter x:Key="ToVisibilityConverter"/>
+        <SilverlightSupport:BindingHelper x:Key="RootReference"/>
+    </UserControl.Resources>
+    <!--<Grid Background="DarkGray">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <ItemsControl IsHitTestVisible="True" HorizontalAlignment="Stretch" VerticalAlignment="Center" Grid.Row="0" Margin="0,1,20,4" ItemsSource="{Binding Source={StaticResource RootReference}, Path=Value.Editors}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel IsHitTestVisible="True" Orientation="Horizontal" Background="Silver"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ToggleButton IsChecked="{Binding Path=IsActive}" Click="OnSelectEditor">
+                        <TextBlock Text="{Binding Path=Name}" />
+                    </ToggleButton>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>-->
+    <Grid Grid.Row="1" x:Name="ContentGrid">
+    </Grid>
+    <!--</Grid>-->
+</UserControl>

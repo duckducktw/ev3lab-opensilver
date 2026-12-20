@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.ToMoreSpecificClassControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    >
+    <Grid>
+        <Canvas Background="{StaticResource PrimitiveFill}" Width="{Binding Path=Width}" Height="{Binding Path=Height}">
+            <Border BorderThickness="1" BorderBrush="{StaticResource PrimitiveStroke}" Width="{Binding Path=Width}" Height="{Binding Path=Height}"/>
+            <Grid HorizontalAlignment="Left" Margin="5,17,0,0" VerticalAlignment="Top" Width="2" Height="8">
+                <Rectangle Margin="0,0,0,3" Fill="#FF000000" Stroke="{x:Null}"/>
+                <Rectangle VerticalAlignment="Bottom" Height="2" Fill="#FF000000" Stroke="{x:Null}"/>
+            </Grid>
+            <Grid HorizontalAlignment="Left" Margin="21,17,0,0" VerticalAlignment="Top" Width="2" Height="8">
+                <Rectangle Margin="0,0,0,3" Fill="#FF000000" Stroke="{x:Null}"/>
+                <Rectangle VerticalAlignment="Bottom" Height="2" Fill="#FF000000" Stroke="{x:Null}"/>
+            </Grid>
+            <Ellipse HorizontalAlignment="Left" Margin="6,4,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Ellipse HorizontalAlignment="Left" Margin="18,4,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="{x:Null}" Stroke="#FF000000" StrokeThickness="0.5"/>
+            <Ellipse HorizontalAlignment="Left" Margin="3,12,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="{x:Null}" Stroke="#FF000000" StrokeThickness="0.5"/>
+            <Ellipse HorizontalAlignment="Left" Margin="9,12,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="{x:Null}" Stroke="#FF000000" StrokeThickness="0.5"/>
+            <Ellipse HorizontalAlignment="Left" Margin="15,12,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Ellipse HorizontalAlignment="Left" Margin="21,12,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="{x:Null}" Stroke="#FF000000" StrokeThickness="0.5"/>
+            <Path HorizontalAlignment="Left" Margin="8,6,0,0" VerticalAlignment="Top" Width="3" Height="6.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="0.5" Data="M0,0 L1,1"/>
+            <Path HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="3" Height="6.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="0.5" Data="M0,1 L1,0"/>
+            <Path HorizontalAlignment="Left" Margin="20.5,7.1,0,0" VerticalAlignment="Top" Width="2.5" Height="5.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="0.5" Data="M0,0 L1,1"/>
+            <Path HorizontalAlignment="Left" Margin="17,7.1,0,0" VerticalAlignment="Top" Width="2.5" Height="5.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="0.5" Data="M0,1 L1,0"/>
+            <Path HorizontalAlignment="Left" Margin="11,6,0,0" VerticalAlignment="Top" Width="5" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,0 L1,1"/>
+            <Path HorizontalAlignment="Left" Margin="12,7,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" StrokeThickness="0.5" Data="M0,1 L1,1 1,0 z"/>
+        </Canvas>
+    </Grid>
+</UserControl>

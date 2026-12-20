@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.LabVIEW.Compiler</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="addtargetribbongroup.xaml" />
+    <Resource Include="addtargetribbongroup.xaml" LogicalName="addtargetribbongroup.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ShellControls">
+      <HintPath>xap/NationalInstruments.ShellControls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.DFIRTransforms">
+      <HintPath>xap/NationalInstruments.LabVIEW.DFIRTransforms.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.SemanticAnalysis">
+      <HintPath>xap/NationalInstruments.LabVIEW.SemanticAnalysis.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.ILBackEndCompiler">
+      <HintPath>xap/NationalInstruments.LabVIEW.ILBackEndCompiler.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.ExecutionFramework.Interfaces">
+      <HintPath>xap/NationalInstruments.LabVIEW.ExecutionFramework.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.DFIR">
+      <HintPath>xap/NationalInstruments.LabVIEW.DFIR.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.Compiler.Interfaces">
+      <HintPath>xap/NationalInstruments.LabVIEW.Compiler.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.Design">
+      <HintPath>xap/NationalInstruments.LabVIEW.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.ExecutionFramework">
+      <HintPath>xap/NationalInstruments.LabVIEW.ExecutionFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.VI.SourceModel">
+      <HintPath>xap/NationalInstruments.LabVIEW.VI.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.DFIRVIModelTranslation">
+      <HintPath>xap/NationalInstruments.LabVIEW.DFIRVIModelTranslation.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.Math">
+      <HintPath>xap/NationalInstruments.LabVIEW.Math.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.FrontPanelRuntime">
+      <HintPath>xap/NationalInstruments.LabVIEW.FrontPanelRuntime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

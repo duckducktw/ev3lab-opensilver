@@ -1,0 +1,12 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Shell.ZoomRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Zoom"
+    >
+    <smRibbon:RibbonButton Name="_autoFitButton" Size="Large"/>
+    <smRibbon:RibbonButton Name="_zoom100Button" Size="Large"/>
+    <smRibbon:RibbonButton Name="_zoomInButton" Size="Medium"/>
+    <smRibbon:RibbonButton Name="_zoomOutButton" Size="Medium"/>
+
+</smRibbon:RibbonGroup>

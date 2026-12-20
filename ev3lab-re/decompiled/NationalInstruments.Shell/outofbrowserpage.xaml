@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.OutOfBrowserPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:shell="clr-namespace:NationalInstruments.Shell"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:coreSilverlight="clr-namespace:System.Windows.Documents;assembly=NationalInstruments.Core"             
+    d:DesignHeight="300" d:DesignWidth="400"             
+    >
+    
+    <UserControl.Resources>
+        <SolidColorBrush x:Name="WindowChrome" Color="#FCFCFC" />
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" Margin="0,0,1,1" Background="{StaticResource WindowChrome}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="6" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="6" />
+            </Grid.RowDefinitions>
+
+            <coreSilverlight:AdornerDecorator Grid.Column="1">
+                <shell:StudioWindow x:Name="_studioWindow"></shell:StudioWindow>
+            </coreSilverlight:AdornerDecorator>
+
+            <Border Cursor="SizeWE" MouseLeftButtonDown="OnResizeLeft" x:Name="_resizeLeft" Background="{StaticResource WindowChrome}" Grid.RowSpan="2" />
+            <Border Cursor="SizeWE" MouseLeftButtonDown="OnResizeRight" x:Name="_resizeRight" Background="{StaticResource WindowChrome}" Grid.Column="2" Grid.RowSpan="2" />
+            <Border Cursor="SizeNS" MouseLeftButtonDown="OnResizeBottom" x:Name="_resizeBottom" Background="{StaticResource WindowChrome}" Grid.Column="1" Grid.Row="1" />
+            
+            <StackPanel Margin="0,1,8,0" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
+                <shellControls:PopupButton Padding="0" Click="OnMinimize" Width="21" Height="21">
+                    <Image Source="Resources/Minimize.png" />
+                </shellControls:PopupButton>
+                <shellControls:PopupButton Padding="0"  Click="OnMaximize" Width="21" Height="21">
+                    <Image Source="Resources/Maximize.png" />
+                </shellControls:PopupButton>
+                <shellControls:PopupButton Padding="0" Click="OnClose" Width="21" Height="21">
+                    <Image Source="Resources/Close.png" />
+                </shellControls:PopupButton>
+            </StackPanel>
+
+            <Grid Margin="0,0,6,6" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Right" 
+                  VerticalAlignment="Bottom" MouseLeftButtonDown="OnResizeCorner"  Cursor="SizeNWSE" Width="20" Height="20">
+                <Image Source="Resources/ResizeCorner.png" Width="20" Height="20" IsHitTestVisible="True" />
+                <!--<Rectangle Width="20" Height="20" Fill="Transparent"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="15,15,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="11,15,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="15,11,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="15,7,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="11,11,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="7,15,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="7,11,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="11,7,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="15,3,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>
+                <Ellipse Fill="#FF205297" HorizontalAlignment="Left" Height="4" Margin="3,15,0,0" Stroke="#FFF5F3F3" VerticalAlignment="Top" Width="4" StrokeThickness="0.5"/>-->
+            </Grid>
+        </Grid>
+        
+        <Border BorderBrush="DarkBlue" BorderThickness="1" CornerRadius="6" />
+    </Grid>
+</UserControl>

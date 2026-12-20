@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.TerminalNoteSelector"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block"
+    xmlns:terminals="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base">
+    <UserControl.Resources>
+        <local:FormatToneConverter x:Key="FormatToneConverter"/>
+        <X3BaseView:AlternatingBackgroundBorderColorConverter x:Key="AlternatingBackgroundBorderColorConverter"
+                                                              Default="#FFEDEDED" Alternating="#00000000"/>
+        <X3BaseView:AlternatingImageConverter x:Key="AlternatingImageConverter"
+                                              Default="Resources/adorner-seperator-white.png"
+                                              Alternating="Resources/adorner-seperator-grey.png"/>
+
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="Transparent" ToolTipService.ToolTip="{Binding Name}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="MouseOverBackground">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="Background">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="MouseOverSeperator">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="Seperator">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ColorAnimation Duration="0" To="#FFFFFFFF" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="NumberTextBlock"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Background" CornerRadius="2" Margin="1,1,1,1"
+                                    Background="{Binding RelativeSource={RelativeSource Self},
+                                                         Converter={StaticResource AlternatingBackgroundBorderColorConverter}}"/>
+                            <Border x:Name="MouseOverBackground" CornerRadius="2" Margin="1,1,1,1"
+                                    Background="#FF42B0FD" Visibility="Collapsed"/>
+                            <Grid Margin="0,1,0,1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="32"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="65"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="NumberTextBlock" Grid.Column="0" Margin="8,1,0,0" FlowDirection="LeftToRight"
+                                           FontSize="12" Padding="0" VerticalAlignment="Center"
+                                           Text="{Binding Name}"/>
+                                <Image x:Name="Seperator" Grid.Column="1" Margin="0,1,0,1"  Width="2" Height="13"
+                                       Source="{Binding RelativeSource={RelativeSource Self},
+                                                         Converter={StaticResource AlternatingImageConverter}}"/>
+                                <Image x:Name="MouseOverSeperator" Grid.Column="1" Margin="0,1,0,1"  Width="2" Height="13"
+                                       Source="Resources/adorner-seperator-white.png" Visibility="Collapsed"/>
+                                <TextBlock x:Name="ValueTextBlock" Grid.Column="2" Margin="8,1,0,1" FlowDirection="LeftToRight"
+                                           FontSize="12" Padding="0" VerticalAlignment="Center"
+                                           Text="{Binding Value, Converter={StaticResource FormatToneConverter}}"/>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <local:AdornerBackground x:Name="Adorner">
+            <local:AdornerBackground.BodyContent>
+                <!-- Body -->
+                <ListBox ItemsSource="{Binding Notes}" Style="{StaticResource CustomScrollBarListBoxStyle}"
+                         ItemContainerStyle="{StaticResource ListBoxItemStyle}" BorderThickness="0"
+                         SelectionChanged="ListBox_SelectionChanged" MaxHeight="114" IsTabStop="False"/>
+            </local:AdornerBackground.BodyContent>
+            <local:AdornerBackground.HeaderContent>
+                <terminals:TerminalTextBoxCore/>
+            </local:AdornerBackground.HeaderContent>
+        </local:AdornerBackground>
+    </Grid>
+</UserControl>

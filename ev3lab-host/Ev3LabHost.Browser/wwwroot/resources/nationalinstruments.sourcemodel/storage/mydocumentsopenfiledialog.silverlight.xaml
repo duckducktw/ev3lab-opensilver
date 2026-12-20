@@ -1,0 +1,20 @@
+﻿<Storage:MyDocumentsFileDialog x:Class="NationalInstruments.SourceModel.Storage.MyDocumentsOpenFileDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:smProject="clr-namespace:NationalInstruments.SourceModel.Envoys" xmlns:Storage="clr-namespace:NationalInstruments.SourceModel.Storage" mc:Ignorable="d"
+    MinHeight="300" MinWidth="400">
+
+    <Grid x:Name="LayoutRoot" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Storage:MyDocumentsFileControl x:Name="_fileControl"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,20,10">
+            <Button Content="Open" Padding="6,2,6,2" Click="HandleOK" />
+            <Button Content="Cancel" Padding="6,2,6,2" Margin="6,0,0,0" Click="HandleCancel"/>
+        </StackPanel>
+    </Grid>
+</Storage:MyDocumentsFileDialog>

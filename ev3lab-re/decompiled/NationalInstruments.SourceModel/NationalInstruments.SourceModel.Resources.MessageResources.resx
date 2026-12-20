@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Message_InternalException_0" xml:space="preserve"><value>An exception was thrown in the transaction ended or changed event sent at the end of a transaction</value></data>
+  <data name="Message_InternalException_1" xml:space="preserve"><value>An exception was thrown in a notification to a client of a transaction item change</value></data>
+  <data name="Message_Rules_2" xml:space="preserve"><value>Diagram within parent structure {0} was sized smaller such that it would overlap a node of type {1} within the diagram.</value></data>
+  <data name="Message_Rules_1" xml:space="preserve"><value>Node of type {0} failed rule {1} because its height was set to {2}, which is less than its required minimum height {3}.</value></data>
+  <data name="Message_Rules_0" xml:space="preserve"><value>Node of type {0} failed rule {1} because its width was set to {2}, which is less than its required minimum width {3}.</value></data>
+  <data name="Message_FileFormat_9" xml:space="preserve"><value>The identifier is not in the correct format</value></data>
+  <data name="Message_FileFormat_8" xml:space="preserve"><value>The terminal was the only connection to a wire. The wire was removed.</value></data>
+  <data name="Message_FileFormat_2" xml:space="preserve"><value>The format of terminal connection list is invalid</value></data>
+  <data name="Message_FileFormat_1" xml:space="preserve"><value>The terminal '{0}' could not be located</value></data>
+  <data name="Message_FileFormat_7" xml:space="preserve"><value>The wire has no joint information. The wire will look bad but is connected.</value></data>
+  <data name="Message_FileFormat_6" xml:space="preserve"><value>The wire is connected to terminals that have no size or do not exist.</value></data>
+  <data name="Message_FileFormat_5" xml:space="preserve"><value>The element is a bad view state</value></data>
+  <data name="Message_FileFormat_4" xml:space="preserve"><value>The element is in a bad logical state</value></data>
+  <data name="Message_FileFormat_10" xml:space="preserve"><value>The text for the direction is not one of the valid choices</value></data>
+  <data name="Message_FileFormat_22" xml:space="preserve"><value>The unknown content of an element was skipped</value></data>
+  <data name="Message_XAMLParse_3" xml:space="preserve"><value>No key provided for dictionary element {0}; using default.</value></data>
+  <data name="Message_XAMLParse_2" xml:space="preserve"><value>{0} cannot accept content.</value></data>
+  <data name="Message_XAMLParse_1" xml:space="preserve"><value>Empty property elements are not allowed.</value></data>
+  <data name="Message_XAMLParse_0" xml:space="preserve"><value>Property {0} does not exist in type {1}.</value></data>
+  <data name="Message_XAMLParse_6" xml:space="preserve"><value>Exception while converting value '{0}' for property '{1}': {2}</value></data>
+  <data name="Message_XAMLParse_5" xml:space="preserve"><value>No resource with the key {0} exists.</value></data>
+  <data name="Message_XAMLParse_4" xml:space="preserve"><value>Cannot bind property {0} of object {1} to a resource.</value></data>
+  <data name="Message_Parsing_4" xml:space="preserve"><value>Terminal '{0}' has an invalid size, could not create wire to terminal</value></data>
+  <data name="Message_Parsing_2" xml:space="preserve"><value>Wire was not connected to all terminals because some don't exist or don't have a valid size</value></data>
+  <data name="Message_Parsing_1" xml:space="preserve"><value>Oops</value></data>
+  </root>

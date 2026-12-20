@@ -1,0 +1,35 @@
+﻿<viDesign:VIXamlDocumentEditControl x:Class="NationalInstruments.LabVIEW.VI.Design.VIPanelControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:s="clr-namespace:System;assembly=mscorlib"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                            
+    >
+    <Grid>
+        <Grid.Resources>
+            <s:String x:Key="ControlName">Front Panel</s:String>
+        </Grid.Resources>
+        <Grid x:Name="_frontPanelGrid">
+
+            <designer:DesignerEditControl x:Name="_designer" PaletteName="PanelPalette" PaletteBaseName="Panel" 
+                                          designer:DesignerSurfaceProperties.CanOperateWithEditTool="False"/>
+        </Grid>
+        <Grid x:Name="_runPanelGrid" Visibility="Collapsed">
+            <!--TODO: Need to single-source Grid Background with the style from DesignerEditControl (found in PlatformSDK's generic.xaml)-->
+            <Grid.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#E0e7e7e7" Offset="0"/>
+                    <GradientStop Color="#E0e7e7e7"  Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+        </Grid>
+        <StackPanel>
+            <viDesign:EditorSelectionDogEar x:Name="EditorSelector" IsTabStop="False"/>
+
+            <Grid x:Name="_collapsableContent">
+                <viDesign:PanelUnplacedElementDrawer IsTabStop="False" x:Name="_unplacedItems" Margin="0,0,0,0"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</viDesign:VIXamlDocumentEditControl>

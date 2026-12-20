@@ -1,0 +1,38 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.IconAppearanceRibbonGroup"
+                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+                      xmlns:ribbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+                      xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+                      xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+                      Header="Icon Style" >
+
+    <smRibbon:RibbonButton Size="Large" Name="_resetButton" Text="Reset to Default" />
+
+    <Grid Margin="0,0,0,30">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <smRibbon:RibbonButton x:Name="_recent" Grid.Column="0" Size="Small" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png"/>
+        <smRibbon:RibbonButton x:Name="_button" Grid.Column="1" Text="Background">
+            <ribbon:RibbonPopup>
+              <shellControls:RibbonColorPicker x:Name="_fillColorPicker" BrushPicked="OnBackgroundBrushPicked" />
+            </ribbon:RibbonPopup>
+        </smRibbon:RibbonButton>
+        <Rectangle Fill="{Binding Path=Background, Mode=OneWay}" Grid.Column="0" Width="16" Height="4" Margin="3,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    </Grid>
+
+    <smRibbon:RibbonLabel Text="Width" Margin="5,5,10,5" />
+
+    <smRibbon:RibbonLabel Text="Height" Margin="5,0,10,20" />
+
+    <smRibbon:RibbonButton Size="Small" SmallImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/ng_editorlistboxmoveup_24x24.png"
+                           x:Name="_increaseWidth" />
+    <smRibbon:RibbonButton Size="Small" SmallImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/ng_editorlistboxmoveup_24x24.png"
+                           x:Name="_increaseHeight" Margin="0,0,0,20" />
+
+    <smRibbon:RibbonButton Size="Small" SmallImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/ng_editorlistboxmovedown_24x24.png"
+                           x:Name="_decreaseWidth" />
+    <smRibbon:RibbonButton Size="Small" SmallImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/ng_editorlistboxmovedown_24x24.png"
+                           x:Name="_decreaseHeight" />
+</smRibbon:RibbonGroup>

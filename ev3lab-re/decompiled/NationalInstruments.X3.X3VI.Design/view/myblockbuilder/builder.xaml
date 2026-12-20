@@ -1,0 +1,852 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+    xmlns:System="clr-namespace:System;assembly=mscorlib"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.MyBlockBuilder"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:expressionSamples="clr-namespace:Expression.Samples.Interactivity;assembly=Expression.Samples.Interactivity"
+    xmlns:shellrestricted="clr-namespace:NationalInstruments.Shell.Restricted;assembly=NationalInstruments.Shell"
+    x:Class="NationalInstruments.X3.X3VI.Design.View.MyBlockBuilder.Builder">
+
+    <UserControl.Resources>
+        <local:InvertBooleanConverter x:Key="InvertBooleanConverter"/>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <local:DirectionAndTypeToTerminalBottomConverter x:Key="DirectionAndTypeToTerminalBottomConverter"/>
+        <local:DirectionAndTypeToTooltipConverter x:Key="DirectionAndTypeToTooltipConverter"/>
+        
+        <Style x:Key="MyBlockBuilderListBoxStyle" TargetType="ListBox">
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Background" Value="#FFFFFFFF"/>
+            <Setter Property="Foreground" Value="#FF000000"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Once"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="ValidationStates">
+                                    <VisualState x:Name="Valid"/>
+                                    <VisualState x:Name="InvalidUnfocused"/>
+                                    <VisualState x:Name="InvalidFocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4" Background="{TemplateBinding Background}"/>
+                            <Grid Margin="1">
+                                <i:Interaction.Behaviors>
+                                    <expressionSamples:ClippingBehavior CornerRadius="4,4,4,4"/>
+                                </i:Interaction.Behaviors>
+                                <ScrollViewer x:Name="ScrollViewer" BorderBrush="#FF7C8183" BorderThickness="0"
+                                              Background="Transparent"
+                                              Padding="{TemplateBinding Padding}"
+                                              TabNavigation="{TemplateBinding TabNavigation}"
+                                              HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                              VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                              Style="{StaticResource CustomScrollBarScrollViewerStyle}">
+                                    <Grid>
+                                        <Canvas>
+                                            <Image Stretch="None" Canvas.Left="-1" Canvas.Top="-1"
+                                                   HorizontalAlignment="Left" VerticalAlignment="Top"
+                                                   Source="Resources/square-background-for-icons.png"/>
+                                        </Canvas>
+                                        <ItemsPresenter Margin="0,0,0,-1"/>
+                                    </Grid>
+                                </ScrollViewer>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="BlockBuilderIconListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="{TemplateBinding Background}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <!--<DoubleAnimation Duration="0" To=".35" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor"/>-->
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To=".55" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="image"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="selectedBorder"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid Margin="0,0,1,1" Width="40" Height="40">
+                                <Rectangle Fill="White" RadiusX="4" RadiusY="4"/>
+                                <Image x:Name="image" Source="{Binding}" Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Rectangle x:Name="selectedBorder" StrokeThickness="1" Stroke="#0096FF" Width="40" Height="40" RadiusX="4" RadiusY="4" Opacity="0"/>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MyBlockPopupAdornerListBoxStyle" TargetType="ListBox">
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Once"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="ValidationStates">
+                                    <VisualState x:Name="Valid"/>
+                                    <VisualState x:Name="InvalidUnfocused"/>
+                                    <VisualState x:Name="InvalidFocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4" Background="{TemplateBinding Background}" Margin="0,0,1,0"/>
+                            <ItemsPresenter Margin="1,1,1,1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="MyBlockPopupAdornerListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="{TemplateBinding Background}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver"/>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To=".55" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="checkBox"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(ToggleButton.IsChecked)" Storyboard.TargetName="checkBox">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <System:Boolean>True</System:Boolean>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid Margin="0,0,1,1">
+                                <Rectangle Fill="White" Width="119" Height="72" RadiusX="3" RadiusY="3"
+                                           ToolTipService.ToolTip="{Binding Name}"/>
+                                <Image Source="{Binding ImagePath}" IsHitTestVisible="False" Stretch="None"
+                                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <CheckBox x:Name="checkBox" Margin="1,1,0,0" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                          ToolTipService.ToolTip="{loc:X3Localizer Resource='GeneralEditor', Key='TooltipSelect'}"
+                                          Style="{StaticResource CustomCheckbox}"/>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="MyBlockToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="#FF1F3B53"/>
+            <Setter Property="Foreground" Value="#FF000000"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF41ADF9" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" Storyboard.TargetName="Background"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0077CA" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" Storyboard.TargetName="Background"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To=".55" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="DisabledVisualElement"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Checked">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="SelectedBackground"/>
+                                            <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="Background"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Unchecked"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Background" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4"/>
+                            <Border x:Name="SelectedBackground" Background="Transparent" BorderBrush="#FF0096FF" BorderThickness="2" CornerRadius="4" Opacity="0"/>
+                            <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <Rectangle x:Name="DisabledVisualElement" Fill="#FFFFFFFF" IsHitTestVisible="false" Opacity="0" RadiusY="3" RadiusX="3"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="MyBlockAddTerminalButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF1F3B53"/>
+            <Setter Property="Foreground" Value="#FF000000"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF41ADF9" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" Storyboard.TargetName="Background"/>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Source" Storyboard.TargetName="_addImage">
+                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                    <DiscreteObjectKeyFrame KeyTime="0">
+                                                        <DiscreteObjectKeyFrame.Value>
+                                                            <BitmapImage UriSource="Resources/myblock-add-mouseover.png"/>
+                                                        </DiscreteObjectKeyFrame.Value>
+                                                    </DiscreteObjectKeyFrame>
+                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0077CA" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" Storyboard.TargetName="Background"/>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Source" Storyboard.TargetName="_addImage">
+                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                    <DiscreteObjectKeyFrame KeyTime="0">
+                                                        <DiscreteObjectKeyFrame.Value>
+                                                            <BitmapImage UriSource="Resources/myblock-add-pressed.png"/>
+                                                        </DiscreteObjectKeyFrame.Value>
+                                                    </DiscreteObjectKeyFrame>
+                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To=".55" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="DisabledVisualElement"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Background" BorderBrush="#FF4D4D4D" BorderThickness="1" CornerRadius="3">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStopCollection>
+                                            <GradientStop Color="#F6f6f6" Offset="0"/>
+                                            <GradientStop Color="#F6f6f6" Offset="0.499"/>
+                                            <GradientStop Color="#E4E4E4" Offset="0.501"/>
+                                            <GradientStop Color="#E4E4E4" Offset="1"/>
+                                        </GradientStopCollection>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Border x:Name="SelectedBackground" BorderBrush="#FF0096FF" BorderThickness="2" CornerRadius="3" Opacity="0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStopCollection>
+                                            <GradientStop Color="#F6f6f6" Offset="0"/>
+                                            <GradientStop Color="#F6f6f6" Offset="0.499"/>
+                                            <GradientStop Color="#E4E4E4" Offset="0.501"/>
+                                            <GradientStop Color="#E4E4E4" Offset="1"/>
+                                        </GradientStopCollection>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Image x:Name="_addImage" Source="Resources/myblock-add.png" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="None"/>
+                            <Rectangle x:Name="DisabledVisualElement" Fill="#FFFFFFFF" IsHitTestVisible="false" Opacity="0" RadiusY="3" RadiusX="3"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="FakeRadioButtonStyle" TargetType="local:FakeRadioButton">
+            <Setter Property="Foreground" Value="#FF141414"/>
+            <Setter Property="Padding" Value="4,1,0,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="local:FakeRadioButton">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BoxRectMouseover" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF137BDA" Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="BoxRectMouseover"/>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BoxRectMouseover" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF838383" Storyboard.TargetProperty="(ContentControl.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="contentControl"/>
+                                            <DoubleAnimation Duration="00:00:00" To=".75" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="DisabledVisualElement"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle Fill="Transparent" Grid.ColumnSpan="2"/>
+                            <Border BorderBrush="#FF444444" BorderThickness="1" CornerRadius="2"
+                                    Width="12" Height="12" HorizontalAlignment="Left">
+                                <Grid Margin="2">
+                                    <Rectangle x:Name="BoxRectMouseover" Fill="#FF5BBBFF" RadiusY="1" RadiusX="1" StrokeThickness="0.5" StrokeLineJoin="Round" Width="6" Height="6" Visibility="Collapsed"/>
+                                    <Rectangle x:Name="BoxRect" Fill="#FF0096FF" RadiusY="1" RadiusX="1"
+                                               StrokeThickness="0.5" StrokeLineJoin="Round" Width="6" Height="6"
+                                               Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=local:FakeRadioButton}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                </Grid>
+                            </Border>
+                            <Rectangle x:Name="DisabledVisualElement" Fill="White" IsHitTestVisible="false" Opacity="0" RadiusY="2" RadiusX="2"
+                                       Grid.Column="0" Width="12" Height="12" HorizontalAlignment="Left"/>
+                            <ContentControl x:Name="contentControl" Foreground="#FF141414" Grid.Column="1">
+                                <ContentPresenter x:Name="contentPresenter"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </ContentControl>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <Border Background="Black" CornerRadius="4" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Grid Margin="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="1"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <!-- Top Grey Box with block and name/description -->
+                <Border Grid.Row="0" CornerRadius="4" Height="237" Width="572" BorderBrush="#8C8B8B" BorderThickness="1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+                            <GradientStop Color="#E7E7E7" Offset="0"/>
+                            <GradientStop Color="#FAF9F9" Offset="0.66"/>
+                            <GradientStop Color="#FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- block up top -->
+                        <Grid Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                                <TextBlock Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='AddButtonExplination'}"
+                                           FontStyle="Italic" VerticalAlignment="Center"/>
+                                <Image Source="Resources/myblock-add.png" VerticalAlignment="Center" Stretch="None" Margin="5,0,5,0"/>
+                            </StackPanel>
+                            
+                            <Grid Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0" Height="91" Width="55">
+                                    <Image Source="Resources/myblock-beginning.png" Height="91" Width="55"/>
+                                    <Grid Margin="16,21,0,0" Width="36" Height="36" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <Image Width="34" Height="34" Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Source="{Binding IconUri}" 
+                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='MyBlockBuilder', Key='TooltipMyBlockIcon'}"/>
+                                    </Grid>
+                                </Grid>
+                                <Grid Grid.Column="1" Grid.ColumnSpan="2" Height="47" VerticalAlignment="Top">
+                                    <Grid.Background>
+                                        <ImageBrush ImageSource="Resources/terminal-top.png" Stretch="None"/>
+                                    </Grid.Background>
+                                </Grid>
+                                <Grid Grid.Column="1">
+                                    <ItemsControl x:Name="_terminalItemsControl" ItemsSource="{Binding Terminals}"
+                                                  HorizontalAlignment="Left">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,0" Width="31" Height="91">
+                                                    <Image Height="42" Width="31" IsHitTestVisible="False" Margin="0,47,0,0"
+                                                           VerticalAlignment="Top" HorizontalAlignment="Center" Stretch="None"
+                                                           Source="{Binding DirectionAndType, Converter={StaticResource DirectionAndTypeToTerminalBottomConverter}}"/>
+                                                    <ToggleButton x:Name="_terminalToggleButton" Margin="0,0,0,0"
+                                                                  IsChecked="{Binding IsToggled, Mode=TwoWay}" Click="TerminalToggleButton_Click"
+                                                                  Style="{StaticResource MyBlockToggleButtonStyle}"
+                                                                  ToolTipService.ToolTip="{Binding DirectionAndType, Converter={StaticResource DirectionAndTypeToTooltipConverter}}"/>
+                                                    <Image Height="22" Width="22" IsHitTestVisible="False" Margin="0,25,0,0"
+                                                           VerticalAlignment="Top" HorizontalAlignment="Center" Stretch="None"
+                                                           Source="{Binding IconUri}"/>
+                                                    <Grid Visibility="{Binding IsChecked, ElementName=_terminalToggleButton, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                          Margin="0,0,0,0">
+                                                        <!-- delete button -->
+                                                        <X3BaseView:ImageButton Width="16" Height="16" Margin="0,1,1,0"
+                                                                                HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                                                Click="DeleteTerminal_Click"
+                                                                                ImageSource="Resources/myblock-terminal-delete.png"
+                                                                                ImageSourceMouseOver="Resources/myblock-terminal-delete-mouseover.png"
+                                                                                ImageSourcePressed="Resources/myblock-terminal-delete-pressed.png"
+                                                                                Visibility="{Binding CanDelete, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='MyBlockBuilder', Key='TooltipRemoveParameter'}"/>
+                                                        
+                                                        <Border Background="White" Height="20" Width="1" CornerRadius="0" Margin="0"
+                                                                HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                                                Visibility="{Binding CanMoveLeftOrRight, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                                                        <Image Width="15" Height="20" Margin="0,0,0,0"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                                               Source="Resources/myblock-move-left-empty.png"
+                                                               Visibility="{Binding CanMoveLeftOrRight, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                        <Image Width="15" Height="20" Margin="0,0,0,0"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                               Source="Resources/myblock-move-right-empty.png"
+                                                               Visibility="{Binding CanMoveLeftOrRight, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                        
+                                                        <!-- move left button -->
+                                                        <X3BaseView:ImageButton Width="15" Height="20" Margin="0,0,0,0"
+                                                                                HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                                                                Click="MoveTerminalLeft_Click"
+                                                                                ImageSource="Resources/myblock-move-left.png"
+                                                                                ImageSourceMouseOver="Resources/myblock-move-left-mouseover.png"
+                                                                                ImageSourcePressed="Resources/myblock-move-left-pressed.png"
+                                                                                Visibility="{Binding CanMoveLeft, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='MyBlockBuilder', Key='TooltipMoveParameterLeft'}"/>
+                                                        <!-- move right button -->
+                                                        <X3BaseView:ImageButton Width="15" Height="20" Margin="0,0,0,0"
+                                                                                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                                                Click="MoveTerminalRight_Click"
+                                                                                ImageSource="Resources/myblock-move-right.png"
+                                                                                ImageSourceMouseOver="Resources/myblock-move-right-mouseover.png"
+                                                                                ImageSourcePressed="Resources/myblock-move-right-pressed.png"
+                                                                                Visibility="{Binding CanMoveRight, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='MyBlockBuilder', Key='TooltipMoveParameterRight'}"/>
+                                                    </Grid>
+                                                    <Image Stretch="None" Margin="0,-10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                                           Source="Resources/block-port-error-icon.png"
+                                                           Visibility="{Binding HasValidationError, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                           ToolTipService.ToolTip="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='MyBlockTerminalValidationErrorTooltip'}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                                <Grid Grid.Column="2">
+                                    <Button x:Name="_addTerminalButton" Content="+" Margin="0,20,0,0" Width="31"
+                                            Click="AddTerminalButton_Click" Style="{StaticResource MyBlockAddTerminalButtonStyle}"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='MyBlockBuilder', Key='TooltipAddParameter'}"/>
+                                </Grid>
+                                <Grid Grid.Column="3">
+                                    <Image Source="Resources/myblock-end.png" Height="84" Width="30" VerticalAlignment="Top"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        
+                        <!-- Name and Description -->
+                        <Grid Grid.Row="1" Margin="8" FlowDirection="{StaticResource ApplicationFlowDirection}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="218"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Name -->
+                                <TextBlock Grid.Column="0" Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='NameLabel'}" Margin="0,5,0,0"/>
+                                <shellrestricted:TextBoxValidationTooltip x:Name="_myBlockNameTextBox" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Top"
+                                                                     Text="{Binding Name, Mode=TwoWay}"
+                                                                     MaxLength="26" AcceptsReturn="False"
+                                                                     TextChanged="_myBlockNameTextBox_TextChanged"
+                                                                     WatermarkText="{loc:X3Localizer Resource='MyBlockBuilder', Key='NameWatermark'}"/>
+                            </Grid>
+                            <Grid Grid.Column="1" Margin="16,0,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Description -->
+                                <TextBlock Grid.Column="0" Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DescriptionLabel'}" Margin="0,5,0,0"/>
+                                <TextBox Grid.Column="1" Text="{Binding Description, Mode=TwoWay}" Margin="6,0,0,0"
+                                         Height="45" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                         Style="{StaticResource CommonTextBoxStyle}"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="2" Height="262" Width="572">
+                    <Grid x:Name="_myBlockGrid" Margin="0,0,0,0" Visibility="Visible">
+                        <sdk:TabControl x:Name="_myBlockTabControl" Margin="0" Style="{StaticResource DarkGreyTabControlStyle}">
+                            <sdk:TabItem x:Name="_myBlockIconsTab" Header="{loc:X3Localizer Resource='MyBlockBuilder', Key='MyBlockIconsLabel'}" Style="{StaticResource DarkGreyTabItemStyle}">
+                                <Grid Margin="0,0,0,0">
+                                    <ListBox x:Name="_myBlockIconListBox" Grid.Row="1" Margin="5,5,5,0" Height="165" Width="533"
+                                             VerticalAlignment="Top" HorizontalAlignment ="Center"
+                                             Padding="0" Background="#7C8183" BorderBrush="#7C8183"
+                                             Style="{StaticResource MyBlockBuilderListBoxStyle}"
+                                             SelectionMode="Single" SelectedIndex="0"
+                                             ItemContainerStyle="{StaticResource BlockBuilderIconListBoxItemStyle}"
+                                             SelectionChanged="_myBlockIconListBox_SelectionChanged"
+                                             ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                             FlowDirection="{StaticResource ApplicationFlowDirection}">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <toolkit:WrapPanel Width="533" Margin="0" HorizontalAlignment="Left"/>
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </Grid>
+                            </sdk:TabItem>
+                            <sdk:TabItem x:Name="_myblockParameterSetupTab" 
+                                         Header="{loc:X3Localizer Resource='MyBlockBuilder', Key='ParameterSetupHeader'}"
+                                         Style="{StaticResource DarkGreyTabItemStyle}">
+                                <Border BorderBrush="#707578" BorderThickness="1" CornerRadius="4" Margin="0,0,0,30"
+                                        DataContext="{Binding CurrentTerminal}">
+                                    <Grid Margin="0,0,0,0" FlowDirection="{StaticResource ApplicationFlowDirection}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="282"/>
+                                            <ColumnDefinition Width="1"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <!-- Parameter Data -->
+                                        <Grid Margin="0,8,0,0" MaxWidth="270">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="11"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="36"/>
+                                                <RowDefinition Height="36"/>
+                                                <RowDefinition Height="36"/>
+                                                <RowDefinition Height="36"/>
+                                                <RowDefinition Height="36"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            
+                                            <!-- Name -->
+                                            <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Margin="9,0,0,0" VerticalAlignment="Center"
+                                                           Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='TerminalNameLabel'}"/>
+                                                <shellrestricted:WatermarkTextBox Grid.Column="1" Margin="4,0,0,0"
+                                                                                  VerticalAlignment="Center"
+                                                                                  Text="{Binding Name, Mode=TwoWay}"
+                                                                                  Style="{StaticResource CommonTextBoxStyle}"
+                                                                                  WatermarkText="{loc:X3Localizer Resource='MyBlockBuilder', Key='ParameterNameWatermark'}"/>
+                                            </Grid>
+
+                                            <!-- Parameter Type -->
+                                            <TextBlock Grid.Row="1" Grid.Column="0" TextWrapping="Wrap" MaxWidth="120"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='ParameterTypeLabel'}"
+                                                       Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"  Margin="4,1,0,0"
+                                                        HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                        Orientation="Vertical">
+                                                <local:FakeRadioButton MinWidth="50"
+                                                                       Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='InputRadioButtonLabel'}"
+                                                                       HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                       IsChecked="{Binding IsInput, Mode=TwoWay}"
+                                                                       Click="InputRadioButton_Click"
+                                                                       Style="{StaticResource FakeRadioButtonStyle}"
+                                                                       ToolTipService.ToolTip="{loc:X3Localizer Resource='GeneralEditor', Key='TooltipSelect'}"
+                                                                       IsEnabled="{Binding CanDelete}"/>
+                                                <local:FakeRadioButton Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='OutputRadioButtonLabel'}"
+                                                                       HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                       IsChecked="{Binding IsInput, Mode=TwoWay, Converter={StaticResource InvertBooleanConverter}}"
+                                                                       Click="OutputRadioButton_Click"
+                                                                       Style="{StaticResource FakeRadioButtonStyle}"
+                                                                       ToolTipService.ToolTip="{loc:X3Localizer Resource='GeneralEditor', Key='TooltipSelect'}"
+                                                                       IsEnabled="{Binding CanDelete}"/>
+                                            </StackPanel>
+                                            <!-- Data Type -->
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="9,0,0,0" TextWrapping="Wrap" MaxWidth="120"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DataTypeLabel'}"
+                                                       VerticalAlignment="Center"/>
+                                            <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" x:Name="_dataTypeComboBox"
+                                                      Margin="4,0,0,0"
+                                                      HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                                      SelectionChanged="ComboBox_SelectionChanged"
+                                                      Style="{StaticResource CustomComboBox}"
+                                                      IsEnabled="{Binding CanDelete}"
+                                                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}"
+                                                      Padding="6,2,6,2">
+                                                <ComboBoxItem Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='DataTypeNumber'}" Tag="X3Numeric" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                                <ComboBoxItem Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='DataTypeBoolean'}" Tag="X3Boolean" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                                <ComboBoxItem Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='DataTypeText'}" Tag="X3String" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                                <ComboBoxItem Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='DataTypeNumericArray'}" Tag="X3NumericArray" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                                <ComboBoxItem Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='DataTypeBooleanArray'}" Tag="X3BooleanArray" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                            </ComboBox>
+
+                                            <!-- Default Number Value -->
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="9,0,0,0" TextWrapping="Wrap" MaxWidth="120"
+                                                       x:Name="_numberDefaultValueLabel"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DefaultValueLabel'}"
+                                                       VerticalAlignment="Center"/>
+                                            <shellrestricted:TextBoxValidationTooltip Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="4,0,0,0"
+                                                                                 x:Name="_numberDefaultValueTextBox"
+                                                                                 VerticalAlignment="Center"
+                                                                                 TextChanged="_numberDefaultValueTextBox_TextChanged"/>
+                                            
+                                            <!-- Number Min -->
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,0,0,0"
+                                                       x:Name="_minTextBlock"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='MinLabel'}" 
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                                                <shellrestricted:TextBoxValidationTooltip Grid.Row="4" Grid.Column="1" Width="36" Margin="4,0,0,0"
+                                                                                     x:Name="_minTextBox"
+                                                                                     HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                                     TextChanged="_minTextBox_TextChanged"/>
+                                                <!-- Number Max -->
+                                                <StackPanel Orientation="Horizontal" Margin="8,0,0,0">
+                                                    <TextBlock Margin="0,0,0,0" x:Name="_maxTextBlock" 
+                                                               Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='MaxLabel'}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                    <shellrestricted:TextBoxValidationTooltip Width="36" Margin="4,0,0,0"
+                                                                                              x:Name="_maxTextBox"
+                                                                                              HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                                              TextChanged="_maxTextBox_TextChanged"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Default Boolean value -->
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="9,0,0,0" TextWrapping="Wrap" MaxWidth="120"
+                                                       x:Name="_booleanDefaultValueLabel"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DefaultValueLabel'}"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <local:FakeRadioButton Grid.Row="3" Grid.Column="1" Margin="4,0,0,0"
+                                                                   x:Name="_booleanDefaultValueTrueRadio"
+                                                                   Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='TrueLabel'}"
+                                                                   HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                   IsChecked="{Binding DefaultValueBoolean, Mode=TwoWay}"
+                                                                   Style="{StaticResource FakeRadioButtonStyle}"
+                                                                   Click="_booleanDefaultValueTrueRadio_Click"/>
+                                            <local:FakeRadioButton Grid.Row="3" Grid.Column="2" Margin="8,0,0,0"
+                                                                   x:Name="_booleanDefaultValueFalseRadio"
+                                                                   Content="{loc:X3Localizer Resource='MyBlockBuilder', Key='FalseLabel'}"
+                                                                   HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                   IsChecked="{Binding DefaultValueBoolean, Mode=TwoWay, Converter={StaticResource InvertBooleanConverter}}"
+                                                                   Style="{StaticResource FakeRadioButtonStyle}"
+                                                                   Click="_booleanDefaultValueFalseRadio_Click"/>
+                                            
+                                             <!-- Default text -->
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="9,0,0,0" TextWrapping="Wrap" MaxWidth="120"
+                                                       x:Name="_textDefaultValueLabel"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DefaultValueLabel'}"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="4,0,0,0"
+                                                     x:Name="_textDefaultValueTextBox"
+                                                     VerticalAlignment="Center"
+                                                     Text="{Binding DefaultValueText, Mode=TwoWay}"
+                                                     Style="{StaticResource CommonTextBoxStyle}"/>
+
+                                            <!-- Default numeric array -->
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="9,0,0,0" TextWrapping="Wrap" MaxWidth="120"
+                                                       x:Name="_numericArrayDefaultValueLabel"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DefaultValueLabel'}"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <shellrestricted:TextBoxValidationTooltip Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="4,0,0,0"
+                                                                                 x:Name="_numericArrayDefaultValueTextBox"
+                                                                                 VerticalAlignment="Center"
+                                                                                 TextChanged="_numericArrayDefaultValueTextBox_TextChanged"/>
+
+                                            <!-- Default boolean array -->
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="9,0,0,0" TextWrapping="Wrap" MaxWidth="120"
+                                                       x:Name="_booleanArrayDefaultValueLabel"
+                                                       Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='DefaultValueLabel'}"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <shellrestricted:TextBoxValidationTooltip Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="4,0,0,0"
+                                                                                 x:Name="_booleanArrayDefaultValueTextBox"
+                                                                                 VerticalAlignment="Center"
+                                                                                 TextChanged="_booleanArrayDefaultValueTextBox_TextChanged"/>
+                                        </Grid>
+                                        <Rectangle Grid.Column="1" Fill="#9E9D9C" Width="1" Margin="0,9,0,9"/>
+                                        <Grid x:Name="_terminalPopupAdornerGrid" Grid.Column="2" Margin="0,8,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="36"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{loc:X3Localizer Resource='MyBlockBuilder', Key='ParameterStyleLabel'}"
+                                                       Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                            <ListBox x:Name="_terminalPopupAdornerListBox" Grid.Row="1" Padding="0" Margin="0,-8,0,0" Height="147"
+                                                     Background="#7C8183" BorderBrush="#7C8183"
+                                                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                     Style="{StaticResource MyBlockPopupAdornerListBoxStyle}"
+                                                     ItemContainerStyle="{StaticResource MyBlockPopupAdornerListBoxItemStyle}"
+                                                     SelectionMode="Single"
+                                                     SelectionChanged="_terminalPopupAdornerListBox_SelectionChanged">
+                                                <ListBox.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <toolkit:WrapPanel Width="240" Margin="0" HorizontalAlignment="Left"/>
+                                                    </ItemsPanelTemplate>
+                                                </ListBox.ItemsPanel>
+                                            </ListBox>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </sdk:TabItem>
+                            <sdk:TabItem x:Name="_myblockParameterIconsTab" Header="{loc:X3Localizer Resource='MyBlockBuilder', Key='ParameterIconsHeader'}" Style="{StaticResource DarkGreyTabItemStyle}">
+                                <Grid FlowDirection="{StaticResource ApplicationFlowDirection}">
+                                    <ListBox x:Name="_myTerminalIconListBox" Grid.Row="1" Margin="5,5,5,30" Padding="0" Background="#7C8183" BorderBrush="#7C8183"
+                                             Style="{StaticResource MyBlockBuilderListBoxStyle}" SelectionMode="Single" SelectedIndex="0"
+                                             ItemContainerStyle="{StaticResource BlockBuilderIconListBoxItemStyle}"
+                                             SelectionChanged="_myTerminalIconListBox_SelectionChanged">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <toolkit:WrapPanel Width="533" Margin="0" HorizontalAlignment="Left"/>
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+                                </Grid>
+                            </sdk:TabItem>
+                        </sdk:TabControl>
+                    </Grid>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" Orientation="Horizontal" Height="21">
+                        <Button x:Name="_finishButton"
+                                Content="{loc:X3Localizer Key='FinishButton'}" Padding="7,0,7,0" Click="Finish_Click"
+                                Style="{StaticResource CommonTextButtonStyle}" FontSize="12"/>
+                        <Button Content="{loc:X3Localizer Key='CancelButton'}" Padding="7,0,7,0" Click="Close_Click" Margin="5,0,0,0" 
+                                Style="{StaticResource CommonTextButtonStyle}" FontSize="12"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

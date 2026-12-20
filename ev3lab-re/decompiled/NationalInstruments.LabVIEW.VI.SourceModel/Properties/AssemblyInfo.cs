@@ -1,0 +1,53 @@
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
+using System.Resources;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
+using NationalInstruments.Composition;
+
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Unflatten", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.DiagramResources.resources.resources", Justification = "Our Names")]
+[assembly: SuppressMessage("NationalInstruments.MeasurementStudio.Libraries", "LRA008:AssembliesHaveDefaultAlias", Justification = "TODO")]
+[assembly: SuppressMessage("NationalInstruments.MeasurementStudio.Libraries", "LRA009:AssembliesHaveDescription", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Refnum", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.DiagramResources.resources.resources", Justification = "Our Names")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Sinc", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.DiagramResources.resources.resources", Justification = "Our Names")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Yth", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.DiagramResources.resources.resources", Justification = "Our Names")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1014:MarkAssembliesWithClsCompliant", Justification = "This project will never be visial outside of National Instruments and will probably only be used in C# projects.")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Refnum", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Our Enum Names")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Sinc", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Our Enum Names")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Unflatten", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Our Enum Names")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Yth", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Our Enum Names")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Refnum", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Ick")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Sinc", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Ick")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Unflatten", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Ick")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1703:ResourceStringsShouldBeSpelledCorrectly", MessageId = "Yth", Scope = "resource", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources.ContextHelp.resources.resources", Justification = "Ick")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.Modeling", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Data", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.SourceModel.PropertyEditing", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Resources", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.VirtualInstrumentParser.#InitializeDiagramChildParsers(System.Collections.Generic.Dictionary`2<System.String,NationalInstruments.LabVIEW.VI.SourceModel.VirtualInstrumentParser+SingleElementParser>)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA2210:AssembliesShouldHaveValidStrongNames", Justification = "TODO")]
+[assembly: InternalsVisibleTo("NationalInstruments.LabVIEW.SemanticAnalysis.Tests")]
+[assembly: NeutralResourcesLanguage("en")]
+[assembly: SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "wire", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Loop.#MakeDefaultTunnelCore`1(NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Wire)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "startDiagram", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Loop.#MakeDefaultTunnelCore`1(NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Wire)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "startDiagram", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.CaseStructure.#MakeDefaultTunnelCore`1(NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Wire)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "endDiagram", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.Loop.#MakeDefaultTunnelCore`1(NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Wire)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "endDiagram", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.CaseStructure.#MakeDefaultTunnelCore`1(NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Diagram,NationalInstruments.SourceModel.Modeling.Wire)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Datalogging", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.BlockInfoForDFIR.#DataloggingDataSetIndex")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "datalogging", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.BlockInfoForDFIR.#.ctor(System.String,System.String,System.String,System.Int32,System.Int32,System.Collections.Generic.Dictionary`2<System.String,System.Collections.Generic.IEnumerable`1<NationalInstruments.LabVIEW.VI.SourceModel.X3TerminalCompilerDirective>>,System.Int32)")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.SourceModel.VirtualInstrumentGenerator.#VisitConfigurableWaitFor(NationalInstruments.LabVIEW.VI.SourceModel.CommentBlock)")]
+[assembly: ParticipatesInComposition]
+[assembly: SuppressMessage("NationalInstruments.MeasurementStudio.Libraries", "LRA013:AssembliesHaveTitle", Justification = "TODO")]
+[assembly: InternalsVisibleTo("NationalInstruments.LabVIEW.DFIRVIModelTranslation.Tests")]
+[assembly: InternalsVisibleTo("NationalInstruments.LabVIEW.VI.SourceModel.Tests")]
+[assembly: InternalsVisibleTo("NationalInstruments.LabVIEW.VI.Design.Tests")]
+[assembly: InternalsVisibleTo("NationalInstruments.LabVIEW.Modeling.Tests")]
+[assembly: InternalsVisibleTo("NationalInstruments.NextGenVI.Tests")]
+[assembly: AssemblyFileVersion("1.0.10317.5")]
+[assembly: AssemblyCopyright("Copyright (C) National Instruments 2020.  All Rights Reserved.")]
+[assembly: AssemblyCompany("National Instruments")]
+[assembly: AssemblyConfiguration("Release Build")]
+[assembly: ComVisible(false)]
+[assembly: AssemblyVersion("1.0.2.0")]

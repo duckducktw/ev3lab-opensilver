@@ -1,0 +1,35 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.BubblesRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0" 
+    Header="Configure"
+    Loaded="OnLoaded"
+    >
+    <Grid Margin="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Bubble Count" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,5,0"/>
+        <shellControls:Int32NullableRibbonNumericTextBox x:Name="_bubbleCountTextBox" Value="{Binding Path=BubbleCount, Mode=TwoWay}" Range="0,64,Int32" Width="50" Grid.Column="1" Grid.Row="0"/>
+        <TextBlock Text="Bubble Size" Grid.Column="2" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,5,0"/>
+        <shellControls:DoubleNullableRibbonNumericTextBox x:Name="_bubbleSizeTextBox" Value="{Binding Path=BubbleSize, Mode=TwoWay}" Range="0,1024,Double" Width="50" Grid.Column="3" Grid.Row="0"/>
+        <TextBlock Text="Grow Time (ms)" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,5,0"/>
+        <shellControls:Int32NullableRibbonNumericTextBox x:Name="_bubbleGrowTimeTextBox" Value="{Binding Path=BubbleGrowTime, Mode=TwoWay}" Range="0,32767,Int32" Width="50" Grid.Column="1" Grid.Row="1"/>
+        <TextBlock Text="Rise Time (ms)" Grid.Column="2" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,5,0"/>
+        <shellControls:Int32NullableRibbonNumericTextBox x:Name="_bubbleRiseTimeTextBox" Value="{Binding Path=BubbleRiseTime, Mode=TwoWay}" Range="0,32767,Int32" Width="50" Grid.Column="3" Grid.Row="1"/>
+        <TextBlock x:Name="_fluidHeightLabel" Text="Fluid Height" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" VerticalAlignment="Center" Margin="0,0,5,0"/>
+        <shellControls:DoubleNullableRibbonNumericTextBox x:Name="_fluidHeightTextBox" Value="{Binding Path=FluidHeight, Mode=TwoWay}" Width="50" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Interval="0.1" Range="0,1"/>
+    </Grid>
+</smRibbon:RibbonGroup>

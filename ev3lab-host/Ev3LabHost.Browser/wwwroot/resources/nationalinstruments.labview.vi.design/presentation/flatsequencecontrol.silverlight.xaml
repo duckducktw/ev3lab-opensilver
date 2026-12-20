@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.FlatSequenceControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:SilverlightSupport="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    Canvas.ZIndex="2"
+    designer:DesignerNodeProperties.SnapToGridOffset="-7,-7"    
+    designer:DesignerNodeProperties.Scaleable="True"
+    RenderTransform="{Binding Path=Transform, Mode=OneWay}" 
+    >
+    <Grid x:Name="_LayoutRoot">
+        <Rectangle Height="7" VerticalAlignment="Top" Stroke="#FF999999" StrokeThickness="1.5">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="16.288,3.495" StartPoint="7.272,3.43" SpreadMethod="Repeat" MappingMode="Absolute">
+                    <GradientStop Color="#FF999999" Offset="0"/>
+                    <GradientStop Color="White" Offset="0.501"/>
+                    <GradientStop Color="#FF999999" Offset="0.5"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Height="7" VerticalAlignment="Bottom" Stroke="#FF999999" StrokeThickness="1.5">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="16.288,3.495" StartPoint="7.272,3.43" SpreadMethod="Repeat" MappingMode="Absolute">
+                    <GradientStop Color="#FF999999" Offset="0"/>
+                    <GradientStop Color="White" Offset="0.501"/>
+                    <GradientStop Color="#FF999999" Offset="0.5"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <ItemsControl x:Name="_Frames" ItemsSource="{Binding Path=NestedDiagrams}" Margin="7,0,0,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel  Orientation="Horizontal"></StackPanel>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <viDesign:FlatSequenceFrame Loaded="FlatSequenceFrame_Loaded" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <designer:DiagramCanvas DiagramChildren="{Binding Path=BorderNodes}" Background="{x:Null}" 
+                                IsHitTestVisible="True" ParticipatesInReparenting="False"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,80 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                            
+    xmlns:coreSilverlight="clr-namespace:System.Windows.Documents;assembly=NationalInstruments.Core"             
+    xmlns:divelementsPrimitives="clr-namespace:Divelements.SandDock.Primitives;assembly=Divelements.SandDock"
+    xmlns:clr="clr-namespace:System;assembly=mscorlib"
+    xmlns:videsign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    >
+
+    <Style x:Key="VIIconEditorDesignerStyle" TargetType="designer:DesignerEditControl" >
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="designer:DesignerEditControl">
+                    <Grid Background="Purple">
+                        <Grid Background="#FFD3E4F4">
+                            <Rectangle Margin="0,0,0,0" Fill="White">
+                                <!--Rectangle.Fill>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="#FFA3C2EA" Offset="0"/>
+                                        <GradientStop Color="#FF6591CD" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill-->
+                            </Rectangle>
+                        </Grid>
+                        <ScrollViewer x:Name="PART_editCanvasScrollViewer" Padding="0" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible">
+                            <coreSilverlight:AdornerDecorator x:Name="PART_designerDecorator">
+                                <divelementsPrimitives:LayoutTransformControl>
+                                    <divelementsPrimitives:LayoutTransformControl.Transform>
+                                        <ScaleTransform ScaleX="5" ScaleY="5" />
+                                    </divelementsPrimitives:LayoutTransformControl.Transform>
+                                    <divelementsPrimitives:LayoutTransformControl x:Name="PART_layoutTransformControl">
+                                        <Grid Background="{x:Null}">
+                                            <designer:GridCanvas Background="White" x:Name="PART_gridCanvas"></designer:GridCanvas>
+                                            <Grid x:Name="PART_toolContainer" Background="Transparent">
+                                                <Grid x:Name="PART_contentRoot" Background="Transparent">
+                                                </Grid>
+                                            </Grid>
+                                            <designer:DesigntimeCanvas x:Name="PART_designtimeCanvas"></designer:DesigntimeCanvas>
+                                        </Grid>
+                                    </divelementsPrimitives:LayoutTransformControl>
+                                </divelementsPrimitives:LayoutTransformControl>
+                            </coreSilverlight:AdornerDecorator>
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate x:Key="DefaultIcon">
+        <Grid x:Name="IconCanvas" Width="{Binding Path=IconCanvasProxy.Width}" Height="{Binding Path=IconCanvasProxy.Height}">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <GradientStop Color="#FFF6F5C6" Offset="0" />
+                    <GradientStop Color="#FFFFFFFE" Offset="0.25" />
+                    <GradientStop Color="#FFF6F5C6" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            
+            <Rectangle x:Name="Template" Stroke="#FF000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="NaN" Height="NaN"
+                               Grid.Row="0" Grid.Column="0" Grid.RowSpan="1" Grid.ColumnSpan="1" Margin="0,13,0,0"
+                       Fill="Transparent">
+            </Rectangle>
+            <Rectangle x:Name="Template1" Stroke="#FF000000" HorizontalAlignment="Stretch" VerticalAlignment="Top" Width="NaN" Height="14"
+                               Grid.Row="0" Grid.Column="0" Grid.RowSpan="1" Grid.ColumnSpan="1" >
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Color="#FFFFFFFF" Offset="0" />
+                        <GradientStop Color="#FFD5EAEA" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <TextBlock Text="SubVI" Margin="0,-0.1,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" Foreground="Black" FontSize="10"
+                               Grid.Row="0" Grid.Column="0" Grid.RowSpan="1" Grid.ColumnSpan="1" />
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

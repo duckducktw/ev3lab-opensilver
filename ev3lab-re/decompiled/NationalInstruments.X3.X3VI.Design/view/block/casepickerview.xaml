@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.CasePickerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    
+    <Grid x:Name="LayoutRoot" Background="{x:Null}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="15"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="21"/>
+        </Grid.ColumnDefinitions>
+        <X3BaseView:ImageCanvasButton Grid.Column="0" x:Name="_scrollLeftArrow" Margin="0,2,2,0"
+                                      Activate="_scrollLeftArrow_Activate"
+                                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                ImageSource="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-left.png"
+                                                ImageSourceMouseOver="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-left-mouseover.png"
+                                                ImageSourcePressed="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-left-pressed.png"
+                                                ImageSourceDisabled="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-left.png"/>
+        <X3BaseView:ImageCanvasButton Grid.Column="2" x:Name="_scrollRightArrow" Margin="2,2,0,0"
+                                      Activate="_scrollRightArrow_Activate"
+                                                HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                ImageSource="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-right.png"
+                                                ImageSourceMouseOver="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-right-mouseover.png"
+                                                ImageSourcePressed="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-right-pressed.png"
+                                                ImageSourceDisabled="/NationalInstruments.X3.X3VI.Design;component/Resources/arrow-right.png"/>
+        <ScrollViewer x:Name="_scrollViewer" Grid.Column="1" Padding="0" BorderThickness="0" HorizontalScrollBarVisibility="Hidden"  VerticalScrollBarVisibility="Disabled">
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <ItemsControl ItemsSource="{Binding Path=Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <local:CasePickerItemView VerticalAlignment="Bottom" Margin="0,0,1,0"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <Grid VerticalAlignment="Bottom" Visibility="{Binding IsBooleanType, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                    <local:CaseTab VerticalAlignment="Bottom" Selected="False"/>
+                    <X3BaseView:ImageCanvasButton VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5,0,5,0"
+                                              ImageSource="Resources/CaseAddButton.png"
+                                              ImageSourceDisabled="Resources/CaseAddButton.png"
+                                              ImageSourcePressed="Resources/CaseAddButton_Pressed.png"
+                                              ImageSourceMouseOver="Resources/CaseAddButton_MouseOver.png"
+                                              Activate="AddButton_Activate"
+                                              ToolTipService.ToolTip="{loc:X3Localizer Resource='Blocks', Key='TooltipCaseStructureAddCase'}"/>
+                    <local:CaseTab VerticalAlignment="Bottom" Selected="False" IsHitTestVisible="False" CaseDisabledOverlay="True" Visibility="{Binding Path=CaseViewModel.IsDisabled, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

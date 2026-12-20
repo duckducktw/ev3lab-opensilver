@@ -1,0 +1,36 @@
+<UserControl x:Class="NationalInstruments.X3.DataLogExperiment.Views.DataLoggingPortal.CurveFitPopupControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.DataLogExperiment.Views.DataLoggingPortal"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DatalogStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        
+<ItemsPanelTemplate x:Key="ListBoxItemsPanelTemplate">
+            <StackPanel Orientation="Vertical"/>
+        </ItemsPanelTemplate>
+        </ResourceDictionary>
+</UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" FlowDirection="{StaticResource ApplicationFlowDirection}">
+        <Border BorderBrush="#FF0096FF" BorderThickness="1" CornerRadius="3" Background="#FFEEEEEE">
+            <Grid>
+                <ListBox x:Name="CurveFitsListBox" Margin="0" ItemContainerStyle="{StaticResource ListBoxItemContainerStyle}"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled"       
+                 ItemsPanel="{StaticResource ListBoxItemsPanelTemplate}" SelectionChanged="CurveFitsListBox_SelectionChanged">
+                    <ListBoxItem Content="{loc:X3Localizer Resource='Datalogging', Key='CurveFitNoneText'}" Padding="6,2,6,2"/>
+                    <ListBoxItem Content="{loc:X3Localizer Resource='Datalogging', Key='CurveFit1stOrderText'}" Padding="6,2,6,2"/>
+                    <ListBoxItem Content="{loc:X3Localizer Resource='Datalogging', Key='CurveFit2ndOrderText'}" Padding="6,2,6,2"/>
+                    <ListBoxItem Content="{loc:X3Localizer Resource='Datalogging', Key='CurveFit3rdOrderText'}" Padding="6,2,6,2"/>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

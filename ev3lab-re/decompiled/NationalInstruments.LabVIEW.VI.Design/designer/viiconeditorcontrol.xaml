@@ -1,0 +1,31 @@
+﻿<viDesign:VIXamlDocumentEditControl x:Class="NationalInstruments.LabVIEW.VI.Design.VIIconEditorControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:s="clr-namespace:System;assembly=mscorlib"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                            
+    xmlns:coreSilverlight="clr-namespace:System.Windows.Documents;assembly=NationalInstruments.Core"             
+    xmlns:divelementsPrimitives="clr-namespace:Divelements.SandDock.Primitives;assembly=Divelements.SandDock"
+    >    
+    <Grid>
+        <Grid.Resources>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="White"></SolidColorBrush>
+            <s:String x:Key="ControlName">Icon</s:String>
+        </Grid.Resources>
+        <designer:DesignerEditControl Name="_designer" PaletteName="IconEditorPalette" PaletteBaseName="IconEditor"
+                                  Style="{StaticResource VIIconEditorDesignerStyle}"
+                                  >
+            <!--VerticalScrollbarMargin="{Binding ElementName=EditorSelector, Path=BindableHeight}"-->
+        </designer:DesignerEditControl>
+
+        <viDesign:SubVIPreviewControl x:Name="_subVIPreview" ShowTerminals="False" ShowVIName="False" VerticalAlignment="Top" HorizontalAlignment="Right"
+                                      Margin="0,10,25,0" IsHitTestVisible="False" />
+
+        <StackPanel>
+            <viDesign:EditorSelectionDogEar x:Name="EditorSelector" />
+
+            <viDesign:IconUnplacedElementDrawer x:Name="_unplacedItems" Margin="0,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</viDesign:VIXamlDocumentEditControl>

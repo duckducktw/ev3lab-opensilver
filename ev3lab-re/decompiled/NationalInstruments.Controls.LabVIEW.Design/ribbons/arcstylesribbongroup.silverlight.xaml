@@ -1,0 +1,220 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.ArcStylesRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"               
+    xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows" 
+    xmlns:SLToolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Ribbons"
+	  xmlns:srp="clr-namespace:Divelements.SandRibbon.Primitives;assembly=Divelements.SandRibbon"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"                    
+    Header="Arc Style"
+    >
+    <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="25"/>
+          <RowDefinition Height="23"/>
+          <RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions> 
+        <smRibbon:RibbonButton x:Name="_recentFillColor" Margin="9,0,0,0" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Size="Small" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Command="{Binding SetRecentFillAction}"/>
+        <smRibbon:RibbonButton Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Text="Fill">
+            <smRibbon:RibbonPopup>
+              <shellControls:RibbonColorPicker x:Name="_fillColorPicker" BrushPicked="OnFillColorPicked" Brush="{Binding Fill, Mode=TwoWay}"/>
+            </smRibbon:RibbonPopup>
+        </smRibbon:RibbonButton>
+        <Rectangle x:Name="_fillColorBox" Fill="{Binding LastFillBrush}" Grid.Row="0" Grid.Column="0" Width="14" Height="4" Margin="13,18,7,5" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <smRibbon:RibbonButton x:Name="_recentLineColor" Margin="9,0,0,0" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Size="Small" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Command="{Binding SetRecentStrokeAction}"/>
+          <smRibbon:RibbonButton Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="Line" >
+            <smRibbon:RibbonPopup>
+              <shellControls:RibbonColorPicker x:Name="_lineColorPicker" BrushPicked="OnLineColorPicked" Brush="{Binding Stroke, Mode=TwoWay}"/>
+            </smRibbon:RibbonPopup>
+        </smRibbon:RibbonButton>
+        <Rectangle x:Name="_lineColorBox"  Fill="{Binding LastStrokeBrush}" Grid.Row="1" Grid.Column="0" Width="14" Height="4" Margin="13,17,7,4" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      <smRibbon:RibbonButton x:Name="_lineWeight" Margin="14,0,0,0" VerticalAlignment="Center" Grid.RowSpan="3" Grid.Column="2" Text="Line Weight" Size="Large" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/ShapeLineWeight_32x32.png">
+        <smRibbon:RibbonPopup>
+          <smRibbon:RibbonMenuItem x:Name="_quarterPointCheck" Command="{Binding SetLineWeight}" IsChecked="{Binding IsLineWeightQuarterPoint}">
+            <smRibbon:RibbonMenuItem.Content>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="1/4 pt"/>
+                <Canvas Width="50" Height="15">
+                  <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="0.25" Stroke="Black" Data="M5,7 L45,7"/>
+                </Canvas>
+              </StackPanel>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <sys:Double>0.25</sys:Double>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_halfPointCheck" Command="{Binding SetLineWeight}" IsChecked="{Binding IsLineWeightHalfPoint}">
+            <smRibbon:RibbonMenuItem.Content>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="1/2 pt"/>
+                <Canvas Width="50" Height="15">
+                  <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="0.5" Stroke="Black" Data="M5,7 L45,7"/>
+                </Canvas>
+              </StackPanel>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <sys:Double>0.5</sys:Double>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_onePointCheck" Command="{Binding SetLineWeight}" IsChecked="{Binding IsLineWeightOnePoint}">
+            <smRibbon:RibbonMenuItem.Content>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="1 pt"/>
+                <Canvas Width="50" Height="15">
+                  <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="1.0" Stroke="Black" Data="M5,7 L45,7"/>
+                </Canvas>
+              </StackPanel>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <sys:Double>1.0</sys:Double>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_twoPointCheck" Command="{Binding SetLineWeight}" IsChecked="{Binding IsLineWeightTwoPoint}">
+            <smRibbon:RibbonMenuItem.Content>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="2 pt"/>
+                <Canvas Width="50" Height="15">
+                  <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="2.0" Stroke="Black" Data="M5,7 L45,7"/>
+                </Canvas>
+              </StackPanel>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <sys:Double>2.0</sys:Double>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_fourPointCheck" Command="{Binding SetLineWeight}" IsChecked="{Binding IsLineWeightFourPoint}">
+            <smRibbon:RibbonMenuItem.Content>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="4 pt"/>
+                <Canvas Width="50" Height="15">
+                  <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+                </Canvas>
+              </StackPanel>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <sys:Double>4.0</sys:Double>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_eightPointCheck" Command="{Binding SetLineWeight}" IsChecked="{Binding IsLineWeightEightPoint}">
+            <smRibbon:RibbonMenuItem.Content>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="8 pt"/>
+                <Canvas Width="50" Height="15">
+                  <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="8.0" Stroke="Black" Data="M5,5 L45,5"/>
+                </Canvas>
+              </StackPanel>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <sys:Double>8.0</sys:Double>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+        </smRibbon:RibbonPopup>
+      </smRibbon:RibbonButton>
+      <smRibbon:RibbonButton x:Name="_lineDashes" Margin="14,0,9,0" VerticalAlignment="Center" Grid.RowSpan="3" Grid.Column="3" Text="Line Style " Size="Large" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/ShapeLineStyle_32x32.png">
+        <smRibbon:RibbonPopup>
+          <smRibbon:RibbonMenuItem x:Name="_solidCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IsLineSolid}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>Solid</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_dashCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IsLineDash}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      StrokeDashArray="1.0 1.0" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>Dash</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_mediumDashCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IsLineMediumDash}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      StrokeDashArray="2.0 2.0" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>MediumDash</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_mediumDashDotCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IslineMediumDashDot}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      StrokeDashArray="2.0 1.0 1.0" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>MediumDashDot</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_longDashCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IsLineLongDash}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      StrokeDashArray="3.0 1.0" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>LongDash</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_longDashDotCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IsLineLongDashDot}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      StrokeDashArray="3.0 1.0 1.0" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>LongDashDot</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+          <smRibbon:RibbonMenuItem x:Name="_longDashDotDotCheck" Command="{Binding SetLineDashes}" IsChecked="{Binding IsLineLongDashDotDot}">
+            <smRibbon:RibbonMenuItem.Content>
+              <Canvas Width="50" Height="15">
+                <Path Canvas.Left="0" Canvas.Top="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      StrokeDashArray="3.0 1.0 1.0 1.0 1.0" StrokeThickness="4.0" Stroke="Black" Data="M5,5 L45,5"/>
+              </Canvas>
+            </smRibbon:RibbonMenuItem.Content>
+            <smRibbon:RibbonMenuItem.CommandParameter>
+              <local:LineDashes>LongDashDotDot</local:LineDashes>
+            </smRibbon:RibbonMenuItem.CommandParameter>
+          </smRibbon:RibbonMenuItem>
+        </smRibbon:RibbonPopup>
+      </smRibbon:RibbonButton>
+      <StackPanel Orientation="Horizontal" Grid.Column="4">
+        <TextBlock Text="Opacity" Margin="0,0,4,0" VerticalAlignment="Center"/>
+        <shellControls:DoubleNullableRibbonNumericTextBox x:Name="_opacity" 
+                                                  Interval="0.125"
+                                                  Range="0,1"
+                                                  Width="75" Height="22" 
+                                                  VerticalContentAlignment="Center" HorizontalAlignment="Left" 
+                                                  Padding="0" Margin="0,-2"
+                                                  Value="{Binding Opacity, Mode=TwoWay}"/>
+        </StackPanel>
+      <StackPanel Orientation="Horizontal" Grid.Column="4" Grid.Row="1">
+        <TextBlock Text="Complete Pie" Margin="0,0,4,0" VerticalAlignment="Center"/>
+        <smRibbon:RibbonCheckBox Margin="0,0,4,0" VerticalAlignment="Center" IsChecked="{Binding CompletePie, Mode=TwoWay}"/>
+      </StackPanel>
+    </Grid>
+  </smRibbon:RibbonGroup>

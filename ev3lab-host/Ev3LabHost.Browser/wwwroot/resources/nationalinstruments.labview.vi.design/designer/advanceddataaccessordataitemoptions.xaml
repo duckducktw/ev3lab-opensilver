@@ -1,0 +1,35 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.AdvancedDataAccessorDataItemOptions"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    >
+    <StackPanel Orientation="Vertical">
+        <TextBlock x:Name="_instructions" Margin="10"/>
+        <StackPanel Orientation="Horizontal" Margin="10,0,10,0" HorizontalAlignment="Center">
+            <StackPanel Orientation="Vertical">
+                <smRibbon:RibbonCheckBox IsChecked="{Binding Path=IsBuffered, Mode=TwoWay}">
+                    <smRibbon:RibbonLabel Text="Keep history of values"/>
+                </smRibbon:RibbonCheckBox>
+                <StackPanel Orientation="Horizontal">
+                    <smRibbon:RibbonTextBox x:Name="_bufferSize" MinWidth="50" Text="{Binding Path=BufferSize, Mode=TwoWay}"/>
+                    <smRibbon:RibbonLabel Margin="2,0,0,0" VerticalAlignment="Center" Text="values"/>
+                </StackPanel>
+            </StackPanel>
+
+            <smRibbon:RibbonButton x:Name="_bindings" Text="Bindings" Size="Large"
+                            LargeImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bindings32.png">
+                <smRibbon:RibbonPopup>
+                    <local:DataItemBindingEditorUI/>
+                </smRibbon:RibbonPopup>
+            </smRibbon:RibbonButton>
+            <StackPanel>
+                <smRibbon:RibbonButton x:Name="_deleteControlOnly" Size="Medium"/>
+                <smRibbon:RibbonButton x:Name="_deleteTerminalsOnly" Size="Medium"/>
+                <smRibbon:RibbonButton x:Name="_merge" Text="Merge with" Size="Medium"
+                            LargeImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/merge_with32.png"/>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</Grid>

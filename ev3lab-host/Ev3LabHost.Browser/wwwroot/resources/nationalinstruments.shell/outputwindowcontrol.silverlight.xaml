@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.OutputWindowControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    >
+    <Grid x:Name="LayoutRoot" Background="#F6F6F6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />            
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="8,2,2,2" >
+            <Button Content="Clear" Padding="6,3,6,3" Click="OnClear" VerticalAlignment="Center" />
+            <TextBox x:Name="_searchText" Margin="10,2,2,2"  MinWidth="100"/>
+            <Button Content="Find Next" Click="OnFindNext" Padding="6,3,6,3" VerticalAlignment="Center"/>
+        </StackPanel>
+        <RichTextBox Grid.Row="1" IsReadOnly="True" VerticalScrollBarVisibility="Visible" AcceptsReturn="True" 
+                 Background="White" x:Name="_textBox" Margin="6,4,6,6">
+        </RichTextBox>
+    </Grid>
+</UserControl>

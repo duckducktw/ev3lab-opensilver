@@ -1,0 +1,10 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Shell.ItemsRibbonBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"                    
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.RibbonGroupWeight="0.1"
+    Header="Files"
+    >
+    <smRibbon:RibbonButton Size="Large" x:Name="_openButton" />
+</smRibbon:RibbonGroup>

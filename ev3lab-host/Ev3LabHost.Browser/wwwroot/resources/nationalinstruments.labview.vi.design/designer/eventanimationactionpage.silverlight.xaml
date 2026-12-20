@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.EventAnimationActionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    MinWidth="310" MinHeight="180">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <local:EnumConverter x:Key="EnumConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+  <Border BorderThickness="0" BorderBrush="Black">
+    <Grid x:Name="LayoutRoot" Background="White">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="29" />
+        <RowDefinition Height="29"/>
+        <RowDefinition Height="29"/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2*"/>
+        <ColumnDefinition Width="3*"/>
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="Control name" Margin="4" TextAlignment="Right" Grid.Row="0" Grid.Column="0"/>
+      <ComboBox
+          x:Name="ControlName"
+          Margin="4"
+          Grid.Row="0" Grid.Column="1"
+          HorizontalAlignment="Stretch"
+          ItemsSource="{Binding ControlList}"
+          SelectedItem="{Binding IndentedControlName, Mode=TwoWay}"/>
+      <TextBlock Text="Animation name" Margin="4" TextAlignment="Right" Grid.Row="1" Grid.Column="0"/>
+      <ComboBox
+          x:Name="AnimationName"
+          Margin="4"
+          Grid.Row="1" Grid.Column="1"
+          ItemsSource="{Binding AnimationList}"
+          SelectedItem="{Binding AnimationName, Mode=TwoWay}"/>
+      <TextBlock Text="Animation operation" Margin="4" TextAlignment="Right" Grid.Row="4" Grid.Column="0"/>
+      <StackPanel Orientation="Horizontal" Margin="4" Grid.Row="2" Grid.Column="1">
+        <RadioButton Content="Start" Grid.Row="2" Grid.Column="0"
+                     IsChecked="{Binding Path=AnimOp, ConverterParameter=start, Mode=TwoWay, Converter={StaticResource EnumConverter}}"/>
+        <RadioButton Content="Stop" Grid.Row="2" Grid.Column="1"
+                     IsChecked="{Binding Path=AnimOp, ConverterParameter=stop, Mode=TwoWay, Converter={StaticResource EnumConverter}}"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

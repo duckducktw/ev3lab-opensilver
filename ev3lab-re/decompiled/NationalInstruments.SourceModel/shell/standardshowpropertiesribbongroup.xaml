@@ -1,0 +1,8 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.SourceModel.Shell.StandardShowPropertiesRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Advanced"
+    >
+    <smRibbon:RibbonButton x:Name="_showPropertiesButton" Size="Large" Margin="14,7,14,3"/>    
+</smRibbon:RibbonGroup>

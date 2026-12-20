@@ -1,0 +1,143 @@
+﻿<UserControl
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	mc:Ignorable="d"
+    xmlns:local="clr-namespace:NationalInstruments.ShellControls"   
+	x:Class="NationalInstruments.ShellControls.ColorPicker"
+	d:DesignWidth="210" d:DesignHeight="140" >
+    <UserControl.Resources>
+        <local:HueToColorBrush x:Key="HueToColorBrushConverter" />
+        <local:PercentInverterConverter x:Key="InvertValueConverter" />
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Rectangle Fill="{Binding Hue, Converter={StaticResource HueToColorBrushConverter}, Mode=OneWay}"/>
+            <Rectangle x:Name="Overlay1">
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="1,.5" StartPoint="0,.5">
+                        <GradientStop Color="#FFFFFFFF"/>
+                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="Overlay2">
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint=".5,1" StartPoint=".5,0">
+                        <GradientStop Color="#00000000"/>
+                        <GradientStop Color="#FF000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <local:PercentCanvas x:Name="OperationArea" MouseLeftButtonDown="OnOperateClick" Opacity="1" MouseLeftButtonUp="OnOperateEnd" MouseMove="OnOperateMove" Background="#000000FF" >
+                <Ellipse Margin="-7.5, -7.5, 7.5,7.5" Height="15" x:Name="PositionIndicator" 
+                         Width="15" StrokeThickness="2" VerticalAlignment="Top" 
+                         HorizontalAlignment="Left" Stroke="#FF00FF00" IsHitTestVisible="False" 
+                         local:PercentCanvas.XPercent="{Binding Saturation, Mode=OneWay}" 
+                         local:PercentCanvas.YPercent="{Binding Value, Mode=OneWay, Converter={StaticResource InvertValueConverter}}" />
+                <Ellipse Margin="-7.5, -7.5, 7.5,7.5" Height="15" x:Name="TempPositionIndicator" 
+                         Width="15" StrokeThickness="2" VerticalAlignment="Top" 
+                         HorizontalAlignment="Left" Stroke="Yellow" IsHitTestVisible="False" 
+                         Visibility="Collapsed" />
+            </local:PercentCanvas>
+        </Grid>
+        <Slider x:Name="ColorRamp" Grid.Column="1" Orientation="Vertical" Maximum="360" Value="{Binding Hue, Mode=TwoWay}" Margin="0,-5,0,-5" >
+            <Slider.Template>
+                <ControlTemplate>
+                    <Grid x:Name="LayoutRoot">
+                        <Grid.Resources>
+                            <ControlTemplate x:Key="RepeatButtonTemplate">
+                                <Grid x:Name="Root" Opacity="0" Background="Transparent"/>
+                            </ControlTemplate>
+                        </Grid.Resources>
+                        <Grid x:Name="VerticalTemplate" Visibility="Visible">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Rectangle Stroke="Black" MouseLeftButtonDown="OnColorRampClick" Grid.RowSpan="3" Margin="0,5,0,5">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush EndPoint="0.5,0" StartPoint="0.5,1">
+                                        <GradientStop Color="#FFFF0000" Offset="0"/>
+                                        <GradientStop Color="#FFFFFF00" Offset=".166666"/>
+                                        <GradientStop Color="#FF00FF00" Offset=".333333"/>
+                                        <GradientStop Color="#FF00FFFF" Offset=".5"/>
+                                        <GradientStop Color="#FF0000FF" Offset=".667"/>
+                                        <GradientStop Color="#FFFF00FF" Offset=".833"/>
+                                        <GradientStop Color="#FFFF0000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <RepeatButton IsTabStop="False" Template="{StaticResource RepeatButtonTemplate}" x:Name="VerticalTrackLargeChangeDecreaseRepeatButton" Grid.Row="2" IsHitTestVisible="False"/>
+                            <Thumb x:Name="VerticalThumb" HorizontalAlignment="Stretch" Grid.Row="1" >
+                                <Thumb.Template>
+                                    <ControlTemplate>
+                                        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Top" >
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="10"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Polygon Points="0,0 0,1, .86,.5" Height="10" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="White" Stretch="Uniform" Stroke="Black" />
+                                            <Polygon Points="0,0 0,1, .86,.5" Height="10" HorizontalAlignment="Right" VerticalAlignment="Center" Fill="White" Stretch="Uniform" Stroke="Black" RenderTransformOrigin="0.5,0.5" Grid.Column="2" >
+                                                <Polygon.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform ScaleX="-1"/>
+                                                        <SkewTransform/>
+                                                        <RotateTransform/>
+                                                        <TranslateTransform/>
+                                                    </TransformGroup>
+                                                </Polygon.RenderTransform>
+                                            </Polygon>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                            <RepeatButton IsTabStop="False" Template="{StaticResource RepeatButtonTemplate}" x:Name="VerticalTrackLargeChangeIncreaseRepeatButton" Grid.Row="0" IsHitTestVisible="False" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Slider.Template>
+        </Slider>
+        <Grid Grid.Column="2" Margin="7,0,7,0" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="7"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="7"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="7"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="30"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"  Text="R" Margin="0,0,5,0"  />
+            <local:NumericEditor  
+					NumericValue="{Binding Red, Mode=TwoWay}" Grid.Column="1" VerticalAlignment="Center"  />
+
+            <TextBlock Text="G" Margin="0,0,5,0" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Row="2" />
+            <local:NumericEditor  
+					NumericValue="{Binding Green, Mode=TwoWay}" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"  />
+
+            <TextBlock Text="B"  Margin="0,0,5,0" HorizontalAlignment="Right" VerticalAlignment="Center"  Grid.Row="4" />
+            <local:NumericEditor
+					NumericValue="{Binding Blue, Mode=TwoWay}" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"  />
+
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"  Text="A" Margin="0,0,5,0" Grid.Row="6" />
+            <local:NumericEditor 
+					NumericValue="{Binding Alpha, Mode=TwoWay}" Grid.Row="6"  Grid.Column="1" VerticalAlignment="Center"  />
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,13 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Designer.CommandBar.FrontPanelFindRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:ribbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"               
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    Header="Find">
+    <smRibbon:RibbonButton x:Name="_findTerminals" Size="Large"/>
+    <smRibbon:RibbonDropDownButton x:Name="_findTerminalsList" Size="Large"/>
+    <!--<smRibbon:RibbonButton x:Name="_findDataItem" Size="Medium"/>-->
+</smRibbon:RibbonGroup>

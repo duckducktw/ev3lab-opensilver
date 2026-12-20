@@ -1,0 +1,230 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.SubmitFeedbackPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+	xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"
+    Background="White">
+    <UserControl.Resources>
+        <Style x:Key="LinkStyle" TargetType="HyperlinkButton">
+            <Setter Property="Foreground" Value="#FF000044" />
+        </Style>
+        <Style x:Key="LinkTextStyle" TargetType="TextBlock">
+            <Setter Property="TextDecorations" Value="Underline" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Width="355">
+        <vsm:VisualStateManager.VisualStateGroups>
+            <vsm:VisualStateGroup x:Name="_CommonStates">
+                <vsm:VisualState x:Name="_NotLoggedInState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackText"
+						    Storyboard.TargetProperty="IsEnabled" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <sys:Boolean>false</sys:Boolean>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackText"
+						    Storyboard.TargetProperty="Height" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="50" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackCategories"
+						    Storyboard.TargetProperty="IsEnabled" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <sys:Boolean>false</sys:Boolean>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_SubmitButton"
+						    Storyboard.TargetProperty="IsEnabled" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <sys:Boolean>false</sys:Boolean>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackLoginErrorPanel"
+						    Storyboard.TargetProperty="Visibility" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <Visibility>Visible</Visibility>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </vsm:VisualState>
+                <vsm:VisualState x:Name="_TextFocusedState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackText"
+						    Storyboard.TargetProperty="Foreground" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Black" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_SubmitButton"
+						    Storyboard.TargetProperty="IsEnabled" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <sys:Boolean>true</sys:Boolean>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </vsm:VisualState>
+                <vsm:VisualState x:Name="_SendingFeedbackState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_SubmitButtonText"
+						    Storyboard.TargetProperty="Text" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Sending..." />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_SubmitButton"
+						    Storyboard.TargetProperty="IsEnabled" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <sys:Boolean>false</sys:Boolean>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackText"
+						    Storyboard.TargetProperty="IsEnabled" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <sys:Boolean>false</sys:Boolean>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </vsm:VisualState>
+                <vsm:VisualState x:Name="_FeedbackErrorState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackErrorPanel"
+						    Storyboard.TargetProperty="Visibility" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <Visibility>Visible</Visibility>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackPanel"
+						    Storyboard.TargetProperty="Visibility" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <Visibility>Collapsed</Visibility>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </vsm:VisualState>
+                <vsm:VisualState x:Name="_FeedbackSuccessState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackSuccessPanel"
+						    Storyboard.TargetProperty="Visibility" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <Visibility>Visible</Visibility>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_FeedbackPanel"
+						    Storyboard.TargetProperty="Visibility" Duration="0">
+                            <DiscreteObjectKeyFrame KeyTime="0">
+                                <DiscreteObjectKeyFrame.Value>
+                                    <Visibility>Collapsed</Visibility>
+                                </DiscreteObjectKeyFrame.Value>
+                            </DiscreteObjectKeyFrame>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </vsm:VisualState>
+            </vsm:VisualStateGroup>
+        </vsm:VisualStateManager.VisualStateGroups>
+        <Border BorderThickness="1" BorderBrush="DarkGray">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Background="#FFEEEEEE">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="Send Feedback" Margin="8,2,2,2" />
+                    <HyperlinkButton Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Click="OnClose" BorderThickness="0">
+                        <Image Source="/NationalInstruments.Shell;component/Resources/close.png" Width="16" Height="16" Margin="0" />
+                    </HyperlinkButton>
+                </Grid>
+                <StackPanel Grid.Row="1"  Background="White">
+                    <Grid x:Name="_FeedbackPanel" Margin="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Regarding:" Grid.Column="0" Margin="12,8,14,8" />
+                            <ComboBox Background="#FFEEEEEE" x:Name="_FeedbackCategories" Grid.Column="1" Margin="5" SelectedValuePath="Content.Text" SelectedIndex="0">
+                                <ComboBoxItem>
+                                    <TextBlock Text="Product Feedback" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <TextBlock Text="Feature Request" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <TextBlock Text="Bug / Problem" />
+                                </ComboBoxItem>
+                                <ComboBoxItem>
+                                    <TextBlock Text="Other" />
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </Grid>
+
+                        <TextBox AcceptsReturn="True" Height="150" Grid.Row="1" x:Name="_FeedbackText" Margin="4" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             Foreground="Gray" Text="Comments">
+                        </TextBox>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <HyperlinkButton x:Name="_ContactNILink" TargetName="_blank" Grid.Column="0" Style="{StaticResource LinkStyle}" Margin="3,7">
+                                <TextBlock Text="Contact NI Directly" Style="{StaticResource LinkTextStyle}" />
+                            </HyperlinkButton>
+                            <HyperlinkButton x:Name="_ForumsLink" TargetName="_blank" Grid.Column="1" Style="{StaticResource LinkStyle}" Margin="8,7">
+                                <TextBlock Text="Forums" Style="{StaticResource LinkTextStyle}" />
+                            </HyperlinkButton>
+                            <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+                                <Button x:Name="_CancelButton" Click="OnClose" Grid.Column="2" Margin="5,3,5,3" HorizontalAlignment="Right">
+                                    <TextBlock Text="Cancel" Margin="8,1,8,1" />
+                                </Button>
+                                <Button x:Name="_SubmitButton" Width="78" Click="OnSubmit" Grid.Column="2" Margin="5,3,5,3" HorizontalAlignment="Right" IsEnabled="False">
+                                    <TextBlock x:Name="_SubmitButtonText" Text="Send" Margin="8,1,8,1" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                        <Grid x:Name="_FeedbackLoginErrorPanel" Grid.Row="3" Visibility="Collapsed">
+                            <TextBlock Text="You must log in before sending feedback." Foreground="#FFCC0000" Margin="5" HorizontalAlignment="Center" FontWeight="Bold" />
+                        </Grid>
+                        <StackPanel Grid.Row="4" HorizontalAlignment="Center" Margin="10">
+                            <TextBlock Text="National Instruments reviews all submitted feedback," HorizontalAlignment="Center" Foreground="#FF676767" />
+                            <TextBlock Text="but may not respond to every submission." HorizontalAlignment="Center" Foreground="#FF676767"  />
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="_FeedbackErrorPanel" Visibility="Collapsed">
+                        <TextBlock Text="Error sending feedback. Please try again later." Margin="9" HorizontalAlignment="Center" />
+                    </Grid>
+                    <Grid x:Name="_FeedbackSuccessPanel" Visibility="Collapsed">
+                        <TextBlock Text="Thank you for your feedback!" Margin="9" HorizontalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.DataItemConnectorPaneEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design">
+    <StackPanel Orientation="Vertical" x:Name="_panel">
+        <CheckBox x:Name="_connected" HorizontalAlignment="Center" Checked="CheckBox_Checked" Unchecked="CheckBox_Unchecked" Margin="5" >
+            <TextBlock Text="Connected" />
+        </CheckBox>
+        <Rectangle Height="0.5" StrokeThickness=".5" Stroke="Gray" />
+        <local:SubVIPreviewControl HighlightTerminal="{Binding ElementName=_panel, Path=DataContext.DataItemName}" 
+                                   DataContext="{Binding Path=VI}" Margin="10" HorizontalAlignment="Center"/>
+        <Rectangle Height="0.5" StrokeThickness=".5" Stroke="Gray"/>
+        <StackPanel Orientation="Horizontal">
+            <Image Source="/NationalInstruments.LabVIEW.VI.Design;component/Designer/CommandBar/Images/IconEditor_16x16.png" Height="16" Width="16"/>
+            <smShell:HyperlinkButton HyperlinkContent="Edit Connector Pane..." Click="HandleHyperlinkButton_Click"/>
+            <!--<Button Foreground="Blue" Style="{StaticResource HyperlinkStyle}" Content="Edit Connector Pane..." Click="HandleHyperlinkButton_Click"/>-->
+        </StackPanel>
+    </StackPanel>
+</UserControl>

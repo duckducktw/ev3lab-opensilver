@@ -1,0 +1,309 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:System="clr-namespace:System;assembly=mscorlib"
+    x:Class="NationalInstruments.X3.X3VI.Design.View.DeviceManager.PortSelectorControl"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    IsEnabled="{Binding PortControlEnabled}">
+
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+
+        <Style x:Key="PortResetButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Disabled"/>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="textBlock"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" Storyboard.TargetName="ResetValueBorder"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="textBlock"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="ResetValueBorder" BorderBrush="#FF545454" BorderThickness="1,1,0.5,1" CornerRadius="3,0,0,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0.494853,-0.00281779" EndPoint="0.494853,0.997182">
+                                        <GradientStop Color="#FFFFFFFF" Offset="0.00961538" />
+                                        <GradientStop Color="#FFFBFBFB" Offset="0.496998" />
+                                        <GradientStop Color="#FFF8F8F8" Offset="0.497382" />
+                                        <GradientStop Color="#FFE4E4E4" Offset="0.513089" />
+                                        <GradientStop Color="#FFE4E4E4" Offset="0.513449" />
+                                        <GradientStop Color="#FFE5E5E5" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <TextBlock x:Name="textBlock" Text="{TemplateBinding Content}" TextAlignment="Center"
+                                       FontWeight="Bold" FontSize="10.667" Foreground="#FF2D2D2D" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PortSelectorPopupStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="{TemplateBinding Background}" Width="112" Height="30">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="0.5" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor2"/>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SelectionTextBlock">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="NormalTextBlock">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Collapsed</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="LayoutStates">
+                                    <VisualState x:Name="AfterLoaded"/>
+                                    <VisualState x:Name="BeforeLoaded"/>
+                                    <VisualState x:Name="BeforeUnloaded"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle x:Name="fillColor" Fill="#FF42B0FD" IsHitTestVisible="False" Opacity="0" RadiusY="1" RadiusX="1" Margin="0,2,0,1"/>
+                            <Rectangle x:Name="fillColor2" Fill="#FF00AAFF" IsHitTestVisible="False" Opacity="0" RadiusY="2" RadiusX="2" Margin="0,2,0,1"/>
+                            <TextBlock x:Name="SelectionTextBlock" Text="{Binding Name}"  FontSize="12" Margin="50,6,0,0" Foreground="White" Height="18" VerticalAlignment="Top" HorizontalAlignment="Left" Width="61" Visibility="Collapsed"/>
+                            <TextBlock x:Name="NormalTextBlock" Text="{Binding Name}"  FontSize="12" Margin="50,6,0,0" Foreground="#FF686867" HorizontalAlignment="Left" Width="61" Height="18" VerticalAlignment="Top"/>
+                            <Rectangle x:Name="DividerRect" Fill="#FFABABAB" Height="1" Margin="29,0,2,-1" VerticalAlignment="Bottom"/>
+                            <Rectangle x:Name="IconImagePlaceHolderRect" Width="43" Height="27" Fill="{Binding Color}" Margin="0,2,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <ControlTemplate x:Key="ValidationToolTipTemplate">
+            <Grid x:Name="Root" Margin="5,0" Opacity="0" RenderTransformOrigin="0,0">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="xform" X="-25"/>
+                </Grid.RenderTransform>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="OpenStates">
+                        <VisualStateGroup.Transitions>
+                            <VisualTransition GeneratedDuration="0"/>
+                            <VisualTransition GeneratedDuration="0:0:0.2" To="Open">
+                                <Storyboard>
+                                    <DoubleAnimation Duration="0:0:0.2" To="0" Storyboard.TargetProperty="X" Storyboard.TargetName="xform">
+                                        <DoubleAnimation.EasingFunction>
+                                            <BackEase Amplitude=".3" EasingMode="EaseOut"/>
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Duration="0:0:0.2" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="Root"/>
+                                </Storyboard>
+                            </VisualTransition>
+                        </VisualStateGroup.Transitions>
+                        <VisualState x:Name="Closed">
+                            <Storyboard>
+                                <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="Root"/>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Open">
+                            <Storyboard>
+                                <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="X" Storyboard.TargetName="xform"/>
+                                <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="Root"/>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Border Background="#052A2E31" CornerRadius="5" Margin="4,4,-4,-4"/>
+                <Border Background="#152A2E31" CornerRadius="4" Margin="3,3,-3,-3"/>
+                <Border Background="#252A2E31" CornerRadius="3" Margin="2,2,-2,-2"/>
+                <Border Background="#352A2E31" CornerRadius="2" Margin="1,1,-1,-1"/>
+                <Border Background="#FFDC000C" CornerRadius="2"/>
+                <Border CornerRadius="2">
+                    <TextBlock Foreground="White" MaxWidth="250" Margin="8,4,8,4" TextWrapping="Wrap" Text="{Binding (Validation.Errors)[0].ErrorContent}" UseLayoutRounding="false"/>
+                </Border>
+            </Grid>
+        </ControlTemplate>
+        <Style x:Key="PortSelectorListBoxStyle" TargetType="ListBox">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="#FFFFFFFF"/>
+            <Setter Property="Foreground" Value="#FF000000"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Once"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="ValidationStates">
+                                    <VisualState x:Name="Valid"/>
+                                    <VisualState x:Name="InvalidUnfocused">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="ValidationErrorElement">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="InvalidFocused">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="ValidationErrorElement">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="IsOpen" Storyboard.TargetName="validationTooltip">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <System:Boolean>True</System:Boolean>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                                <ScrollViewer x:Name="ScrollViewer" BorderBrush="Transparent" BorderThickness="0" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" TabNavigation="{TemplateBinding TabNavigation}">
+                                    <ItemsPresenter/>
+                                </ScrollViewer>
+                            </Border>
+                            <Border x:Name="ValidationErrorElement" BorderBrush="#FFDB000C" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" Visibility="Collapsed">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip x:Name="validationTooltip" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}" Placement="Right" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" Template="{StaticResource ValidationToolTipTemplate}">
+                                        <ToolTip.Triggers>
+                                            <EventTrigger RoutedEvent="Canvas.Loaded">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="IsHitTestVisible" Storyboard.TargetName="validationTooltip">
+                                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                                <DiscreteObjectKeyFrame.Value>
+                                                                    <System:Boolean>true</System:Boolean>
+                                                                </DiscreteObjectKeyFrame.Value>
+                                                            </DiscreteObjectKeyFrame>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </ToolTip.Triggers>
+                                    </ToolTip>
+                                </ToolTipService.ToolTip>
+                                <Grid Background="Transparent" HorizontalAlignment="Right" Height="10" Margin="0,-4,-4,0" VerticalAlignment="Top" Width="10">
+                                    <Path Data="M 1,0 L6,0 A 2,2 90 0 1 8,2 L8,7 z" Fill="#FFDC000C" Margin="-1,3,0,0"/>
+                                    <Path Data="M 0,0 L2,0 L 8,6 L8,8" Fill="#ffffff" Margin="-1,3,0,0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" MouseEnter="LayoutRoot_MouseEnter" MouseLeave="LayoutRoot_MouseLeave">
+        <Border x:Name="ButtonBorder" BorderBrush="#FF545454" BorderThickness="1" CornerRadius="3">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.507352,0.251612" EndPoint="0.507352,1.00161">
+                    <GradientStop Color="#FFFFFFFF" Offset="0.00961538" />
+                    <GradientStop Color="#FFFBFBFB" Offset="0.496998" />
+                    <GradientStop Color="#FFF8F8F8" Offset="0.497382" />
+                    <GradientStop Color="#FFE4E4E4" Offset="0.513089" />
+                    <GradientStop Color="#FFE4E4E4" Offset="0.513449" />
+                    <GradientStop Color="#FFE5E5E5" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.281*"/>
+                    <ColumnDefinition Width="0.719*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0.252*"/>
+                    <RowDefinition Height="0.748*"/>
+                </Grid.RowDefinitions>
+                <Rectangle x:Name="DividerRect" Grid.ColumnSpan="2" Height="1" Margin="0" StrokeThickness="0" StrokeLineJoin="Round" VerticalAlignment="Bottom" Fill="#FF545454"/>
+                <Button x:Name="PortResetButton" Grid.Column="0" Margin="-1,-1,0,0" IsEnabled="{Binding IsResetEnabled}"
+                        Style="{StaticResource PortResetButtonStyle}" Click="PortResetButton_Click"
+                        ToolTipService.ToolTip="{loc:X3Localizer Resource='DeviceManager', Key='TooltipResetValue'}"/>
+                <TextBlock x:Name="HardwareValueTextBlock" Text="{Binding HardwareValue}" TextAlignment="Center"
+                           FontSize="10.667" Foreground="#FF2D2D2D" Width="Auto" Height="Auto"
+                           Margin="0,-1,0,1" Grid.Column="1"
+                           ToolTipService.ToolTip="{loc:X3Localizer Resource='DeviceManager', Key='TooltipPortValue'}"/>
+                <!--<Rectangle x:Name="IconBlockPaletteSizeImagePlaceholder" Fill="Red" Margin="11,6,0,0" Grid.Row="1" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Width="25"/>
+                    <Rectangle x:Name="BlockBasicsPictoImagePlaceholder" Fill="Orange" Margin="0,6,11,0" Grid.Row="1" Height="22" VerticalAlignment="Top" Width="22" HorizontalAlignment="Right" Grid.Column="1" d:LayoutOverrides="GridBox, HorizontalMargin" />
+                    <Rectangle x:Name="IconImagePlaceholder" Fill="Red" Margin="10,6,0,0" Grid.Row="1" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Width="43" Grid.ColumnSpan="2"/>-->
+
+                <Image x:Name="IconImagePlaceholder" Margin="9,6,0,0" Stretch="Uniform" Source="{Binding NewSelectedHardwarePolyGroupIconPath}" Grid.Row="1" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Width="43" Grid.ColumnSpan="2"/>
+                <Image x:Name="BlockBasicsPictoImagePlaceholder" Margin="0,6,9,0" Stretch="Uniform" Source="{Binding NewSelectedHardwareModeIconPath}" Grid.Row="1" Height="22" VerticalAlignment="Top" Width="22" HorizontalAlignment="Right" Grid.Column="1"/>
+
+                <Rectangle x:Name="ClickRect" Fill="Transparent" Margin="0" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                           ToolTipService.ToolTip="{loc:X3Localizer Resource='DeviceManager', Key='TooltipSelectInput'}"/>
+                <Ellipse x:Name="ManualConfigurationDot" Fill="#FF686867" Height="6" Margin="2,0,0,2" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="6" Visibility="{Binding IsManuallyConfigured, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </Grid>
+        </Border>
+
+        <!-- Mouseover Highlight -->
+        <Border x:Name="HighlightBorder" BorderBrush="#FF42B0FD" BorderThickness="1" Margin="0" CornerRadius="3" Visibility="Collapsed"/>
+
+        <!-- Disabled State -->
+        <Border CornerRadius="3" Background="#73F1F1F1"
+                Visibility="{Binding PortControlEnabled, Converter={StaticResource InvertedBooleanToVisibilityConverter}}"/>
+    </Grid>
+</UserControl>

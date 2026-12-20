@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="TypeIconPair">
+    <xs:complexType>
+      <xs:attribute name="Type" type="xs:string" use="required" >
+        <xs:annotation>
+          <xs:documentation xml:lang="en">
+            The type for this icon in the format namespace:typename (example: wpf:Canvas)
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="ImagePath" type="xs:string" use="required" >
+        <xs:annotation>
+          <xs:documentation xml:lang="en">
+            A uri to a bitmapsource to use an as icon
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>                   
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="TypeIcons">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="TypeIconPair"/>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="MultiSelectIcon">
+    <xs:complexType>
+      <xs:attribute name="ImagePath" type="xs:string" use="required">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">
+            A uri to a bitmap source to use as the icon when heterogeneous selections are selected
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>      
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="DefaultIcon">
+    <xs:complexType>
+      <xs:attribute name="ImagePath" type="xs:string" use="required">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">
+            A uri to a bitmap source to use as the icon when heterogeneous selections are selected
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="PropertyEditorIcons">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="DefaultIcon" maxOccurs="1" minOccurs="0"/>
+        <xs:element ref="MultiSelectIcon" maxOccurs="1" minOccurs="0" />
+        <xs:element ref="TypeIcons" maxOccurs="1" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

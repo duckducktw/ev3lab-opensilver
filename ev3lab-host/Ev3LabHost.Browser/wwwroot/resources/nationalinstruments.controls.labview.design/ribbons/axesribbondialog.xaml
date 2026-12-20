@@ -1,0 +1,79 @@
+﻿<sdkSL:BaseWindow 
+    x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.AxesRibbonDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:sdkSL="clr-namespace:NationalInstruments.Core.Platform;assembly=NationalInstruments.Core"
+    Width="400" Height="300">
+    <Grid x:Name="LayoutRoot" Background="White">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="XAxes" IsHitTestVisible="False"/>
+            <ListBox x:Name="_xAxesList" Grid.Row="1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBox Text="{Binding Label}" IsHitTestVisible="False" BorderBrush="Transparent" Background="Transparent"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="1">
+                <Button Name="_AddXAxisButton" Click="AddXAxis_Click" Height="20" Width="20">
+                    <Button.Content>
+                        <Image Source="Resources/Add.png"/>
+                    </Button.Content>
+                </Button>
+                <Button Name="_RemoveXAxisButton" Click="MinusXAxis_Click" Height="20" Width="20">
+                    <Button.Content>
+                        <Image Source="Resources/Subtract.png"/>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+            <TextBlock Text="YAxes" Grid.Row="2" IsHitTestVisible="False"/>
+            <ListBox x:Name="_yAxesList" Grid.Row="3">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBox Text="{Binding Label}" IsHitTestVisible="False" BorderBrush="Transparent" Background="Transparent"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="3">
+                <Button Name="_AddYAxisButton" Click="AddYAxis_Click" Height="20" Width="20">
+                    <Button.Content>
+                        <Image Source="Resources/Add.png"/>
+                    </Button.Content>
+                </Button>
+                <Button Name="_RemoveYAxisButton" Click="MinusYAxis_Click" Height="20" Width="20">
+                    <Button.Content>
+                        <Image Source="Resources/Subtract.png"/>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <local:AxisOptions Name="_axisOptions" Grid.Column="1"/>
+        <Grid Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button Content="OK" Click="OKButtonClick" Height="30" Width="60" Margin="5"/>
+            <Button Content="Cancel" Click="CancelButtonClick" Grid.Column="1" Height="30" Width="60"  Margin="5"/>
+        </Grid>
+    </Grid>
+</sdkSL:BaseWindow>

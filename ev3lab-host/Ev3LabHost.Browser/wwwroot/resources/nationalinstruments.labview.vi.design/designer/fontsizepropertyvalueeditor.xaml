@@ -1,0 +1,19 @@
+﻿<propEdit:PropertyValueEditor x:Class="NationalInstruments.LabVIEW.VI.Design.FontSizePropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:propEdit="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"                          
+    >
+    <propEdit:PropertyValueEditor.InlineEditorTemplate>
+	<!--2184 is the same as 1638 points, the max in Word -->
+        <DataTemplate>
+          <shellControls:DoubleNullableNumericTextBox Range="1.0,2184.0" Value="{Binding Path=Value, Mode=TwoWay}" InteractionMode="ButtonClicks,ArrowKeys,TextInput" >
+            <shellControls:DoubleNullableNumericTextBox.CoercionMode>
+                    <local:RejectCoercionMode />
+                </shellControls:DoubleNullableNumericTextBox.CoercionMode>
+            </shellControls:DoubleNullableNumericTextBox>
+        </DataTemplate>
+    </propEdit:PropertyValueEditor.InlineEditorTemplate>
+</propEdit:PropertyValueEditor>

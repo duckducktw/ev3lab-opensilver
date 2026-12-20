@@ -1,0 +1,138 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.Core.Platform">
+
+    <Style x:Key="CoreModalDialogCloseButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#FF1F3B53"/>
+        <Setter Property="Foreground" Value="#FF000000"/>
+        <Setter Property="Padding" Value="3"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                    <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                    <GradientStop Color="#FF718597" Offset="0.375"/>
+                    <GradientStop Color="#FF617584" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="MouseOverVisualElement">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Visible</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="PressedVisualElement">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Visible</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled"/>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused"/>
+                                <VisualState x:Name="Unfocused"/>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border x:Name="Background" BorderBrush="#FF431422" BorderThickness="{TemplateBinding BorderThickness}" Background="#FFD28879" CornerRadius="1">
+                            <Grid>
+                                <Rectangle x:Name="BackgroundColor" Fill="#FFBB4D37" Margin="1"/>
+                                <Rectangle x:Name="BackgroundGradient" RadiusX="0.5" RadiusY="0.5" Opacity="0.895">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush EndPoint=".7,1" StartPoint=".7,0">
+                                            <GradientStop Color="#AAFFFFFF"/>
+                                            <GradientStop Color="#82FFFFFF" Offset="0.375"/>
+                                            <GradientStop Color="Transparent" Offset="0.625"/>
+                                            <GradientStop Color="#9AFFFFFF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Rectangle x:Name="MouseOverVisualElement" Fill="White" Opacity="0.2" Visibility="Collapsed"/>
+                                <Rectangle x:Name="PressedVisualElement" Fill="Black" Opacity="0.4" Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}">
+                            <Grid>
+                                <Path Stretch="Fill" StrokeThickness="2" StrokeLineJoin="Round" Stroke="#FF535666" Fill="#FFFFFFFF" Data="F1 M 50,38L 52,38L 54,40.3333L 56,38L 58,38L 55,41.5L 58,45L 56,45L 54,42.6667L 52,45L 50,45L 53,41.5L 50,38 Z " HorizontalAlignment="Center" Height="9" UseLayoutRounding="False" VerticalAlignment="Center" Width="10"/>
+                                <Path Stretch="Fill" Fill="#FFFFFFFF" Data="F1 M 50,38L 52,38L 54,40.3333L 56,38L 58,38L 55,41.5L 58,45L 56,45L 54,42.6667L 52,45L 50,45L 53,41.5L 50,38 Z " HorizontalAlignment="Center" Height="7" UseLayoutRounding="False" VerticalAlignment="Center" Width="8"/>
+                            </Grid>
+                        </ContentPresenter>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:ModalDialog">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:ModalDialog">
+                    <Grid DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="VisualStateGroup">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="Selected">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SelectedVisualElement">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Visible</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border BorderBrush="#FFFCFCFC" BorderThickness="1" Background="#FFEFEFEF" CornerRadius="4,4,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="4"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="4"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="23"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="4"/>
+                                </Grid.RowDefinitions>
+                                <Rectangle x:Name="SelectedVisualElement" Grid.RowSpan="3" Grid.ColumnSpan="3" RadiusX="3.5" RadiusY="3.5" Visibility="Collapsed">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FFFDF5DD" Offset="0"/>
+                                            <GradientStop Color="#FFF7D985" Offset="0.062"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Border BorderBrush="White" BorderThickness="1" Background="#FF9A9A9A"  Grid.Row="1" Grid.Column="1" Child="{Binding Path=Window}" />
+                                <Button x:Name="Part_closeButton" Grid.Column="1" HorizontalAlignment="Right" Margin="0,0,2,0" Width="28" Height="15" VerticalAlignment="Center"
+                                        BorderBrush="#FF431422" Style="{StaticResource CoreModalDialogCloseButtonStyle}" Background="#FFCE7565"/>
+                                <TextBlock Text="{Binding Path=Window.Title}" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="1" Margin="0,0,36,0"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

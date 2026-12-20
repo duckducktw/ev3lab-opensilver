@@ -1,0 +1,25 @@
+﻿<ResourceDictionary
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:NationalInstruments.ProjectExplorer.Presentation"
+        xmlns:common="clr-namespace:System.Windows;assembly=System.Windows.Controls"
+        mc:Ignorable="d" 
+        >      
+    <Style TargetType="local:ProjectTreeControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:ProjectTreeControl">
+                    <local:ProjectTreeView x:Name="PART_ProjectExplorerTree" ItemsSource="{TemplateBinding ItemsSource}">
+                        <local:ProjectTreeView.ItemTemplate>
+                            <common:HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                <local:ProjectItemControl/>
+                            </common:HierarchicalDataTemplate>
+                        </local:ProjectTreeView.ItemTemplate>                        
+                    </local:ProjectTreeView>                    
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>    

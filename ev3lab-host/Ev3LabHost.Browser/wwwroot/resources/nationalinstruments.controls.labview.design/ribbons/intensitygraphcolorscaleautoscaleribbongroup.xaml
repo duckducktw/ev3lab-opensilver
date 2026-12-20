@@ -1,0 +1,32 @@
+﻿<local:IntensityGraphRibbonGroupBase x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.IntensityGraphColorScaleAutoScaleRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Ribbons"
+    smShell:RibbonPlacementProperties.ContextualTabName="IntensityGraphSelectionContext"                    
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"
+    Header="Color Scale">
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="/NationalInstruments.Controls.Graphs;component/Themes/Converters.xaml"/>
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <smRibbon:RibbonCheckBox ToolTipService.ToolTip="Show//Hide Axis" Content="Visible" IsChecked="{Binding Visible, Mode=TwoWay, Converter={StaticResource VisibilityToBoolean}}"/>
+        <smRibbon:RibbonButton x:Name="_autoScaleSelector" Grid.Column="1" ToolTipService.ToolTip="Auto Scale" Text="Auto Scale" Size="Large" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/AutoScale_32x32.png" Grid.RowSpan="3">
+            <smRibbon:RibbonPopup>
+                <smRibbon:RibbonMenuItem Image="Resources/FitLoosely_16x16.png" Text="Fit Loosely" Command="{Binding AdjustScaleCommand}" CommandParameter="FitLoosely" IsChecked="{Binding IsFitLooselyChecked}"/>
+                <smRibbon:RibbonMenuItem Image="Resources/FitExactly_16x16.png" Text="Fit Exactly" Command="{Binding AdjustScaleCommand}" CommandParameter="FitExactly" IsChecked="{Binding IsFitExactlyChecked}"/>
+                <smRibbon:RibbonMenuItem Image="Resources/FitNone_16x16.png" Text="None" Command="{Binding AdjustScaleCommand}" CommandParameter="None" IsChecked="{Binding IsNoneChecked}"/>
+            </smRibbon:RibbonPopup>
+        </smRibbon:RibbonButton>
+    </Grid>
+</local:IntensityGraphRibbonGroupBase>

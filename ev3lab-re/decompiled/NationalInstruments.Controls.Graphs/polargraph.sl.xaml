@@ -1,0 +1,128 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"        
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation" 
+                    xmlns:niGraph="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niGraphPrimitives="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    xmlns:niPrimitivesNumerics="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niRegions="clr-namespace:NationalInstruments.Controls.Primitives.Regions;assembly=NationalInstruments.Controls"
+                    >
+    <Style TargetType="ni:PolarGraph">
+        <Setter Property="UseLayoutRounding" Value="False"/>
+        <Setter Property="Background" Value="White" />
+        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="AngularAxis">
+            <Setter.Value>
+                <niGraph:PolarAngularAxis ScaleKind="Degrees">
+                    <niGraph:PolarAngularAxis.MajorDivisions>
+                        <ni:RangeLabeledDivisions Mode="Count: 17"/>
+                    </niGraph:PolarAngularAxis.MajorDivisions>
+                    <niGraph:PolarAngularAxis.MinorDivisions>
+                        <ni:RangeDivisions Mode="Count: 4"/>
+                    </niGraph:PolarAngularAxis.MinorDivisions>
+                </niGraph:PolarAngularAxis>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niGraph:PolarGraph">
+                    <niRegions:RegionPanel Name="Part_Root"
+                                           Padding="10,10,10,10"
+                                           >
+
+                        <niRegions:RegionPanel.Layout>
+                            <niRegions:CartesianLayout LayoutMode="Normal" />
+                        </niRegions:RegionPanel.Layout>
+
+                        <niRegions:RegionPanel.LayoutDefinitions>
+                            <niRegions:ContentDefinition x:Name="PART_PolarContentDefinition" />
+                            <niRegions:EdgeDefinition x:Name="PART_NearHorizontalRadiusDefinition"
+                                                      Parent="PART_PolarContentDefinition"
+                                                      Location="Outside"
+                                                      From="0,0"
+                                                      To="1,0"
+                                                      />
+                            <niRegions:EdgeDefinition x:Name="PART_FarHorizontalRadiusDefinition"
+                                                      Parent="PART_PolarContentDefinition"
+                                                      Location="Outside"
+                                                      From="0,1"
+                                                      To="1,1"
+                                                      />
+                            <niRegions:EdgeDefinition x:Name="PART_NearVerticalRadiusDefinition"
+                                                      Parent="PART_PolarContentDefinition"
+                                                      Location="Outside"
+                                                      From="0,0"
+                                                      To="0,1"
+                                                      />
+                            <niRegions:EdgeDefinition x:Name="PART_FarVerticalRadiusDefinition"
+                                                      Parent="PART_PolarContentDefinition"
+                                                      Location="Outside"
+                                                      From="1,0"
+                                                      To="1,1"
+                                                      />
+                        </niRegions:RegionPanel.LayoutDefinitions>
+
+                        <niRegions:RegionPanel.RegionChildren>
+
+                            <niRegions:RegionFigure Fill="{TemplateBinding Background}"
+                                                    Stroke="{TemplateBinding BorderBrush}"
+                                                    StrokeThickness="{TemplateBinding BorderThickness}"
+                                                    />
+
+                            <niPrimitives:ScalePresenter x:Name="LeftRadiusScalePresenter"
+                                                         niRegions:RegionPanel.Region="PART_NearVerticalRadiusDefinition"
+                                                         Scale="{Binding RadiusAxis, RelativeSource={RelativeSource TemplatedParent}}"
+                                                         Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                         />
+
+                            <niPrimitives:ScalePresenter x:Name="RightRadiusScalePresenter"
+                                                         niRegions:RegionPanel.Region="PART_FarVerticalRadiusDefinition"
+                                                         Scale="{Binding RadiusAxis, RelativeSource={RelativeSource TemplatedParent}}"
+                                                         Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                         />
+
+                            <niPrimitives:ScalePresenter x:Name="BottomRadiusScalePresenter"
+                                                         niRegions:RegionPanel.Region="PART_NearHorizontalRadiusDefinition"
+                                                         Scale="{Binding RadiusAxis, RelativeSource={RelativeSource TemplatedParent}}"
+                                                         Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                         />
+
+                            <niPrimitives:ScalePresenter x:Name="TopRadiusScalePresenter"
+                                                         niRegions:RegionPanel.Region="PART_FarHorizontalRadiusDefinition"
+                                                         Scale="{Binding RadiusAxis, RelativeSource={RelativeSource TemplatedParent}}"
+                                                         Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                         />
+
+                            <niPrimitives:HostRegion x:Name="AngularHostRegion"
+                                                     niRegions:RegionPanel.Region="PART_PolarContentDefinition"
+                                                     niRegions:RegionPanel.RelativeHeight="1"
+                                                     niRegions:RegionPanel.RelativeWidth="1"
+                                                     niRegions:RegionPanel.RelativeOrientation="None"
+                                                     niRegions:RegionPanel.RelativeVerticalAlignment="Center"
+                                                     niRegions:RegionPanel.RelativeHorizontalAlignment="Center"
+                                                     niRegions:RegionPanel.RelativeVerticalPosition="0.5"
+                                                     niRegions:RegionPanel.RelativeHorizontalPosition="0.5"
+                                                     >
+                                <niPrimitives:HostRegion.Geometry>
+                                    <niPrimitives:RadialRegionGeometry/>
+                                </niPrimitives:HostRegion.Geometry>
+                                <niPrimitives:EdgeRegion x:Name="PART_AngularEdgeRegion" EdgePath="Outer">
+                                    <niPrimitives:ScalePresenter x:Name="PART_AngularScalePresenter" Scale="{TemplateBinding AngularAxis}"/>
+                                </niPrimitives:EdgeRegion>
+                                <niPrimitives:ContentRegion x:Name="PART_AngularContentRegion">
+                                    <niGraphPrimitives:PolarPlotArea x:Name="PART_PlotArea" RenderMode="Vector"                                                                     
+                                                                     niPrimitives:ContentRegion.RelativeHeight="1"
+                                                                     niPrimitives:ContentRegion.RelativeWidth="1"
+                                                                     niPrimitives:ContentRegion.RelativeHeightCenter="0"
+                                                                     niPrimitives:ContentRegion.RelativeWidthCenter="0"
+                                                                     niRegions:UIElementHost.ForceInvalidate="True"
+                                                                     />
+                                </niPrimitives:ContentRegion>
+                            </niPrimitives:HostRegion>
+                        </niRegions:RegionPanel.RegionChildren>
+                    </niRegions:RegionPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

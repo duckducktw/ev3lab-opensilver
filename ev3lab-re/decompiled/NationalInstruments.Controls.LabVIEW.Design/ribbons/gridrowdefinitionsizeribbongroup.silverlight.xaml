@@ -1,0 +1,55 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GridRowDefinitionSizeRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"  
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    xmlns:ribbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                      
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"                    
+    Header="Row Size">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="4" />
+            <RowDefinition />
+            <RowDefinition Height="4" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Height" 
+                   VerticalAlignment="Center" />
+
+        <local:GridLengthEditor Grid.Column="2" 
+                                GridLength="{Binding SelectedItem.Height, Mode=TwoWay}" 
+                                VerticalAlignment="Center"
+                                IsEnabled="{Binding SelectedItemEditingEnabled}"/>
+
+        <TextBlock Grid.Row="2" 
+                   Text="Max Height"
+                   VerticalAlignment="Center" />
+        <controls:DoubleNumericTextBox Grid.Row="2" Grid.Column="2"
+                                       Value="{Binding SelectedItem.MaxHeight, Mode=TwoWay}"
+                                       VerticalAlignment="Center"
+                                       Range="0, Infinity"
+                                       IsEnabled="{Binding SelectedItemEditingEnabled}"/>
+
+        <TextBlock Grid.Row="4" 
+                   Text="Min Height"
+                   VerticalAlignment="Center"/>
+        <controls:DoubleNumericTextBox Grid.Row="4" Grid.Column="2"
+                                       Value="{Binding SelectedItem.MinHeight, Mode=TwoWay}"
+                                       VerticalAlignment="Center"
+                                       Range="0, Infinity"
+                                       IsEnabled="{Binding SelectedItemEditingEnabled}"/>
+    </Grid>
+</smRibbon:RibbonGroup>

@@ -1,0 +1,20 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.CheckBoxConfigRibbonGroup"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+  xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+  xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+  xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+  smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+  smShell:RibbonPlacementProperties.ContextualTabIndex="0" 
+  Header="Configure"
+  >
+    <Grid HorizontalAlignment="Right">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="Content" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0"/>
+      <smRibbon:RibbonTextBox Grid.Column="1" x:Name="_contentTextBox" Text="{Binding CheckBoxContent, Mode=TwoWay}" Margin="2" HorizontalAlignment="Left" Width="70" Height="18"/>
+    </Grid>
+</smRibbon:RibbonGroup>

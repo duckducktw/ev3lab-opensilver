@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="NationalInstruments.PropertyEditing.Design.DoubleCollectionEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Height="100" Width="100">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="Double values" Grid.Row="0" Grid.Column="0"/>
+        <TextBox x:Name="_DoubleCollectionValues" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Grid.Row="1" Grid.RowSpan="3" LostFocus="OnLostFocus" Grid.Column="0"/>
+        <Button Content="+" Grid.Row="1" Grid.Column="1" Click="OnAdd"/>
+        <Button Content="-" Grid.Row="2" Grid.Column="1" Click="OnRemove"/>
+    </Grid>
+</UserControl>

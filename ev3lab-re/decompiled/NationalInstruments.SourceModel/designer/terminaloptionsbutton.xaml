@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="NationalInstruments.SourceModel.Designer.TerminalOptionsButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Height="14" Width="22">
+    
+    <Grid x:Name="LayoutRoot" Background="White" Cursor="Arrow">
+        <Grid Margin="0,0,0,0" x:Name="_buttonRegion" Background="White" MouseEnter="HandleButtonRegionMouseEnter" MouseLeave="HandleButtonRegionMouseLeave"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Path Data="M 4,0 8,4 4,8 0,4 4,0" Stroke="#666666" Fill="#AAAAAA" StrokeThickness="0.5" StrokeEndLineCap="Round" StrokeLineJoin="Round" x:Name="_buttonArrow" />
+        </Grid>
+    </Grid>
+</UserControl>

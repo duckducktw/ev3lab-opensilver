@@ -1,0 +1,1122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PropertyMetadata>
+	<!--the following 4 don't really belong here, as they aren't part of the controls family-->
+	<MetadataOwner TypeName="NationalInstruments.LabVIEW.FrontPanelRuntime.AnimationProperties">
+		<DependencyProperty Name="AnimationsProperty">
+			<CategoryAttribute Category="Animations"/>
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.LabVIEW.VI.Design.AnimationPropertiesPropertyValueEditor, NationalInstruments.LabVIEW.VI.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.LabVIEW.FrontPanelRuntime.EventProperties">
+		<DependencyProperty Name="EventsProperty">
+			<CategoryAttribute Category="Events"/>
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.LabVIEW.VI.Design.EventPropertiesPropertyValueEditor, NationalInstruments.LabVIEW.VI.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.LabVIEW.VI.Design.FrontPanelCanvas" Platform="Silverlight">
+		<Property Name="ControlSkin">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.LabVIEW.FrontPanelRuntime.ControlStateProperties">
+		<DependencyProperty Name="RotationAngleProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+		<DependencyProperty Name="ScaleXProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+		<DependencyProperty Name="ScaleYProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+		<DependencyProperty Name="SkewXProperty">
+			<CategoryAttribute Category="Behavior"/>
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.SkewPropertyValueEditor, NationalInstruments.Controls.LabVIEW.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</DependencyProperty>
+		<DependencyProperty Name="SkewYProperty">
+			<CategoryAttribute Category="Behavior"/>
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.SkewPropertyValueEditor, NationalInstruments.Controls.LabVIEW.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</DependencyProperty>
+		<DependencyProperty Name="TranslateXProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+		<DependencyProperty Name="TranslateYProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+		<DependencyProperty Name="CenterXProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+		<DependencyProperty Name="CenterYProperty">
+			<CategoryAttribute Category="Behavior"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.ArrayViewer" Platform="Silverlight">
+		<Property Name="Width">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Height">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MinWidth">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MinHeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MaxWidth">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MaxHeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="ArrayRank">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="HorizontalContentAlignment">
+			<EditorBrowsableAttribute State="Always"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Always"/>
+		</Property>
+		<Property Name="VerticalContentAlignment">
+			<EditorBrowsableAttribute State="Always"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.AttitudeIndicator" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Beaker" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Bubbles" Platform="Silverlight">
+		<!-- BubbleRiseTime present but not supported on SL -->
+		<Property Name="BubbleRiseTime">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.BunsenBurner" Platform="Silverlight">
+		<Property Name="Background">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Compass" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Condenser" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Flame" Platform="Silverlight">
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Background">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Flare" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8NumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8RadixNumericTextBox" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.FuelGauge" Platform="Silverlight">
+		<Property Name="Background">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.GlassPipe" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.GlassPipeBend" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Graph" Platform="Silverlight">
+		<DependencyProperty Name="PositionProperty">
+			<EditorBrowsableAttribute State="Never"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Grouper" Platform="Silverlight">
+    <DependencyProperty Name="NoStretchProperty">
+      <EditorBrowsableAttribute State="Never"/>
+    </DependencyProperty>
+    <DependencyProperty Name="LeftProperty">
+      <EditorBrowsableAttribute State="Never"/>
+    </DependencyProperty>
+    <DependencyProperty Name="TopProperty">
+      <EditorBrowsableAttribute State="Never"/>
+    </DependencyProperty>
+    <DependencyProperty Name="RelativeWidthProperty">
+      <EditorBrowsableAttribute State="Never"/>
+    </DependencyProperty>
+    <DependencyProperty Name="RelativeHeightProperty">
+      <EditorBrowsableAttribute State="Never"/>
+    </DependencyProperty>
+  </MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.IntensityGraph" Platform="Silverlight">
+		<Property Name="RenderMode">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<DependencyProperty Name="PositionProperty">
+			<EditorBrowsableAttribute State="Never"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Legend" Platform="Silverlight">
+		<Property Name="ItemBackground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="ItemsSource">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.CursorLegend" Platform="Silverlight">
+		<Property Name="CursorsSource">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVArc" Platform="Silverlight">
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVCheckBox" Platform="Silverlight">
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="IsThreeState">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVHyperlinkControl" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="TargetUrl">
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.UriStringPropertyValueEditor, NationalInstruments.Controls.LabVIEW.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</Property>
+		<Property Name="Content">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVImage" Platform="Silverlight">
+		<Property Name="Source">
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.UriStringPropertyValueEditor, NationalInstruments.Controls.LabVIEW.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVProgressBar" Platform="Silverlight">
+		<Property Name="Value">
+			<CategoryAttribute Category="Value"/>
+		</Property>
+		<Property Name="IsIndeterminate">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="Minimum">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="Maximum">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="LargeChange">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="SmallChange">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="LargeChange">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="SmallChange">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="IsSegmented">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVMediaViewer" Platform="Silverlight">
+		<Property Name="MediaSource">
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.UriStringPropertyValueEditor, NationalInstruments.Controls.LabVIEW.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVRadioButton" Platform="Silverlight">
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="IsThreeState">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="GroupName">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.NIButton" Platform="Silverlight">
+		<Property Name="Content">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="IsPressed">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.PipeBend" Platform="Silverlight">
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LabVIEW.Design.PolyLineAdorner" Platform="Silverlight">
+		<DependencyProperty Name="NoPointEditProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.PowerSwitch" Platform="Silverlight">
+		<Property Name="TrueContent">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FalseContent">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="ContentVisibility">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Proprety Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Proprety>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVRadialProgressBar" Platform="Silverlight">
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.RoundSwitch" Platform="Silverlight">
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Odometer" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Shapes.Rectangle" Platform="Silverlight">
+		<Property Name="RadiusX">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="RadiusY">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stretch">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Fill">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeThickness">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeStartLineCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeEndLineCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeMiterLimit">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeLineJoin">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashOffset">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashArray">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stroke">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stroke">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Retort" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Speedometer" Platform="Silverlight">
+		<Property Name="Background">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Tachometer" Platform="Silverlight">
+		<Property Name="Background">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LVTabControl" Platform="Silverlight">
+		<Property Name="ItemsSource">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="SelectedItem">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="DisplayMemberPath">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.TestTube" Platform="Silverlight">
+		<Property Name="BorderBrush">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontFamily">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Foreground">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--numeric tanks-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64Tank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--glass tanks-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64GlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleGlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleGlassTank" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--numeric knobs-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleKnob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleKnob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8Knob" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--numeric meters-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleMeter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleMeter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8Meter" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--quarter gauges-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleQuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleQuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8QuarterGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--gauges-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleGauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8Gauge" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<!--sliders-->
+	<MetadataOwner TypeName="NationalInstruments.Controls.DoubleSlider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.SingleSlider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int64Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int32Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int16Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.Int8Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt64Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt32Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt16Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.UInt8Slider" Platform="Silverlight">
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.StringControl" Platform="Silverlight">
+		<Property Name="SelectOnFocus">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.RingControl" Platform="Silverlight">
+		<Property Name="RingInfo">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.RingComboControl" Platform="Silverlight">
+		<Property Name="RingInfo">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="NationalInstruments.Controls.LabVIEW.Design.PolyLineAdorner" Platform="Silverlight">
+		<DependencyProperty Name="NoPointEditProperty">
+			<EditorBrowsableAttribute State="Never"/>
+		</DependencyProperty>
+	</MetadataOwner>
+</PropertyMetadata>

@@ -1,0 +1,31 @@
+﻿<coreSupport:BaseWindow x:Class="NationalInstruments.Shell.AssertionFailedDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:coreSupport="clr-namespace:NationalInstruments.Core.Platform;assembly=NationalInstruments.Core"                      
+    Width="400" MinHeight="200" MaxHeight="500"
+    >
+
+    <Grid x:Name="LayoutRoot" Background="LightGray">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Background="LightYellow">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Debug Assertion Failed" FontSize="20" Margin="4"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Background="White" Margin="8">
+            <Border BorderThickness="2" BorderBrush="Gray">
+                <RichTextBox x:Name="_assertTextBox" VerticalScrollBarVisibility="Auto" IsReadOnly="True" />
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="4">
+            <Button Margin="4" Padding="3" Content="Continue" Click="OnContinue" />
+            <Button Margin="4" Padding="3" Content="Abort" Click="OnAbort" />
+        </StackPanel>
+    </Grid>
+
+</coreSupport:BaseWindow>

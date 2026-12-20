@@ -1,0 +1,46 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+    xmlns:s="clr-namespace:System;assembly=mscorlib"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design">
+
+    <Style TargetType="viDesign:VIDiagramControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="viDesign:VIDiagramControl">
+                    <Grid designer:DesignerSurfaceProperties.SupportsHierarchy="True">
+                        <Grid.Resources>
+                            <s:String x:Key="ControlName">Block Diagram</s:String>
+                        </Grid.Resources>
+                        <designer:DesignerEditControl x:Name="Part_designer" PaletteBaseName="Diagram" PaletteName="DiagramPalette">
+                            <viDesign:DataflowDiagramCanvas x:Name="Part_diagram"/>
+                        </designer:DesignerEditControl>
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <viDesign:EditorSelectionDogEar x:Name="EditorSelector" />
+                            <viDesign:DiagramUnplacedElementDrawer x:Name="Part_unplacedItems" Margin="0,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="viDesign:CommentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="viDesign:CommentControl">
+                    <Grid x:Name="_root" Canvas.ZIndex="5" UseLayoutRounding="True">
+                        <Rectangle VerticalAlignment="Top" Height="7" Fill="#003D6B"/>
+                        <Grid Background="#FEFFD5" Margin="0,7,0,0">
+                            <TextBlock x:Name="_textBlock" Padding="5" Text="{Binding Content}" TextWrapping="Wrap" 
+                                       viDesign:BackgroundSetter.TransparentBackground="True"
+                                       IsHitTestVisible="True" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                       FontFamily="{StaticResource VIDiagramFontFamily}" FontSize="{StaticResource VIDiagramFontSize}"/>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

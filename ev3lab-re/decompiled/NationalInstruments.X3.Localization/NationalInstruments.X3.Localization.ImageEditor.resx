@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SaveDialogPrompt" xml:space="preserve"><value /></data>
+  <data name="ConfirmFileOverwriteDialogTitle" xml:space="preserve"><value /></data>
+  <data name="ConfirmFileOverwriteDialogCancel" xml:space="preserve"><value /></data>
+  <data name="ConfirmFileOverwriteDialogPrompt" xml:space="preserve"><value /></data>
+  <data name="ButtonSaveWarnCancel" xml:space="preserve"><value /></data>
+  <data name="ImageEditorHeader" xml:space="preserve"><value /></data>
+  <data name="TextStyleLabel" xml:space="preserve"><value /></data>
+  <data name="StringValidationFileName" xml:space="preserve"><value /></data>
+  <data name="SmallPenLabel" xml:space="preserve"><value /></data>
+  <data name="ConfirmFileOverwriteDialogOk" xml:space="preserve"><value /></data>
+  <data name="LargePenLabel" xml:space="preserve"><value /></data>
+  <data name="ResizeExplanation" xml:space="preserve"><value /></data>
+  <data name="TooltipPencil" xml:space="preserve"><value /></data>
+  <data name="ButtonCancel" xml:space="preserve"><value /></data>
+  <data name="PreviewEV3Header" xml:space="preserve"><value /></data>
+  <data name="ImageFilesFilter" xml:space="preserve"><value /></data>
+  <data name="TooltipSelect" xml:space="preserve"><value /></data>
+  <data name="TooltipZoomIn" xml:space="preserve"><value /></data>
+  <data name="TooltipContrast" xml:space="preserve"><value /></data>
+  <data name="ButtonClose" xml:space="preserve"><value /></data>
+  <data name="SaveDialogOk" xml:space="preserve"><value /></data>
+  <data name="TooltipRedo" xml:space="preserve"><value /></data>
+  <data name="TooltipUndo" xml:space="preserve"><value /></data>
+  <data name="TooltipText" xml:space="preserve"><value /></data>
+  <data name="TooltipSave" xml:space="preserve"><value /></data>
+  <data name="TooltipFill" xml:space="preserve"><value /></data>
+  <data name="TooltipCopy" xml:space="preserve"><value /></data>
+  <data name="TooltipLine" xml:space="preserve"><value /></data>
+  <data name="TooltipOpen" xml:space="preserve"><value /></data>
+  <data name="TooltipEllipse" xml:space="preserve"><value /></data>
+  <data name="TooltipZoomOut" xml:space="preserve"><value /></data>
+  <data name="ButtonSaveWarnSave" xml:space="preserve"><value /></data>
+  <data name="MediumPenLabel" xml:space="preserve"><value /></data>
+  <data name="SaveWarn" xml:space="preserve"><value /></data>
+  <data name="TooltipPaste" xml:space="preserve"><value /></data>
+  <data name="ButtonNext" xml:space="preserve"><value /></data>
+  <data name="TooltipErase" xml:space="preserve"><value /></data>
+  <data name="ContrastExplanation" xml:space="preserve"><value /></data>
+  <data name="SaveDialogTitle" xml:space="preserve"><value /></data>
+  <data name="TooltipRectangle" xml:space="preserve"><value /></data>
+  <data name="ButtonSaveWarnDontSave" xml:space="preserve"><value /></data>
+  <data name="TooltipCut" xml:space="preserve"><value /></data>
+  <data name="TooltipNew" xml:space="preserve"><value /></data>
+  <data name="SaveDialogCancel" xml:space="preserve"><value /></data>
+  <data name="PreviewExplanation" xml:space="preserve"><value /></data>
+  </root>

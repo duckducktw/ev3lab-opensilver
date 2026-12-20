@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.LabVIEW</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Graphs\NationalInstruments.Controls.Graphs.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="enumcombocontrol.xaml" LogicalName="enumcombocontrol.xaml" />
+    <Resource Include="enumcontrol.sl.xaml" LogicalName="enumcontrol.sl.xaml" />
+    <Resource Include="lvcheckbox.sl.xaml" LogicalName="lvcheckbox.sl.xaml" />
+    <Resource Include="lvhyperlinkcontrol.xaml" LogicalName="lvhyperlinkcontrol.xaml" />
+    <Resource Include="lvimage.xaml" LogicalName="lvimage.xaml" />
+    <Resource Include="lvlinearprogressbar.sl.xaml" LogicalName="lvlinearprogressbar.sl.xaml" />
+    <Resource Include="lvmediaviewer.xaml" LogicalName="lvmediaviewer.xaml" />
+    <Resource Include="lvpasswordbox.xaml" LogicalName="lvpasswordbox.xaml" />
+    <Resource Include="lvradialprogressbar.sl.xaml" LogicalName="lvradialprogressbar.sl.xaml" />
+    <Resource Include="lvradiobutton.sl.xaml" LogicalName="lvradiobutton.sl.xaml" />
+    <Resource Include="lvtabcontrol.sl.xaml" LogicalName="lvtabcontrol.sl.xaml" />
+    <Resource Include="lvtabitem.sl.xaml" LogicalName="lvtabitem.sl.xaml" />
+    <Resource Include="nihyperlink.sl.xaml" LogicalName="nihyperlink.sl.xaml" />
+    <Resource Include="ringcombocontrol.xaml" LogicalName="ringcombocontrol.xaml" />
+    <Resource Include="ringcontrol.sl.xaml" LogicalName="ringcontrol.sl.xaml" />
+    <Resource Include="stringcontrol.sl.xaml" LogicalName="stringcontrol.sl.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/controlstyles.sl.xaml" LogicalName="themes/controlstyles.sl.xaml" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="timelineviewer.xaml" LogicalName="timelineviewer.xaml" />
+    <Resource Include="timelinevieweritem.xaml" LogicalName="timelinevieweritem.xaml" />
+    <Resource Include="timelineviewerrangeselectorline.silverlight.xaml" LogicalName="timelineviewerrangeselectorline.silverlight.xaml" />
+    <Resource Include="timelineviewerrangeselectorthumb.xaml" LogicalName="timelineviewerrangeselectorthumb.xaml" />
+  </ItemGroup>
+</Project>

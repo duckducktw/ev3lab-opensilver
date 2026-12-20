@@ -1,0 +1,223 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.ModePickerMenu"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block"
+    xmlns:ch="clr-namespace:NationalInstruments.ContextHelp;assembly=NationalInstruments.ContextHelp.Associations"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <local:NotLastItemToVisibilityConverter x:Key="NotLastItemToVisibilityConverter"/>
+        <local:IsPolyGroupCategoryToVisibilityConverter x:Key="IsPolyGroupCategoryToVisibilityConverter"/>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+        <Style x:Key="MenuListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="{TemplateBinding Background}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="MouseOverImage">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Collapsed</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="NormalImage">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="White" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="textBlock" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White" Storyboard.TargetProperty="(Path.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="triangle" d:IsOptimized="True"/>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="mouseOverBackground">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="MouseOverImage">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="NormalImage">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Collapsed</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="SelectedGrid">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="SelectedImage">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="ImageGrid">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Collapsed</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused">
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid Margin="1,1,1,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40"/> <!-- 38px image + 1px margin on each side-->
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- stupidly have to duplicate everything due to MouseOver overriding the selected visual state-->
+                                <Rectangle x:Name="mouseOverBackground" Grid.ColumnSpan="3" Fill="#FF42B0FD" RadiusX="3" RadiusY="3" Visibility="Collapsed"/>
+                                <Rectangle Grid.ColumnSpan="3" Fill="#FF42B0FD" RadiusX="3" RadiusY="3" Visibility="Collapsed"/>
+                                <TextBlock x:Name="textBlock" Grid.Column="1" Text="{Binding DisplayName}" 
+                                       Foreground="#FF585858" FontSize="12"  Margin="5,0,5,0" VerticalAlignment="Center" FlowDirection="{StaticResource ApplicationFlowDirection}"/>
+                                <Grid Grid.Column="2" Visibility="{Binding ArrowVisibility, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}">
+                                    <Grid Visibility="{Binding Converter={StaticResource IsPolyGroupCategoryToVisibilityConverter}}">
+                                        <Path x:Name="triangle" Width="6" Height="7.92" Stretch="Fill" Fill="#FF585858"
+                                              Margin="5,0,5,0" VerticalAlignment="Center"
+                                              Data="F1 M 0,0L 0,7.92L 6,3.96L 0,0 Z "/>
+                                    </Grid>
+                                </Grid>
+
+                                <Grid x:Name="SelectedGrid" Grid.ColumnSpan="3" Visibility="Collapsed">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!--<Rectangle Grid.ColumnSpan="3" Fill="#FF88C7DC" RadiusX="3" RadiusY="3"/>-->
+                                    <Rectangle Grid.ColumnSpan="3" Fill="#FF42B0FD" RadiusX="3" RadiusY="3"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding DisplayName}" 
+                                           Foreground="#FFFFFFFF" FontSize="12" 
+                                           Margin="5,0,5,0" VerticalAlignment="Center" FlowDirection="{StaticResource ApplicationFlowDirection}"/>
+                                    <Grid Grid.Column="2" Visibility="{Binding ArrowVisibility, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}">
+                                        <!--Triangle-->
+                                        <Path Width="6" Height="7.92" Stretch="Fill" Fill="#FFFFFFFF"
+                                              Margin="5,0,5,0" VerticalAlignment="Center"
+                                              Data="F1 M 0,0L 0,7.92L 6,3.96L 0,0 Z "
+                                              Visibility="{Binding Converter={StaticResource IsPolyGroupCategoryToVisibilityConverter}}"/>
+                                    </Grid>
+                                    <!--<Image Grid.Column="0" Source="{Binding IconPath}" Width="38" Height="22" Margin="1"/>-->
+                                    <Image Grid.Column="0" Source="{Binding IconMouseOver}"
+                                           Width="38" Height="22" Margin="1"/>
+
+                                </Grid>
+
+                                <!--<Image Grid.Column="0" Source="{Binding IconPath}" Width="38" Height="22" Margin="1"/>-->
+                                <Grid Margin="1" Grid.Column="0" x:Name="ImageGrid">
+                                    <Image x:Name="NormalImage" Source="{Binding Icon}"
+                                           Width="38" Height="22"/>
+                                    <Image x:Name="MouseOverImage" Grid.Column="0" Source="{Binding IconMouseOver}"
+                                           Width="38" Height="22"/>
+                                </Grid>
+                                <Image x:Name="SelectedImage" Grid.Column="0" Source="{Binding IconMouseOver}"
+                                       Width="38" Height="22" Margin="1" Visibility="Collapsed"/>
+
+
+
+                                <!-- Current Mode -->
+                                <Grid Grid.ColumnSpan="3" Visibility="{Binding Selected, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!--<Rectangle Grid.ColumnSpan="3" Fill="#FF88C7DC" RadiusX="3" RadiusY="3"/>-->
+                                    <Rectangle Grid.ColumnSpan="3" Fill="#FF0096FF" RadiusX="3" RadiusY="3"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding DisplayName}" 
+                                           Foreground="#FFFFFFFF" FontSize="12" 
+                                           Margin="5,0,5,0" VerticalAlignment="Center" FlowDirection="{StaticResource ApplicationFlowDirection}"/>
+                                    <Grid Grid.Column="2" Visibility="{Binding ArrowVisibility, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}">
+                                        <!--Triangle-->
+                                        <Path Width="6" Height="7.92" Stretch="Fill" Fill="#FFFFFFFF"
+                                              Margin="5,0,5,0" VerticalAlignment="Center"
+                                              Data="F1 M 0,0L 0,7.92L 6,3.96L 0,0 Z "
+                                              Visibility="{Binding Converter={StaticResource IsPolyGroupCategoryToVisibilityConverter}}"/>
+                                    </Grid>
+                                    <!--<Image Grid.Column="0" Source="{Binding IconPath}" Width="38" Height="22" Margin="1"/>-->
+                                    <Image Grid.Column="0" Source="{Binding IconMouseOver}"
+                                           Width="38" Height="22" Margin="1"/>
+
+                                </Grid>
+                                <Image Grid.Column="0" Source="{Binding IconMouseOver}"
+                                       Width="38" Height="22" Margin="1" Visibility="{Binding Selected, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                
+                                <Rectangle Grid.ColumnSpan="3" Fill="#FF585858" Height="1" VerticalAlignment="Bottom" Margin="33,0,3,-2"
+                                           Visibility="{Binding Converter={StaticResource NotLastItemToVisibilityConverter}}"/>
+                            </Grid>
+                            <!-- used to put transparent rectangle over everything to easily get mouse enter events-->
+                            <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Stretch" Margin="0"/>
+                            <Rectangle x:Name="FocusVisualElement" RadiusY="1" RadiusX="1" Stroke="#FF6DBDD1" StrokeThickness="1" Visibility="Collapsed"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Border Background="#FF707578" CornerRadius="4" BorderBrush="Black" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="2" Color="#000000" Direction="315"
+                                                              Opacity="0.2" ShadowDepth="3">
+                </DropShadowEffect>
+            </Border.Effect>
+        </Border>
+        <Border Background="#FFFAF9F9" HorizontalAlignment="Left" VerticalAlignment="Top"
+                BorderBrush="#FF585858" BorderThickness="1" CornerRadius="4">
+            <ListBox x:Name="_listBox" Background="Transparent" BorderThickness="0"
+                     SelectionChanged="_listBox_SelectionChanged" ItemContainerStyle="{StaticResource MenuListBoxItemStyle}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Rectangle ch:AttachedProperties.HelpId="{Binding HelpId}" Fill="Transparent" MouseEnter="ListBoxItem_MouseEnter" MouseLeftButtonUp="ListBoxItem_MouseLeftButtonUp"
+                                                                                          MouseLeftButtonDown="ListBoxItem_MouseLeftButtonDown"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+    </Grid>
+</UserControl>

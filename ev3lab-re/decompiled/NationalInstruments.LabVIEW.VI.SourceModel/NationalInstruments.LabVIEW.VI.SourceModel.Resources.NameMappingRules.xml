@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<NameMappingRules>
+  <Rule NewNs="http://schemas.microsoft.com/winfx/2006/xaml/presentation" OldName="IconCanvas" NewName="Canvas"/>
+  <Rule NewNs="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime"
+        OldName="FrontPanelCanvas" />
+  <Rule OldNs="clr-namespace:NationalInstruments.Labview.FrontPanelRuntime;assembly=NationalInstruments.Labview.FrontPanelRuntime"
+        NewNs="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" />
+  <Rule OldNs="clr-namespace:NationalInstruments.Controls.Labview.Design;assembly=NationalInstruments.Controls.LabVIEW.Design"
+        NewNs="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Adorners;assembly=NationalInstruments.Controls.LabVIEW.Design"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.Labview.VI.Designer;assembly=NationalInstruments.VIModel"
+        NewNs="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.Labview.VI.Designer;assembly=NationalInstruments.Labview.VIModel"
+        NewNs="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.Labview.VI.Design;assembly=NationalInstruments.Labview.VIModel"
+        NewNs="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.Labview.VI.Design;assembly=NationalInstruments.Labview.VI.SourceModel"
+        NewNs="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.Labview.VI.Designer;assembly=NationalInstruments.Labview.NextGenVI"
+        NewNs="clr-namespace:NationalInstruments.Controls.LabVIEW.Design;assembly=NationalInstruments.Controls.LabVIEW.Design"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.DiagramSdk.Designer;assembly=NationalInstruments.DiagramSdk"
+        NewNs="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+  <Rule OldNs="clr-namespace:NationalInstruments.DiagramSdk.Modeling.Proxy;assembly=NationalInstruments.DiagramSdk"
+        NewNs="clr-namespace:NationalInstruments.SourceModel.Modeling.Proxy;assembly=NationalInstruments.SourceModel"/>
+
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Arc" NewName="LVArc"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="LVButton" NewName="RoundLED"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="LVButton2" NewName="SquareLED"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="LVButton5" NewName="PowerSwitch"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="LVButton6" NewName="SliderSwitch"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="LVButton7" NewName="RoundSwitch"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="LabviewButton" NewName="NIButton"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Tumbler" NewName="Odometer"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Glassware1" NewName="Beaker"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Glassware2" NewName="Retort"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Glassware3" NewName="Condenser"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Glassware4" NewName="TestTube"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Glassware5" NewName="BunsenBurner"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Glassware6" NewName="GlassPipe"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="PipeBend" NewName="GlassPipeBend"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Flame2" NewName="Flame"/>
+
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="DoubleNumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="DoubleDependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="SingleNumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="SingleDependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int64NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int64DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int32NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int32DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int16NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int16DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int8NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="Int8DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt64NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt64DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt32NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt32DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt16NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt16DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt8NumericScaleDefinition" NewName="NumericScaleDefinition"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldName="UInt8DependentNumericScaleDefinition" NewName="DependentNumericScaleDefinition"/>
+
+  <!-- These rules must remain at the bottom, since the first applicable rule stops further processing -->
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls.Data;assembly=NationalInstruments.Controls"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Booleans"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Graphs"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls.Data;assembly=NationalInstruments.Controls.Graphs"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls.Rendering;assembly=NationalInstruments.Controls.Graphs"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Industry"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.LabVIEW"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls.Data;assembly=NationalInstruments.Controls"/>
+  <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation" OldNs="clr-namespace:NationalInstruments.Controls.Rendering;assembly=NationalInstruments.Controls"/>
+
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Converters;assembly=NationalInstruments.Controls"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Primitives;assembly=NationalInstruments.Controls"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Converters;assembly=NationalInstruments.Controls.Graphs"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Primitives;assembly=NationalInstruments.Controls.Graphs"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Primitives;assembly=NationalInstruments.Controls.Industry"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Converters;assembly=NationalInstruments.Controls.LabVIEW"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Primitives;assembly=NationalInstruments.Controls.LabVIEW"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Converters;assembly=NationalInstruments.Controls.Numerics"/>
+    <Rule NewNs="http://schemas.ni.com/controls/2009/xaml/presentation/primitives" OldNs="clr-namespace:NationalInstruments.Controls.Primitives;assembly=NationalInstruments.Controls.Numerics"/>
+</NameMappingRules>

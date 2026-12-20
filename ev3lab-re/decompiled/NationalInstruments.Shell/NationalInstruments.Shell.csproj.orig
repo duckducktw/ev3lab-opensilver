@@ -1,0 +1,275 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Shell</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Remove="activedocumentribbontab.silverlight.xaml" />
+    <Resource Remove="apperrorreportdialog.silverlight.xaml" />
+    <Resource Remove="assertionfaileddialog.silverlight.xaml" />
+    <Resource Remove="contentoverlayhost.silverlight.xaml" />
+    <Resource Remove="documenteditor.silverlight.xaml" />
+    <Resource Remove="documentroothostedwindow.xaml" />
+    <Resource Remove="environmentpreferences.xaml" />
+    <Resource Remove="extensions/sourcefilemessagecontrol.silverlight.xaml" />
+    <Resource Remove="homeribbontab.silverlight.xaml" />
+    <Resource Remove="images/bp_addreference_32x32.png" />
+    <Resource Remove="images/bp_addspecification_16x16.png" />
+    <Resource Remove="images/bp_build_32x32.png" />
+    <Resource Remove="images/bp_close_32x32.png" />
+    <Resource Remove="images/bp_deletespecification_16x16.png" />
+    <Resource Remove="images/bp_download_16x16.png" />
+    <Resource Remove="images/bp_editspecification_16x16.png" />
+    <Resource Remove="images/bp_exportproject_16x16.png" />
+    <Resource Remove="images/bp_exportproject_32x32.png" />
+    <Resource Remove="images/bp_float_16x16.png" />
+    <Resource Remove="images/bp_openproject_32x32.png" />
+    <Resource Remove="images/bp_open_16x16.png" />
+    <Resource Remove="images/bp_saveproject_32x32.png" />
+    <Resource Remove="images/bp_save_16x16.png" />
+    <Resource Remove="images/closeallbutcurrent_16x16.png" />
+    <Resource Remove="images/closeall_16x16.png" />
+    <Resource Remove="images/closeproject_16x16.png" />
+    <Resource Remove="images/closeproject_32x32.png" />
+    <Resource Remove="images/close_16x16.png" />
+    <Resource Remove="images/document32.png" />
+    <Resource Remove="images/errorcircle_16x16.png" />
+    <Resource Remove="images/exit16x16.png" />
+    <Resource Remove="images/exit32x32.png" />
+    <Resource Remove="images/filestorage_16x16.png" />
+    <Resource Remove="images/filestorage_32x32.png" />
+    <Resource Remove="images/frameworkelementprojectitem_16x16.png" />
+    <Resource Remove="images/importproject_16x16.png" />
+    <Resource Remove="images/importproject_32x32.png" />
+    <Resource Remove="images/manageprojects_16x16.png" />
+    <Resource Remove="images/manageprojects_32x32.png" />
+    <Resource Remove="images/methodprojectitem_16x16.png" />
+    <Resource Remove="images/newdocument_32x32.png" />
+    <Resource Remove="images/newhorizontaltabgroup_16x16.png" />
+    <Resource Remove="images/newhorizontaltabgroup_32x32.png" />
+    <Resource Remove="images/newproject_16x16.png" />
+    <Resource Remove="images/newproject_32x32.png" />
+    <Resource Remove="images/opendocument_32x32.png" />
+    <Resource Remove="images/openfile.png" />
+    <Resource Remove="images/options.png" />
+    <Resource Remove="images/options_32x32.png" />
+    <Resource Remove="images/project_16x16.png" />
+    <Resource Remove="images/removeunknownfromproject_32x32.png" />
+    <Resource Remove="images/resetworkspace_32x32.png" />
+    <Resource Remove="images/saveall_16x16.png" />
+    <Resource Remove="images/saveall_32x32.png" />
+    <Resource Remove="images/saveprojectas_16x16.png" />
+    <Resource Remove="images/saveprojectas_32x32.png" />
+    <Resource Remove="images/setupinstall_32x32.png" />
+    <Resource Remove="images/switchto_32x32.png" />
+    <Resource Remove="images/typeprojectitem_16x16.png" />
+    <Resource Remove="images/viewpanes_32x32.png" />
+    <Resource Remove="inbrowserpage.xaml" />
+    <Resource Remove="itemsribbonbar.silverlight.xaml" />
+    <Resource Remove="loadingdocumentsdialog.silverlight.xaml" />
+    <Resource Remove="logindialog.xaml" />
+    <Resource Remove="multiplesaveasdialog.silverlight.xaml" />
+    <Resource Remove="multiplesavedirtydialog.silverlight.xaml" />
+    <Resource Remove="opendatadialog.xaml" />
+    <Resource Remove="outofbrowserpage.xaml" />
+    <Resource Remove="outputwindowcontrol.silverlight.xaml" />
+    <Resource Remove="projectbuildbar.silverlight.xaml" />
+    <Resource Remove="projectfileribbongroup.silverlight.xaml" />
+    <Resource Remove="projectoptionsbar.silverlight.xaml" />
+    <Resource Remove="projectribbontab.silverlight.xaml" />
+    <Resource Remove="resources/blankimage.png" />
+    <Resource Remove="resources/close.png" />
+    <Resource Remove="resources/findcrosshair.png" />
+    <Resource Remove="resources/findproperties.png" />
+    <Resource Remove="resources/fullscreen.png" />
+    <Resource Remove="resources/labview.png" />
+    <Resource Remove="resources/maximize.png" />
+    <Resource Remove="resources/minimize.png" />
+    <Resource Remove="resources/nilogo.png" />
+    <Resource Remove="resources/propertiespaneobjselectedheadertemp.png" />
+    <Resource Remove="resources/resizecorner.png" />
+    <Resource Remove="resources/zoom_in.png" />
+    <Resource Remove="resources/zoom_out.png" />
+    <Resource Remove="restricted/documentnameeditorvisual.xaml" />
+    <Resource Remove="restricted/x3textboxdictionary.xaml" />
+    <Resource Remove="ribbonquickaccesstoolbar.silverlight.xaml" />
+    <Resource Remove="studioribbonapplicationmenu.silverlight.xaml" />
+    <Resource Remove="studiowindowtitleoverlay.silverlight.xaml" />
+    <Resource Remove="submitfeedbackpopup.xaml" />
+    <Resource Remove="themes/generic.silverlight.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Remove="themes/silvertheme.xaml" />
+    <Resource Remove="userpreferencesdialog.silverlight.xaml" />
+    <Resource Remove="viewribbontab.silverlight.xaml" />
+    <Resource Remove="zoomcontrol.silverlight.xaml" />
+    <Resource Remove="zoomribbongroup.silverlight.xaml" />
+    <Resource Include="activedocumentribbontab.silverlight.xaml" LogicalName="activedocumentribbontab.silverlight.xaml" />
+    <Resource Include="apperrorreportdialog.silverlight.xaml" LogicalName="apperrorreportdialog.silverlight.xaml" />
+    <Resource Include="assertionfaileddialog.silverlight.xaml" LogicalName="assertionfaileddialog.silverlight.xaml" />
+    <Resource Include="contentoverlayhost.silverlight.xaml" LogicalName="contentoverlayhost.silverlight.xaml" />
+    <Resource Include="documenteditor.silverlight.xaml" LogicalName="documenteditor.silverlight.xaml" />
+    <Resource Include="documentroothostedwindow.xaml" LogicalName="documentroothostedwindow.xaml" />
+    <Resource Include="environmentpreferences.xaml" LogicalName="environmentpreferences.xaml" />
+    <Resource Include="extensions/sourcefilemessagecontrol.silverlight.xaml" LogicalName="extensions/sourcefilemessagecontrol.silverlight.xaml" />
+    <Resource Include="homeribbontab.silverlight.xaml" LogicalName="homeribbontab.silverlight.xaml" />
+    <Resource Include="images/bp_addreference_32x32.png" LogicalName="images/bp_addreference_32x32.png" />
+    <Resource Include="images/bp_addspecification_16x16.png" LogicalName="images/bp_addspecification_16x16.png" />
+    <Resource Include="images/bp_build_32x32.png" LogicalName="images/bp_build_32x32.png" />
+    <Resource Include="images/bp_close_32x32.png" LogicalName="images/bp_close_32x32.png" />
+    <Resource Include="images/bp_deletespecification_16x16.png" LogicalName="images/bp_deletespecification_16x16.png" />
+    <Resource Include="images/bp_download_16x16.png" LogicalName="images/bp_download_16x16.png" />
+    <Resource Include="images/bp_editspecification_16x16.png" LogicalName="images/bp_editspecification_16x16.png" />
+    <Resource Include="images/bp_exportproject_16x16.png" LogicalName="images/bp_exportproject_16x16.png" />
+    <Resource Include="images/bp_exportproject_32x32.png" LogicalName="images/bp_exportproject_32x32.png" />
+    <Resource Include="images/bp_float_16x16.png" LogicalName="images/bp_float_16x16.png" />
+    <Resource Include="images/bp_openproject_32x32.png" LogicalName="images/bp_openproject_32x32.png" />
+    <Resource Include="images/bp_open_16x16.png" LogicalName="images/bp_open_16x16.png" />
+    <Resource Include="images/bp_saveproject_32x32.png" LogicalName="images/bp_saveproject_32x32.png" />
+    <Resource Include="images/bp_save_16x16.png" LogicalName="images/bp_save_16x16.png" />
+    <Resource Include="images/closeallbutcurrent_16x16.png" LogicalName="images/closeallbutcurrent_16x16.png" />
+    <Resource Include="images/closeall_16x16.png" LogicalName="images/closeall_16x16.png" />
+    <Resource Include="images/closeproject_16x16.png" LogicalName="images/closeproject_16x16.png" />
+    <Resource Include="images/closeproject_32x32.png" LogicalName="images/closeproject_32x32.png" />
+    <Resource Include="images/close_16x16.png" LogicalName="images/close_16x16.png" />
+    <Resource Include="images/document32.png" LogicalName="images/document32.png" />
+    <Resource Include="images/errorcircle_16x16.png" LogicalName="images/errorcircle_16x16.png" />
+    <Resource Include="images/exit16x16.png" LogicalName="images/exit16x16.png" />
+    <Resource Include="images/exit32x32.png" LogicalName="images/exit32x32.png" />
+    <Resource Include="images/filestorage_16x16.png" LogicalName="images/filestorage_16x16.png" />
+    <Resource Include="images/filestorage_32x32.png" LogicalName="images/filestorage_32x32.png" />
+    <Resource Include="images/frameworkelementprojectitem_16x16.png" LogicalName="images/frameworkelementprojectitem_16x16.png" />
+    <Resource Include="images/importproject_16x16.png" LogicalName="images/importproject_16x16.png" />
+    <Resource Include="images/importproject_32x32.png" LogicalName="images/importproject_32x32.png" />
+    <Resource Include="images/manageprojects_16x16.png" LogicalName="images/manageprojects_16x16.png" />
+    <Resource Include="images/manageprojects_32x32.png" LogicalName="images/manageprojects_32x32.png" />
+    <Resource Include="images/methodprojectitem_16x16.png" LogicalName="images/methodprojectitem_16x16.png" />
+    <Resource Include="images/newdocument_32x32.png" LogicalName="images/newdocument_32x32.png" />
+    <Resource Include="images/newhorizontaltabgroup_16x16.png" LogicalName="images/newhorizontaltabgroup_16x16.png" />
+    <Resource Include="images/newhorizontaltabgroup_32x32.png" LogicalName="images/newhorizontaltabgroup_32x32.png" />
+    <Resource Include="images/newproject_16x16.png" LogicalName="images/newproject_16x16.png" />
+    <Resource Include="images/newproject_32x32.png" LogicalName="images/newproject_32x32.png" />
+    <Resource Include="images/opendocument_32x32.png" LogicalName="images/opendocument_32x32.png" />
+    <Resource Include="images/openfile.png" LogicalName="images/openfile.png" />
+    <Resource Include="images/options.png" LogicalName="images/options.png" />
+    <Resource Include="images/options_32x32.png" LogicalName="images/options_32x32.png" />
+    <Resource Include="images/project_16x16.png" LogicalName="images/project_16x16.png" />
+    <Resource Include="images/removeunknownfromproject_32x32.png" LogicalName="images/removeunknownfromproject_32x32.png" />
+    <Resource Include="images/resetworkspace_32x32.png" LogicalName="images/resetworkspace_32x32.png" />
+    <Resource Include="images/saveall_16x16.png" LogicalName="images/saveall_16x16.png" />
+    <Resource Include="images/saveall_32x32.png" LogicalName="images/saveall_32x32.png" />
+    <Resource Include="images/saveprojectas_16x16.png" LogicalName="images/saveprojectas_16x16.png" />
+    <Resource Include="images/saveprojectas_32x32.png" LogicalName="images/saveprojectas_32x32.png" />
+    <Resource Include="images/setupinstall_32x32.png" LogicalName="images/setupinstall_32x32.png" />
+    <Resource Include="images/switchto_32x32.png" LogicalName="images/switchto_32x32.png" />
+    <Resource Include="images/typeprojectitem_16x16.png" LogicalName="images/typeprojectitem_16x16.png" />
+    <Resource Include="images/viewpanes_32x32.png" LogicalName="images/viewpanes_32x32.png" />
+    <Resource Include="inbrowserpage.xaml" LogicalName="inbrowserpage.xaml" />
+    <Resource Include="itemsribbonbar.silverlight.xaml" LogicalName="itemsribbonbar.silverlight.xaml" />
+    <Resource Include="loadingdocumentsdialog.silverlight.xaml" LogicalName="loadingdocumentsdialog.silverlight.xaml" />
+    <Resource Include="logindialog.xaml" LogicalName="logindialog.xaml" />
+    <Resource Include="multiplesaveasdialog.silverlight.xaml" LogicalName="multiplesaveasdialog.silverlight.xaml" />
+    <Resource Include="multiplesavedirtydialog.silverlight.xaml" LogicalName="multiplesavedirtydialog.silverlight.xaml" />
+    <Resource Include="opendatadialog.xaml" LogicalName="opendatadialog.xaml" />
+    <Resource Include="outofbrowserpage.xaml" LogicalName="outofbrowserpage.xaml" />
+    <Resource Include="outputwindowcontrol.silverlight.xaml" LogicalName="outputwindowcontrol.silverlight.xaml" />
+    <Resource Include="projectbuildbar.silverlight.xaml" LogicalName="projectbuildbar.silverlight.xaml" />
+    <Resource Include="projectfileribbongroup.silverlight.xaml" LogicalName="projectfileribbongroup.silverlight.xaml" />
+    <Resource Include="projectoptionsbar.silverlight.xaml" LogicalName="projectoptionsbar.silverlight.xaml" />
+    <Resource Include="projectribbontab.silverlight.xaml" LogicalName="projectribbontab.silverlight.xaml" />
+    <Resource Include="resources/blankimage.png" LogicalName="resources/blankimage.png" />
+    <Resource Include="resources/close.png" LogicalName="resources/close.png" />
+    <Resource Include="resources/findcrosshair.png" LogicalName="resources/findcrosshair.png" />
+    <Resource Include="resources/findproperties.png" LogicalName="resources/findproperties.png" />
+    <Resource Include="resources/fullscreen.png" LogicalName="resources/fullscreen.png" />
+    <Resource Include="resources/labview.png" LogicalName="resources/labview.png" />
+    <Resource Include="resources/maximize.png" LogicalName="resources/maximize.png" />
+    <Resource Include="resources/minimize.png" LogicalName="resources/minimize.png" />
+    <Resource Include="resources/nilogo.png" LogicalName="resources/nilogo.png" />
+    <Resource Include="resources/propertiespaneobjselectedheadertemp.png" LogicalName="resources/propertiespaneobjselectedheadertemp.png" />
+    <Resource Include="resources/resizecorner.png" LogicalName="resources/resizecorner.png" />
+    <Resource Include="resources/zoom_in.png" LogicalName="resources/zoom_in.png" />
+    <Resource Include="resources/zoom_out.png" LogicalName="resources/zoom_out.png" />
+    <Resource Include="restricted/documentnameeditorvisual.xaml" LogicalName="restricted/documentnameeditorvisual.xaml" />
+    <Resource Include="restricted/x3textboxdictionary.xaml" LogicalName="restricted/x3textboxdictionary.xaml" />
+    <Resource Include="ribbonquickaccesstoolbar.silverlight.xaml" LogicalName="ribbonquickaccesstoolbar.silverlight.xaml" />
+    <Resource Include="studioribbonapplicationmenu.silverlight.xaml" LogicalName="studioribbonapplicationmenu.silverlight.xaml" />
+    <Resource Include="studiowindowtitleoverlay.silverlight.xaml" LogicalName="studiowindowtitleoverlay.silverlight.xaml" />
+    <Resource Include="submitfeedbackpopup.xaml" LogicalName="submitfeedbackpopup.xaml" />
+    <Resource Include="themes/generic.silverlight.xaml" LogicalName="themes/generic.silverlight.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="themes/silvertheme.xaml" LogicalName="themes/silvertheme.xaml" />
+    <Resource Include="userpreferencesdialog.silverlight.xaml" LogicalName="userpreferencesdialog.silverlight.xaml" />
+    <Resource Include="viewribbontab.silverlight.xaml" LogicalName="viewribbontab.silverlight.xaml" />
+    <Resource Include="zoomcontrol.silverlight.xaml" LogicalName="zoomcontrol.silverlight.xaml" />
+    <Resource Include="zoomribbongroup.silverlight.xaml" LogicalName="zoomribbongroup.silverlight.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.ShellControls">
+      <HintPath>xap/NationalInstruments.ShellControls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Web.NiDotComServices">
+      <HintPath>xap/NationalInstruments.Web.NiDotComServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Divelements.SandDock">
+      <HintPath>xap/Divelements.SandDock.dll</HintPath>
+    </Reference>
+    <Reference Include="Divelements.SandRibbon">
+      <HintPath>xap/Divelements.SandRibbon.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Toolkit">
+      <HintPath>xap/System.Windows.Controls.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Data">
+      <HintPath>xap/System.Windows.Controls.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Shared">
+      <HintPath>xap/NationalInstruments.X3.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib.Silverlight">
+      <HintPath>xap/ICSharpCode.SharpZipLib.Silverlight.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Browser" />
+    <Reference Include="NationalInstruments.Web.Projects">
+      <HintPath>xap/NationalInstruments.Web.Projects.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Web.StorageServices">
+      <HintPath>xap/NationalInstruments.Web.StorageServices.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Localization">
+      <HintPath>xap/NationalInstruments.X3.Localization.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

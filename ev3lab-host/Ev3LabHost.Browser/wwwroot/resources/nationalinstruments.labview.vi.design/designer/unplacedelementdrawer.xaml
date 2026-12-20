@@ -1,0 +1,165 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.UnplacedElementDrawer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"             
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:smSL="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    HorizontalAlignment="Left"
+    VerticalAlignment="Top"
+    Background="{x:Null}"
+    Margin="1,0,1,1"             
+    >
+    <UserControl.Resources>
+        <smSL:BindingHelper x:Key="_root" />
+        <Style x:Key="PopupButtonStyle1" TargetType="shellControls:PopupButton">
+        	<Setter Property="Background" Value="{x:Null}"/>
+        	<Setter Property="Foreground" Value="#FF000000"/>
+        	<Setter Property="Padding" Value="3"/>
+        	<Setter Property="BorderThickness" Value="0"/>
+        	<Setter Property="Template">
+        		<Setter.Value>
+                    <ControlTemplate TargetType="shellControls:PopupButton">
+        				<Grid>
+        					<VisualStateManager.VisualStateGroups>
+        						<VisualStateGroup x:Name="CommonStates">
+        							<VisualState x:Name="Normal"/>
+        							<VisualState x:Name="MouseOver">
+        								<Storyboard>
+        									<DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BackgroundGradient_Mouseover">
+        										<EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+        									</DoubleAnimationUsingKeyFrames>
+        								</Storyboard>
+        							</VisualState>
+        							<VisualState x:Name="Pressed">
+        								<Storyboard>
+        									<DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BackgroundGradient_Pressed">
+        										<EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+        									</DoubleAnimationUsingKeyFrames>
+        								</Storyboard>
+        							</VisualState>
+        							<VisualState x:Name="Disabled">
+        								<Storyboard>
+        									<DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity" Storyboard.TargetName="DisabledVisualElement">
+        										<SplineDoubleKeyFrame KeyTime="0" Value=".55"/>
+        									</DoubleAnimationUsingKeyFrames>
+        									<DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BackgroundGradient_Mouseover">
+        										<EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+        									</DoubleAnimationUsingKeyFrames>
+        									<DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BackgroundGradient_Pressed">
+        										<EasingDoubleKeyFrame KeyTime="00:00:00" Value="0"/>
+        									</DoubleAnimationUsingKeyFrames>
+        								</Storyboard>
+        							</VisualState>
+        						</VisualStateGroup>
+        						<VisualStateGroup x:Name="FocusStates">
+        							<VisualState x:Name="Focused">
+        								<Storyboard>
+        									<DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BackgroundGradient_Mouseover">
+        										<EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+        									</DoubleAnimationUsingKeyFrames>
+        								</Storyboard>
+        							</VisualState>
+        							<VisualState x:Name="Unfocused"/>
+        						</VisualStateGroup>
+        					</VisualStateManager.VisualStateGroups>
+        					<Grid x:Name="Grid">
+        						<Border x:Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"/>
+        						<Rectangle x:Name="BackgroundGradient_Mouseover" Margin="0" Opacity="0" Stroke="#E2E2E2">
+        							<Rectangle.Fill>
+        								<LinearGradientBrush EndPoint=".7,1" StartPoint=".7,0">
+        									<GradientStop Color="#E2E2E2" Offset="0.36"/>
+        									<GradientStop Color="#E2E2E2" Offset="0.564"/>
+        									<GradientStop Color="#E2E2E2" Offset="1"/>
+        								</LinearGradientBrush>
+        							</Rectangle.Fill>
+        						</Rectangle>
+        						<Rectangle x:Name="BackgroundGradient_Pressed" Margin="0" Opacity="0" Stroke="#E2E2E2">
+        							<Rectangle.Fill>
+        								<LinearGradientBrush EndPoint=".7,1" StartPoint=".7,0">
+        									<GradientStop Color="#E2E2E2" Offset="0.391"/>
+        									<GradientStop Color="#E2E2E2" Offset="0.637"/>
+        									<GradientStop Color="#E2E2E2" Offset="0.981"/>
+        									<GradientStop Color="#E2E2E2" Offset="0.519"/>
+        								</LinearGradientBrush>
+        							</Rectangle.Fill>
+        						</Rectangle>
+        						<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        						<Rectangle x:Name="DisabledVisualElement" Fill="#E2E2E2" IsHitTestVisible="false" Margin="0" Opacity="0"/>
+        					</Grid>
+        				</Grid>
+        			</ControlTemplate>
+        		</Setter.Value>
+        	</Setter>
+        </Style>
+    </UserControl.Resources>
+	
+	
+    <Grid Background="{x:Null}" Margin="0,-2,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="12" />
+            <RowDefinition MinHeight="0" />
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="43"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Hit Test -->
+        <Grid x:Name="_overshoot" Grid.RowSpan="2" Margin="0,0,10,10" Background="Transparent" IsHitTestVisible="True"/>
+
+        <Border Grid.Row="0" Background="#E2E2E2" BorderBrush="#999" BorderThickness="0,1,1,1" >
+            <Border BorderBrush="#FFF" BorderThickness="0,1,0,0" />
+        </Border>
+            
+        <!-- Drop down indicator -->
+        <Grid x:Name="_pinColumn" Grid.Row="0" Canvas.ZIndex="1">
+            <Border BorderThickness="0" BorderBrush="Transparent" Background="Transparent" />
+            <shellControls:PopupButton x:Name="_pinButton" Click="HandlePinClick" Padding="0" Height="12" Width="12" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-2,0,0,0">
+                <Image x:Name="_pinImage"/>
+            </shellControls:PopupButton>
+        </Grid>
+        <Grid Grid.Row="0" Canvas.ZIndex="2">
+            <Border Grid.Row="0" BorderThickness="0" BorderBrush="Transparent" VerticalAlignment="Top" Margin="0,2,0,1">
+                <shellControls:PopupButton x:Name="_expandButton" Click="OnToggleTrayVisibility" Height="12" Width="42" Background="#E2E2E2" HorizontalAlignment="Left" Style="{StaticResource PopupButtonStyle1}">
+                    <Image x:Name="_expandImage" HorizontalAlignment="Left" Width="6" Height="6" Margin="-17,-4,0,0" />
+                </shellControls:PopupButton>
+            </Border>
+        </Grid>
+            
+        <Grid HorizontalAlignment="Left" VerticalAlignment="Top" x:Name="_trayRoot" Visibility="{Binding Source={StaticResource _root}, Path=Value.TrayVisibility}" Grid.Row="1" MinWidth="43">
+            <Border BorderBrush="#999" Grid.Row="1" BorderThickness="0,1,1,1" Margin="0,-1,0,0">
+                <Border BorderBrush="#fff" BorderThickness="1,1,1,1" Background="#F0F0F0">
+
+                    <!--<Border HorizontalAlignment="Left" VerticalAlignment="Stretch" Width="30" BorderThickness="1" BorderBrush="#FFACC7D8" Background="#FFEFF6FB" />-->
+                
+                <!-- This grid is the popout (right) that shows text with pin/unpin-->
+                <Grid x:Name="_outerPinArea" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal">
+                        <Grid>
+                            <Grid x:Name="_itemsAreaBackground">
+                                    <!--<Border BorderThickness="1" BorderBrush="#FFACC7D8" Background="#FFEFF6FB" />-->
+                            </Grid>
+                                <TextBlock x:Name="_overflowText" HorizontalAlignment="Left" Margin="10,200,0,0" Text="..." FontWeight="Bold" FontSize="14"/>
+
+                                <ScrollViewer x:Name="_itemsScrollView" Margin="0" MaxHeight="200" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" BorderThickness="0">
+                                <!--Unplaced Element drawer always contains the DataItems which are not represented on this editor-->
+                                <ItemsControl x:Name="_items" ItemsSource="{Binding Path=Parent.DataItems}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel></StackPanel>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </StackPanel>
+                    <!--TODO: Next in unplaced drawer are items the user put there-->
+                </Grid>
+                </Border>
+            </Border>
+        </Grid>
+        
+
+    </Grid>
+    
+</UserControl>

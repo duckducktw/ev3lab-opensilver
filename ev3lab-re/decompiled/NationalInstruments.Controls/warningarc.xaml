@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ni="clr-namespace:NationalInstruments.Controls"
+                    >
+    <Style TargetType="ni:WarningArc">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ni:WarningArc">
+                    <Path x:Name="WarningArcPath" Stroke="{TemplateBinding ArcBrush}" StrokeThickness="20">
+                        <Path.Data>
+                            <PathGeometry>
+                                <PathGeometry.Figures>
+                                    <PathFigureCollection>
+                                        <PathFigure StartPoint="180,80">
+                                            <PathFigure.Segments>
+                                                <PathSegmentCollection>
+                                                    <ArcSegment Size="85,85" SweepDirection="Clockwise" Point="145,165" />
+                                                </PathSegmentCollection>
+                                            </PathFigure.Segments>
+                                        </PathFigure>
+                                    </PathFigureCollection>
+                                </PathGeometry.Figures>
+                            </PathGeometry>
+                        </Path.Data>
+                    </Path>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

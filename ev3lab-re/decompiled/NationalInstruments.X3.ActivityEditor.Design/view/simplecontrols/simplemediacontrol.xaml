@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.SimpleMediaControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    
+    <Grid x:Name="LayoutRoot">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="EditMode"/>
+                <VisualState x:Name="ViewMode"/>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid>
+            <Border x:Name="_editModeBorder" BorderBrush="{StaticResource ActivityEditorBorderBrush}" BorderThickness="1" Background="Transparent"/>
+            <toolkit:WrapPanel x:Name="_wrapPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
+                <X3BaseView:ImageButton Click="Text_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='ControlSelectorRichTextToolTip'}"
+                                        ImageSource="Resources/simple-control-text.png"
+                                        ImageSourceMouseOver="Resources/simple-control-text-mouseover.png" 
+                                        ImageSourcePressed="Resources/simple-control-text-pressed.png"
+                                        Margin="0,0,8,0"/>
+                <X3BaseView:ImageButton Click="Image_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='ControlSelectorImageToolTip'}"
+                                        ImageSource="Resources/simple-control-image.png"
+                                        ImageSourceMouseOver="Resources/simple-control-image-mouseover.png" 
+                                        ImageSourcePressed="Resources/simple-control-image-pressed.png"
+                                        Margin="0,0,8,0"/>
+                <X3BaseView:ImageButton Click="Video_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='ControlSelectorVideoToolTip'}"
+                                        ImageSource="Resources/simple-control-video.png"
+                                        ImageSourceMouseOver="Resources/simple-control-video-mouseover.png" 
+                                        ImageSourcePressed="Resources/simple-control-video-pressed.png"
+                                        Margin="0,0,8,0"/>
+                <X3BaseView:ImageButton Click="Sound_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='ControlSelectorSoundToolTip'}"
+                                        ImageSource="Resources/simple-control-sound.png"
+                                        ImageSourceMouseOver="Resources/simple-control-sound-mouseover.png" 
+                                        ImageSourcePressed="Resources/simple-control-sound-pressed.png"
+                                        Margin="0,0,8,0"/>
+                <X3BaseView:ImageButton Click="Webcam_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='ControlSelectorWebcamToolTip'}"
+                                        ImageSource="Resources/simple-control-webcam.png"
+                                        ImageSourceMouseOver="Resources/simple-control-webcam-mouseover.png" 
+                                        ImageSourcePressed="Resources/simple-control-webcam-pressed.png" />
+            </toolkit:WrapPanel>
+        </Grid>
+    </Grid>
+</UserControl>

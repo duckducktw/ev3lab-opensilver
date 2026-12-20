@@ -1,0 +1,454 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Wireless.WirelessSetup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Wireless"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:data="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Data"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:pp="clr-namespace:NationalInstruments.X3.X3VI.Design.View.ProjectProperties"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:shellrestricted="clr-namespace:NationalInstruments.Shell.Restricted;assembly=NationalInstruments.Shell"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <!-- Converters -->
+            <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+            <local:WirelessStateToStringConverter x:Key="WirelessStateToStringConverter"/>
+            <local:WirelessStateToForegroundConverter x:Key="WirelessStateToForegroundConverter"/>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/NationalInstruments.X3.X3VI.Design;component/View/ProjectProperties/ProjectPropertiesCustomDataGrid.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" HorizontalAlignment="Left" VerticalAlignment="Top" FlowDirection="{StaticResource ApplicationFlowDirection}">
+        <Border Background="Black" CornerRadius="4">
+            <Grid>
+                <Border Margin="1" CornerRadius="4">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+                            <GradientStop Color="#E7E7E7" Offset="0"/>
+                            <GradientStop Color="#FAF9F9" Offset="0.66"/>
+                            <GradientStop Color="#FFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Grid x:Name="_mainGrid"
+                              HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0"
+                                       VerticalAlignment="Center" Margin="14,0,0,0" FontSize="12" FontStyle="Italic"
+                                       Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogChooseNetworkTitle'}"/>
+
+                            <X3BaseView:ImageButton Grid.Row="0" Margin="0,0,9,0"
+                                                    VerticalAlignment="Center" HorizontalAlignment="Right"
+                                                    ImageSource="resources/refresh-button.png"
+                                                    ImageSourceDisabled="resources/refresh-button.png"
+                                                    ImageSourcePressed="resources/refresh-button-pressed.png"
+                                                    ImageSourceMouseOver="resources/refresh-button-mouseover.png"
+                                                    ToolTipService.ToolTip="{loc:X3Localizer Resource='GeneralDialogs', Key='TooltipRefresh'}"
+                                                    Click="Refresh_Click"/>
+
+                            <X3BaseView:EnterSaneDataGrid x:Name="DataGrid"
+                                                  Grid.Row="1" Margin="9,0,9,0" Width="342" Height="130"
+                                                  SelectionMode="Single"
+            		                              HorizontalScrollBarVisibility="Disabled"
+            		                              AlternatingRowBackground="Transparent" RowBackground="Transparent"
+            		                              AutoGenerateColumns="False" Background="#FFFFFFFF"
+            		                              CanUserSortColumns="True"
+            		                              GridLinesVisibility="Vertical" VerticalGridLinesBrush="#FF4C4C4C"
+            		                              CanUserReorderColumns="False" CanUserResizeColumns="False" IsReadOnly="True"
+                                                  Style="{StaticResource FileListDataGridStyle}"
+            		                              ColumnHeaderStyle="{StaticResource FileListDataGridColumnHeaderStyle}"
+            		                              RowStyle="{StaticResource FileListDataGridRowStyle}"
+            		                              CellStyle="{StaticResource FileListDataGridCellStyle}"
+                                                  FontSize="12"
+                                                  GridLineColor="#FF4C4C4C"
+                                                  AlternatingRowHeight="18">
+                                <data:DataGrid.Columns>
+                                    <data:DataGridTemplateColumn Header="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessSSIDHeader'}"
+                                                                 Width="*" CanUserSort="False" CanUserReorder="False">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <pp:MouseOverTextDataGridHack Text="{Binding SSID}" FontSize="10.667" Margin="2" VerticalAlignment="Center"
+                                                                                  OverrideForegroundColor="{Binding WirelessState, Converter={StaticResource WirelessStateToForegroundConverter}}"
+                                                                                  OverrideForegroundMouseOverColor="White"/>
+                                                    <pp:MouseOverDataGridHack Width="11" Height="11" VerticalAlignment="Center"
+                                                                              IconSource="/NationalInstruments.X3.X3VI.Design;component/View/Wireless/resources/encrypted.png"
+                                                                              IconMouseOverSource="/NationalInstruments.X3.X3VI.Design;component/View/Wireless/resources/encrypted-mouseover.png"
+                                                                              Visibility="{Binding Encrypted, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                    <data:DataGridTemplateColumn Header="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessStatusHeader'}"
+                                                                 Width="134" CanUserSort="False" CanUserReorder="False" >
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <pp:MouseOverTextDataGridHack Text="{Binding WirelessState, Converter={StaticResource WirelessStateToStringConverter}}"
+            							                                          FontSize="10.667" Margin="2" VerticalAlignment="Center" FontWeight="Bold"
+                                                                                  OverrideForegroundColor="{Binding WirelessState, Converter={StaticResource WirelessStateToForegroundConverter}}"
+                                                                                  OverrideForegroundMouseOverColor="White"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                </data:DataGrid.Columns>
+                            </X3BaseView:EnterSaneDataGrid>
+
+                            <Grid Margin="9" Grid.Row="2" x:Name="ButtonGrid">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- add button -->
+                                <Button Grid.Column="0"
+                                        Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogAddButton'}"
+                                        Margin="0,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                        Click="AddNetwork_Click"/>
+                                <Button x:Name="EditButton" Grid.Column="1"
+                                        Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogEditButton'}"
+                                        Margin="0,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                        Click="EditNetwork_Click"
+                                        IsEnabled="False"/>
+                                <Button x:Name="RemoveButton" Grid.Column="2"
+                                        Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogRemoveButton'}"
+                                        Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                        Click="RemoveNetwork_Click"
+                                        IsEnabled="False"/>
+
+                                <Button x:Name="ConnectButton" Grid.Column="5" IsEnabled="False"
+                                        Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogConnectButton'}"
+                                        Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                        Click="Connect_Click"/>
+                            </Grid>
+
+                            <Button Grid.Row="3" Click="Close_Click"
+                                    Style="{StaticResource CommonTextButtonStyle}"
+                                    FontSize="12" Padding="15,2,15,2"
+                                    Content="{loc:X3Localizer Key='CloseButton'}"
+                                    Margin="4" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Grid x:Name="_addEditGrid" Margin="9" Visibility="Collapsed"
+                              HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="9"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="9"/>
+                                <RowDefinition Height="Auto" x:Name="wifiKeyRow"/>
+                                <RowDefinition Height="9" x:Name="wifiKeySpacerRow"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="174"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- labels -->
+                            <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,0,0"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogNetworkNameLabel'}" FontSize="12"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,0,0"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogEncryptionLabel'}" FontSize="12"/>
+                            <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,0,0,0"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogPasswordLabel'}" FontSize="12"/>
+                        
+                            <!-- input -->
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="_SSIDTextBlock" Margin="4,0,0,0" Visibility="Collapsed"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding SSID}" FontSize="12"/>
+                            <shellrestricted:WatermarkTextBox Grid.Row="0" Grid.Column="1" x:Name="_SSIDTextBox" Margin="4,0,0,0" Visibility="Collapsed"
+                                                              TextChanged="_SSIDTextBox_TextChanged"
+                                                              KeyDown="_SSIDTextBox_KeyDown"
+                                                              VerticalAlignment="Center"
+                                                              Text="{Binding SSID, Mode=TwoWay}" FontSize="12"
+                                                              Style="{StaticResource CommonTextBoxStyle}"
+                                                              WatermarkText="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessNameWatermark'}"/>
+                            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="_encryptionComboBox" Margin="4,0,0,0"
+                                      SelectionChanged="_encryptionComboBox_SelectionChanged"
+                                      Style="{StaticResource CustomComboBox}"
+                                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}"
+                                      Padding="6,2,6,2">
+                                <ComboBoxItem FontSize="12" VerticalAlignment="Center" Tag="WPA2"
+                                              Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogEncryptionWPA2'}"
+                                              Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem FontSize="12" VerticalAlignment="Center" Tag="None"
+                                              Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogEncryptionNone'}"
+                                              Style="{StaticResource CustomComboBoxItemStyle}"/>
+                            </ComboBox>
+                            <TextBox Grid.Row="4" Grid.Column="1" Margin="4,0,0,0" x:Name="_passwordTextBox"
+                                     KeyDown="_passwordTextBox_KeyDown"
+                                     VerticalAlignment="Center"
+                                     Text="{Binding Password, Mode=TwoWay}" FontSize="12"
+                                     Style="{StaticResource CommonTextBoxStyle}"/>
+
+                            <StackPanel Grid.Row="6" Grid.ColumnSpan="2" HorizontalAlignment="Right" Margin="0,0,0,0" Orientation="Horizontal">
+                                <Button x:Name="_addEditOkButton" Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Key='OkButton'}"
+                                        Margin="0,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                        Click="AddEditOk_Click"/>
+                                <Button Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Key='CancelButton'}"
+                                        Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                        Click="AddEditCancel_Click"/>
+                            </StackPanel>
+
+                        </Grid>
+                        <Grid x:Name="_removeGrid" Margin="9" Visibility="Collapsed"
+                              HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                                <!-- warning message at top -->
+                            <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                <Image Width="34" Height="34" Source="/NationalInstruments.X3.X3VI.Design;component/Resources/warning-icon.png"/>
+
+                                <!-- labels -->
+                                <TextBlock  Margin="7,0,0,0"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogDeleteNetworkMessage'}" FontSize="12"/>
+                            </StackPanel>
+                            <Grid Margin="0,9,0,0" Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="9"/>
+                                    <RowDefinition Height="Auto" x:Name="_removePasswordRow"/>
+                                    <RowDefinition Height="9" x:Name="_removePasswordMarginRow"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.5*"/>
+                                    <ColumnDefinition Width="0.5*"/>
+                                </Grid.ColumnDefinitions>
+                        
+                                <!-- labels -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogNetworkNameLabel'}" FontSize="12"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogPasswordLabel'}" FontSize="12"/>
+
+                                <!-- input -->
+                                <TextBlock Grid.Row="0" Grid.Column="1" Margin="4,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding SSID}" FontSize="12"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Margin="4,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Text="****************" FontSize="12"/>
+
+                                <StackPanel Grid.Row="4" Grid.ColumnSpan="2" HorizontalAlignment="Right" Margin="0,0,0,0" Orientation="Horizontal">
+                                    <Button Style="{StaticResource CommonTextButtonStyle}"
+                                            FontSize="12" Padding="15,2,15,2"
+                                            Content="{loc:X3Localizer Key='YesButton'}"
+                                            Margin="0,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Click="RemoveYes_Click"/>
+                                    <Button Style="{StaticResource CommonTextButtonStyle}"
+                                            FontSize="12" Padding="15,2,15,2"
+                                            Content="{loc:X3Localizer Key='NoButton'}"
+                                            Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Click="RemoveNo_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                        <Grid x:Name="_enterPasswordGrid" Margin="9" Visibility="Collapsed"
+                              HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <!-- warning message at top -->
+                            <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                <Image Width="34" Height="34" Source="/NationalInstruments.X3.X3VI.Design;component/Resources/lock-icon.png"/>
+
+                                <!-- labels -->
+                                <TextBlock  Margin="7,0,0,0"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            Text="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='WirelessEnterNetworkPinMessage'}" FontSize="12"/>
+                            </StackPanel>
+                            <Grid Margin="0,9,0,0" Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="9"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="9"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.5*"/>
+                                    <ColumnDefinition Width="0.5*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- labels -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogNetworkNameLabel'}" FontSize="12"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogPasswordLabel'}" FontSize="12"/>
+
+                                <!-- input -->
+                                <TextBlock Grid.Row="0" Grid.Column="1" Margin="4,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding SSID}" FontSize="12"/>
+                                <TextBox x:Name="_passwordEntryTextBox"  Grid.Row="2" Grid.Column="1" Margin="4,0,0,0"
+                                         VerticalAlignment="Center"
+                                         Text="{Binding Password, Mode=TwoWay}" FontSize="12"
+                                         Style="{StaticResource CommonTextBoxStyle}"
+                                         KeyDown="_passwordEntryTextBox_KeyDown"/>
+
+                                <StackPanel Grid.Row="4" Grid.ColumnSpan="2" HorizontalAlignment="Right" Margin="0,0,0,0" Orientation="Horizontal">
+                                    <Button Style="{StaticResource CommonTextButtonStyle}"
+                                            FontSize="12" Padding="15,2,15,2"
+                                            Content="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogConnectButton'}"
+                                            Margin="0,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Click="EnterPasswordConnect_Click"/>
+                                    <Button Style="{StaticResource CommonTextButtonStyle}"
+                                            FontSize="12" Padding="15,2,15,2"
+                                            Content="{loc:X3Localizer Key='CancelButton'}"
+                                            Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Click="EnterPasswordCancel_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                        <Grid x:Name="_errorBadPasswordGrid" Margin="9" Visibility="Collapsed"
+                              HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <!-- warning message at top -->
+                            <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                <Image Width="34" Height="34" Source="/NationalInstruments.X3.X3VI.Design;component/Resources/error-icon.png"/>
+
+                                <!-- labels -->
+                                <TextBlock  Margin="7,0,0,0"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogInvalidPasswordMessage'}" FontSize="12"/>
+                            </StackPanel>
+                            <Grid Margin="0,9,0,0" Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="9"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="9"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.5*"/>
+                                    <ColumnDefinition Width="0.5*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- labels -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogNetworkNameLabel'}" FontSize="12"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Text="{loc:X3Localizer Resource='GeneralDialogs', Key='WirelessDialogPasswordLabel'}" FontSize="12"/>
+
+                                <!-- input -->
+                                <TextBlock Grid.Row="0" Grid.Column="1" Margin="4,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding SSID, Mode=TwoWay}" FontSize="12"/>
+                                <TextBox Grid.Row="2" Grid.Column="1" Margin="4,0,0,0"
+                                         VerticalAlignment="Center"
+                                         Text="{Binding Password, Mode=TwoWay}" FontSize="12"
+                                         Style="{StaticResource CommonTextBoxStyle}"/>
+
+                                <StackPanel Grid.Row="4" Grid.ColumnSpan="2" HorizontalAlignment="Right" Margin="0,0,0,0" Orientation="Horizontal">
+                                    <Button Style="{StaticResource CommonTextButtonStyle}"
+                                            FontSize="12" Padding="15,2,15,2"
+                                            Content="{loc:X3Localizer Key='OkButton'}"
+                                            Margin="0,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Click="BadPasswordOk_Click"/>
+                                    <Button Style="{StaticResource CommonTextButtonStyle}"
+                                            FontSize="12" Padding="15,2,15,2"
+                                            Content="{loc:X3Localizer Key='CancelButton'}"
+                                            Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Click="BadPasswordCancel_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                        <Grid x:Name="_statusGrid" Margin="9" Visibility="Collapsed" MinWidth="300"
+                              HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <!-- warning message at top -->
+                            <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                <Image Width="34" Height="34" Source="/NationalInstruments.X3.X3VI.Design;component/Resources/error-icon.png"/>
+
+                                <!-- labels -->
+                                <TextBlock x:Name="_statusTextBlock" Margin="7,0,0,0"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"/>
+                            </StackPanel>
+                            <Grid Margin="0,9,0,0" Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Button Grid.Row="1" Click="StatusOk_Click"
+                                        Style="{StaticResource CommonTextButtonStyle}"
+                                        FontSize="12" Padding="15,2,15,2"
+                                        Content="{loc:X3Localizer Key='OkButton'}"
+                                        Margin="4" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Grid>
+                        <Border x:Name="_progressBarGrid" Background="#80B8B8B8" CornerRadius="4" MinWidth="300"
+                              Visibility="Collapsed">
+                            <Border Margin="1" CornerRadius="3" BorderBrush="#FF141414" BorderThickness="1"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+                                        <GradientStop Color="#E7E7E7" Offset="0"/>
+                                        <GradientStop Color="#FAF9F9" Offset="0.66"/>
+                                        <GradientStop Color="#FFFFFF" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Grid Margin="9">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock x:Name="_progressBarStatus" FontSize="12" Margin="0,0,0,9"/>
+                                    <ProgressBar Grid.Row="1" IsIndeterminate="True" Width="100" Height="15"/>
+                                </Grid>
+                            </Border>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,191 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.Industry;component/Themes/Brushes.xaml" />
+        <ResourceDictionary Source="/NationalInstruments.Controls.Industry;component/Themes/Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <niPrimitives:MatchedValueConverter x:Key="CollapsedIfZeroThickness" DefaultResult="Visible">
+        <niPrimitives:MatchPair Result="Collapsed">
+            <niPrimitives:MatchPair.Value>
+                <Thickness>0</Thickness>
+            </niPrimitives:MatchPair.Value>
+        </niPrimitives:MatchPair>
+    </niPrimitives:MatchedValueConverter>
+
+    <Style TargetType="niIndustry:FuelGauge">
+        <Setter Property="Value" Value="0.0" />
+        <Setter Property="MaximumValue" Value="20.0" />
+        <Setter Property="LowFuelBrush" Value="White" />
+        <Setter Property="PointerBrush" Value="#FFFF8C1E" />
+        <Setter Property="Background" Value="{StaticResource AutomotiveBrush8}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AutomotiveBrush9}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="WarningArcPercentage" Value="0.125" /><!-- needs to match warning arc by default -->
+        <Setter Property="WarningArcBrush" Value="#FFFFA34B" />
+        <Setter Property="WarningArcVisibility" Value="Visible" />
+        <Setter Property="Scale">
+            <Setter.Value>
+                <ni:NumericScale LabelVisibility="Collapsed">
+                    <ni:NumericScale.MajorDivisions>
+                        <ni:RangeLabeledDivisions Mode="Count: 5" LabelBrush="Transparent" TickSize="2, 11" />
+                    </ni:NumericScale.MajorDivisions>
+                    <ni:NumericScale.MinorDivisions>
+                        <ni:RangeDivisions TickVisibility="Visible" TickSize="1,7" />
+                    </ni:NumericScale.MinorDivisions>
+                </ni:NumericScale>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:FuelGauge">
+                    <Grid>
+                        <niPrimitives:FixedSingleCellPanel>
+                            <Ellipse Fill="{TemplateBinding BorderBrush}" StrokeThickness="0" Visibility="{Binding BorderThickness, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CollapsedIfZeroThickness}}" />
+                            <niPrimitives:AspectRatioContainer Padding="{TemplateBinding BorderThickness}"
+                                                               Width="{TemplateBinding Width}"
+                                                               Height="{TemplateBinding Height}"
+                                                               MinWidth="{TemplateBinding MinWidth}"
+                                                               MinHeight="{TemplateBinding MinHeight}"
+                                                               MaxWidth="{TemplateBinding MaxWidth}"
+                                                               MaxHeight="{TemplateBinding MaxHeight}"
+                                                               HorizontalAlignment="Left"
+                                                               VerticalAlignment="Top"
+                                                               niPrimitives:FixedSingleCellPanel.IsFixed="True">
+                                <Viewbox Stretch="Uniform">
+                                    <Canvas Height="200" Width="200">
+                                        <Ellipse x:Name="Ellipse" Fill="{TemplateBinding BorderBrush}" Height="200" Canvas.Left="4.79794e-006" Stretch="Fill" Canvas.Top="-1.52588e-005" Width="200" />
+                                        <Ellipse x:Name="Ellipse_0" Fill="{StaticResource AutomotiveBrush5}" Height="198.469" Canvas.Left="0.760387" Stretch="Fill" Canvas.Top="0.760391" Width="198.469" />
+                                        <Ellipse x:Name="Ellipse_1" Fill="{StaticResource AutomotiveBrush6}" Height="197.354" Canvas.Left="1.31769" Stretch="Fill" Canvas.Top="1.31769" Width="197.354" />
+                                        <Ellipse x:Name="Ellipse_2" Fill="{StaticResource AutomotiveBrush1}" Height="180.333" Canvas.Left="9.82814" Stretch="Fill" Canvas.Top="9.82814" Width="180.333" />
+                                        <Ellipse x:Name="Ellipse_3" Fill="{StaticResource AutomotiveBrush7}" Height="179.167" Canvas.Left="10.4115" Stretch="Fill" Canvas.Top="10.4114" Width="179.167" />
+                                        <Ellipse x:Name="Ellipse_4" Fill="{StaticResource AutomotiveBrush1}" Height="176.667" Canvas.Left="11.6614" Stretch="Fill" Canvas.Top="11.6614" Width="176.667" />
+                                        <Ellipse x:Name="Ellipse_5" Fill="{StaticResource AutomotiveBrush7}" Height="175.458" Canvas.Left="12.2656" Stretch="Fill" Canvas.Top="12.2656" Width="175.458" />
+                                        <Ellipse x:Name="Ellipse_6" Fill="{StaticResource AutomotiveBrush1}" Height="172.656" Canvas.Left="13.6667" Stretch="Fill" Canvas.Top="13.6667" Width="172.656" />
+                                        <Ellipse x:Name="Ellipse_7" Fill="{TemplateBinding Background}" Height="171.313" Canvas.Left="14.3385" Stretch="Fill" Canvas.Top="14.3385" Width="171.313" />
+                                        <Path x:Name="LetterF" Data="M 6.28125 5.9375 L 6.28125 139.5625 L 6.59375 139.5625 L 6.59375 1049.3438 L 140.15625 1049.3438 L 140.15625 572.9375 L 521.625 572.9375 L 521.625 438.59375 L 140.15625 438.59375 L 140.15625 139.5625 L 712.625 139.5625 L 712.625 5.9375 L 6.28125 5.9375 z " Fill="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Right" Height="13.25" Canvas.Left="152.583" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Canvas.Top="100.583" UseLayoutRounding="False" Width="9.667" />
+                                        <Path x:Name="LetterE" Data="M 6.28125 5.9375 L 6.28125 139.5625 L 6.59375 139.5625 L 6.59375 916 L 6.28125 916 L 6.28125 1049.6562 L 712.625 1049.6562 L 712.625 916 L 140.15625 916 L 140.15625 572.9375 L 521.625 572.9375 L 521.625 438.59375 L 140.15625 438.59375 L 140.15625 139.5625 L 712.625 139.5625 L 712.625 5.9375 L 6.28125 5.9375 z " Fill="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Left" Height="13.25" Canvas.Left="35.416" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Canvas.Top="100.583" UseLayoutRounding="False" Width="9.667" />
+                                        <Path x:Name="gas_pump_glyph_high" Data="F1 M104.682,100.557 C105.37,101.026 105.604,101.62 105.854,102.151 C105.995,104.729 105.792,108.901 105.776,110.292 C105.573,113.026 106.807,113.542 107.479,113.62 C107.745,113.667 108.401,113.26 108.76,112.495 C108.901,111.667 109.057,110.745 108.995,109.495 C108.932,108.401 108.323,105.917 107.901,104.964 C107.714,104.432 107.417,103.214 107.432,102.51 L107.292,99.869797 L105.901,99.869797 C105.01,99.807297 104.245,99.041702 104.182,98.166702 L104.182,96.2136 C104.182,95.572899 104.667,94.4636 105.917,94.416702 L107.167,94.416702 C106.729,93.010399 105.604,92.541702 104.62,92.322899 L104.885,90.854202 C107.057,91.1511 108.714,92.9011 108.823,95.0261 L108.807,99.7761 L108.917,102.182 C108.948,102.839 108.948,103.276 109.229,104.042 C109.354,104.604 110.198,107.151 110.354,108.339 C110.635,109.589 110.448,112.276 110.167,113.042 C109.885,113.807 108.839,115.167 107.385,115.135 C106.151,115.057 104.307,113.932 104.292,111.385 C104.167,110.12 104.526,103.089 104.385,102.557 C104.245,102.029 103.672,101.608 103.22,101.466 L103.22,114.852 L104.635,114.852 C104.837,114.852 105.002,115.016 105.002,115.219 L105.002,116.534 C105.002,116.737 104.837,116.901 104.635,116.901 L90.915604,116.901 C90.712898,116.901 90.5485,116.737 90.5485,116.534 L90.5485,115.219 C90.5485,115.016 90.712898,114.852 90.915604,114.852 L92.330299,114.852 L92.330299,92.029198 C92.330299,91.583199 92.691902,91.221603 93.137901,91.221603 L102.412,91.221603 C102.858,91.221603 103.22,91.583199 103.22,92.029198 L103.22,99.918404 C103.686,100.042 104.091,100.122 104.682,100.557 z M105.977,98.354202 L107.302,98.354202 L107.302,95.916702 L105.977,95.916702 C105.811,95.916702 105.677,96.051003 105.677,96.216698 L105.677,98.054199 C105.677,98.219902 105.811,98.354202 105.977,98.354202 z M94.273026,92.660103 C94.070229,92.660103 93.90593,92.824402 93.90593,93.027206 L93.905602,99.480698 C93.905602,99.683403 94.069901,99.847801 94.272697,99.847801 L101.278,99.847801 C101.48,99.847801 101.645,99.683403 101.645,99.480698 L101.64532,93.027206 C101.64532,92.824402 101.48033,92.660103 101.27833,92.660103 L94.273026,92.660103 z" Fill="{TemplateBinding Foreground}" Margin="90.549,56.202,89.507,50.489" Stretch="Fill" Canvas.Top="43" Visibility="{Binding IsLowOnFuel, Converter={StaticResource BooleanToCollapsedVisibility}, RelativeSource={RelativeSource TemplatedParent}}" />
+                                        <Path x:Name="gas_pump_glyph_low" Data="F1 M104.682,100.557 C105.37,101.026 105.604,101.62 105.854,102.151 C105.995,104.729 105.792,108.901 105.776,110.292 C105.573,113.026 106.807,113.542 107.479,113.62 C107.745,113.667 108.401,113.26 108.76,112.495 C108.901,111.667 109.057,110.745 108.995,109.495 C108.932,108.401 108.323,105.917 107.901,104.964 C107.714,104.432 107.417,103.214 107.432,102.51 L107.292,99.869797 L105.901,99.869797 C105.01,99.807297 104.245,99.041702 104.182,98.166702 L104.182,96.2136 C104.182,95.572899 104.667,94.4636 105.917,94.416702 L107.167,94.416702 C106.729,93.010399 105.604,92.541702 104.62,92.322899 L104.885,90.854202 C107.057,91.1511 108.714,92.9011 108.823,95.0261 L108.807,99.7761 L108.917,102.182 C108.948,102.839 108.948,103.276 109.229,104.042 C109.354,104.604 110.198,107.151 110.354,108.339 C110.635,109.589 110.448,112.276 110.167,113.042 C109.885,113.807 108.839,115.167 107.385,115.135 C106.151,115.057 104.307,113.932 104.292,111.385 C104.167,110.12 104.526,103.089 104.385,102.557 C104.245,102.029 103.672,101.608 103.22,101.466 L103.22,114.852 L104.635,114.852 C104.837,114.852 105.002,115.016 105.002,115.219 L105.002,116.534 C105.002,116.737 104.837,116.901 104.635,116.901 L90.915604,116.901 C90.712898,116.901 90.5485,116.737 90.5485,116.534 L90.5485,115.219 C90.5485,115.016 90.712898,114.852 90.915604,114.852 L92.330299,114.852 L92.330299,92.029198 C92.330299,91.583199 92.691902,91.221603 93.137901,91.221603 L102.412,91.221603 C102.858,91.221603 103.22,91.583199 103.22,92.029198 L103.22,99.918404 C103.686,100.042 104.091,100.122 104.682,100.557 z M105.977,98.354202 L107.302,98.354202 L107.302,95.916702 L105.977,95.916702 C105.811,95.916702 105.677,96.051003 105.677,96.216698 L105.677,98.054199 C105.677,98.219902 105.811,98.354202 105.977,98.354202 z M94.273026,92.660103 C94.070229,92.660103 93.90593,92.824402 93.90593,93.027206 L93.905602,99.480698 C93.905602,99.683403 94.069901,99.847801 94.272697,99.847801 L101.278,99.847801 C101.48,99.847801 101.645,99.683403 101.645,99.480698 L101.64532,93.027206 C101.64532,92.824402 101.48033,92.660103 101.27833,92.660103 L94.273026,92.660103 z" Fill="{TemplateBinding LowFuelBrush}" Margin="90.549,56.202,89.507,50.489" Stretch="Fill" Canvas.Top="43" Visibility="{Binding IsLowOnFuel, Converter={StaticResource BooleanToVisibility}, RelativeSource={RelativeSource TemplatedParent}}" />
+                                        <Path Data="F1 M22.107258,79.107285 C26.064192,73.815186 34.681133,65.599098 39.592331,62.270275 L43.666084,67.911903 C39.807941,70.122314 29.938572,79.85096 27.337683,83.413307 L22.107258,79.107285 z" Fill="{TemplateBinding WarningArcBrush}" Height="21.143" Canvas.Left="26.514" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Canvas.Top="70.298" UseLayoutRounding="False" Visibility="{Binding WarningArcVisibility, RelativeSource={RelativeSource TemplatedParent}}" Width="21.559">
+                                            <Path.RenderTransform>
+                                                <TransformGroup>
+                                                    <RotateTransform Angle="-2.688" />
+                                                    <TranslateTransform X="0.086991506412360309" Y="-0.1061631992166383" />
+                                                </TransformGroup>
+                                            </Path.RenderTransform>
+                                        </Path>
+                                        <ni:DoubleGauge
+                                                BorderBrush="Transparent"
+                                                BorderThickness="0"
+                                                Background="Transparent"
+                                                Canvas.Left="0"
+                                                Canvas.Top="40"
+                                                Foreground="{TemplateBinding Foreground}"
+                                                Height="200"
+                                                InteractionMode="ReadOnly"
+                                                IsEnabled="{TemplateBinding IsEnabled}"
+                                                Interval="{TemplateBinding Interval}"
+                                                PointerBrush="{TemplateBinding PointerBrush}"
+                                                Scale="{TemplateBinding Scale}"                                                
+                                                Range="{Binding MaximumValue, Converter={StaticResource VehicleMaximumToRangeConverter}, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                                Value="{TemplateBinding Value}"
+                                                Width="200"
+                                                >                                            
+                                            <ni:DoubleGauge.ScaleArc>
+                                                <ni:ArcSweep StartAngle="215" SweepAngle="110" />
+                                            </ni:DoubleGauge.ScaleArc>
+                                            <ni:DoubleGauge.Template>
+                                                <ControlTemplate TargetType="ni:DoubleGauge">
+                                                    <Grid x:Name="PART_MouseAwareRegion">
+                                                        <niPrimitives:FixedSingleCellPanel>
+                                                            <Ellipse Fill="{TemplateBinding BorderBrush}" StrokeThickness="0" />
+                                                            <niPrimitives:AspectRatioContainer HorizontalAlignment="Left" niPrimitives:FixedSingleCellPanel.IsFixed="True" Padding="{TemplateBinding BorderThickness}" VerticalAlignment="Top">
+                                                                <Grid>
+                                                                    <niPrimitives:RelativeMarginPanel RelativeMargin="0.1">
+                                                                        <niPrimitives:HostRegion>
+                                                                            <niPrimitives:HostRegion.Geometry>
+                                                                                <niPrimitives:RadialRegionGeometry />
+                                                                            </niPrimitives:HostRegion.Geometry>
+                                                                            <niPrimitives:ContentRegion />
+                                                                            <niPrimitives:EdgeRegion>
+                                                                                <Border Height="5" />
+                                                                            </niPrimitives:EdgeRegion>                                                                            
+                                                                            <niPrimitives:EdgeRegion EdgePath="Outer" Visibility="{Binding Scale.DependentScale.Visibility, RelativeSource={RelativeSource TemplatedParent}}">
+                                                                                <!-- Capital M is a full ascender character, lower q is a descender, so full line of text is reserved here. 
+                                                                                     This creates a border that is the height of the text, not the width of the text. This makes the space between
+                                                                                     the two scales get larger when the font is increased. -->
+                                                                                <TextBlock Text="Mq" Foreground="Transparent" UseLayoutRounding="False" />
+                                                                            </niPrimitives:EdgeRegion>
+                                                                            <niPrimitives:EdgeRegion Offset="{Binding ScaleArc.StartAngle, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AngleToRelativeAngle}}" Length="{Binding ScaleArc.SweepAngle, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AngleToRelativeAngle}}" EdgePath="Outer">                                                                                
+                                                                                <niPrimitives:ScalePresenter 
+                                                                                    UseLayoutRounding="False"
+                                                                                    Scale="{Binding Scale, RelativeSource={RelativeSource TemplatedParent}}"                                                                                    
+                                                                                    niPrimitives:NumericPointerScale.Range="{Binding Range, RelativeSource={RelativeSource TemplatedParent}}"                                                                                    
+                                                                                    niPrimitives:NumericPointerScale.StartAngle="{Binding ScaleArc.StartAngle, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                                    niPrimitives:NumericPointerScale.SweepAngle="{Binding ScaleArc.SweepAngle, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                                    niPrimitives:NumericPointerScale.ParentControl="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                                                    niPrimitives:NumericPointerScale.IsRangeEditable="{Binding InteractionMode, Converter={StaticResource IsRangeEditable}, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                                    />                                                                                
+                                                                            </niPrimitives:EdgeRegion>
+                                                                        </niPrimitives:HostRegion>
+                                                                        <niPrimitives:HostRegion UseLayoutRounding="False">
+                                                                            <niPrimitives:HostRegion.Geometry>
+                                                                                <niPrimitives:RadialRegionGeometry />
+                                                                            </niPrimitives:HostRegion.Geometry>
+                                                                            <niPrimitives:ContentRegion Offset="{Binding ScaleArc.StartAngle, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AngleToRelativeAngle}}" Length="{Binding ScaleArc.SweepAngle, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AngleToRelativeAngle}}">
+                                                                                <Grid niPrimitives:ContentRegion.RelativeWidthCenter="{Binding RelativeValue, RelativeSource={RelativeSource TemplatedParent}}" niPrimitives:ContentRegion.RelativeBottomPosition="0.0" niPrimitives:ContentRegion.RelativeWidth="0.11" niPrimitives:ContentRegion.RelativeTopPosition="0.96" UseLayoutRounding="False">
+                                                                                    <Grid.ColumnDefinitions>
+                                                                                        <ColumnDefinition Width="0.343*" />
+                                                                                        <ColumnDefinition Width="0.07*" />
+                                                                                        <ColumnDefinition Width="0.176*" />
+                                                                                        <ColumnDefinition Width="0.07*" />
+                                                                                        <ColumnDefinition Width="0.343*" />
+                                                                                    </Grid.ColumnDefinitions>
+                                                                                    <Grid.RowDefinitions>
+                                                                                        <RowDefinition Height="0.019*" />
+                                                                                        <RowDefinition Height="0.96*" />
+                                                                                        <RowDefinition Height="0.021*" />
+                                                                                    </Grid.RowDefinitions>
+                                                                                    <Path x:Name="pointer_needle_bevel" Grid.ColumnSpan="3" Grid.Column="1" Data="F1 M 97.3741,138.011L 102.615,138.011L 100.973,53.502L 98.9246,53.502L 97.3741,138.011 Z " Fill="{TemplateBinding PointerBrush}" HorizontalAlignment="Stretch" Margin="0" Grid.RowSpan="2" RenderTransformOrigin="0.5,0.5" Stretch="Fill" VerticalAlignment="Stretch" />
+                                                                                    <Path x:Name="pointer_needle_bevel_wash" Grid.ColumnSpan="3" Grid.Column="1" Data="F1 M 97.3741,138.011L 102.615,138.011L 100.973,53.502L 98.9246,53.502L 97.3741,138.011 Z " Fill="White" HorizontalAlignment="Stretch" Margin="0" Opacity="0.25" Grid.RowSpan="2" RenderTransformOrigin="0.5,0.5" Stretch="Fill" VerticalAlignment="Stretch" />
+                                                                                    <Path x:Name="pointer_needle_body" Grid.Column="2" Data="F1 M 97.8036,138.011L 102.186,138.011L 100.813,53.5019L 99.1001,53.5019L 97.8036,138.011 Z " Fill="{TemplateBinding PointerBrush}" HorizontalAlignment="Stretch" Margin="0" Grid.Row="1" RenderTransformOrigin="0.5,0.5" Stretch="Fill" VerticalAlignment="Stretch" />
+                                                                                </Grid>
+                                                                            </niPrimitives:ContentRegion>
+                                                                        </niPrimitives:HostRegion>
+                                                                    </niPrimitives:RelativeMarginPanel>
+                                                                    <Viewbox Stretch="Uniform">
+                                                                        <Viewbox Height="1" Stretch="Uniform" Width="1">
+                                                                            <Ellipse x:Name="pointer_shadow" Fill="{StaticResource AutomotiveBrush10}" HorizontalAlignment="Center" Height="35.448" Margin="130.552,132.552,126.552,124.552" Stretch="Fill" VerticalAlignment="Center" Width="35.448" />
+                                                                        </Viewbox>
+                                                                    </Viewbox>
+                                                                    <Viewbox Stretch="Uniform">
+                                                                        <Viewbox Height="1" Stretch="Uniform" Width="1">
+                                                                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                                <Ellipse x:Name="pointer_bevel" Fill="{StaticResource AutomotiveBrush4}" HorizontalAlignment="Center" Height="32.845" Margin="131.155" VerticalAlignment="Center" Width="32.845" />
+                                                                                <Ellipse x:Name="pointer_body" Fill="{StaticResource AutomotiveBrush2}" HorizontalAlignment="Center" Height="31.543" Margin="132.457" VerticalAlignment="Center" Width="31.543" />
+                                                                            </Grid>
+                                                                        </Viewbox>
+                                                                    </Viewbox>
+                                                                </Grid>
+                                                            </niPrimitives:AspectRatioContainer>
+                                                        </niPrimitives:FixedSingleCellPanel>
+                                                    </Grid>
+                                                </ControlTemplate>
+                                            </ni:DoubleGauge.Template>
+                                        </ni:DoubleGauge>
+                                        <Ellipse x:Name="Overlay" Fill="{StaticResource AutomotiveBrush3}" Height="171.313" IsHitTestVisible="False" Canvas.Left="14.3385" Stretch="Fill" Canvas.Top="14.3385" Width="171.313" />
+                                    </Canvas>
+                                </Viewbox>
+                            </niPrimitives:AspectRatioContainer>
+                        </niPrimitives:FixedSingleCellPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

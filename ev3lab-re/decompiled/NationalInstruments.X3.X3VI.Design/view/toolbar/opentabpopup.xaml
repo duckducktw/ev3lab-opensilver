@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.ToolBar.OpenTabPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <X3BaseView:AlternatingBackgroundBorderColorConverter x:Key="AlternatingBackgroundBorderColorConverter"
+                                                              Default="#FFEDEDED" Alternating="#00000000"/>
+        <!--<X3BaseView:RemoveExtensionConverter x:Key="RemoveExtensionConverter"/>-->
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="Transparent">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="MouseOverBackground">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="Background">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ColorAnimation Duration="0" To="#FFFFFFFF" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="TextBlock"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Background" CornerRadius="2" Margin="1,1,1,0"
+                                    Background="{Binding RelativeSource={RelativeSource Self},
+                                                         Converter={StaticResource AlternatingBackgroundBorderColorConverter}}"/>
+                            <Border x:Name="MouseOverBackground" CornerRadius="2" Margin="1,1,1,0"
+                                    Background="#FF42B0FD" Visibility="Collapsed"/>
+                            <TextBlock x:Name="TextBlock" Margin="5,4,5,3"
+                                       Text="{Binding Path=Text}" Foreground="#FF141414" FontSize="12"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid x:Name="LayoutRoot">
+        <Border Margin="2,2,0,0" Background="#FFC2C2C2" CornerRadius="3"/>
+        <Border Margin="0,0,2,2" BorderThickness="1" BorderBrush="#FF0096FF" Background="#FFFFFFFF" CornerRadius="3">
+            <ListBox x:Name="ListBox" Margin="0,1,0,2" BorderThickness="0" Background="Transparent"
+                     SelectionChanged="ListBox_SelectionChanged"
+                     ItemContainerStyle="{StaticResource ListBoxItemStyle}" />
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,115 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niNumerics="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niConvertersNumerics="clr-namespace:NationalInstruments.Controls.Converters"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    >
+    <niConvertersNumerics:DoubleToScaledDouble x:Key="ScaleFontSizeToTextBoxHeight" ScaleFactor="2" />
+
+    <niPrimitives:DoubleToThicknessConverter x:Key="ScaleFontSizeToBottomThickness" BaseThickness="0,0,0,1" />
+
+    <niConvertersNumerics:DoubleToScaledDouble x:Key="HalfScaleConverter" ScaleFactor="0.5" />
+
+    <niConvertersNumerics:PercentToRemainingPercentConverter x:Key="PercentToRemainingPercent" />
+
+    <niConvertersNumerics:AngleToRelativeAngleConverter x:Key="AngleToRelativeAngle" IsNegated="True" />
+
+    <ni:ObjectCollection x:Key="RadixBases">
+        <niNumerics:RadixBase>Decimal</niNumerics:RadixBase>
+        <niNumerics:RadixBase>Hexadecimal</niNumerics:RadixBase>
+        <niNumerics:RadixBase>Octal</niNumerics:RadixBase>
+        <niNumerics:RadixBase>Binary</niNumerics:RadixBase>
+    </ni:ObjectCollection>
+
+    <niPrimitives:MatchedValueConverter x:Key="RadixBaseShortName">
+        <niPrimitives:MatchPair Result="d" Value="Decimal" />
+        <niPrimitives:MatchPair Result="x" Value="Hexadecimal" />
+        <niPrimitives:MatchPair Result="o" Value="Octal" />
+        <niPrimitives:MatchPair Result="b" Value="Binary" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="BooleanToVisibility" DefaultValue="False" DefaultResult="Collapsed">
+        <niPrimitives:MatchPair Value="True" Result="Visible" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="VisibilityToBoolean" DefaultValue="Collapsed" DefaultResult="False">
+        <niPrimitives:MatchPair Value="Visible" Result="True" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="BooleanToCollapsedVisibility" DefaultValue="False" DefaultResult="Visible">
+        <niPrimitives:MatchPair Value="True" Result="Collapsed" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:EnumFlagMatcher x:Key="EnumFlagMatcher" />
+
+    <niPrimitives:MatchedValueConverter x:Key="ButtonClicksToVisibility" DefaultResult="Collapsed" ValueMatcher="{StaticResource EnumFlagMatcher}">
+        <niPrimitives:MatchPair Value="ButtonClicks" Result="Visible" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="IsTextInteractionDisabled" DefaultResult="True" ValueMatcher="{StaticResource EnumFlagMatcher}">
+        <niPrimitives:MatchPair Value="TextInput" Result="False" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="IsRangeEditable" DefaultResult="False" ValueMatcher="{StaticResource EnumFlagMatcher}">
+        <niPrimitives:MatchPair Value="EditRange" Result="True" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="IsInvertedToNaNOrOne" DefaultResult="1.0">
+        <niPrimitives:MatchPair Value="False" Result="NaN" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="IsInvertedToZeroOrNaN" DefaultResult="0.0">
+        <niPrimitives:MatchPair Value="True" Result="NaN" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="NumericButtonSideConverter" DefaultResult="3">
+        <niPrimitives:MatchPair Value="Left" Result="0" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationEqualsHorizontal" DefaultResult="False">
+        <niPrimitives:MatchPair Value="Horizontal" Result="True" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToEdgePath" DefaultResult="Left">
+        <niPrimitives:MatchPair Value="Horizontal" Result="Bottom" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="VertOrientationToVisible" DefaultResult="Visible">
+        <niPrimitives:MatchPair Value="Horizontal" Result="Collapsed" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="HorizOrientationToVisible" DefaultResult="Visible">
+        <niPrimitives:MatchPair Value="Vertical" Result="Collapsed" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToPrimaryEdgePath" DefaultResult="Left">
+        <niPrimitives:MatchPair Value="Horizontal" Result="Top" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToDependentEdgePath" DefaultResult="Right">
+        <niPrimitives:MatchPair Value="Horizontal" Result="Bottom" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationEqualsVertical" DefaultResult="False">
+        <niPrimitives:MatchPair Value="Vertical" Result="True" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToSliderPreferredHeight" DefaultResult="150">
+        <!-- The preferred height when horiz is not the same as the preferred width when vert. This is intentional. -->
+        <niPrimitives:MatchPair Value="Horizontal" Result="39" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToSliderPreferredWidth" DefaultResult="50">
+        <niPrimitives:MatchPair Value="Horizontal" Result="150" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToTankPreferredHeight" DefaultResult="180">
+        <niPrimitives:MatchPair Value="Horizontal" Result="98" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="OrientationToTankPreferredWidth" DefaultResult="120">
+        <niPrimitives:MatchPair Value="Horizontal" Result="180" />
+    </niPrimitives:MatchedValueConverter>
+
+</ResourceDictionary>

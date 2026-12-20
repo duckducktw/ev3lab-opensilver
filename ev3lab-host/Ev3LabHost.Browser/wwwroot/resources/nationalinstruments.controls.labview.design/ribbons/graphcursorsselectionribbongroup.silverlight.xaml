@@ -1,0 +1,38 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphCursorsSelectionRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"
+    Header="Select">
+    <smRibbon:RibbonGroup.Resources>
+        <DataTemplate x:Key="CursorsPropertyTemplate">
+            <TextBlock Text="{Binding Label}" Foreground="Black"/>
+        </DataTemplate>
+    </smRibbon:RibbonGroup.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        
+        <Grid Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <smRibbon:RibbonLabel 	 Grid.Row="0" Margin="0,2,0,3" Text="Select Cursor" VerticalAlignment="Top"/>
+            <smRibbon:RibbonComboBox Grid.Row="1" x:Name="_CursorsList" VerticalAlignment="Top" ItemTemplate="{StaticResource CursorsPropertyTemplate}"/>
+        </Grid>
+
+        <smRibbon:RibbonButton Grid.Column="1" Size="Large" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/NewCursor_32x32.png" Text="New Cursor" ToolTipService.ToolTip="New Cursor" Command="{Binding AddCursorCommand}"/>
+    </Grid>
+</smRibbon:RibbonGroup>

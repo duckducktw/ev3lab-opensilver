@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.UnplacedDataItemTerminal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"
+    xmlns:s="clr-namespace:System;assembly=mscorlib"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    Background="{x:Null}">
+    <UserControl.Resources>
+        <s:Int32 x:Key="EqualParam">0</s:Int32>
+        <coreConverters:ValueConverterGroup x:Key="GroupConverter">
+            <coreConverters:IsEqualConverter/>
+            <coreConverters:BooleanToVisibilityConverter/>
+        </coreConverters:ValueConverterGroup>
+    </UserControl.Resources>
+    <Grid Visibility="{Binding Path=DataAccessors.Count, Converter={StaticResource GroupConverter}, ConverterParameter={StaticResource EqualParam}}">
+        <Border x:Name="_border" BorderBrush="Transparent" Background="Transparent" BorderThickness="2,2,2,2" CornerRadius="2,2,2,2">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="1,2,1,2" Height="16">
+                <viDesign:DataAccessorControl DataContext="{Binding DefaultDataAccessor}" ShowText="False" VerticalAlignment="Center"/>
+                <TextBlock x:Name="_text" VerticalAlignment="Center" Margin="3,0,0,0" TextAlignment="Center" HorizontalAlignment="Left" Text="{Binding Path=Name, Converter={StaticResource QualifiedNameConverter}}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

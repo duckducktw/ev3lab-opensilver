@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.CommentControlAdorner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sc="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <local:EnumConverter x:Key="EnumConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel Orientation="Horizontal">
+        <!--TODO: HACK: LASER: Removed for EAR-->
+        <!--<smRibbon:RibbonButton x:Name="_attach" Size="Small"/>
+        <smRibbon:RibbonButton x:Name="_attachStyle" Size="Small"/>-->
+        <sc:DropDownButton x:Name="_sizeMode" SmallImage="Resources/BlockDiagram/size_mode16x16.png">
+            <sc:DropDownButtonItem IsChecked="{Binding Path=SizeMode, ConverterParameter=auto, Mode=TwoWay, Converter={StaticResource EnumConverter}}" SmallImage="Resources/BlockDiagram/auto_size16.png" Text="Auto" CheckClickBehavior="OnOnly"/>
+            <sc:DropDownButtonItem IsChecked="{Binding Path=SizeMode, ConverterParameter=user, Mode=TwoWay, Converter={StaticResource EnumConverter}}" SmallImage="Resources/BlockDiagram/manual_size16.png" Text="Manual" CheckClickBehavior="OnOnly"/>
+            <sc:DropDownButtonItem IsChecked="{Binding Path=SizeMode, ConverterParameter=collapsed, Mode=TwoWay, Converter={StaticResource EnumConverter}}" SmallImage="Resources/BlockDiagram/collapsed_size16.png" Text="Collapsed" CheckClickBehavior="OnOnly"/>
+        </sc:DropDownButton>            
+    </StackPanel>
+</UserControl>

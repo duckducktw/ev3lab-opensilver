@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.App</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="NationalInstruments.X3.Base">
+      <HintPath>xap/NationalInstruments.X3.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.GuidedHelpFramework.Model">
+      <HintPath>xap/NationalInstruments.GuidedHelpFramework.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.ClientInterfaces">
+      <HintPath>xap/NationalInstruments.X3.ClientInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.PluginInterfaces">
+      <HintPath>xap/NationalInstruments.X3.PluginInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Browser" />
+    <Reference Include="NationalInstruments.X3.LauncherShared">
+      <HintPath>xap/NationalInstruments.X3.LauncherShared.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.Design">
+      <HintPath>xap/NationalInstruments.LabVIEW.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Shell">
+      <HintPath>xap/NationalInstruments.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Shared">
+      <HintPath>xap/NationalInstruments.X3.Shared.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.InBrowserPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:System_Windows_Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+    xmlns:shell="clr-namespace:NationalInstruments.Shell"
+    xmlns:sdkSL="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    xmlns:coreSilverlight="clr-namespace:System.Windows.Documents;assembly=NationalInstruments.Core"             
+    Width="Auto" Height="Auto">
+    <UserControl.Resources>
+        <sdkSL:BindingHelper x:Key="self" />
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border x:Name="AppUpdatedPanel" Visibility="Collapsed" Background="Beige" Width="Auto" HorizontalAlignment="Stretch" Height="Auto" VerticalAlignment="Stretch" MouseLeftButtonUp="AppUpdatedPanel_MouseLeftButtonUp" BorderThickness="0,0,0,1" BorderBrush="Black">
+            <TextBlock Text="An update has been downloaded, and will be used next time you relaunch the application." Margin="10,5" />
+        </Border>
+        <Grid x:Name="ContentRoot" Grid.Row="1" Width="Auto" Height="Auto" Background="Transparent" Visibility="Collapsed">
+            <coreSilverlight:AdornerDecorator>
+                <shell:StudioWindow x:Name="_studioWindow"></shell:StudioWindow>
+            </coreSilverlight:AdornerDecorator>
+        </Grid>
+        <Grid Width="Auto" Height="Auto" Grid.Row="1" x:Name="LoadingOverlay">
+            <Grid.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFFEFFFF" Offset="0"/>
+                    <GradientStop Color="#FFE3ECF6" Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Height="21" Margin="9,14,0,0" VerticalAlignment="Top" FontSize="16" Text="{Binding Source={StaticResource self}, Path=Value.ProductName}" TextWrapping="NoWrap" HorizontalAlignment="Left"/>
+                <TextBlock Grid.Row="1" Margin="9,15,0,5" x:Name="_Status" TextWrapping="NoWrap" Text="Loading..." FontSize="10" />
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

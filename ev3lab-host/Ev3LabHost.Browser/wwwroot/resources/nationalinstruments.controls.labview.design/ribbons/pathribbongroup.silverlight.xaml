@@ -1,0 +1,14 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.PathRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"                    
+    Header="Paths"
+    >
+    <smRibbon:RibbonButton x:Name="_makePath" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_unionArea" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_intersectArea" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_subtractArea" Size="Large"/>
+</smRibbon:RibbonGroup>

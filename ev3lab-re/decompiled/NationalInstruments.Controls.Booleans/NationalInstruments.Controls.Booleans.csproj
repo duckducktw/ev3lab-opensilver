@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Booleans</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="arrowbutton.sl.xaml" LogicalName="arrowbutton.sl.xaml" />
+    <Resource Include="nibutton.sl.xaml" LogicalName="nibutton.sl.xaml" />
+    <Resource Include="powerswitch.sl.xaml" LogicalName="powerswitch.sl.xaml" />
+    <Resource Include="roundbutton.sl.xaml" LogicalName="roundbutton.sl.xaml" />
+    <Resource Include="roundled.sl.xaml" LogicalName="roundled.sl.xaml" />
+    <Resource Include="roundswitch.sl.xaml" LogicalName="roundswitch.sl.xaml" />
+    <Resource Include="sliderswitch.sl.xaml" LogicalName="sliderswitch.sl.xaml" />
+    <Resource Include="sliderswitchhorizontal.sl.xaml" LogicalName="sliderswitchhorizontal.sl.xaml" />
+    <Resource Include="squareled.sl.xaml" LogicalName="squareled.sl.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+</Project>

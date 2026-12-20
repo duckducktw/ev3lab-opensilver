@@ -1,0 +1,30 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Shell.ProjectBuildBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"                    
+    Header="Deployment"
+    >
+    <!--<smRibbon:RibbonButton x:Name="_buildButton" Text="Build" Size="Large"
+                            LargeImage="/NationalInstruments.Shell;component/Images/bp_build_32x32.png"/>-->
+    <!--<smRibbon:RibbonButton x:Name="_publishButton" Text="Publish" Size="Large"
+                            LargeImage="/NationalInstruments.Shell;component/Images/bp_publish_32x32.png"/>-->
+
+    <!--<ribbon:ComboBox SelectedIndex="0" MinWidth="130" Margin="0,12,0,20">
+        <ribbon:ComboBoxItem>
+            <TextBlock>Web Application</TextBlock>
+        </ribbon:ComboBoxItem>
+        <ribbon:ComboBoxItem>
+                <TextBlock>VI Library</TextBlock>
+        </ribbon:ComboBoxItem>
+        <ribbon:ComboBoxItem>
+                <TextBlock>Desktop Application (.exe)</TextBlock>
+        </ribbon:ComboBoxItem>
+    </ribbon:ComboBox>
+
+    <smRibbon:RibbonButton x:Name="_editSpecButton" Text="Edit Specification" Size="Medium" Margin="3,0,3,0" 
+                            SmallImage="/NationalInstruments.Shell;component/Images/bp_editspecification_16x16.png"/>
+    <smRibbon:RibbonButton x:Name="_addSpecButton" Text="Add Specification" Size="Medium" Margin="3,0,3,0" 
+                            SmallImage="/NationalInstruments.Shell;component/Images/bp_addspecification_16x16.png"/>
+    <smRibbon:RibbonButton x:Name="_deleteSpecButton" Text="Delete Specification" Size="Medium" Margin="3,0,3,0" 
+                            SmallImage="/NationalInstruments.Shell;component/Images/bp_deletespecification_16x16.png"/>-->
+</smRibbon:RibbonGroup>

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Divelements.SandRibbon</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net20</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Divelements.SandRibbon.Button.icon.png" />
+    <None Remove="Divelements.SandRibbon.ButtonGroup.icon.png" />
+    <None Remove="Divelements.SandRibbon.ColorPicker.icon.png" />
+    <None Remove="Divelements.SandRibbon.ComboBox.icon.png" />
+    <None Remove="Divelements.SandRibbon.Heading.icon.png" />
+    <None Remove="Divelements.SandRibbon.Menu.icon.png" />
+    <None Remove="Divelements.SandRibbon.Ribbon.icon.png" />
+    <None Remove="Divelements.SandRibbon.RibbonGallery.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Button.icon.png" LogicalName="Divelements.SandRibbon.Button.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.ButtonGroup.icon.png" LogicalName="Divelements.SandRibbon.ButtonGroup.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.ColorPicker.icon.png" LogicalName="Divelements.SandRibbon.ColorPicker.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.ComboBox.icon.png" LogicalName="Divelements.SandRibbon.ComboBox.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Heading.icon.png" LogicalName="Divelements.SandRibbon.Heading.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Menu.icon.png" LogicalName="Divelements.SandRibbon.Menu.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Ribbon.icon.png" LogicalName="Divelements.SandRibbon.Ribbon.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.RibbonGallery.icon.png" LogicalName="Divelements.SandRibbon.RibbonGallery.icon.png" />
+    <Resource Remove="resources/defaultimage16.png" />
+    <Resource Remove="resources/defaultimage32.png" />
+    <Resource Remove="resources/dialoglauncher.png" />
+    <Resource Remove="resources/help.png" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="resources/defaultimage16.png" LogicalName="resources/defaultimage16.png" />
+    <Resource Include="resources/defaultimage32.png" LogicalName="resources/defaultimage32.png" />
+    <Resource Include="resources/dialoglauncher.png" LogicalName="resources/dialoglauncher.png" />
+    <Resource Include="resources/help.png" LogicalName="resources/help.png" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Browser" />
+  </ItemGroup>
+</Project>

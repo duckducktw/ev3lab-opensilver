@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Numerics</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="arrayviewer.xaml" />
+    <Resource Remove="gauge_tdata.xaml" />
+    <Resource Remove="knob_tdata.xaml" />
+    <Resource Remove="meter_tdata.xaml" />
+    <Resource Remove="numerictextbox_tdata.sl.xaml" />
+    <Resource Remove="quartergauge_tdata.xaml" />
+    <Resource Remove="radixnumerictextbox_tdata.sl.xaml" />
+    <Resource Remove="slider_tdata.xaml" />
+    <Resource Remove="tank_tdata.xaml" />
+    <Resource Remove="themes/brushes.xaml" />
+    <Resource Remove="themes/controlstyles.sl.xaml" />
+    <Resource Remove="themes/converters.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="arrayviewer.xaml" LogicalName="arrayviewer.xaml" />
+    <Resource Include="gauge_tdata.xaml" LogicalName="gauge_tdata.xaml" />
+    <Resource Include="knob_tdata.xaml" LogicalName="knob_tdata.xaml" />
+    <Resource Include="meter_tdata.xaml" LogicalName="meter_tdata.xaml" />
+    <Resource Include="numerictextbox_tdata.sl.xaml" LogicalName="numerictextbox_tdata.sl.xaml" />
+    <Resource Include="quartergauge_tdata.xaml" LogicalName="quartergauge_tdata.xaml" />
+    <Resource Include="radixnumerictextbox_tdata.sl.xaml" LogicalName="radixnumerictextbox_tdata.sl.xaml" />
+    <Resource Include="slider_tdata.xaml" LogicalName="slider_tdata.xaml" />
+    <Resource Include="tank_tdata.xaml" LogicalName="tank_tdata.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/controlstyles.sl.xaml" LogicalName="themes/controlstyles.sl.xaml" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

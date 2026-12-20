@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TooltipProgram" xml:space="preserve"><value /></data>
+  <data name="BooleanTrue" xml:space="preserve"><value /></data>
+  <data name="OkButton" xml:space="preserve"><value>OK</value></data>
+  <data name="AllFilesFilter" xml:space="preserve"><value /></data>
+  <data name="AllBrickFilesFilter" xml:space="preserve"><value /></data>
+  <data name="RemoveButton" xml:space="preserve"><value /></data>
+  <data name="TooltipUnselect" xml:space="preserve"><value /></data>
+  <data name="VideoFilesFilter" xml:space="preserve"><value /></data>
+  <data name="RXEFilesFilter" xml:space="preserve"><value /></data>
+  <data name="AudioFilesFilter" xml:space="preserve"><value /></data>
+  <data name="ExportButton" xml:space="preserve"><value /></data>
+  <data name="ExportedBlockFilesFilter" xml:space="preserve"><value /></data>
+  <data name="DoneButton" xml:space="preserve"><value /></data>
+  <data name="WindowTitleEducationStudent" xml:space="preserve"><value /></data>
+  <data name="XmlFilesFilter" xml:space="preserve"><value /></data>
+  <data name="BooleanFalse" xml:space="preserve"><value /></data>
+  <data name="DefaultButton" xml:space="preserve"><value /></data>
+  <data name="TooltipProjectProperties" xml:space="preserve"><value /></data>
+  <data name="DataSetExportLogFilesFilter" xml:space="preserve"><value /></data>
+  <data name="MoreInformationLink" xml:space="preserve"><value /></data>
+  <data name="YesButton" xml:space="preserve"><value /></data>
+  <data name="TooltipRemove" xml:space="preserve"><value /></data>
+  <data name="ImageFilesFilter" xml:space="preserve"><value /></data>
+  <data name="TooltipSelect" xml:space="preserve"><value /></data>
+  <data name="NoButton" xml:space="preserve"><value /></data>
+  <data name="MinimizeTooltip" xml:space="preserve"><value /></data>
+  <data name="BrickImageFilesFilter" xml:space="preserve"><value /></data>
+  <data name="CancelButton" xml:space="preserve"><value /></data>
+  <data name="DataLogDataFilesFilter" xml:space="preserve"><value /></data>
+  <data name="TooltipAddProgramEdu" xml:space="preserve"><value /></data>
+  <data name="TooltipExperiment" xml:space="preserve"><value /></data>
+  <data name="TooltipEnable" xml:space="preserve"><value /></data>
+  <data name="ImportableFilesFilter" xml:space="preserve"><value /></data>
+  <data name="SingleProjectFilter" xml:space="preserve"><value /></data>
+  <data name="BrowseButton" xml:space="preserve"><value /></data>
+  <data name="WindowTitleRetail" xml:space="preserve"><value /></data>
+  <data name="DefaultProgrammingDocumentName" xml:space="preserve"><value /></data>
+  <data name="RefreshButton" xml:space="preserve"><value /></data>
+  <data name="TooltipClose" xml:space="preserve"><value /></data>
+  <data name="TooltipLobby" xml:space="preserve"><value /></data>
+  <data name="TooltipNewProject" xml:space="preserve"><value /></data>
+  <data name="OverwriteButton" xml:space="preserve"><value /></data>
+  <data name="RetryButton" xml:space="preserve"><value /></data>
+  <data name="RTFFilesFilter" xml:space="preserve"><value /></data>
+  <data name="DontSaveButton" xml:space="preserve"><value /></data>
+  <data name="CloseButton" xml:space="preserve"><value /></data>
+  <data name="MaximizeTooltip" xml:space="preserve"><value /></data>
+  <data name="WindowTitleEducationTeacher" xml:space="preserve"><value /></data>
+  <data name="TooltipAddProgram" xml:space="preserve"><value /></data>
+  <data name="BrickSoundFilesFilter" xml:space="preserve"><value /></data>
+  <data name="TooltipDisable" xml:space="preserve"><value /></data>
+  <data name="FinishButton" xml:space="preserve"><value /></data>
+  <data name="SaveButton" xml:space="preserve"><value /></data>
+  <data name="SingleSharedFilter" xml:space="preserve"><value /></data>
+  </root>

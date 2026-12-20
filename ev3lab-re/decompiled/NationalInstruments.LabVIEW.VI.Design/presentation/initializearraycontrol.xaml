@@ -1,0 +1,32 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.InitializeArrayControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    Background="{StaticResource PrimitiveFill}" Width="28" Height="{Binding Path=Height}">
+    <Grid.Resources>
+        <DataTemplate x:Key="lengthGlyphTemplate">
+            <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Width="9" Height="7" x:Name="dimension">
+                <Path HorizontalAlignment="Left" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Margin="0,1.5,1,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}"
+                  Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+                <Path HorizontalAlignment="Left" Margin="1,1.5,0,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}"
+                  Data="M0,1 L1,0 1,2 0,1z" x:Name="arrowhead_Copy1"/>
+                <Path Margin="2.5,3,2.5,3" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M5,21 L8,21"/>
+            </Grid>
+        </DataTemplate>
+    </Grid.Resources>
+
+    <Border BorderThickness="1" BorderBrush="{StaticResource PrimitiveStroke}" Width="28" Height="{Binding Path=Height}"/>
+    <Path HorizontalAlignment="Left" Margin="4,5,0,0" VerticalAlignment="Top" Width="5" Height="5" Stretch="Fill" Stroke="{x:Null}"
+          Data="M0,0 L5,0 5,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000" x:Name="scalar"/>
+    <Path HorizontalAlignment="Left" Margin="12,5.5,0,0" VerticalAlignment="Top" Width="2" Height="4"
+          Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+    <Path HorizontalAlignment="Left" Margin="15,2,0,0" VerticalAlignment="Top" Width="2" Height="21"
+          Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M1,0 L0,0 0,21 1,21" x:Name="bracket"/>
+    <Path HorizontalAlignment="Left" Margin="17,4,0,0" x:Name="_2d_array" VerticalAlignment="Top" Width="9" Height="17"
+          Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}"
+          Data="M5,13 L5,16 8,16 8,13 5,13 z M1,13 L1,16 4,16 4,13 1,13 z M5,9 L5,12 8,12 8,9 5,9 z M1,9 L1,12 4,12 4,9 1,9 z M5,5 L5,8 8,8 8,5 5,5 z M1,5 L1,8 4,8 4,5 1,5 z M5,1 L5,4 8,4 8,1 5,1 z M1,1 L1,4 4,4 4,1 1,1 z M0,0 L9,0 9,4 9,5 9,8 9,9 9,12 9,13 9,17 0,17 0,13 0,12 0,9 0,8 0,5 0,4 0,0 z"/>
+    <!-- Grid for programmatically adding input glyphs -->
+    <Grid x:Name="_overlayGrid"/>
+</Grid>

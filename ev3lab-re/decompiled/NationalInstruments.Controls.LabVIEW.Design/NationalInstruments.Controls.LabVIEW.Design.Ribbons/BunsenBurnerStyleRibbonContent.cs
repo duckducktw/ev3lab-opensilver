@@ -1,0 +1,21 @@
+using NationalInstruments.LabVIEW.Editor.Interfaces;
+using NationalInstruments.SourceModel.Modeling.Proxy;
+
+namespace NationalInstruments.Controls.LabVIEW.Design.Ribbons;
+
+[ExportProvideStyleRibbonContent(typeof(XamlElement), typeof(BunsenBurner))]
+public class BunsenBurnerStyleRibbonContent : IProvideStyleRibbonContent
+{
+	private static StyleInfoBrushEntry[] _colorProperties = new StyleInfoBrushEntry[0];
+
+	private static PropertyInfoAndModelValueEntry[] _valueProperties = new PropertyInfoAndModelValueEntry[3]
+	{
+		new PropertyInfoAndModelValueEntry(new PropertyIdentifier("Width"), "Width", typeof(double)),
+		new PropertyInfoAndModelValueEntry(new PropertyIdentifier("Height"), "Height", typeof(double)),
+		new PropertyInfoAndModelValueEntry(new PropertyIdentifier("Opacity"), "Opacity", typeof(double))
+	};
+
+	private static XamlElementStyleInfo _styleInfo = new XamlElementStyleInfo(_colorProperties, showFontInfo: false, _valueProperties);
+
+	public XamlElementStyleInfo StyleInfo => _styleInfo;
+}

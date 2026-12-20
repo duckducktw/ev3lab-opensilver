@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niGraphs="clr-namespace:NationalInstruments.Controls"
+                    >
+    <Style TargetType="niGraphs:TimelineViewerRangeSelectorLine">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niGraphs:TimelineViewerRangeSelectorLine">
+                    <Grid x:Name="PART_Grid">
+                        <Path x:Name="PART_HitArea" HorizontalAlignment="Stretch" VerticalAlignment="Center" StrokeThickness="10.0" Stroke="Transparent" Data="M0,0 L14,0" Stretch="Fill" />
+                        <Path x:Name="PART_Line" HorizontalAlignment="Stretch" VerticalAlignment="Center" StrokeThickness="1.0" Stroke="Blue" Data="M0,0 L14,0" Stretch="Fill" />
+                        <Button x:Name="PART_KeyFrameSelector" Opacity="0.0" Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Top" ToolTipService.ToolTip="Add keyframe" ToolTipService.Placement="Bottom">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Path x:Name="PART_Shape" Fill="#FF0000FF" Data="M7,0 L14,7 L7,14 L0,7 Z" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <TextBlock Text="+" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

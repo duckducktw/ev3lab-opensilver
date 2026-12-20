@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    xmlns:niConvertersIndustry="clr-namespace:NationalInstruments.Controls.Converters"
+                    >
+    <niConvertersIndustry:VehicleMaximumToRangeConverter x:Key="VehicleMaximumToRangeConverter" />
+
+    <niPrimitives:AngleToRelativeAngleConverter IsNegated="True" x:Key="AngleToRelativeAngle" />
+
+    <niPrimitives:EnumFlagMatcher x:Key="EnumFlagMatcher" />
+
+    <niPrimitives:MatchedValueConverter x:Key="BooleanToVisibility" DefaultValue="False" DefaultResult="Collapsed">
+        <niPrimitives:MatchPair Value="True" Result="Visible" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="BooleanToCollapsedVisibility" DefaultValue="False" DefaultResult="Visible">
+        <niPrimitives:MatchPair Value="True" Result="Collapsed" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="IsRangeEditable" DefaultResult="False" ValueMatcher="{StaticResource EnumFlagMatcher}">
+        <niPrimitives:MatchPair Value="EditRange" Result="True" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="InverseBoolean" DefaultResult="True">
+        <niPrimitives:MatchPair Value="True" Result="False" />
+    </niPrimitives:MatchedValueConverter>
+
+    <niPrimitives:MatchedValueConverter x:Key="EmptyStringToCollapsedVisibility" DefaultResult="Visible">
+        <niPrimitives:MatchPair Result="Collapsed" />          <!-- null -->
+        <niPrimitives:MatchPair Value="" Result="Collapsed" /> <!-- empty -->
+    </niPrimitives:MatchedValueConverter>
+
+</ResourceDictionary>

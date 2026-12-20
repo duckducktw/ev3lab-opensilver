@@ -1,0 +1,430 @@
+﻿<x3BaseView:X3ChildWindow x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.RichTextBoxToolBarChildWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+    xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400"
+    IsTabStop="False">
+    <x3BaseView:X3ChildWindow.Resources>
+        <Style x:Key="ColorCustomComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="3,1,3,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Grid Background="{TemplateBinding Background}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor2"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle x:Name="fillColor" Fill="#FF0096FF" IsHitTestVisible="False" Opacity="0" RadiusY="2" RadiusX="2"/>
+                            <Rectangle x:Name="fillColor2" Fill="#FF42B0FD" IsHitTestVisible="False" Opacity="0" RadiusY="2" RadiusX="2"/>
+                            <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              Margin="{TemplateBinding Padding}"/>
+                            <Rectangle Fill="Transparent"/>
+                            <!-- If you want this to work you have to do special stuff. see OnSlideChangedChildWindow.cs _buttonTypesComboBox_DropDownOpened -->
+                            <!--<Rectangle x:Name="FocusVisualElement" RadiusY="1" RadiusX="1" Stroke="#FF6DBDD1" StrokeThickness="1" Visibility="Collapsed"/>-->
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </x3BaseView:X3ChildWindow.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <Border Background="Black" CornerRadius="4">
+            <Border Margin="1" CornerRadius="3" BorderBrush="#FF454545" BorderThickness="0.5">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+                        <GradientStop Color="#E7E7E7" Offset="0"/>
+                        <GradientStop Color="#FAF9F9" Offset="0.66"/>
+                        <GradientStop Color="#FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid Margin="6">
+                    <Rectangle Fill="Transparent"
+                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipTextToolbar'}"/>
+                    <local:RichTextButtonAddingControl x:Name="_rtbButtonAddingControl" Visibility="Collapsed" IsTabStop="False"/>
+                    <!-- Edit ToolBar -->
+                    <StackPanel x:Name="_editToolBar" Visibility="Collapsed"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0">
+                        <StackPanel Orientation="Horizontal">
+                            <!--Fonts ToolBar Section-->
+                            <ComboBox x:Name="_fontFamilyComboBoxEdit" Width="135" IsTabStop="False"
+                                      FontFamily="{Binding SelectedItem.FontFamily, RelativeSource={RelativeSource Self}}"
+                                      FontSize="{Binding SelectedItem.FontSize, RelativeSource={RelativeSource Self}}"
+                                      SelectionChanged="Fonts_SelectionChanged"
+                                      DropDownClosed="_comboBox_DropDownClosed"
+                                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,3,0,0"
+                                      Height="22"
+                                      Style="{StaticResource CustomComboBox}"
+                                      ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipFontType'}"
+                                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}">
+                                <ComboBoxItem Content="Arial" Tag="Arial" FontFamily="Arial" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Arial Black" Tag="Arial Black" FontFamily="Arial Black" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Calibri" Tag="Calibri" FontFamily="Calibri" IsSelected="True" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Comic Sans MS" Tag="Comic Sans MS" FontFamily="Comic Sans MS" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Courier New" Tag="Courier New" FontFamily="Courier New" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Georgia" Tag="Georgia" FontFamily="Georgia" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Lucida Sans Unicode" Tag="Lucida Sans Unicode" FontFamily="Lucida Sans Unicode" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Times New Roman" Tag="Times New Roman" FontFamily="Times New Roman" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Trebuchet MS" Tag="Trebuchet MS" FontFamily="Trebuchet MS" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Verdana" Tag="Verdana" FontFamily="Verdana" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Webdings" Tag="Webdings" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                            </ComboBox>
+
+                            <ComboBox x:Name="_fontSizeComboBoxEdit" Width="50" FontSize="12" IsTabStop="False"
+                                      SelectionChanged="FontSizes_SelectionChanged"
+                                      DropDownClosed="_comboBox_DropDownClosed"
+                                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0"
+                                      Height="22"
+                                      Style="{StaticResource CustomComboBox}"
+                                      ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipFontSize'}"
+                                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}">
+                                <ComboBoxItem Content="8" Tag="8" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="9" Tag="9" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="10" Tag="10" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="11" Tag="11" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="12" Tag="12" IsSelected="True" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="14" Tag="14" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="16" Tag="16" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="18" Tag="18" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="20" Tag="20" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="22" Tag="22" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="24" Tag="24" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="26" Tag="26" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="28" Tag="28" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="36" Tag="36" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="48" Tag="48" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="72" Tag="72" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                            </ComboBox>
+
+                            <ComboBox x:Name="_fontColorComboBoxEdit" IsTabStop="False"
+                                      SelectionChanged="FontColors_SelectionChanged"
+                                      DropDownClosed="_comboBox_DropDownClosed"
+                                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0"
+                                      Height="22" Width="40"
+                                      Style="{StaticResource CustomComboBox}"
+                                      ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipFontColor'}"
+                                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}">
+                                <ComboBoxItem Tag="#FFFF0000" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Red" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                              HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FF008000" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Green" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                              HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FF0000FF" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Blue" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                              HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FFFFFF00" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Yellow" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                              HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FF000000" IsSelected="True" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Black" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                              HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                            </ComboBox>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0">
+                                <!--Buttons-->
+                                <x3BaseView:ImageToggleButton2 x:Name="_toggleButtonBoldEdit" Click="ButtonBold_Click" Margin="0,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBBold'}"
+                                                               ImageSource="Resources/bold-button.png"
+                                                               ImageSourceMouseOver="Resources/bold-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/bold-button-pressed.png"
+                                                               ImageSourceToggled="Resources/bold-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/bold-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/bold-button-toggled.png"/>
+
+                                <x3BaseView:ImageToggleButton2 x:Name="_toggleButtonItalicEdit" Click="ButtonItalic_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBItalic'}"
+                                                               ImageSource="Resources/italic-button.png"
+                                                               ImageSourceMouseOver="Resources/italic-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/italic-button-pressed.png"
+                                                               ImageSourceToggled="Resources/italic-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/italic-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/italic-button-toggled.png"/>
+
+                                <x3BaseView:ImageToggleButton2 x:Name="_toggleButtonUnderlineEdit" Click="ButtonUnderline_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBUnderline'}"
+                                                               ImageSource="Resources/underline-button.png"
+                                                               ImageSourceMouseOver="Resources/underline-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/underline-button-pressed.png"
+                                                               ImageSourceToggled="Resources/underline-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/underline-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/underline-button-toggled.png"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0">
+                                <!--Paragraph alignment Buttons-->
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignLeftEdit" Click="ButtonAlignLeft_Click" Margin="0,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignLeft'}"
+                                                               ImageSource="Resources/align-left-button.png"
+                                                               ImageSourceMouseOver="Resources/align-left-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-left-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-left-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-left-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-left-button-toggled.png"/>
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignCenterEdit" Click="ButtonAlignCenter_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignCenter'}"
+                                                               ImageSource="Resources/align-center-button.png"
+                                                               ImageSourceMouseOver="Resources/align-center-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-center-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-center-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-center-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-center-button-toggled.png"/>
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignRightEdit" Click="ButtonAlignRight_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignRight'}"
+                                                               ImageSource="Resources/align-right-button.png"
+                                                               ImageSourceMouseOver="Resources/align-right-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-right-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-right-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-right-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-right-button-toggled.png"/>
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignJustifyEdit" Click="ButtonJustify_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignJustify'}"
+                                                               ImageSource="Resources/align-justified-button.png"
+                                                               ImageSourceMouseOver="Resources/align-justified-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-justified-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-justified-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-justified-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-justified-button-toggled.png"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Click="AddActionButton_Click" Margin="0,3,0,0" IsTabStop="False"
+                                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='RTBAddAction'}" 
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    FontSize="12" Padding="10,2,10,2"
+                                    Style="{StaticResource CommonTextButtonStyle}"/>
+                            <Button Click="AddImageButton_Click" Margin="5,3,0,0" IsTabStop="False"
+                                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='RTBAddImage'}" 
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    FontSize="12" Padding="10,2,10,2"
+                                    Style="{StaticResource CommonTextButtonStyle}"/>
+                            <Button Click="AddBulletsButton_Click" Margin="5,3,0,0" IsTabStop="False"
+                                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='RTBBullets'}" 
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    FontSize="12" Padding="10,2,10,2"
+                                    Style="{StaticResource CommonTextButtonStyle}"/>
+                            <Button Click="AddNumberingButton_Click" Margin="5,3,0,0" IsTabStop="False"
+                                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='RTBNumbering'}" 
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    FontSize="12" Padding="10,2,10,2"
+                                    Style="{StaticResource CommonTextButtonStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <!-- View ToolBar -->
+                    <StackPanel x:Name="_viewToolBar" Visibility="Collapsed"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0">
+                        <StackPanel Orientation="Horizontal">
+                            <!--Fonts ToolBar Section-->
+                            <ComboBox x:Name="_fontFamilyComboBoxView" Width="135" IsTabStop="False"
+                                      FontFamily="{Binding SelectedItem.FontFamily, RelativeSource={RelativeSource Self}}"
+                                      FontSize="{Binding SelectedItem.FontSize, RelativeSource={RelativeSource Self}}"
+                                      SelectionChanged="Fonts_SelectionChanged"
+                                      DropDownClosed="_comboBox_DropDownClosed"
+                                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,3,0,0"
+                                      Height="22"
+                                      Style="{StaticResource CustomComboBox}"
+                                      ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipFontType'}"
+                                      HorizontalContentAlignment="{StaticResource ApplicationFlowAlignment}">
+                                <ComboBoxItem Content="Arial" Tag="Arial" FontFamily="Arial" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Arial Black" Tag="Arial Black" FontFamily="Arial Black" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Calibri" Tag="Calibri" FontFamily="Calibri" IsSelected="True" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Comic Sans MS" Tag="Comic Sans MS" FontFamily="Comic Sans MS" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Courier New" Tag="Courier New" FontFamily="Courier New" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Georgia" Tag="Georgia" FontFamily="Georgia" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Lucida Sans Unicode" Tag="Lucida Sans Unicode" FontFamily="Lucida Sans Unicode" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Times New Roman" Tag="Times New Roman" FontFamily="Times New Roman" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Trebuchet MS" Tag="Trebuchet MS" FontFamily="Trebuchet MS" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Verdana" Tag="Verdana" FontFamily="Verdana" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="Webdings" Tag="Webdings" FontSize="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                            </ComboBox>
+
+                            <ComboBox x:Name="_fontSizeComboBoxView" Width="50" FontSize="12" IsTabStop="False"
+                                      SelectionChanged="FontSizes_SelectionChanged"
+                                      DropDownClosed="_comboBox_DropDownClosed"
+                                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0"
+                                      Height="22"
+                                      Style="{StaticResource CustomComboBox}"
+                                      ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipFontSize'}">
+                                <ComboBoxItem Content="8" Tag="8" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="9" Tag="9" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="10" Tag="10" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="11" Tag="11" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="12" Tag="12" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="14" Tag="14" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="16" Tag="16" IsSelected="True" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="18" Tag="18" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="20" Tag="20" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="22" Tag="22" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="24" Tag="24" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="26" Tag="26" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="28" Tag="28" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="36" Tag="36" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="48" Tag="48" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                                <ComboBoxItem Content="72" Tag="72" Style="{StaticResource CustomComboBoxItemStyle}"/>
+                            </ComboBox>
+
+                            <ComboBox x:Name="_fontColorComboBoxView" IsTabStop="False"
+                                      SelectionChanged="FontColors_SelectionChanged"
+                                      DropDownClosed="_comboBox_DropDownClosed"
+                                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0"
+                                      Height="22" Width="40"
+                                      Style="{StaticResource CustomComboBox}"
+                                      ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipFontColor'}">
+                                <ComboBoxItem Tag="#FFFF0000" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Red" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                               HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FF008000" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Green" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                               HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FF0000FF" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Blue" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                               HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FFFFFF00" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Yellow" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                               HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                                <ComboBoxItem Tag="#FF000000" IsSelected="True" Style="{StaticResource ColorCustomComboBoxItemStyle}" HorizontalContentAlignment="Stretch">
+                                    <Rectangle Width="14" Height="14" Fill="Black" Margin="0,0,0,0" RadiusX="2" RadiusY="2"
+                                               HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"/>
+                                </ComboBoxItem>
+                            </ComboBox>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0">
+                                <!--Buttons-->
+                                <x3BaseView:ImageToggleButton2 x:Name="_toggleButtonBoldView" Click="ButtonBold_Click" Margin="0,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBBold'}"
+                                                               ImageSource="Resources/bold-button.png"
+                                                               ImageSourceMouseOver="Resources/bold-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/bold-button-pressed.png"
+                                                               ImageSourceToggled="Resources/bold-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/bold-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/bold-button-toggled.png"/>
+
+                                <x3BaseView:ImageToggleButton2 x:Name="_toggleButtonItalicView" Click="ButtonItalic_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBItalic'}"
+                                                               ImageSource="Resources/italic-button.png"
+                                                               ImageSourceMouseOver="Resources/italic-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/italic-button-pressed.png"
+                                                               ImageSourceToggled="Resources/italic-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/italic-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/italic-button-toggled.png"/>
+
+                                <x3BaseView:ImageToggleButton2 x:Name="_toggleButtonUnderlineView" Click="ButtonUnderline_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBUnderline'}"
+                                                               ImageSource="Resources/underline-button.png"
+                                                               ImageSourceMouseOver="Resources/underline-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/underline-button-pressed.png"
+                                                               ImageSourceToggled="Resources/underline-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/underline-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/underline-button-toggled.png"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0">
+                                <!--Paragraph alignment Buttons-->
+
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignLeftView" Click="ButtonAlignLeft_Click" Margin="0,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignLeft'}"
+                                                               ImageSource="Resources/align-left-button.png"
+                                                               ImageSourceMouseOver="Resources/align-left-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-left-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-left-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-left-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-left-button-toggled.png"/>
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignCenterView" Click="ButtonAlignCenter_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignCenter'}"
+                                                               ImageSource="Resources/align-center-button.png"
+                                                               ImageSourceMouseOver="Resources/align-center-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-center-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-center-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-center-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-center-button-toggled.png"/>
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignRightView" Click="ButtonAlignRight_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignRight'}"
+                                                               ImageSource="Resources/align-right-button.png"
+                                                               ImageSourceMouseOver="Resources/align-right-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-right-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-right-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-right-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-right-button-toggled.png"/>
+                                <x3BaseView:ImageToggleButton2 x:Name="_buttonAlignJustifyView" Click="ButtonJustify_Click" Margin="-1,0,0,0" IsTabStop="False"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Top" Height="22"
+                                                               ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipRTBAlignJustify'}"
+                                                               ImageSource="Resources/align-justified-button.png"
+                                                               ImageSourceMouseOver="Resources/align-justified-button-mouseover.png"
+                                                               ImageSourcePressed="Resources/align-justified-button-pressed.png"
+                                                               ImageSourceToggled="Resources/align-justified-button-toggled.png"
+                                                               ImageSourceToggledMouseOver="Resources/align-justified-button-toggled.png"
+                                                               ImageSourceToggledPressed="Resources/align-justified-button-toggled.png"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Click="AddImageButton_Click" Margin="0,3,0,0" IsTabStop="False"
+                                    Content="{loc:X3Localizer Resource='ActivityEditor', Key='RTBAddImage'}" 
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    FontSize="12" Padding="10,2,10,2"
+                                    Style="{StaticResource CommonTextButtonStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</x3BaseView:X3ChildWindow>

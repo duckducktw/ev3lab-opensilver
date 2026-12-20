@@ -1,0 +1,25 @@
+# Whitelist: only the EV3 Lab port (ev3lab-re/decompiled + ev3lab-host) is tracked.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/ev3lab-re/
+!/ev3lab-host/
+
+# ev3lab-re: keep ONLY the decompiled sources + notes + tools
+/ev3lab-re/*
+!/ev3lab-re/decompiled/
+!/ev3lab-re/FINDINGS.md
+!/ev3lab-re/tools/
+/ev3lab-re/tools/__pycache__/
+
+# build outputs / caches anywhere
+bin/
+obj/
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+__pycache__/
+*.pyc

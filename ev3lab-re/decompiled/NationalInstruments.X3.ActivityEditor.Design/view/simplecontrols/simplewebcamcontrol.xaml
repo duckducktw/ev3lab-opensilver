@@ -1,0 +1,118 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.SimpleWebcamControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="EditMode"/>
+                <VisualState x:Name="ViewMode">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_simpleControlOptionsOverlay">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editModeBorder">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_userEditableToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid>
+            <Border x:Name="_editModeBorder" BorderBrush="{StaticResource ActivityEditorBorderBrush}" BorderThickness="1" Background="Transparent"/>
+            <Image x:Name="_image" Margin="0"/>
+            <Border x:Name="_connectingToCameraMessageBox" Margin="1" CornerRadius="3" BorderBrush="#FF141414" BorderThickness="1"
+                    Visibility="Collapsed">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+                        <GradientStop Color="#E7E7E7" Offset="0"/>
+                        <GradientStop Color="#FAF9F9" Offset="0.66"/>
+                        <GradientStop Color="#FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock Text="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='WebcamStartingUpMessage'}"
+                           FontSize="12" Foreground="#FF141414" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap"/>
+            </Border>
+            <Grid x:Name="_editToolBar">
+                <x3BaseView:ImageButton Click="StartVideoCapture_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='OpenWebcam'}"
+                                        ImageSource="Resources/webcam.png"
+                                        ImageSourceDisabled="Resources/webcam.png"
+                                        ImageSourceMouseOver="Resources/webcam-mouseover.png"
+                                        ImageSourcePressed="Resources/webcam-pressed.png"/>
+            </Grid>
+            <Grid x:Name="_userEditableToolBar" Visibility="Collapsed" HorizontalAlignment="Left">
+                <Grid Visibility="{Binding UserEditable, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                    <x3BaseView:ImageButton Click="StartVideoCapture_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='OpenWebcam'}"
+                                            ImageSource="Resources/webcam.png"
+                                            ImageSourceDisabled="Resources/webcam.png"
+                                            ImageSourceMouseOver="Resources/webcam-mouseover.png"
+                                            ImageSourcePressed="Resources/webcam-pressed.png"/>
+                </Grid>
+            </Grid>
+            <Grid x:Name="_simpleControlOptionsOverlay" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3">
+                <local:SimpleControlOptionsOverlay/>
+            </Grid>
+        </Grid>
+        <Border x:Name="_webcamBusyIndicator" Margin="1" CornerRadius="3" BorderBrush="#FF141414" BorderThickness="1" Visibility="Collapsed">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+                    <GradientStop Color="#E7E7E7" Offset="0"/>
+                    <GradientStop Color="#FAF9F9" Offset="0.66"/>
+                    <GradientStop Color="#FFFFFF" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="3">
+                <Grid>
+                    <Grid x:Name="_webcamGrid" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Rectangle x:Name="_videoRect" Margin="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        </Grid>
+                        <x3BaseView:ImageButton x:Name="_takeSnapshot" Grid.Row="1" Click="_takeSnapshot_Click"
+                                                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,3,0,0" Width="22" Height="22"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TakeSnapshot'}"
+                                                ImageSource="Resources/snapshot.png"
+                                                ImageSourceDisabled="Resources/snapshot.png"
+                                                ImageSourceMouseOver="Resources/snapshot-mouseover.png"
+                                                ImageSourcePressed="Resources/snapshot-pressed.png"/>
+                    </Grid>
+                    <Grid x:Name="_errorGrid" MaxWidth="300" Visibility="Collapsed">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='ActivityNoWebcamDetected'}"
+                                        HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                            <Button Padding="15,4,15,4" Margin="0,3,0,0"
+                                    Content="{loc:X3Localizer Resource='GeneralEditor', Key='OkButton'}"
+                                    HorizontalAlignment="Center" Click="_errorOkButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

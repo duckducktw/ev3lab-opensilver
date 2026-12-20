@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ExceptionDockSiteContent" xml:space="preserve"><value>Only items of type DockedSplitContainer plus one content item are allowed to be added to a DockSite.</value></data>
+  <data name="ExceptionDefaultWindowHost" xml:space="preserve"><value>No default WindowHost was found. Ensure your root visual is either a Grid or a UserControl containing a Grid as its root element so SandDock can inject its window host control.</value></data>
+  <data name="ExceptionNotReentrant" xml:space="preserve"><value>The function you are calling is not re-entrant.</value></data>
+  <data name="ExceptionCannotRemoveDockableWindow" xml:space="preserve"><value>The dockable window could not automatically be removed from its parent container. The parent container was not of the expected type (WindowGroup).</value></data>
+  <data name="ExceptionCannotRemoveWindowGroup" xml:space="preserve"><value>The window group could not automatically be removed from its parent container. The parent container was not of the expected type (SplitContainer).</value></data>
+  <data name="ExceptionOnlyOneAdditionSupported" xml:space="preserve"><value>Only one item per addition is supported in this collection type.</value></data>
+  <data name="ExceptionDockSiteRequired" xml:space="preserve"><value>The specified operation is invalid when the object is not associated with a DockSite.</value></data>
+  <data name="ExceptionAlreadyParented" xml:space="preserve"><value>The requested operation is not valid when the element already has a parent.</value></data>
+  <data name="ExceptionWindowNotOpen" xml:space="preserve"><value>The specified window is not open.</value></data>
+  <data name="ExceptionNoParentWindowHost" xml:space="preserve"><value>The requested operation is valid when the window is not parented to a WindowHost.</value></data>
+  <data name="ExceptionDocumentContainerRequired" xml:space="preserve"><value>The specified operation is invalid when there is no DocumentContainer in your layout. To use tabbed documents, put a DocumentContainer in your DockSite as the main content.</value></data>
+  <data name="ExceptionModalContext" xml:space="preserve"><value>The only modal dialog that can currently be closed is the one at the top of the stack.</value></data>
+  <data name="ExceptionLayoutLocked" xml:space="preserve"><value>The specified operation is not valid in the current state. This may be because you are attempting a dock operation while another is already in progress.</value></data>
+  <data name="ExceptionOnlyDockableWindowsAllowed" xml:space="preserve"><value>Only items of type ToolWindow are supported in this collection.</value></data>
+  </root>

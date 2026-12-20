@@ -1,0 +1,129 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.BuildArrayControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:modeling="clr-namespace:NationalInstruments.LabVIEW.VI.SourceModel;assembly=NationalInstruments.LabVIEW.VI.SourceModel"
+      >
+    <Grid.Resources>
+        <local:NodeHeightToBuildArraySeparatorHeight x:Key="HeightConverter" />
+        <!-- The code behind relies on this XAML creating a grid with its children added in this exact order. Specifically, the
+             first two Paths in this Grid have their visibility set in the code behind. Any changes here need to be reflected in
+             the UpdateInputTerminalGlyphs() function in the code behind. -->
+        <DataTemplate x:Key="firstChunkTemplate">
+            <Grid>
+                <!-- Array input -->
+                <Path HorizontalAlignment="Left" Margin="2,4,0,0" VerticalAlignment="Top" Width="9" Height="5" Stretch="Fill" Stroke="{x:Null}"
+                      Visibility="Visible" Data="M0,0 L9,0 9,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                <!-- Scalar input (This glyph should be shown instead of the Array input when the rank of the data type
+                     of the corresponding terminal is one less than the highest ranked connected terminal data type.) -->
+                <Path HorizontalAlignment="Left" Margin="4,4,0,0" VerticalAlignment="Top" Width="5" Height="5" Stretch="Fill" Stroke="{x:Null}"
+                      Visibility="Collapsed" Data="M0,0 L5,0 5,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                <!-- Arrow -->
+                <Path HorizontalAlignment="Left" Margin="12,4.5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z"/>
+                <!-- 2x2 output -->
+            <Grid Visibility="{Binding Path=Model.ConcatenateInputs, Converter={StaticResource InvertedBooleanToVisibility}}">
+                    <Path HorizontalAlignment="Left" Margin="17,3.5,0,0" VerticalAlignment="Top" Stroke="#FF000000" Data="M0,0 H 9"/>
+                    <Path HorizontalAlignment="Left" Margin="17,4,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="17,8,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                </Grid>
+                <!-- 2x1 output -->
+            <Grid Visibility="{Binding Path=Model.ConcatenateInputs, Converter={StaticResource BooleanToVisibility}}">
+                    <Path HorizontalAlignment="Left" Margin="19,3.5,0,0" VerticalAlignment="Top" Stroke="#FF000000" Data="M0,0 H 5"/>
+                    <Path HorizontalAlignment="Left" Margin="19,4,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="19,8,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <!-- The code behind relies on this XAML creating a grid with its children added in this exact order. Specifically, the
+             first two Paths in this Grid have their visibility set in the code behind. Any changes here need to be reflected in
+             the UpdateInputTerminalGlyphs() function in the code behind. -->
+        <DataTemplate x:Key="oddChunkTemplate">
+            <Grid>
+                <!-- Array input -->
+                <Path HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="9" Height="5" Stretch="Fill" Stroke="{x:Null}"
+                      Visibility="Visible" Data="M0,0 L9,0 9,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                <!-- Scalar input (This glyph should be shown instead of the Array input when the rank of the data type
+                     of the corresponding terminal is one less than the highest ranked connected terminal data type.) -->
+                <Path HorizontalAlignment="Left" Margin="4,6,0,0" VerticalAlignment="Top" Width="5" Height="5" Stretch="Fill" Stroke="{x:Null}"
+                      Visibility="Collapsed" Data="M0,0 L5,0 5,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                <!-- Arrow -->
+                <Path HorizontalAlignment="Left" Margin="12,6.5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z"/>
+                <!-- 3x2 output -->
+            <Grid Visibility="{Binding Path=Model.ConcatenateInputs, Converter={StaticResource InvertedBooleanToVisibility}}">
+                    <Path HorizontalAlignment="Left" Margin="17,0,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="17,4,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="17,8,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                </Grid>
+                <!-- 3x1 output -->
+            <Grid Visibility="{Binding Path=Model.ConcatenateInputs, Converter={StaticResource BooleanToVisibility}}">
+                    <Path HorizontalAlignment="Left" Margin="19,0,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="19,4,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="19,8,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <!-- The code behind relies on this XAML creating a grid with its children added in this exact order. Specifically, the
+             first two Paths in this Grid have their visibility set in the code behind. Any changes here need to be reflected in
+             the UpdateInputTerminalGlyphs() function in the code behind. -->
+        <DataTemplate x:Key="evenChunkTemplate">
+            <Grid>
+                <!-- Array input -->
+                <Path HorizontalAlignment="Left" Margin="2,8,0,0" VerticalAlignment="Top" Width="9" Height="5" Stretch="Fill" Stroke="{x:Null}"
+                      Visibility="Visible" Data="M0,0 L9,0 9,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                <!-- Scalar input (This glyph should be shown instead of the Array input when the rank of the data type
+                     of the corresponding terminal is one less than the highest ranked connected terminal data type.) -->
+                <Path HorizontalAlignment="Left" Margin="4,8,0,0" VerticalAlignment="Top" Width="5" Height="5" Stretch="Fill" Stroke="{x:Null}"
+                      Visibility="Collapsed" Data="M0,0 L5,0 5,5 0,5 0,0z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                <!-- Arrow -->
+                <Path HorizontalAlignment="Left" Margin="12,8.5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z"/>
+                <!-- 4x2 output -->
+            <Grid Visibility="{Binding Path=Model.ConcatenateInputs, Converter={StaticResource InvertedBooleanToVisibility}}">
+                    <Path HorizontalAlignment="Left" Margin="17,0,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="17,4,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="17,8,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="17,12,0,0" VerticalAlignment="Top" Width="9" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M9,1 L9,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z M5,1 8,1 8,4 5,4 5,1z" Fill="#FF000000"/>
+                </Grid>
+                <!-- 4x1 output -->
+            <Grid Visibility="{Binding Path=Model.ConcatenateInputs, Converter={StaticResource BooleanToVisibility}}">
+                    <Path HorizontalAlignment="Left" Margin="19,0,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="19,4,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="19,8,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                    <Path HorizontalAlignment="Left" Margin="19,12,0,0" VerticalAlignment="Top" Width="5" Height="4" Stretch="Fill" Stroke="{x:Null}"
+                          Data="M5,1 L5,5 0,5 0,1z M1,1 4,1 4,4 1,4 1,1z" Fill="#FF000000"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </Grid.Resources>
+
+    <!-- Node border and background -->
+    <Border BorderThickness="1" BorderBrush="{StaticResource PrimitiveStroke}" Background="{StaticResource PrimitiveFill}"
+            Width="28" Height="{Binding Path=Model.Height}"/>
+    <!-- bracket -->
+    <Path HorizontalAlignment="Left" Margin="15,2,0,0" VerticalAlignment="Top"
+          Width="2" Height="{Binding Path=Model.Height, Converter={StaticResource HeightConverter}}"
+          Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M1,0 L0,0 0,24 1,24" x:Name="bracket"/>
+    <!-- Grid for programmatically adding input glyphs -->
+    <Grid x:Name="_overlayGrid"/>
+</Grid>

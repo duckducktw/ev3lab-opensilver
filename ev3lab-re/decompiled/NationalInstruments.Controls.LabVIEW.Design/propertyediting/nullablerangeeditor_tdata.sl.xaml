@@ -1,0 +1,548 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+	>
+
+    <Style TargetType="local:DoubleNullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:DoubleNullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:DoubleNullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:DoubleNullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:SingleNullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SingleNullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:SingleNullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:SingleNullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int64NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int64NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:Int64NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:Int64NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int32NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int32NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:Int32NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:Int32NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int16NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int16NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:Int16NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:Int16NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int8NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int8NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:Int8NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:Int8NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt64NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt64NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:UInt64NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:UInt64NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt32NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt32NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:UInt32NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:UInt32NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt16NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt16NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:UInt16NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:UInt16NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt8NullableRangeEditor">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt8NullableRangeEditor">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Minimum: " Grid.Row="0" Grid.Column="0" />
+                        <TextBlock Text="Maximum: " Grid.Row="1" Grid.Column="0" />
+                        <shellControls:UInt8NullableNumericTextBox x:Name="PART_Minimum"
+                                                             Grid.Row="0"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                        <shellControls:UInt8NullableNumericTextBox x:Name="PART_Maximum"
+                                                             Grid.Row="1"
+                                                             Grid.Column="1"
+                                                             Background="{TemplateBinding Background}"
+                                                             BorderBrush="{TemplateBinding BorderBrush}"
+                                                             BorderThickness="{TemplateBinding BorderThickness}"
+                                                             Foreground="{TemplateBinding Foreground}"
+                                                             IsEnabled="{TemplateBinding IsEnabled}"
+                                                             TextAlignment="{TemplateBinding HorizontalContentAlignment}"
+															 InteractionMode="ButtonClicks,ArrowKeys,TextInput"
+                                                             />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,11 @@
+﻿<property:ExtendedPropertyValueEditor x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.ColumnDefinitionsPropertyEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:property="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing"
+    xmlns:cldp="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing">
+    <property:ExtendedPropertyValueEditor.ExtendedEditorTemplate>
+        <DataTemplate>
+            <cldp:ColumnDefinitionsPropertyEditorUI ColumnDefinitions="{Binding Collection}"  />
+        </DataTemplate>
+    </property:ExtendedPropertyValueEditor.ExtendedEditorTemplate>
+</property:ExtendedPropertyValueEditor>

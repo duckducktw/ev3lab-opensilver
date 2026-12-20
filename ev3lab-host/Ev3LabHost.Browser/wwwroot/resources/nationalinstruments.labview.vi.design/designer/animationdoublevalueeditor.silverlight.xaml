@@ -1,0 +1,420 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" xmlns:System="clr-namespace:System;assembly=mscorlib" x:Class="NationalInstruments.LabVIEW.VI.Design.AnimationDoubleValueEditor" 
+    Width="68" Height="31.875">
+    <UserControl.Resources>
+        <Style x:Key="CaptureButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid x:Name="black_button" Margin="0,0,-2,-2" UseLayoutRounding="True">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="MouseOver1" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                            <ColorAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="MouseOver1" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)">
+                                                <EasingColorKeyFrame KeyTime="00:00:00" Value="#FFFED94B"/>
+                                            </ColorAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="Path_6_Pressed" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="Path_6_Disabled" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.6"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Path x:Name="Path_6" Stretch="Fill" Fill="#FF000000" Data="F1 M 21.7083,47.1144L 25.2708,43.5519L 28.9583,47.2394L 25.3958,50.8019L 21.7083,47.1144 Z " Margin="1" UseLayoutRounding="True"/>
+                            <Path x:Name="Path_6_Pressed" Stretch="Fill" Data="F1 M 21.7083,47.1144L 25.2708,43.5519L 28.9583,47.2394L 25.3958,50.8019L 21.7083,47.1144 Z " Margin="2" Fill="#FFFF8207" UseLayoutRounding="True" Opacity="0"/>
+                            <Path x:Name="MouseOver1" Stretch="Fill" Fill="#FFFED94B" Data="F1 M 21.7083,47.1144L 25.2708,43.5519L 28.9583,47.2394L 25.3958,50.8019L 21.7083,47.1144 Z " Margin="2" UseLayoutRounding="True" Opacity="0"/>
+                            <Path x:Name="Path_6_Disabled" Stretch="Fill" Fill="White" Data="F1 M 21.7083,47.1144L 25.2708,43.5519L 28.9583,47.2394L 25.3958,50.8019L 21.7083,47.1144 Z " Margin="1" Opacity="0" UseLayoutRounding="True"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="DeleteButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid x:Name="red_button" Height="11" VerticalAlignment="Top" HorizontalAlignment="Left" Width="11" UseLayoutRounding="True">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="Mouse_Over" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="Ellipse_Pressed" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="Ellipse_Disabled" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0.4"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Ellipse x:Name="Ellipse" Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000" Fill="#FF900028" Margin="1"/>
+                            <Ellipse x:Name="Ellipse_Pressed" Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000" Fill="#FFFA9040" Margin="1" Opacity="0"/>
+                            <Ellipse x:Name="Mouse_Over" Stretch="Fill" StrokeLineJoin="Round" Fill="#FFFED94B" Stroke="Black" Opacity="0" Margin="1"/>
+                            <Path x:Name="Path_4" Fill="#FFFFFFFF" Stretch="Fill" Margin="3.083,3.005,2.917,2.995" Data="M4.5297308,0 L5.2809997,0.75141454 L3.3917706,2.6410003 L5.2809997,4.5305858 L4.5297303,5.2820001 L2.6404998,3.3924129 L0.75126922,5.2820001 L3.148316E-07,4.5305853 L1.8892288,2.6410003 L0,0.7514146 L0.75126898,7.8707899E-08 L2.6404998,1.8895875 z" UseLayoutRounding="False"/>
+                            <Ellipse x:Name="Ellipse_Disabled" Stretch="Fill" StrokeLineJoin="Round" Fill="#FF848484" Margin="1" Opacity="0"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <ControlTemplate x:Key="ValidationToolTipTemplate">
+            <Grid x:Name="Root" Margin="5,0" Opacity="0" RenderTransformOrigin="0,0">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="OpenStates">
+                        <VisualStateGroup.Transitions>
+                            <VisualTransition GeneratedDuration="0"/>
+                            <VisualTransition GeneratedDuration="0:0:0.2" To="Open">
+                                <Storyboard>
+                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="xform" Storyboard.TargetProperty="X">
+                                        <SplineDoubleKeyFrame KeyTime="0:0:0.2" Value="0"/>
+                                    </DoubleAnimationUsingKeyFrames>
+                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity">
+                                        <SplineDoubleKeyFrame KeyTime="0:0:0.2" Value="1"/>
+                                    </DoubleAnimationUsingKeyFrames>
+                                </Storyboard>
+                            </VisualTransition>
+                        </VisualStateGroup.Transitions>
+                        <VisualState x:Name="Closed">
+                            <Storyboard>
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity">
+                                    <SplineDoubleKeyFrame KeyTime="0" Value="0"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Open">
+                            <Storyboard>
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="xform" Storyboard.TargetProperty="X">
+                                    <SplineDoubleKeyFrame KeyTime="0" Value="0"/>
+                                </DoubleAnimationUsingKeyFrames>
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity">
+                                    <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="xform" X="-25"/>
+                </Grid.RenderTransform>
+                <Border Margin="4,4,-4,-4" Background="#052A2E31" CornerRadius="5"/>
+                <Border Margin="3,3,-3,-3" Background="#152A2E31" CornerRadius="4"/>
+                <Border Margin="2,2,-2,-2" Background="#252A2E31" CornerRadius="3"/>
+                <Border Margin="1,1,-1,-1" Background="#352A2E31" CornerRadius="2"/>
+                <Border Background="#FFDC000C" CornerRadius="2"/>
+                <Border CornerRadius="2">
+                    <TextBlock Margin="8,4,8,4" MaxWidth="250" Foreground="White" Text="{Binding (Validation.Errors)[0].ErrorContent}" TextWrapping="Wrap"/>
+                </Border>
+            </Grid>
+        </ControlTemplate>
+        <Style x:Key="ScrollViewerStyle1" TargetType="ScrollViewer">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                            <Grid Background="{TemplateBinding Background}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <ScrollContentPresenter x:Name="ScrollContentPresenter" Cursor="{TemplateBinding Cursor}" Margin="0.542,4.333,1.271,-0.333" ContentTemplate="{TemplateBinding ContentTemplate}" Grid.RowSpan="2"/>
+                                <Rectangle Fill="#FFE9EEF4" Grid.Column="1" Grid.Row="1"/>
+                                <ScrollBar x:Name="VerticalScrollBar" Margin="0,-1,-1,-1" Width="18" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" IsTabStop="False" Grid.Column="1" Grid.Row="0" Maximum="{TemplateBinding ScrollableHeight}" Minimum="0" Value="{TemplateBinding VerticalOffset}" Orientation="Vertical" ViewportSize="{TemplateBinding ViewportHeight}"/>
+                                <ScrollBar x:Name="HorizontalScrollBar" Height="18" Margin="-1,0,-1,-1" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" IsTabStop="False" Grid.Column="0" Grid.Row="1" Maximum="{TemplateBinding ScrollableWidth}" Minimum="0" Value="{TemplateBinding HorizontalOffset}" Orientation="Horizontal" ViewportSize="{TemplateBinding ViewportWidth}"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TextBoxStyle1" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#FFFFFFFF"/>
+            <Setter Property="Foreground" Value="#FF000000"/>
+            <Setter Property="Padding" Value="2"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                        <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                        <GradientStop Color="#FF718597" Offset="0.375"/>
+                        <GradientStop Color="#FF617584" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid x:Name="RootElement">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimationUsingKeyFrames Storyboard.TargetName="MouseOverBorder" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)">
+                                                <SplineColorKeyFrame KeyTime="0" Value="#FF99C1E2"/>
+                                            </ColorAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DisabledVisualElement" Storyboard.TargetProperty="Opacity">
+                                                <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="ReadOnly">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ReadOnlyVisualElement" Storyboard.TargetProperty="Opacity">
+                                                <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="Opacity">
+                                                <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Unfocused">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="Opacity">
+                                                <SplineDoubleKeyFrame KeyTime="0" Value="0"/>
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ValidationStates">
+                                    <VisualState x:Name="Valid"/>
+                                    <VisualState x:Name="InvalidUnfocused">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ValidationErrorElement" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="InvalidFocused">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ValidationErrorElement" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="validationTooltip" Storyboard.TargetProperty="IsOpen">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <System:Boolean>True</System:Boolean>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Border" Opacity="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <Grid Margin="0,0,-0.958,0">
+                                    <Border x:Name="ReadOnlyVisualElement" Opacity="0" Background="#5EC9C9C9"/>
+                                    <Border x:Name="MouseOverBorder" BorderBrush="Transparent" BorderThickness="1" Margin="0,0,-0.042,0">
+                                        <ScrollViewer x:Name="ContentElement" BorderThickness="0" IsTabStop="False" Padding="{TemplateBinding Padding}" FontFamily="Arial" VerticalAlignment="Top" Height="22.625" Margin="-0.918,-7,0,0" Style="{StaticResource ScrollViewerStyle1}" HorizontalAlignment="Left" Width="35.836"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                            <Border x:Name="DisabledVisualElement" IsHitTestVisible="False" Opacity="0" Background="#A5F7F7F7" BorderBrush="#A5F7F7F7" BorderThickness="{TemplateBinding BorderThickness}" Margin="0,0,-1.042,0"/>
+                            <Border x:Name="FocusVisualElement" Margin="1,1,1.063,1" IsHitTestVisible="False" Opacity="0" BorderBrush="#FF6DBDD1" BorderThickness="{TemplateBinding BorderThickness}"/>
+                            <Border x:Name="ValidationErrorElement" Visibility="Collapsed" BorderBrush="#FFDB000C" BorderThickness="1">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip x:Name="validationTooltip" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}" Template="{StaticResource ValidationToolTipTemplate}" Placement="Right" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                                        <ToolTip.Triggers>
+                                            <EventTrigger RoutedEvent="Canvas.Loaded">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="validationTooltip" Storyboard.TargetProperty="IsHitTestVisible">
+                                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                                <DiscreteObjectKeyFrame.Value>
+                                                                    <System:Boolean>true</System:Boolean>
+                                                                </DiscreteObjectKeyFrame.Value>
+                                                            </DiscreteObjectKeyFrame>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </ToolTip.Triggers>
+                                    </ToolTip>
+                                </ToolTipService.ToolTip>
+                                <Grid Height="12" HorizontalAlignment="Right" Margin="1,-4,-4,0" VerticalAlignment="Top" Width="12" Background="Transparent">
+                                    <Path Fill="#FFDC000C" Margin="1,3,0,0" Data="M 1,0 L6,0 A 2,2 90 0 1 8,2 L8,7 z"/>
+                                    <Path Fill="#ffffff" Margin="1,3,0,0" Data="M 0,0 L2,0 L 8,6 L8,8"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Path x:Name="Path" Stretch="Fill" Fill="#4D000000" Data="F1 M 25.014,36.0173L 51.3433,36.0173L 56.0668,30.7655L 59.8722,36.0173L 81.4339,36.0173C 84.3325,36.0173 86.6823,38.4708 86.6823,41.4974L 86.6823,56.0197C 86.6823,59.0463 84.3325,61.4998 81.4339,61.4998L 25.014,61.4998C 22.1154,61.4998 19.7656,59.0463 19.7656,56.0197L 19.7656,41.4974C 19.7656,38.4708 22.1154,36.0173 25.014,36.0173 Z " Margin="0.182,0.657,-0.036,0.609" Grid.ColumnSpan="2"/>
+        <Path x:Name="Path_0" Stretch="Fill" StrokeMiterLimit="2.75" Stroke="#FF373737" Data="F1 M 24.1042,35.5571L 49.1875,35.5571L 53.6875,30.7654L 57.3128,35.5571L 77.8541,35.5571C 80.6155,35.5571 82.8541,37.7957 82.8541,40.5571L 82.8541,53.8071C 82.8541,56.5686 80.6155,58.8071 77.8541,58.8071L 24.1042,58.8071C 21.3427,58.8071 19.1042,56.5686 19.1042,53.8071L 19.1042,40.5571C 19.1042,37.7957 21.3427,35.5571 24.1042,35.5571 Z " Margin="0.25,0.729,1.875,2.229" Grid.ColumnSpan="2">
+            <Path.Fill>
+                <LinearGradientBrush StartPoint="0.382925,0.168648" EndPoint="0.382925,1.00669">
+                    <GradientStop Color="#FFFFFFFF" Offset="0.39916"/>
+                    <GradientStop Color="#FFF3F3F3" Offset="0.421051"/>
+                    <GradientStop Color="#FFE7E7E7" Offset="0.441176"/>
+                </LinearGradientBrush>
+            </Path.Fill>
+        </Path>
+        <Rectangle x:Name="Rectangle" Stretch="Fill" Margin="2.125,11.292,15.75,7.708" Grid.Column="1">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.424641,0.496795" EndPoint="0.424641,1.00641">
+                    <GradientStop Color="#FFFFFFFF" Offset="0.273109"/>
+                    <GradientStop Color="#FFF3F3F3" Offset="0.360674"/>
+                    <GradientStop Color="#FFE7E7E7" Offset="0.441176"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Path x:Name="Path_1" Width="4.171" Stretch="Fill" Data="F1 M31.5312,40.697701 L35.702747,44.692539 L35.687496,53.729401 L31.5312,53.739399 L31.5312,40.697701 z" HorizontalAlignment="Left" Margin="1.563,11.396,0,7.563" Grid.Column="1">
+            <Path.Fill>
+                <LinearGradientBrush StartPoint="0.00260687,0.566294" EndPoint="0.98698,0.566294">
+                    <GradientStop Color="#73000000" Offset="0"/>
+                    <GradientStop Color="#3A000000" Offset="0.521008"/>
+                    <GradientStop Color="#00000000" Offset="1"/>
+                </LinearGradientBrush>
+            </Path.Fill>
+        </Path>
+        <Path x:Name="Path_2" Stretch="Fill" Data="F1 M 31.4661,40.6665L 35.4583,44.6769L 66.5084,44.5936L 66.5184,40.6769L 31.4661,40.6665 Z " Margin="1.477,11.307,15.786,0" Grid.Column="1" Height="4.012" VerticalAlignment="Top">
+            <Path.Fill>
+                <LinearGradientBrush StartPoint="0.209359,0.00519071" EndPoint="0.209359,0.987014">
+                    <GradientStop Color="#72000000" Offset="0"/>
+                    <GradientStop Color="#39000000" Offset="0.521008"/>
+                    <GradientStop Color="#00000000" Offset="1"/>
+                </LinearGradientBrush>
+            </Path.Fill>
+        </Path>
+        <TextBox x:Name="Value" Text="{Binding Path=Value, Mode=TwoWay}" Grid.Column="1" KeyUp="ValueKeyUp" Margin="1.125,10.875,15.186,7.083" Foreground="Black" Style="{StaticResource TextBoxStyle1}" Background="{x:Null}" FontSize="10.667">
+            <!--TextBox.SelectionForeground>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFE6E6E6" Offset="0.446"/>
+                    <GradientStop Color="#FFFEFEFE" Offset="0.56"/>
+                </LinearGradientBrush>
+            </TextBox.SelectionForeground-->
+            <TextBox.BorderBrush>
+                <LinearGradientBrush EndPoint="0.214,1.044" StartPoint="0.093,0.005">
+                    <GradientStop Color="#FF686868" Offset="0.093"/>
+                    <GradientStop Color="#FFC5C5C5" Offset="0.954"/>
+                </LinearGradientBrush>
+            </TextBox.BorderBrush>
+        </TextBox>
+        <Rectangle x:Name="Rectangle_3" Stretch="Fill" StrokeMiterLimit="2.75" Margin="1.125,10.875,16.875,7.125" Grid.Column="1" d:IsHidden="True">
+            <Rectangle.Stroke>
+                <LinearGradientBrush StartPoint="0.328795,0.977645" EndPoint="1.2783,0.977645">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <SkewTransform CenterX="0.328795" CenterY="0.977645" AngleX="30.5665" AngleY="0"/>
+                            <RotateTransform CenterX="0.328795" CenterY="0.977645" Angle="263.483"/>
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Color="#FFC6C6C6" Offset="0"/>
+                    <GradientStop Color="#FF979797" Offset="0.521008"/>
+                    <GradientStop Color="#FF686868" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Stroke>
+        </Rectangle>
+        <Button x:Name="Capture"
+			Style="{StaticResource CaptureButtonStyle}"
+			Width="10"
+			Margin="3.5,12,0.5,10"
+			Click="CaptureClick" 
+            Background="{x:Null}" 
+            BorderBrush="{x:Null}" 
+            Foreground="{x:Null}" >
+            <ToolTipService.ToolTip>
+                <ToolTip Content="Fill with current value" />
+            </ToolTipService.ToolTip>
+        </Button>
+        <Button x:Name="Delete" 
+			Grid.Column="1"
+			Style="{StaticResource DeleteButtonStyle}"
+			Click="DeleteClick" 
+            Margin="0,8.75,1.438,5.251" 
+            Background="{x:Null}" 
+            BorderBrush="{x:Null}" 
+            Foreground="{x:Null}" 
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Width="15.5">
+            <ToolTipService.ToolTip>
+                <ToolTip Content="Delete key frame" />
+            </ToolTipService.ToolTip>
+        </Button>
+    </Grid>
+</UserControl>

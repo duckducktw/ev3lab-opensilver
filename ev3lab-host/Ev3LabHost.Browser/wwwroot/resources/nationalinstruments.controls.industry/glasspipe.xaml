@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    >
+  <Style TargetType="niIndustry:GlassPipe">
+    <Setter Property="Background" Value="Red" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="niIndustry:GlassPipe">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="0.143*" />
+              <ColumnDefinition Width="0.143*" />
+              <ColumnDefinition Width="0.214*" />
+              <ColumnDefinition Width="0.071*" />
+              <ColumnDefinition Width="0.072*" />
+              <ColumnDefinition Width="0.214*" />
+              <ColumnDefinition Width="0.143*" />
+            </Grid.ColumnDefinitions>
+            <Rectangle x:Name="Fill" Fill="{TemplateBinding Background}" Stretch="Fill" Grid.ColumnSpan="7" Margin="1,0" />
+            <Rectangle x:Name="BorderLeft" Fill="{TemplateBinding BorderBrush}" />
+            <Rectangle x:Name="BorderRight" Fill="{TemplateBinding BorderBrush}" Grid.Column="6" />
+            <Rectangle x:Name="PipeGradient" Stretch="Fill" Grid.ColumnSpan="5" Grid.Column="1">
+              <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="1,0.376744" StartPoint="-8.47711e-008,0.376744">
+                  <GradientStop Color="#73B1B1B1" Offset="0" />
+                  <GradientStop Color="#00C5C5C5" Offset="0.497634" />
+                  <GradientStop Color="#73B1B1B1" Offset="1" />
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="HighlightLarge" Fill="#6EFFFFFF" Grid.Column="2" />
+            <Rectangle x:Name="HighlightSmall" Fill="#6EFFFFFF" Grid.Column="4" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="UseLayoutRounding" Value="False" />
+    <Setter Property="BorderBrush" Value="#FFABABAB" />
+  </Style>
+</ResourceDictionary>

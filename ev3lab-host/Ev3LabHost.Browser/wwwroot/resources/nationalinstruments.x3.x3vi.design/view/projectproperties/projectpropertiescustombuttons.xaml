@@ -1,0 +1,54 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:System="clr-namespace:System;assembly=mscorlib">    
+        <Style x:Key="BrowseButton" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD" Storyboard.TargetProperty="Color" Storyboard.TargetName="MagnifyingGlassColor"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="Color" Storyboard.TargetName="BackgroundColor"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="FocusVisualElement"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid x:Name="BrowseButton">
+                                <Path x:Name="Background" Height="18" Width="22" Stretch="Fill" StrokeMiterLimit="2.75" Stroke="#FFFFFFFF" Margin="0" Data="F1 M 21.0003,2L 3.99996,2C 2.89509,2 1.99994,2.89536 1.99994,3.99991L 1.99994,16.9991C 1.99994,18.1037 2.89509,18.9991 3.99996,18.9991L 21.0003,18.9991C 22.1052,18.9991 23.0003,18.1037 23.0003,16.9991L 23.0003,3.99991C 23.0003,2.89536 22.1052,2 21.0003,2 Z " UseLayoutRounding="False">
+                                    <Path.Fill>
+                                        <SolidColorBrush x:Name="BackgroundColor" Color="#FF858585"/>
+                                    </Path.Fill>
+                                </Path>
+                                <Path x:Name="MagnifyingGlass" Width="14.2" Height="14.3144" Stretch="Fill"  Margin="1,1,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" Data="F1 M 8.05453,9.27454C 8.05453,7.32077 9.63692,5.7384 11.5907,5.7384C 13.5445,5.7384 15.1269,7.32077 15.1269,9.27454C 15.1269,11.2283 13.5445,12.8107 11.5907,12.8107C 9.63692,12.8107 8.05453,11.2283 8.05453,9.27454 Z M 6.00129,9.27454C 6.00129,12.3617 8.50352,14.864 11.5907,14.864C 12.6064,14.864 13.5582,14.5874 14.3804,14.1138L 18.2652,17.9995L 20.2016,16.063L 16.3424,12.2057C 16.8699,11.3524 17.1801,10.3513 17.1801,9.27454C 17.1801,6.18738 14.6779,3.68515 11.5907,3.68515C 8.50352,3.68515 6.00129,6.18738 6.00129,9.27454 Z " UseLayoutRounding="False">
+                                    <Path.Fill>
+                                        <SolidColorBrush x:Name="MagnifyingGlassColor" Color="#FFFFFFFF"/>
+                                    </Path.Fill>
+                                </Path>
+                            </Grid>
+                            <Rectangle x:Name="FocusVisualElement" IsHitTestVisible="false" Margin="1" Opacity="0" RadiusY="2" RadiusX="2" Stroke="#FF6DBDD1" StrokeThickness="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+</ResourceDictionary>

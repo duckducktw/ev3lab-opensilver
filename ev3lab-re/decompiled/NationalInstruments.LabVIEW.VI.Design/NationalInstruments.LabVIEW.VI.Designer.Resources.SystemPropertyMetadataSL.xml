@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PropertyMetadata>
+	<MetadataOwner TypeName="System.Windows.Controls.ListBox" Platform="Silverlight">
+		<Property Name="SelectionMode">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="DisplayMemberPath">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="SelectedValuePath">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="SelectedIndex">
+			<CategoryAttribute Category="Value"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.TabControl" Platform="Silverlight">
+		<Property Name="TabStripPlacement">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="SelectedIndex">
+			<CategoryAttribute Category="Value"/>
+		</Property>
+		<Property Name="DisplayMemberPath">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.Canvas" Platform="Silverlight">
+		<DependencyProperty Name="LeftProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+		<DependencyProperty Name="TopProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+		<DependencyProperty Name="ZIndexProperty">
+			<EditorBrowsableAttribute State="Never"/>
+		</DependencyProperty>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.Grid" Platform="Silverlight">
+		<DependencyProperty Name="ColumnProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+		<DependencyProperty Name="ColumnSpanProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+		<DependencyProperty Name="RowProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+		<DependencyProperty Name="RowSpanProperty">
+			<CategoryAttribute Category="Layout"/>
+		</DependencyProperty>
+		<Property Name="ColumnDefinitions">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="RowDefinitions">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="ShowGridLines">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.Panel" Platform="Silverlight">
+		<Property Name="Background">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.TextBlock" Platform="Silverlight">
+		<Property Name="FontFamily">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="FontSize">
+			<CategoryAttribute Category="Appearance"/>
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.LabVIEW.VI.Design.FontSizePropertyValueEditor, NationalInstruments.LabVIEW.VI.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</Property>
+		<Property Name="FontStyle">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontWeight">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Foreground">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="LineHeight">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="LineStackingStrategy">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="Padding">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="Text">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="TextAlignment">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="TextWrapping">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="TextTrimming">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.FrameworkElement" Platform="Silverlight">
+		<Property Name="DataContext">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FlowDirection">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="Height">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="HorizontalAlignment">
+			<CategoryAttribute Category="Layout"/>
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Margin">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="MaxWidth">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="MaxHeight">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="MinHeight">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="MinWidth">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="Name">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="VerticalAlignment">
+			<CategoryAttribute Category="Layout"/>
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Width">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.UIElement" Platform="Silverlight">
+		<Property Name="AllowDrop">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="IsHitTestVisible">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="Opacity">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="OpacityMask">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="RenderSize">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="RenderTransform">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+    <Property Name="RenderTransformOrigin">
+      <EditorBrowsableAttribute State="Never"/>
+    </Property>
+    <Property Name="Tag">
+      <EditorBrowsableAttribute State="Never"/>
+    </Property>
+    <Property Name="Visibility">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="UseLayoutRounding">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.Control" Platform="Silverlight">
+		<Property Name="Background">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="BorderBrush">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="BorderThickness">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="FontFamily">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="FontSize">
+			<CategoryAttribute Category="Appearance"/>
+			<PropertyEditorAttribute EditorAssemblyQualifedName="NationalInstruments.LabVIEW.VI.Design.FontSizePropertyValueEditor, NationalInstruments.LabVIEW.VI.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+		</Property>
+		<Property Name="FontStretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="FontStyle">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="FontWeight">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Foreground">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="HorizontalContentAlignment">
+			<CategoryAttribute Category="Layout"/>
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="IsEnabled">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="IsTabStop">
+			<CategoryAttribute Category="Behavior"/>
+            <EditorBrowsableAttribute State="Never"/>
+        </Property>
+		<Property Name="Padding">
+			<EditorBrowsableAttribute State="Never"/>
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="TabIndex">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="TabNavigation">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="VerticalContentAlignment">
+			<CategoryAttribute Category="Layout"/>
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+    </MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.ContentControl" Platform="Silverlight">
+		<Property Name="HorizontalContentAlignment">
+			<CategoryAttribute Category="Layout"/>
+			<EditorBrowsableAttribute State="Always"/>
+		</Property>
+    <Property Name="Padding">
+      <EditorBrowsableAttribute State="Always"/>
+    </Property>    
+		<Property Name="VerticalContentAlignment">
+			<CategoryAttribute Category="Layout"/>
+			<EditorBrowsableAttribute State="Always"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.Primitives.ButtonBase" Platform="Silverlight">
+		<Property Name="ClickMode">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Controls.TextBox" Platform="Silverlight">
+		<Property Name="AcceptsReturn">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="CaretBrush">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="HorizontalScrollBarVisibility">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="IsReadOnly">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="MaxLength">
+			<CategoryAttribute Category="Behavior"/>
+		</Property>
+		<Property Name="SelectedText">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="SelectionBackground">
+			<EditorBrowsableAttribute State="Never"/>
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="SelectionForeground">
+			<EditorBrowsableAttribute State="Never"/>
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="SelectionLength">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="SelectionStart">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Text">
+			<CategoryAttribute Category="Value"/>
+		</Property>
+		<Property Name="TextAlignment">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="TextWrapping">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+		<Property Name="VerticalScrollBarVisibility">
+			<CategoryAttribute Category="Layout"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Shapes.Ellipse" Platform="Silverlight">
+		<Property Name="Fill">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stretch">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeThickness">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeStartLineCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeEndLineCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeMiterLimit">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeLineJoin">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashOffset">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashArray">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stroke">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stroke">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+	</MetadataOwner>
+	<MetadataOwner TypeName="System.Windows.Shapes.Path" Platform="Silverlight">
+		<Property Name="MinWidth">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MinHeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MaxWidth">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="MaxHeight">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Stretch">
+			<EditorBrowsableAttribute State="Never"/>
+		</Property>
+		<Property Name="Fill">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeThickness">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeStartLineCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeEndLineCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeMiterLimit">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeLineJoin">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashOffset">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashCap">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="StrokeDashArray">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stroke">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+		<Property Name="Stroke">
+			<CategoryAttribute Category="Appearance"/>
+		</Property>
+	</MetadataOwner>
+</PropertyMetadata>

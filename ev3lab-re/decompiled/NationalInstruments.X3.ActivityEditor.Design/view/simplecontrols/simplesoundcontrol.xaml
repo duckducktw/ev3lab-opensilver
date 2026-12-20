@@ -1,0 +1,92 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.SimpleSoundControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:customControls="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.CustomControls;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:thirdPartyInterfaces="clr-namespace:NationalInstruments.X3.PluginInterfaces.View;assembly=NationalInstruments.X3.PluginInterfaces"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <!-- THIS CONTROL IS NOT LOCALIZED BECAUSE IT NEEDS TO BE SKINNED -->
+    
+    <Grid x:Name="LayoutRoot">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="EditMode"/>
+                <VisualState x:Name="ViewMode">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_simpleControlOptionsOverlay">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editModeBorder">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_userEditableToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid>
+            <Border x:Name="_editModeBorder" BorderBrush="{StaticResource ActivityEditorBorderBrush}" BorderThickness="1" Background="Transparent"/>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="5" Grid.RowSpan="2">
+                    <thirdPartyInterfaces:VideoControl x:Name="_videoControl" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Margin="1,0,1,0" MaxWidth="300" HideFullScreenButton="True" HideVideoElement="True"/>
+                </Grid>
+                <Grid x:Name="_editToolBar" Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <x3BaseView:ImageButton Grid.Column="0" x:Name="BrowseButton" Click="SelectSound_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SelectSound'}"
+                                            ImageSource="Resources/browse.png"
+                                            ImageSourceDisabled="Resources/browse.png"
+                                            ImageSourceMouseOver="Resources/browse-mouseover.png"
+                                            ImageSourcePressed="Resources/browse-pressed.png"/>
+
+                    <x3BaseView:ImageButton Grid.Column="1" x:Name="DiskBrowseButton" Click="SelectDiskSound_Click" Visibility="Collapsed"
+                                            HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                            ToolTipService.ToolTip="Target Sound On Disk"
+                                            ImageSource="Resources/browse-disk.png"
+                                            ImageSourceDisabled="Resources/browse-disk.png"
+                                            ImageSourceMouseOver="Resources/browse-disk-mouseover.png"
+                                            ImageSourcePressed="Resources/browse-disk-pressed.png"/>
+                </Grid>
+                <Grid x:Name="_userEditableToolBar" Grid.Row="1" Visibility="Collapsed" HorizontalAlignment="Left">
+                    <Grid Visibility="{Binding UserEditable, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                        <x3BaseView:ImageButton Click="SelectSound_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="3"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='SelectSound'}"
+                                                ImageSource="Resources/browse.png"
+                                                ImageSourceDisabled="Resources/browse.png"
+                                                ImageSourceMouseOver="Resources/browse-mouseover.png"
+                                                ImageSourcePressed="Resources/browse-pressed.png"/>
+                    </Grid>
+                </Grid>
+                <Grid x:Name="_simpleControlOptionsOverlay" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3">
+                    <local:SimpleControlOptionsOverlay/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

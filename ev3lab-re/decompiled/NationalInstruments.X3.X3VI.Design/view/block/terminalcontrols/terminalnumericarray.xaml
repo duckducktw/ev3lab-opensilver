@@ -1,0 +1,103 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls.TerminalNumericArray"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls"
+    xmlns:block="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:shellrestricted="clr-namespace:NationalInstruments.Shell.Restricted;assembly=NationalInstruments.Shell">
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <local:IndexAlternatingBackgroundBorderColorConverter x:Key="IndexAlternatingBackgroundBorderColorConverter"
+                                                              Normal="#00000000" Alternating="#FFEDEDED"/>
+        <X3BaseView:AlternatingImageConverter x:Key="AlternatingImageConverter"
+                                              Default="Resources/adorner-seperator-white.png"
+                                              Alternating="Resources/adorner-seperator-grey.png"/>
+
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="Transparent">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver"/>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused"/>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid Visibility="{Binding IsAddButton, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <X3BaseView:ImageButton Grid.Row="1" Margin="0,1,0,2" Width="17" Height="17"
+                                            ImageSource="Resources/add-array-element.png"
+                                            ImageSourceDisabled="Resources/add-array-element.png"
+                                            ImageSourceMouseOver="Resources/add-array-element-mouseover.png"
+                                            ImageSourcePressed="Resources/add-array-element-pressed.png"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='Blocks', Key='TooltipNumericArrayAdd'}"
+                                            Click="AddArrayElement_Click"/>
+                            </Grid>
+                            <Grid Visibility="{Binding IsAddButton, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                                <Border x:Name="Background" CornerRadius="2" Margin="1,1,1,1"
+                                        Background="{Binding Index, Converter={StaticResource IndexAlternatingBackgroundBorderColorConverter}}"/>
+                                <Grid Margin="0,1,0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <shellrestricted:TextBoxValidationTooltip x:Name="ValueTextBlock" Grid.Column="0" Margin="6,3,6,3" FlowDirection="LeftToRight"
+                                                                              FontSize="12" Padding="0" VerticalAlignment="Center"
+                                                                              Text="{Binding Value, Mode=TwoWay}"
+                                                                              TextChanged="ValueTextBlock_TextChanged"/>
+                                    <X3BaseView:ImageButton Grid.Column="1" Margin="0,1,6,1"
+                                                            ImageSource="Resources/delete-array-element.png"
+                                                            ImageSourceDisabled="Resources/delete-array-element.png"
+                                                            ImageSourceMouseOver="Resources/delete-array-element-mouseover.png"
+                                                            ImageSourcePressed="Resources/delete-array-element-pressed.png"
+                                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='Blocks', Key='TooltipNumericArrayDelete'}"
+                                                            Click="DeleteArrayElement_Click"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <block:AdornerBackground x:Name="Adorner">
+            <block:AdornerBackground.HeaderContent>
+                <!-- Header -->
+                <Border Margin="-2,2,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Width="21" Height="16"
+                        Background="White" BorderBrush="#FFD2D2D2" CornerRadius="2" BorderThickness="1"/>
+            </block:AdornerBackground.HeaderContent>
+            <block:AdornerBackground.BodyContent>
+                <Grid Width="102" Height="108">
+                    <!-- Body -->
+                    <ListBox DataContext="{Binding ViewModel}" ItemsSource="{Binding}"
+                             Style="{StaticResource CustomScrollBarListBoxStyle}"
+                             ItemContainerStyle="{StaticResource ListBoxItemStyle}" BorderThickness="0" Margin="0,0,2,0">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </Grid>
+            </block:AdornerBackground.BodyContent>
+        </block:AdornerBackground>
+    </Grid>
+</UserControl>

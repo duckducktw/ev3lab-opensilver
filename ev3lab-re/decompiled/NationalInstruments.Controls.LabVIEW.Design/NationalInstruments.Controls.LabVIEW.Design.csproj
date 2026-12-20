@@ -1,0 +1,295 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.LabVIEW.Design</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\Divelements.SandRibbon\Divelements.SandRibbon.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Booleans\NationalInstruments.Controls.Booleans.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Graphs\NationalInstruments.Controls.Graphs.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Industry\NationalInstruments.Controls.Industry.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.LabVIEW\NationalInstruments.Controls.LabVIEW.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Numerics\NationalInstruments.Controls.Numerics.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.LabVIEW.Design\NationalInstruments.LabVIEW.Design.csproj" />
+    <ProjectReference Include="..\NationalInstruments.LabVIEW.FrontPanelRuntime\NationalInstruments.LabVIEW.FrontPanelRuntime.csproj" />
+    <ProjectReference Include="..\NationalInstruments.LabVIEW.VI.Design\NationalInstruments.LabVIEW.VI.Design.csproj" />
+    <ProjectReference Include="..\NationalInstruments.LabVIEW.VI.SourceModel\NationalInstruments.LabVIEW.VI.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.PropertyEditing.Design\NationalInstruments.PropertyEditing.Design.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel.PropertyEditing\NationalInstruments.SourceModel.PropertyEditing.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="adorners/arrayadorner.xaml" LogicalName="adorners/arrayadorner.xaml" />
+    <Resource Include="adorners/comboboxadorner.xaml" LogicalName="adorners/comboboxadorner.xaml" />
+    <Resource Include="adorners/definitionselector.silverlight.xaml" LogicalName="adorners/definitionselector.silverlight.xaml" />
+    <Resource Include="adorners/dragortypepromptvisual.xaml" LogicalName="adorners/dragortypepromptvisual.xaml" />
+    <Resource Include="adorners/griddefinitioncollectioneditor.silverlight.xaml" LogicalName="adorners/griddefinitioncollectioneditor.silverlight.xaml" />
+    <Resource Include="adorners/listboxadorner.silverlight.xaml" LogicalName="adorners/listboxadorner.silverlight.xaml" />
+    <Resource Include="adorners/ringenumadorner.silverlight.xaml" LogicalName="adorners/ringenumadorner.silverlight.xaml" />
+    <Resource Include="adorners/ringvaluesdialog.xaml" LogicalName="adorners/ringvaluesdialog.xaml" />
+    <Resource Include="adorners/tabcontroladorner.silverlight.xaml" LogicalName="adorners/tabcontroladorner.silverlight.xaml" />
+    <Resource Include="adorners/uielementgridadornerresources.xaml" LogicalName="adorners/uielementgridadornerresources.xaml" />
+    <Resource Include="gridlengtheditor.xaml" LogicalName="gridlengtheditor.xaml" />
+    <Resource Include="modeling/arrayviewerproxydefaultelementtemplateprovider.xaml" LogicalName="modeling/arrayviewerproxydefaultelementtemplateprovider.xaml" />
+    <Resource Include="propertyediting/arcsweeppropertyeditor.silverlight.xaml" LogicalName="propertyediting/arcsweeppropertyeditor.silverlight.xaml" />
+    <Resource Include="propertyediting/axespropertyeditor.silverlight.xaml" LogicalName="propertyediting/axespropertyeditor.silverlight.xaml" />
+    <Resource Include="propertyediting/axiscollectionpropertyvalueeditor.xaml" LogicalName="propertyediting/axiscollectionpropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/axisoptions.silverlight.xaml" LogicalName="propertyediting/axisoptions.silverlight.xaml" />
+    <Resource Include="propertyediting/axispropertyeditor.xaml" LogicalName="propertyediting/axispropertyeditor.xaml" />
+    <Resource Include="propertyediting/axispropertyvalueeditor.xaml" LogicalName="propertyediting/axispropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/cartesianplotspropertyeditor.silverlight.xaml" LogicalName="propertyediting/cartesianplotspropertyeditor.silverlight.xaml" />
+    <Resource Include="propertyediting/colorscalepropertyeditor.silverlight.xaml" LogicalName="propertyediting/colorscalepropertyeditor.silverlight.xaml" />
+    <Resource Include="propertyediting/columndefinitionspropertyeditorui.silverlight.xaml" LogicalName="propertyediting/columndefinitionspropertyeditorui.silverlight.xaml" />
+    <Resource Include="propertyediting/columndefintionspropertyeditor.xaml" LogicalName="propertyediting/columndefintionspropertyeditor.xaml" />
+    <Resource Include="propertyediting/cursoroptions.silverlight.xaml" LogicalName="propertyediting/cursoroptions.silverlight.xaml" />
+    <Resource Include="propertyediting/cursorspropertyeditor.silverlight.xaml" LogicalName="propertyediting/cursorspropertyeditor.silverlight.xaml" />
+    <Resource Include="propertyediting/editaxisdialog.xaml" LogicalName="propertyediting/editaxisdialog.xaml" />
+    <Resource Include="propertyediting/editcursordialog.xaml" LogicalName="propertyediting/editcursordialog.xaml" />
+    <Resource Include="propertyediting/editplotdialog.xaml" LogicalName="propertyediting/editplotdialog.xaml" />
+    <Resource Include="propertyediting/nullablerangeeditor_tdata.sl.xaml" LogicalName="propertyediting/nullablerangeeditor_tdata.sl.xaml" />
+    <Resource Include="propertyediting/plotoptions.silverlight.xaml" LogicalName="propertyediting/plotoptions.silverlight.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/arcsweeppropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/arcsweeppropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/colordatascalepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/colordatascalepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/cursorcollectionpropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/cursorcollectionpropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/doublerangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/doublerangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/int16rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/int16rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/int32rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/int32rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/int64rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/int64rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/int8rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/int8rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/plotcollectionpropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/plotcollectionpropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/singlerangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/singlerangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/skewpropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/skewpropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/smartenumpropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/smartenumpropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/textalignmentpropertyvalueeditor.sl.xaml" LogicalName="propertyediting/propertyvalueeditors/textalignmentpropertyvalueeditor.sl.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/uint16rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/uint16rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/uint32rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/uint32rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/uint64rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/uint64rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/uint8rangepropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/uint8rangepropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/propertyvalueeditors/uristringpropertyvalueeditor.xaml" LogicalName="propertyediting/propertyvalueeditors/uristringpropertyvalueeditor.xaml" />
+    <Resource Include="propertyediting/rowdefinitionspropertyeditor.xaml" LogicalName="propertyediting/rowdefinitionspropertyeditor.xaml" />
+    <Resource Include="propertyediting/rowdefinitionspropertyeditorui.silverlight.xaml" LogicalName="propertyediting/rowdefinitionspropertyeditorui.silverlight.xaml" />
+    <Resource Include="propertyediting/smartenumobjectpropertyeditor.xaml" LogicalName="propertyediting/smartenumobjectpropertyeditor.xaml" />
+    <Resource Include="propertyediting/textalignmentpropertyeditor.xaml" LogicalName="propertyediting/textalignmentpropertyeditor.xaml" />
+    <Resource Include="resources/add_item16.png" LogicalName="resources/add_item16.png" />
+    <Resource Include="resources/add_tab16.png" LogicalName="resources/add_tab16.png" />
+    <Resource Include="resources/autoscale_32x32.png" LogicalName="resources/autoscale_32x32.png" />
+    <Resource Include="resources/axis.png" LogicalName="resources/axis.png" />
+    <Resource Include="resources/barstyle.png" LogicalName="resources/barstyle.png" />
+    <Resource Include="resources/combstyle.png" LogicalName="resources/combstyle.png" />
+    <Resource Include="resources/cursor.png" LogicalName="resources/cursor.png" />
+    <Resource Include="resources/datatype.png" LogicalName="resources/datatype.png" />
+    <Resource Include="resources/deleteaxis_32x32.png" LogicalName="resources/deleteaxis_32x32.png" />
+    <Resource Include="resources/deletecursor_32x32.png" LogicalName="resources/deletecursor_32x32.png" />
+    <Resource Include="resources/deletemarker_32x32.png" LogicalName="resources/deletemarker_32x32.png" />
+    <Resource Include="resources/deleteplot_32x32.png" LogicalName="resources/deleteplot_32x32.png" />
+    <Resource Include="resources/delete_item16.png" LogicalName="resources/delete_item16.png" />
+    <Resource Include="resources/delete_tab16.png" LogicalName="resources/delete_tab16.png" />
+    <Resource Include="resources/draginto.png" LogicalName="resources/draginto.png" />
+    <Resource Include="resources/filltozerostyle.png" LogicalName="resources/filltozerostyle.png" />
+    <Resource Include="resources/fitexactly_16x16.png" LogicalName="resources/fitexactly_16x16.png" />
+    <Resource Include="resources/fitloosely_16x16.png" LogicalName="resources/fitloosely_16x16.png" />
+    <Resource Include="resources/fitnone_16x16.png" LogicalName="resources/fitnone_16x16.png" />
+    <Resource Include="resources/frontpanel/5_point_star.png" LogicalName="resources/frontpanel/5 point star.png" />
+    <Resource Include="resources/frontpanel/6_point_star.png" LogicalName="resources/frontpanel/6 point star.png" />
+    <Resource Include="resources/frontpanel/arc.png" LogicalName="resources/frontpanel/arc.png" />
+    <Resource Include="resources/frontpanel/array_control.png" LogicalName="resources/frontpanel/array control.png" />
+    <Resource Include="resources/frontpanel/arrow.png" LogicalName="resources/frontpanel/arrow.png" />
+    <Resource Include="resources/frontpanel/arrowbutton_32x32.png" LogicalName="resources/frontpanel/arrowbutton_32x32.png" />
+    <Resource Include="resources/frontpanel/attitude.png" LogicalName="resources/frontpanel/attitude.png" />
+    <Resource Include="resources/frontpanel/bargraph.png" LogicalName="resources/frontpanel/bargraph.png" />
+    <Resource Include="resources/frontpanel/beaker.png" LogicalName="resources/frontpanel/beaker.png" />
+    <Resource Include="resources/frontpanel/bitswitch.png" LogicalName="resources/frontpanel/bitswitch.png" />
+    <Resource Include="resources/frontpanel/box.png" LogicalName="resources/frontpanel/box.png" />
+    <Resource Include="resources/frontpanel/bubblesindicator.png" LogicalName="resources/frontpanel/bubblesindicator.png" />
+    <Resource Include="resources/frontpanel/bunsen_burner.png" LogicalName="resources/frontpanel/bunsen burner.png" />
+    <Resource Include="resources/frontpanel/callout.png" LogicalName="resources/frontpanel/callout.png" />
+    <Resource Include="resources/frontpanel/canvas_32x32.png" LogicalName="resources/frontpanel/canvas_32x32.png" />
+    <Resource Include="resources/frontpanel/chart.png" LogicalName="resources/frontpanel/chart.png" />
+    <Resource Include="resources/frontpanel/checkbutton.png" LogicalName="resources/frontpanel/checkbutton.png" />
+    <Resource Include="resources/frontpanel/circle.png" LogicalName="resources/frontpanel/circle.png" />
+    <Resource Include="resources/frontpanel/combobox.png" LogicalName="resources/frontpanel/combobox.png" />
+    <Resource Include="resources/frontpanel/compassindicator.png" LogicalName="resources/frontpanel/compassindicator.png" />
+    <Resource Include="resources/frontpanel/condenser.png" LogicalName="resources/frontpanel/condenser.png" />
+    <Resource Include="resources/frontpanel/cross.png" LogicalName="resources/frontpanel/cross.png" />
+    <Resource Include="resources/frontpanel/diamond.png" LogicalName="resources/frontpanel/diamond.png" />
+    <Resource Include="resources/frontpanel/drop_down_ring.png" LogicalName="resources/frontpanel/drop down ring.png" />
+    <Resource Include="resources/frontpanel/ellipse.png" LogicalName="resources/frontpanel/ellipse.png" />
+    <Resource Include="resources/frontpanel/flame.png" LogicalName="resources/frontpanel/flame.png" />
+    <Resource Include="resources/frontpanel/flare.png" LogicalName="resources/frontpanel/flare.png" />
+    <Resource Include="resources/frontpanel/fuelgauge.png" LogicalName="resources/frontpanel/fuelgauge.png" />
+    <Resource Include="resources/frontpanel/gauge.png" LogicalName="resources/frontpanel/gauge.png" />
+    <Resource Include="resources/frontpanel/glasspipe.png" LogicalName="resources/frontpanel/glasspipe.png" />
+    <Resource Include="resources/frontpanel/glasspipebend.png" LogicalName="resources/frontpanel/glasspipebend.png" />
+    <Resource Include="resources/frontpanel/glasstank.png" LogicalName="resources/frontpanel/glasstank.png" />
+    <Resource Include="resources/frontpanel/graphcontrol.png" LogicalName="resources/frontpanel/graphcontrol.png" />
+    <Resource Include="resources/frontpanel/grid_32x32.png" LogicalName="resources/frontpanel/grid_32x32.png" />
+    <Resource Include="resources/frontpanel/hexagon.png" LogicalName="resources/frontpanel/hexagon.png" />
+    <Resource Include="resources/frontpanel/horizontalslider.png" LogicalName="resources/frontpanel/horizontalslider.png" />
+    <Resource Include="resources/frontpanel/horizontalsliderswitch.png" LogicalName="resources/frontpanel/horizontalsliderswitch.png" />
+    <Resource Include="resources/frontpanel/hyperlink.png" LogicalName="resources/frontpanel/hyperlink.png" />
+    <Resource Include="resources/frontpanel/image.png" LogicalName="resources/frontpanel/image.png" />
+    <Resource Include="resources/frontpanel/intensitygraph.png" LogicalName="resources/frontpanel/intensitygraph.png" />
+    <Resource Include="resources/frontpanel/line.png" LogicalName="resources/frontpanel/line.png" />
+    <Resource Include="resources/frontpanel/list_box.png" LogicalName="resources/frontpanel/list box.png" />
+    <Resource Include="resources/frontpanel/media.png" LogicalName="resources/frontpanel/media.png" />
+    <Resource Include="resources/frontpanel/meter.png" LogicalName="resources/frontpanel/meter.png" />
+    <Resource Include="resources/frontpanel/moon.png" LogicalName="resources/frontpanel/moon.png" />
+    <Resource Include="resources/frontpanel/multipleselected.png" LogicalName="resources/frontpanel/multipleselected.png" />
+    <Resource Include="resources/frontpanel/numericcontrol.png" LogicalName="resources/frontpanel/numericcontrol.png" />
+    <Resource Include="resources/frontpanel/numericindicator.png" LogicalName="resources/frontpanel/numericindicator.png" />
+    <Resource Include="resources/frontpanel/odometer.png" LogicalName="resources/frontpanel/odometer.png" />
+    <Resource Include="resources/frontpanel/okbutton.png" LogicalName="resources/frontpanel/okbutton.png" />
+    <Resource Include="resources/frontpanel/passwordcontrol_32x32.png" LogicalName="resources/frontpanel/passwordcontrol_32x32.png" />
+    <Resource Include="resources/frontpanel/pen.png" LogicalName="resources/frontpanel/pen.png" />
+    <Resource Include="resources/frontpanel/pentagon.png" LogicalName="resources/frontpanel/pentagon.png" />
+    <Resource Include="resources/frontpanel/polybezier.png" LogicalName="resources/frontpanel/polybezier.png" />
+    <Resource Include="resources/frontpanel/polycurve.png" LogicalName="resources/frontpanel/polycurve.png" />
+    <Resource Include="resources/frontpanel/polygon.png" LogicalName="resources/frontpanel/polygon.png" />
+    <Resource Include="resources/frontpanel/polyline.png" LogicalName="resources/frontpanel/polyline.png" />
+    <Resource Include="resources/frontpanel/pop_up_ring.png" LogicalName="resources/frontpanel/pop up ring.png" />
+    <Resource Include="resources/frontpanel/powerswitch.png" LogicalName="resources/frontpanel/powerswitch.png" />
+    <Resource Include="resources/frontpanel/progressbar.png" LogicalName="resources/frontpanel/progressbar.png" />
+    <Resource Include="resources/frontpanel/quarterdial.png" LogicalName="resources/frontpanel/quarterdial.png" />
+    <Resource Include="resources/frontpanel/radialprogressbar_32x32.png" LogicalName="resources/frontpanel/radialprogressbar_32x32.png" />
+    <Resource Include="resources/frontpanel/radiobutton.png" LogicalName="resources/frontpanel/radiobutton.png" />
+    <Resource Include="resources/frontpanel/radixnumerictextbox.png" LogicalName="resources/frontpanel/radixnumerictextbox.png" />
+    <Resource Include="resources/frontpanel/rectangle.png" LogicalName="resources/frontpanel/rectangle.png" />
+    <Resource Include="resources/frontpanel/retort.png" LogicalName="resources/frontpanel/retort.png" />
+    <Resource Include="resources/frontpanel/roundbutton.png" LogicalName="resources/frontpanel/roundbutton.png" />
+    <Resource Include="resources/frontpanel/roundedrectangle.png" LogicalName="resources/frontpanel/roundedrectangle.png" />
+    <Resource Include="resources/frontpanel/roundknob.png" LogicalName="resources/frontpanel/roundknob.png" />
+    <Resource Include="resources/frontpanel/roundled.png" LogicalName="resources/frontpanel/roundled.png" />
+    <Resource Include="resources/frontpanel/roundswitch.png" LogicalName="resources/frontpanel/roundswitch.png" />
+    <Resource Include="resources/frontpanel/sliderswitch.png" LogicalName="resources/frontpanel/sliderswitch.png" />
+    <Resource Include="resources/frontpanel/speedometer.png" LogicalName="resources/frontpanel/speedometer.png" />
+    <Resource Include="resources/frontpanel/squareled.png" LogicalName="resources/frontpanel/squareled.png" />
+    <Resource Include="resources/frontpanel/stringcontrol.png" LogicalName="resources/frontpanel/stringcontrol.png" />
+    <Resource Include="resources/frontpanel/stringindicator.png" LogicalName="resources/frontpanel/stringindicator.png" />
+    <Resource Include="resources/frontpanel/tab_control.png" LogicalName="resources/frontpanel/tab control.png" />
+    <Resource Include="resources/frontpanel/tachometer.png" LogicalName="resources/frontpanel/tachometer.png" />
+    <Resource Include="resources/frontpanel/tank.png" LogicalName="resources/frontpanel/tank.png" />
+    <Resource Include="resources/frontpanel/test_tube.png" LogicalName="resources/frontpanel/test tube.png" />
+    <Resource Include="resources/frontpanel/text.png" LogicalName="resources/frontpanel/text.png" />
+    <Resource Include="resources/frontpanel/triangle.png" LogicalName="resources/frontpanel/triangle.png" />
+    <Resource Include="resources/frontpanel/verticalslider.png" LogicalName="resources/frontpanel/verticalslider.png" />
+    <Resource Include="resources/graphpropertydialogresources.xaml" LogicalName="resources/graphpropertydialogresources.xaml" />
+    <Resource Include="resources/image.png" LogicalName="resources/image.png" />
+    <Resource Include="resources/intersectarea.png" LogicalName="resources/intersectarea.png" />
+    <Resource Include="resources/latchwhenpressed.png" LogicalName="resources/latchwhenpressed.png" />
+    <Resource Include="resources/latchwhenreleased.png" LogicalName="resources/latchwhenreleased.png" />
+    <Resource Include="resources/lineandpointstyle.png" LogicalName="resources/lineandpointstyle.png" />
+    <Resource Include="resources/linestyle.png" LogicalName="resources/linestyle.png" />
+    <Resource Include="resources/longhorizontalcursorlines.png" LogicalName="resources/longhorizontalcursorlines.png" />
+    <Resource Include="resources/longverticalcursorlines.png" LogicalName="resources/longverticalcursorlines.png" />
+    <Resource Include="resources/longverticallonghorizontalcursorlines.png" LogicalName="resources/longverticallonghorizontalcursorlines.png" />
+    <Resource Include="resources/longverticalshorthorizontalcursorlines.png" LogicalName="resources/longverticalshorthorizontalcursorlines.png" />
+    <Resource Include="resources/makepath.png" LogicalName="resources/makepath.png" />
+    <Resource Include="resources/mechanicalaction.png" LogicalName="resources/mechanicalaction.png" />
+    <Resource Include="resources/mediasource_32x32.png" LogicalName="resources/mediasource_32x32.png" />
+    <Resource Include="resources/move_item_down16.png" LogicalName="resources/move_item_down16.png" />
+    <Resource Include="resources/move_item_up16.png" LogicalName="resources/move_item_up16.png" />
+    <Resource Include="resources/move_tab_left16.png" LogicalName="resources/move_tab_left16.png" />
+    <Resource Include="resources/move_tab_right16.png" LogicalName="resources/move_tab_right16.png" />
+    <Resource Include="resources/newcursor_32x32.png" LogicalName="resources/newcursor_32x32.png" />
+    <Resource Include="resources/newmarker_32x32.png" LogicalName="resources/newmarker_32x32.png" />
+    <Resource Include="resources/newplot_32x32.png" LogicalName="resources/newplot_32x32.png" />
+    <Resource Include="resources/newxaxis_32x32.png" LogicalName="resources/newxaxis_32x32.png" />
+    <Resource Include="resources/newyaxis_32x32.png" LogicalName="resources/newyaxis_32x32.png" />
+    <Resource Include="resources/nocursorlines.png" LogicalName="resources/nocursorlines.png" />
+    <Resource Include="resources/paintbucket.png" LogicalName="resources/paintbucket.png" />
+    <Resource Include="resources/placeholder_16x16.png" LogicalName="resources/placeholder_16x16.png" />
+    <Resource Include="resources/placeholder_32x32.png" LogicalName="resources/placeholder_32x32.png" />
+    <Resource Include="resources/plot.png" LogicalName="resources/plot.png" />
+    <Resource Include="resources/pointermechanicalaction.png" LogicalName="resources/pointermechanicalaction.png" />
+    <Resource Include="resources/pointstyle.png" LogicalName="resources/pointstyle.png" />
+    <Resource Include="resources/radix.png" LogicalName="resources/radix.png" />
+    <Resource Include="resources/select_left_tab16.png" LogicalName="resources/select_left_tab16.png" />
+    <Resource Include="resources/select_next16.png" LogicalName="resources/select_next16.png" />
+    <Resource Include="resources/select_previous16.png" LogicalName="resources/select_previous16.png" />
+    <Resource Include="resources/select_right_tab16.png" LogicalName="resources/select_right_tab16.png" />
+    <Resource Include="resources/shapelinestyle_32x32.png" LogicalName="resources/shapelinestyle_32x32.png" />
+    <Resource Include="resources/shapelineweight_32x32.png" LogicalName="resources/shapelineweight_32x32.png" />
+    <Resource Include="resources/shorthorizontalcursorlines.png" LogicalName="resources/shorthorizontalcursorlines.png" />
+    <Resource Include="resources/shortverticalcursorlines.png" LogicalName="resources/shortverticalcursorlines.png" />
+    <Resource Include="resources/shortverticallonghorizontalcursorlines.png" LogicalName="resources/shortverticallonghorizontalcursorlines.png" />
+    <Resource Include="resources/shortverticalshorthorizontalcursorlines.png" LogicalName="resources/shortverticalshorthorizontalcursorlines.png" />
+    <Resource Include="resources/subtract.png" LogicalName="resources/subtract.png" />
+    <Resource Include="resources/subtractarea.png" LogicalName="resources/subtractarea.png" />
+    <Resource Include="resources/switchsidesy_32x32.png" LogicalName="resources/switchsidesy_32x32.png" />
+    <Resource Include="resources/switchuntilreleased.png" LogicalName="resources/switchuntilreleased.png" />
+    <Resource Include="resources/switchwhenpressed.png" LogicalName="resources/switchwhenpressed.png" />
+    <Resource Include="resources/switchwhenreleased.png" LogicalName="resources/switchwhenreleased.png" />
+    <Resource Include="resources/unionarea.png" LogicalName="resources/unionarea.png" />
+    <Resource Include="ribbons/arcstylesribbongroup.silverlight.xaml" LogicalName="ribbons/arcstylesribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/arrayviewerconfigureribbongroup.xaml" LogicalName="ribbons/arrayviewerconfigureribbongroup.xaml" />
+    <Resource Include="ribbons/axesribbondialog.xaml" LogicalName="ribbons/axesribbondialog.xaml" />
+    <Resource Include="ribbons/bubblesribbongroup.silverlight.xaml" LogicalName="ribbons/bubblesribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/buttonconfigribbongroup.xaml" LogicalName="ribbons/buttonconfigribbongroup.xaml" />
+    <Resource Include="ribbons/checkboxconfigribbongroup.xaml" LogicalName="ribbons/checkboxconfigribbongroup.xaml" />
+    <Resource Include="ribbons/graphaxesconfigureribbongroup.silverlight.xaml" LogicalName="ribbons/graphaxesconfigureribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphaxesdeleteribbongroup.silverlight.xaml" LogicalName="ribbons/graphaxesdeleteribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphaxesselectionribbongroup.silverlight.xaml" LogicalName="ribbons/graphaxesselectionribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphaxesstyleribbongroup.silverlight.xaml" LogicalName="ribbons/graphaxesstyleribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphcursorsadvancedribbongroup.silverlight.xaml" LogicalName="ribbons/graphcursorsadvancedribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphcursorsconfigureribbongroup.silverlight.xaml" LogicalName="ribbons/graphcursorsconfigureribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphcursorsdeleteribbongroup.silverlight.xaml" LogicalName="ribbons/graphcursorsdeleteribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphcursorsselectionribbongroup.silverlight.xaml" LogicalName="ribbons/graphcursorsselectionribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphcursorsstyleribbongroup.silverlight.xaml" LogicalName="ribbons/graphcursorsstyleribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphplotsadvancedribbongroup.silverlight.xaml" LogicalName="ribbons/graphplotsadvancedribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphplotsconfigureribbongroup.silverlight.xaml" LogicalName="ribbons/graphplotsconfigureribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphplotsdeleteribbongroup.silverlight.xaml" LogicalName="ribbons/graphplotsdeleteribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphplotspreviewribbongroup.silverlight.xaml" LogicalName="ribbons/graphplotspreviewribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphplotsselectionribbongroup.silverlight.xaml" LogicalName="ribbons/graphplotsselectionribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphplotsstyleribbongroup.silverlight.xaml" LogicalName="ribbons/graphplotsstyleribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/graphribbongroup.silverlight.xaml" LogicalName="ribbons/graphribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/gridcolumndefinitionsizeribbongroup.xaml" LogicalName="ribbons/gridcolumndefinitionsizeribbongroup.xaml" />
+    <Resource Include="ribbons/gridrowdefinitionsizeribbongroup.silverlight.xaml" LogicalName="ribbons/gridrowdefinitionsizeribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/gridrowsandcolumnsribbongroup.xaml" LogicalName="ribbons/gridrowsandcolumnsribbongroup.xaml" />
+    <Resource Include="ribbons/hyperlinkribbongroupsilverlight.xaml" LogicalName="ribbons/hyperlinkribbongroupsilverlight..xaml" />
+    <Resource Include="ribbons/intensitygraphaxesselectionribbongroup.silverlight.xaml" LogicalName="ribbons/intensitygraphaxesselectionribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/intensitygraphaxisconfigureribbongroup.silverlight.xaml" LogicalName="ribbons/intensitygraphaxisconfigureribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/intensitygraphcolorscaleautoscaleribbongroup.xaml" LogicalName="ribbons/intensitygraphcolorscaleautoscaleribbongroup.xaml" />
+    <Resource Include="ribbons/intensitygraphcolorscaleconfigureribbongroup.silverlight.xaml" LogicalName="ribbons/intensitygraphcolorscaleconfigureribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/intensitygraphcolorscaledeleteribbongroup.silverlight.xaml" LogicalName="ribbons/intensitygraphcolorscaledeleteribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/intensitygraphcolorscalehighlowribbongroup.xaml" LogicalName="ribbons/intensitygraphcolorscalehighlowribbongroup.xaml" />
+    <Resource Include="ribbons/intensitygraphcolorscaleselectionribbongroup.silverlight.xaml" LogicalName="ribbons/intensitygraphcolorscaleselectionribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/linestylesribbongroup.silverlight.xaml" LogicalName="ribbons/linestylesribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/listboxconfigribbongroup.silverlight.xaml" LogicalName="ribbons/listboxconfigribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/lvimageconfigureribbongroup.xaml" LogicalName="ribbons/lvimageconfigureribbongroup.xaml" />
+    <Resource Include="ribbons/lvmediaviewerconfigureribbongroup.xaml" LogicalName="ribbons/lvmediaviewerconfigureribbongroup.xaml" />
+    <Resource Include="ribbons/lvprogressbarribbongroup.silverlight.xaml" LogicalName="ribbons/lvprogressbarribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/numericconfigureribbongroup.silverlight.xaml" LogicalName="ribbons/numericconfigureribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/pathribbongroup.silverlight.xaml" LogicalName="ribbons/pathribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/plotsribbondialog.xaml" LogicalName="ribbons/plotsribbondialog.xaml" />
+    <Resource Include="ribbons/radiobuttonconfigribbongroup.silverlight.xaml" LogicalName="ribbons/radiobuttonconfigribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/stringcontrolconfigureribbongroup.xaml" LogicalName="ribbons/stringcontrolconfigureribbongroup.xaml" />
+    <Resource Include="ribbons/styleribbongroup.silverlight.xaml" LogicalName="ribbons/styleribbongroup.silverlight.xaml" />
+    <Resource Include="ribbons/tabconfigribbongroup.silverlight.xaml" LogicalName="ribbons/tabconfigribbongroup.silverlight.xaml" />
+    <Resource Include="themes/generic.silverlight.xaml" LogicalName="themes/generic.silverlight.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="uristringeditor.xaml" LogicalName="uristringeditor.xaml" />
+  </ItemGroup>
+  <!-- OpenSilver port: restore EmbeddedResource from .csproj.orig -->
+  <ItemGroup>
+    <None Remove="NationalInstruments.Controls.LabVIEW.Design.Resources.ControlsPropertyEditorMetadataSL.xml" />
+    <None Remove="NationalInstruments.Controls.LabVIEW.Design.Resources.PropertyEditorIcons.xml" />
+    <None Remove="NationalInstruments.Controls.LabVIEW.Design.Resources.PanelPaletteControls.xml" />
+    <EmbeddedResource Include="NationalInstruments.Controls.LabVIEW.Design.Resources.ControlsPropertyEditorMetadataSL.xml" LogicalName="NationalInstruments.Controls.LabVIEW.Design.Resources.ControlsPropertyEditorMetadataSL.xml" />
+    <EmbeddedResource Include="NationalInstruments.Controls.LabVIEW.Design.Resources.PropertyEditorIcons.xml" LogicalName="NationalInstruments.Controls.LabVIEW.Design.Resources.PropertyEditorIcons.xml" />
+    <EmbeddedResource Include="NationalInstruments.Controls.LabVIEW.Design.Resources.PanelPaletteControls.xml" LogicalName="NationalInstruments.Controls.LabVIEW.Design.Resources.PanelPaletteControls.xml" />
+  </ItemGroup>
+</Project>

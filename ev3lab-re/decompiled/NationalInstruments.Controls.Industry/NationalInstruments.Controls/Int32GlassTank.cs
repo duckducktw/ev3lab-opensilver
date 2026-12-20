@@ -1,0 +1,69 @@
+using System.ComponentModel;
+using System.Windows.Controls;
+using NationalInstruments.Controls.Converters;
+
+namespace NationalInstruments.Controls;
+
+public class Int32GlassTank : GlassTank<int>
+{
+	[TypeConverter(typeof(PrimitiveConverter<int>))]
+	[Category("Value")]
+	public sealed override int Value
+	{
+		get
+		{
+			return base.Value;
+		}
+		set
+		{
+			base.Value = value;
+		}
+	}
+
+	[TypeConverter(typeof(PrimitiveConverter<int>))]
+	[Category("Behavior")]
+	public sealed override int Interval
+	{
+		get
+		{
+			return base.Interval;
+		}
+		set
+		{
+			base.Interval = value;
+		}
+	}
+
+	[TypeConverter(typeof(PrimitiveConverter<int>))]
+	[Category("Behavior")]
+	public sealed override int Minimum
+	{
+		get
+		{
+			return base.Minimum;
+		}
+		set
+		{
+			base.Minimum = value;
+		}
+	}
+
+	[Category("Behavior")]
+	[TypeConverter(typeof(PrimitiveConverter<int>))]
+	public sealed override int Maximum
+	{
+		get
+		{
+			return base.Maximum;
+		}
+		set
+		{
+			base.Maximum = value;
+		}
+	}
+
+	public Int32GlassTank()
+	{
+		base.DefaultStyleKey = typeof(Int32GlassTank);
+	}
+}

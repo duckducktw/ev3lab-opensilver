@@ -1,0 +1,19 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.CommandBar.StandardArrangementRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Placement"
+    >
+  <smRibbon:RibbonButton x:Name="_arrangeButton" Text="Arrange" Size="Large" LargeImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/CommandBar/images/Arrange_32x32.png">
+    <smRibbon:RibbonPopup>
+      <StackPanel Orientation="Vertical">
+        <smRibbon:RibbonMenuItem x:Name="_bringForwardsButton"/>
+        <smRibbon:RibbonMenuItem x:Name="_bringToFrontButton"/>
+        <smRibbon:RibbonMenuItem x:Name="_sendToBackButton"/>
+        <smRibbon:RibbonMenuItem x:Name="_moveBackwardsButton"/>
+      </StackPanel>
+    </smRibbon:RibbonPopup>
+  </smRibbon:RibbonButton>
+  <!--<smRibbon:RibbonButton x:Name="_groupButton"/>
+  <smRibbon:RibbonButton x:Name="_ungroupButton"/>-->
+</smRibbon:RibbonGroup>

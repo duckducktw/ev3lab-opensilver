@@ -1,0 +1,41 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphAxesSelectionRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"
+    Header="Select">
+    <smRibbon:RibbonGroup.Resources>
+        <DataTemplate x:Key="AxesPropertyTemplate">
+            <TextBlock Text="{Binding Label}" Foreground="Black"/>
+        </DataTemplate>
+    </smRibbon:RibbonGroup.Resources>
+    <Grid x:Name="LayoutRoot">
+        
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        
+		<Grid Margin="5">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
+			<smRibbon:RibbonLabel 	Grid.Row="0" Margin="0,2,0,3" Text="Select Axis" VerticalAlignment="Top"/>
+			<smRibbon:RibbonComboBox 	Grid.Row="1" x:Name="_AxesList" VerticalAlignment="Top" ItemTemplate="{StaticResource AxesPropertyTemplate}" />
+		</Grid>
+
+        <smRibbon:RibbonButton Grid.Column="1" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/NewXAxis_32x32.png" Size="Large" Text="New X Axis" ToolTipService.ToolTip="New X Axis" Command="{Binding AddXAxisCommand}"/>
+        <smRibbon:RibbonButton Grid.Column="2" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/NewYAxis_32x32.png" Size="Large" Text="New Y Axis" ToolTipService.ToolTip="New Y Axis" Command="{Binding AddYAxisCommand}"/>
+        
+		
+    </Grid>
+</smRibbon:RibbonGroup>

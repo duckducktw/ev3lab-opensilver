@@ -1,0 +1,74 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.ActivityToggleButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:ch="clr-namespace:NationalInstruments.ContextHelp;assembly=NationalInstruments.ContextHelp.Associations"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <local:TeacherModeToColorConverter x:Key="TeacherModeToColorConverter"/>
+        <local:EditViewModeTooltipConverter x:Key="EditViewModeTooltipConverter"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <X3BaseView:ImageButton x:Name="MinimizedButton"
+                                Height="35" Width="62"
+                                HorizontalAlignment="Left" Margin="0,-1,0,0"
+                                ImageSource="Resources/activitybutton.png"
+                                ImageSourceDisabled="Resources/activitybutton.png"
+                                ImageSourcePressed="Resources/activitybutton_mouseover.png"
+                                ImageSourceMouseOver="Resources/activitybutton_mouseover.png"
+                                Click="Maximize_Click"
+                                Visibility="{Binding Minimized, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipOpenContent'}"
+                                ch:AttachedProperties.HelpId="ContentEditor"/>
+        <!-- overlapping border -->
+        <Border Width="58" Height="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="1,0,1,-1" BorderThickness="0"
+                Background="{Binding TeacherMode, Converter={StaticResource TeacherModeToColorConverter}}"
+                Visibility="{Binding Minimized, Converter={StaticResource InvertedBooleanToVisibilityConverter}}"/>
+        <Border Height="39" Width="60" Margin="0,0,0,0" CornerRadius="3,3,0,0"
+                BorderThickness="1,1,1,0" BorderBrush="{StaticResource ActivityEditorBorderBrush}"
+                Background="{Binding TeacherMode, Converter={StaticResource TeacherModeToColorConverter}}"
+                HorizontalAlignment="Right" VerticalAlignment="Top"
+                Visibility="{Binding Minimized, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+            <Grid>
+                <X3BaseView:ImageToggleButton IsChecked="{Binding EditMode, Mode=TwoWay}"
+                                              Width="24" Height="24"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"
+                                              ImageSource="Resources/edit-icon-button.png"
+                                              ImageSourcePressed="Resources/edit-icon-button-pressed.png"
+                                              ImageSourceMouseOver="Resources/edit-icon-button-mouseover.png"
+                                              ImageSourceToggled="Resources/edit-icon-button.png"
+                                              ToolTipService.ToolTip="{Binding IsChecked, RelativeSource={RelativeSource Self}, Converter={StaticResource EditViewModeTooltipConverter}}"
+                                              ch:AttachedProperties.HelpId="ContentEditorToggleViewEditMode"/>
+                <X3BaseView:ImageButton x:Name="_minimizeClick1" Width="24" Height="24"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,2,2,0"
+                                        ImageSource="Resources/content-icon.png"
+                                        ImageSourcePressed="Resources/content-icon-pressed.png"
+                                        ImageSourceMouseOver="Resources/content-icon-mouseover.png"
+                                        ImageSourceDisabled="Resources/content-icon.png"
+                                        Click="Minimize_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipCloseContent'}"
+                                        ch:AttachedProperties.HelpId="ContentEditor"
+                                        Visibility="{Binding TeacherMode, Converter={StaticResource InvertedBooleanToVisibilityConverter}}"/>
+                <X3BaseView:ImageButton x:Name="_minimizeClick2" Width="24" Height="24"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,2,2,0"
+                                        ImageSource="Resources/content-teacher-icon.png"
+                                        ImageSourcePressed="Resources/content-teacher-icon-pressed.png"
+                                        ImageSourceMouseOver="Resources/content-teacher-icon-mouseover.png"
+                                        ImageSourceDisabled="Resources/content-teacher-icon.png"
+                                        Click="Minimize_Click"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipCloseContent'}"
+                                        ch:AttachedProperties.HelpId="ContentEditor"
+                                        Visibility="{Binding TeacherMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

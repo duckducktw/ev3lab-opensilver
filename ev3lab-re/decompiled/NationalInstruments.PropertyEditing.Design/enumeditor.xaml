@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="NationalInstruments.PropertyEditing.Design.EnumEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid x:Name="LayoutRoot">
+        <ComboBox x:Name="Combo" VerticalAlignment="Top" IsTabStop="True">
+            <ComboBox.ItemContainerStyle>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="IsTabStop" Value="False" />
+                </Style>
+            </ComboBox.ItemContainerStyle>
+        </ComboBox>
+    </Grid>
+    
+</UserControl>

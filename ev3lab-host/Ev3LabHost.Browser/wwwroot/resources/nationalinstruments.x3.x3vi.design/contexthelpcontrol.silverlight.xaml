@@ -1,0 +1,108 @@
+﻿<x3BaseView:X3ChildWindow x:Class="NationalInstruments.X3.X3VI.Design.ContextHelpControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:ch="clr-namespace:NationalInstruments.X3.X3VI.Design.View.ContextHelp;assembly=NationalInstruments.X3.X3VI.Design"
+    HorizontalAlignment="Left" VerticalAlignment="Top">
+
+    <x3BaseView:X3ChildWindow.Resources>
+        <Style x:Key="ContextHelpChildWindowStyle" TargetType="x3BaseView:X3ChildWindow">
+            <Setter Property="IsTabStop" Value="false"/>
+            <Setter Property="TabNavigation" Value="Cycle"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="OverlayBrush" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="x3BaseView:X3ChildWindow">
+                        <Grid x:Name="Root" MouseMove="Grid_MouseMove" MouseLeftButtonUp="Grid_MouseLeftButtonUp">
+                            <Grid x:Name="Overlay" Height="0" Width="0" Background="{x:Null}"/>
+                            <Grid x:Name="ContentRoot" HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                  Height="{TemplateBinding Height}" Width="{TemplateBinding Width}"
+                                  VerticalAlignment="{TemplateBinding VerticalAlignment}" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform/>
+                                        <SkewTransform/>
+                                        <RotateTransform/>
+                                        <TranslateTransform/>
+                                    </TransformGroup>
+                                </Grid.RenderTransform>
+                                <Grid x:Name="Background">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="Auto" MinHeight="10"/>
+                                        <RowDefinition Height="6"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="Auto" MinWidth="10"/>
+                                        <ColumnDefinition Width="6"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Image Grid.Row="0" Grid.Column="0" Source="View/ContextHelp/resources/context-help-maximized-top-left.png"/>
+                                    <Image Grid.Row="0" Grid.Column="1" Source="View/ContextHelp/resources/context-help-maximized-top-center.png" Stretch="Fill"/>
+                                    <Image Grid.Row="0" Grid.Column="2" Source="View/ContextHelp/resources/context-help-maximized-top-right.png"/>
+                                    <Image Grid.Row="1" Grid.Column="0" Source="View/ContextHelp/resources/context-help-maximized-center-left.png" Stretch="Fill"/>
+                                    <Image Grid.Row="1" Grid.Column="1" Source="View/ContextHelp/resources/context-help-maximized-center-center.png" Stretch="Fill"/>
+                                    <Image Grid.Row="1" Grid.Column="2" Source="View/ContextHelp/resources/context-help-maximized-center-right.png" Stretch="Fill"/>
+                                    <Image Grid.Row="2" Grid.Column="0" Source="View/ContextHelp/resources/context-help-maximized-bottom-left.png"/>
+                                    <Image Grid.Row="2" Grid.Column="1" Source="View/ContextHelp/resources/context-help-maximized-bottom-center.png" Stretch="Fill"/>
+                                    <Image Grid.Row="2" Grid.Column="2" Source="View/ContextHelp/resources/context-help-maximized-bottom-right.png"/>
+                                    <Grid Grid.Row="1" Grid.Column="1">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <Border x:Name="Chrome" Background="Transparent" Margin="-3,-3,-3,0" Grid.Row="0"/>
+                                        <Grid Grid.Row="0" FlowDirection="{StaticResource ApplicationFlowDirection}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Margin="6,2,0,2" Padding="0" IsHitTestVisible="False"
+                                                       Text="{TemplateBinding Title}" Foreground="Black" FontWeight="Bold" Width="0"/>
+                                            <x3BaseView:ImageButton x:Name="CloseButton" Margin="6,2,2,2" Grid.Column="1"
+                                                                    ToolTipService.ToolTip="{loc:X3Localizer Resource='GeneralEditor', Key='TooltipClose'}"
+                                                                    Width="13" Height="13" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                                    ImageSource="/NationalInstruments.X3.X3VI.Design;component/Resources/x-close-button.png"
+                                                                    ImageSourcePressed="/NationalInstruments.X3.X3VI.Design;component/Resources/x-close-button-pressed.png"
+                                                                    ImageSourceMouseOver="/NationalInstruments.X3.X3VI.Design;component/Resources/x-close-button-mouseover.png"
+                                                                    Click="CloseButton_Click"/>
+                                        </Grid>
+                                        <ContentPresenter x:Name="ContentPresenter" Grid.Row="1"
+                                                          ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}"
+                                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" FlowDirection="{StaticResource ApplicationFlowDirection}"/>
+                                    </Grid>
+                                </Grid>
+
+                                <Grid Height="12" Width="12" Background="Transparent"
+                                      VerticalAlignment="Bottom" HorizontalAlignment="Right"
+                                      MouseLeftButtonDown="DragCornerButton_MouseLeftButtonDown"
+                                      MouseLeftButtonUp="DragCornerButton_MouseLeftButtonUp">
+                                    <Path x:Name="DragCornerPath" Height="4" Width="4" Margin="0,0,4,4" 
+                                          VerticalAlignment="Bottom" HorizontalAlignment="Right"
+                                          Fill="#FF313131" Stretch="Fill" UseLayoutRounding="False" IsHitTestVisible="False"
+                                          Data="F1 M 203,138L 203,143C 203,143 203,145 201,145C 199,145 196,145 196,145L 203,138 Z "/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </x3BaseView:X3ChildWindow.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <ScrollViewer x:Name="_scrollViewer"
+                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Margin="0" BorderThickness="1"
+                      Style="{StaticResource CustomScrollBarScrollViewerStyle}">
+            <RichTextBlock x:Name="_richTextBlock"/>
+        </ScrollViewer>
+    </Grid>
+</x3BaseView:X3ChildWindow>

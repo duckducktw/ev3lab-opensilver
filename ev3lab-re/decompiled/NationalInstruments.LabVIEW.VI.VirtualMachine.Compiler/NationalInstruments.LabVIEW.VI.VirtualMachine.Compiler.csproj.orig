@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="NationalInstruments.LabVIEW.DFIR">
+      <HintPath>xap/NationalInstruments.LabVIEW.DFIR.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.DFIRTransforms">
+      <HintPath>xap/NationalInstruments.LabVIEW.DFIRTransforms.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.VirtualMachine.Runtime.Core">
+      <HintPath>xap/NationalInstruments.VirtualMachine.Runtime.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.VI.VirtualMachine.Emit">
+      <HintPath>xap/NationalInstruments.LabVIEW.VI.VirtualMachine.Emit.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.CoreRuntime">
+      <HintPath>xap/NationalInstruments.LabVIEW.CoreRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.VI.VirtualMachine.Runtime">
+      <HintPath>xap/NationalInstruments.VI.VirtualMachine.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.VI.SourceModel">
+      <HintPath>xap/NationalInstruments.LabVIEW.VI.SourceModel.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

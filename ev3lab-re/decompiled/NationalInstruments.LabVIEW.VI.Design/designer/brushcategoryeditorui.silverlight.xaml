@@ -1,0 +1,187 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Designer.BrushCategoryEditorUI"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Designer"
+    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    xmlns:shelledit="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design">
+    
+    <UserControl.Resources>
+        <shelledit:BooleanToVisibilityConverter x:Key="VisibilityConverter" />
+        <SolidColorBrush x:Key="ExpanderArrowHoverPressedBrush" Color="#FF78C8FF" />
+        <ControlTemplate x:Key="ExpanderButtonTemplate" TargetType="ToggleButton">
+            <Grid Background="Transparent" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width=".4*" />
+                    <ColumnDefinition Width=".6*" />
+                </Grid.ColumnDefinitions>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="MouseOver">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="arrow" Storyboard.TargetProperty="Fill">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ExpanderArrowHoverPressedBrush}" />
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Pressed" />
+                        <VisualState x:Name="Disabled" />
+                    </VisualStateGroup>
+                    <VisualStateGroup x:Name="CheckStates">
+                        <VisualState x:Name="Checked">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="arrow" Storyboard.TargetProperty="Data">
+                                    <DiscreteObjectKeyFrame KeyTime="0" >
+                                        <DiscreteObjectKeyFrame.Value>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="0,0" IsClosed="True" IsFilled="True" >
+                                                    <LineSegment Point="7,0" />
+                                                    <LineSegment Point="3.5,6.06" />
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </DiscreteObjectKeyFrame.Value>
+                                    </DiscreteObjectKeyFrame>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Unchecked"/>
+                    </VisualStateGroup>
+                    <VisualStateGroup x:Name="FocusStates">
+                        <VisualState x:Name="Focused" />
+                        <VisualState x:Name="Unfocused"/>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Path x:Name="arrow" Fill="#FF999999" Stretch="Uniform" VerticalAlignment="Center">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure StartPoint="0,0" IsClosed="True" IsFilled="True" >
+                                <LineSegment Point="0,7" />
+                                <LineSegment Point="6.06,3.5" />
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+
+                <shelledit:TrimmingTextBlock Text="{Binding Parent.DisplayName}" TextTrimming="CharacterEllipsis" 
+                                             Grid.Column="1" VerticalAlignment="Center"
+                                             shelledit:ToolTipHelper.ToolTipContent="{Binding Parent.DisplayName}"                                                 
+                                             Margin="8,0,5,0">
+                    <ToolTipService.ToolTip>
+                        <ToolTip />
+                    </ToolTipService.ToolTip>
+                </shelledit:TrimmingTextBlock>
+                
+                <ContentPresenter Content="{TemplateBinding Content}" 
+                                            ContentTemplate="{TemplateBinding ContentTemplate}" 
+                                            Grid.Column="2"
+	                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+	                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                
+            </Grid>
+        </ControlTemplate>
+        
+        <Style x:Key="ExpanderStyle" TargetType="toolkit:Expander">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="toolkit:Expander">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0"/>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="Disabled" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused" />
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ExpansionStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0"/>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="Collapsed"/>
+                                    <VisualState x:Name="Expanded">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="ExpandSite" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <ToggleButton x:Name="ExpanderButton" 
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                              Template="{StaticResource ExpanderButtonTemplate}" 
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" 
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                              Margin="1" 
+                                              IsChecked="{TemplateBinding IsExpanded}" VerticalAlignment="Center"/>
+
+                                <local:PropertyEditorCommandPopup Grid.Column="1" VerticalAlignment="Center" PropertyValue="{Binding}" />
+                                <ContentControl x:Name="ExpandSite" 
+                                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" 
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                                Margin="{TemplateBinding Padding}" 
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" 
+                                                Visibility="Collapsed" 
+                                                Content="{TemplateBinding Content}" 
+                                                ContentTemplate="{TemplateBinding ContentTemplate}" 
+                                                Grid.ColumnSpan="2" Grid.Row="1"/>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <DataTemplate x:Key="ContentTemplate">
+            <shelledit:BrushPropertyEditor Brush="{Binding Value, Mode=TwoWay}" />
+        </DataTemplate>
+        
+        <DataTemplate x:Key="HeaderTemplate">
+            <Grid>
+                <Rectangle Fill="{Binding Value}" Width="30" Height="15" Stroke="Black" StrokeThickness="1"
+                           VerticalAlignment="Center" />
+            </Grid>            
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid x:Name="_layoutRoot">
+        <ItemsControl ItemsSource="{Binding Properties}" >
+            <ItemsControl.Template>
+                <ControlTemplate TargetType="ItemsControl">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </ItemsControl.Template>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <toolkit:Expander Visibility="{Binding Parent.MatchesFilter, Converter={StaticResource VisibilityConverter}}"
+                                      Content="{Binding}"
+                                      Header="{Binding}"
+                                      HeaderTemplate="{StaticResource HeaderTemplate}"
+                                      ContentTemplate="{StaticResource ContentTemplate}" 
+                                      Style="{StaticResource ExpanderStyle}"
+                                      Margin="4" />
+
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

@@ -1,0 +1,139 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:System="clr-namespace:System;assembly=mscorlib"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    xmlns:data="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Data">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.Graphs;component/Themes/Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="ni:CursorLegend">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ni:CursorLegend">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Vertical" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Left">
+                            <StackPanel.Resources>
+                                <LinearGradientBrush x:Key="LegendButtonBrush"
+                                                     StartPoint="0,0"
+                                                     EndPoint="0,1">
+                                    <LinearGradientBrush.GradientStops>
+                                        <GradientStop Color="#FF777777" />
+                                        <GradientStop Color="#FFDDDDDD" />
+                                    </LinearGradientBrush.GradientStops>
+                                </LinearGradientBrush>
+                            </StackPanel.Resources>
+                            <Button x:Name="PART_AddElement">
+                                <Canvas Height="5" Width="7.5">
+                                    <Rectangle Height="5" Width="7.5" Fill="{StaticResource LegendButtonBrush}" />
+                                    <Line X1="3.75" X2="3.75" Y1="0" Y2="5" Stroke="Black" />
+                                    <Line X1="0" X2="7.5" Y1="2.5" Y2="2.5" Stroke="Black" />
+                                </Canvas>
+                            </Button>
+                            <Button x:Name="PART_SubtractElement" Grid.Row="1">
+                                <Canvas Height="5" Width="7.5">
+                                    <Rectangle Height="5" Width="7.5" Fill="{StaticResource LegendButtonBrush}" />
+                                    <Line X1="0" X2="7.5" Y1="2.5" Y2="2.5" Stroke="Black" />
+                                </Canvas>
+                            </Button>
+                        </StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <data:DataGrid x:Name="PART_CursorDataGrid" ItemsSource="{Binding Cursors, RelativeSource={RelativeSource TemplatedParent}, Mode=OneTime}"
+                                           MinHeight="50" GridLinesVisibility="Vertical" AutoGenerateColumns="False"
+                                           Background="{TemplateBinding Background}" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                           VerticalAlignment="Stretch">
+                                <data:DataGrid.Columns>
+                                    <data:DataGridTemplateColumn Header="Cursor">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                    <Border BorderBrush="Black" BorderThickness="1" Margin="1" Background="{Binding Background, ElementName=Background}">
+                                                        <Grid Width="15" Height="15">
+                                                            <niPrimitives:LegendGlyph Renderer="{Binding}" Width="15" Height="15" />
+                                                        </Grid>
+                                                    </Border>
+                                                    <TextBox HorizontalAlignment="Left" Background="Transparent" BorderBrush="Transparent" Text="{Binding Label}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                    <data:DataGridTemplateColumn Header="X">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock HorizontalAlignment="Left" Margin="4,0,0,0" Text="{Binding Value[0]}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                    <data:DataGridTemplateColumn Header="Y">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock HorizontalAlignment="Left" Margin="4,0,0,0" Text="{Binding Value[1]}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                    <data:DataGridTemplateColumn Header="Snap?">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <CheckBox IsChecked="{Binding SnapToData}" HorizontalAlignment="Center" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                    <data:DataGridTemplateColumn Header="Center">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <ni:CursorCenterButton Width="25" GraphCursor="{Binding}" ToolTipService.ToolTip="Center Cursor" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" BorderThickness="0" BorderBrush="{x:Null}" Height="25">
+                                                        <Border BorderThickness=".5" BorderBrush="Black">
+                                                            <Grid>
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="1" X2="7" Y1="9" Y2="9" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="11" X2="17" Y1="9" Y2="9" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="9" X2="9" Y1="1" Y2="7" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="9" X2="9" Y1="11" Y2="17" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="5" X2="7" Y1="7" Y2="9" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="5" X2="7" Y1="11" Y2="9" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="9" X2="7" Y1="7" Y2="5" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="9" X2="11" Y1="7" Y2="5" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="11" X2="13" Y1="9" Y2="7" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="11" X2="13" Y1="9" Y2="11" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="9" X2="11" Y1="11" Y2="13" />
+                                                                <Line Stroke="Black" StrokeThickness="1" X1="9" X2="7" Y1="11" Y2="13" />
+                                                            </Grid>
+                                                        </Border>
+                                                    </ni:CursorCenterButton>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                    <data:DataGridTemplateColumn Header="Visible?">
+                                        <data:DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <CheckBox IsChecked="{Binding Visibility, Converter={StaticResource VisibilityToBoolean}}" HorizontalAlignment="Center" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </data:DataGridTemplateColumn.CellTemplate>
+                                    </data:DataGridTemplateColumn>
+                                </data:DataGrid.Columns>
+                            </data:DataGrid>
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

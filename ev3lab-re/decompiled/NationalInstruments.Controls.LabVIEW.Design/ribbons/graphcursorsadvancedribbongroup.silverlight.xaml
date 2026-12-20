@@ -1,0 +1,13 @@
+﻿<ribbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphCursorsAdvancedRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ribbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="3"
+    Header="Advanced">
+
+    <Grid x:Name="LayoutRoot">
+        <ribbon:RibbonButton Text="More..." Size="Large" Activate="RibbonButton_Activate"/>
+    </Grid>
+</ribbon:RibbonGroup>

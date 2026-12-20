@@ -1,0 +1,51 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niPrimitives="clr-namespace:NationalInstruments.Controls.Primitives"
+                    >
+    <Style TargetType="niPrimitives:ProgrammaticThumb">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niPrimitives:ProgrammaticThumb">
+                    <Grid>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Fill"
+                                                Storyboard.TargetName="interiorellipse">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Red" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver" />
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused" />
+                                <VisualState x:Name="Unfocused" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Ellipse Height="20" VerticalAlignment="Center" Width="20" Stroke="Black">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush RadiusX="1" RadiusY="1" Center="0.501,0.983" GradientOrigin="0.5,0.983">
+                                    <GradientStop Color="Black" />
+                                    <GradientStop Color="White" Offset="1" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Ellipse Height="10" Width="10" StrokeThickness="2.5">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="1" RadiusY="1">
+                                    <GradientStop Color="Black" />
+                                    <GradientStop Color="White" Offset="1" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Ellipse x:Name="interiorellipse" Height="7" Width="7" Fill="#FF7F7F7F" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

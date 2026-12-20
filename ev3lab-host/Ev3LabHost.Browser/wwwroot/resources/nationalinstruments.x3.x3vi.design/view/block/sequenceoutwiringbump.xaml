@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.SequenceOutWiringBump"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:SilverlightSupport="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    Width="18" Height="18">
+
+    <Canvas x:Name="LayoutRoot">
+        <Image x:Name="SequenceOutImage" Stretch="None"/>
+        <Image x:Name="SequenceOutImageDisabled" IsHitTestVisible="False" Stretch="None" Opacity="0.5"/>
+        <Rectangle x:Name="WireableRegion" Width="26" Height="18" Fill="Transparent"/>
+        <Rectangle x:Name="SeqOutClickGrid" Fill="Transparent" Width="13" Height="13" Canvas.Left="3" Canvas.Top="3"/>
+    </Canvas>
+</UserControl>

@@ -1,0 +1,210 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.ToolBar.ToolBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.ToolBar"
+    xmlns:ch="clr-namespace:NationalInstruments.ContextHelp;assembly=NationalInstruments.ContextHelp.Associations"
+    xmlns:overlayHelp="clr-namespace:NationalInstruments.X3.X3VI.Design.View.OverlayHelp"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <local:StartStopOscilloscopeToTooltipConverter x:Key="StartStopOscilloscopeToTooltipConverter"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+
+        <!-- -USELAYOUTROUNDING = TRUE is super important here, otherwise the pngs come out blurry -->
+        <StackPanel Orientation="Horizontal" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left"
+                    UseLayoutRounding="True">
+            <!-- Open Tabs button -->
+            <X3BaseView:ImageButton Click="OpenTabsButton_Click" Height="22" Width="22" Margin="0,0,0,0"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                    ImageSource="resources/toolbar-open-document-button.png"
+                                    ImageSourcePressed="resources/toolbar-open-document-button-pressed.png"
+                                    ImageSourceMouseOver="resources/toolbar-open-document-button-mouseover.png"
+                                    ImageSourceDisabled="resources/toolbar-open-document-button.png"
+                                    ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipProgramList', HasRetailAndEdu='True'}"/>
+
+            <StackPanel x:Name="_toolbarInnerStackPanel" Orientation="Horizontal" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left">
+                <!-- SeparationStrokeLeft -->
+                <Grid Width="2" Margin="7,0,7,0">
+                    <Line X1="0.5" Y1="0" X2="0.5" Y2="31" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"/>
+                    <Line X1="1.5" Y1="0" X2="1.5" Y2="31" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"/>
+                </Grid>
+                <StackPanel x:Name="VIToolsStackPanel" Orientation="Horizontal" Margin="0">
+                    <!-- AutoToolButton -->
+                    <X3BaseView:ImageToggleButton x:Name="AutoToolButton" Click="AutoToolButton_Click" Height="22" Width="22" Margin="0,0,0,0"
+                                                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                  ImageSource="resources/toolbar-mouse-button.png"
+                                                  ImageSourcePressed="resources/toolbar-mouse-button-toggled.png"
+                                                  ImageSourceMouseOver="resources/toolbar-mouse-button-mouseover.png"
+                                                  ImageSourceToggled="resources/toolbar-mouse-button-toggled.png"
+                                                  overlayHelp:OverlayHelp.Id="302"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipSelect'}"/>
+                    <!-- NavigationToolButton -->
+                    <X3BaseView:ImageToggleButton x:Name="NavigationToolButton" Click="NavigationToolButton_Click" Height="22" Width="22" Margin="-1,0,0,0"
+                                                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                  ImageSource="resources/toolbar-pan-button.png"
+                                                  ImageSourcePressed="resources/toolbar-pan-button-toggled.png"
+                                                  ImageSourceMouseOver="resources/toolbar-pan-button-mouseover.png"
+                                                  ImageSourceToggled="resources/toolbar-pan-button-toggled.png"
+                                                  overlayHelp:OverlayHelp.Id="303"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipPan'}"/>
+                    <!-- Comment Button -->
+                    <X3BaseView:ImageButton Click="CommentButton_Click" Height="22" Width="22" Margin="7,0,0,0"
+                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                            ImageSource="resources/toolbar-comment-button.png"
+                                            ImageSourcePressed="resources/toolbar-comment-button-pressed.png"
+                                            ImageSourceMouseOver="resources/toolbar-comment-button-mouseover.png"
+                                            ImageSourceDisabled="resources/toolbar-comment-button.png"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipComment'}"
+                                            ch:AttachedProperties.HelpId="ProgrammingCanvasComment"/>
+                </StackPanel>
+                <StackPanel x:Name="DataLoggerToolsStackPanel" Orientation="Horizontal" Margin="0" Visibility="Collapsed">
+                    <!-- Oscilloscope Toggle button -->
+                    <X3BaseView:ImageToggleButton2 x:Name="OscilloscopeToggleButton" Click="DataLoggerOscilloscopeButton_Click" Height="22" Width="22" Margin="0,0,0,0"
+                                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                   ImageSource="resources/datalogger-toolbar-oscilloscope-button.png"
+                                                   ImageSourcePressed="resources/datalogger-toolbar-oscilloscope-button-pressed.png"
+                                                   ImageSourceMouseOver="resources/datalogger-toolbar-oscilloscope-button-mouseover.png"
+                                                   ImageSourceToggled="resources/datalogger-toolbar-oscilloscope-button-toggled.png"
+                                                   ImageSourceToggledPressed="resources/datalogger-toolbar-oscilloscope-button-toggled-pressed.png"
+                                                   ImageSourceToggledMouseOver="resources/datalogger-toolbar-oscilloscope-button-toggled-mouseover.png"
+                                                   ImageSourceDisabled="resources/datalogger-toolbar-oscilloscope-button.png"
+                                                   ImageSourceToggledDisabled="resources/datalogger-toolbar-oscilloscope-button-toggled.png"
+                                                   ToolTipService.ToolTip="{Binding IsChecked, RelativeSource={RelativeSource Self}, Converter={StaticResource StartStopOscilloscopeToTooltipConverter}}"
+                                                   ch:AttachedProperties.HelpId="DataloggingOscilloscope"/>
+
+                    <!-- AutoToolButton -->
+                    <X3BaseView:ImageToggleButton2 x:Name="DataloggerAutoToolButton" Click="AutoToolButton_Click" Height="22" Width="22" Margin="7,0,0,0"
+                                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                   ImageSource="resources/toolbar-mouse-button.png"
+                                                   ImageSourcePressed="resources/toolbar-mouse-button-toggled.png"
+                                                   ImageSourceMouseOver="resources/toolbar-mouse-button-mouseover.png"
+                                                   ImageSourceToggled="resources/toolbar-mouse-button-toggled.png"
+                                                   ImageSourceToggledMouseOver="resources/toolbar-mouse-button-toggled.png"
+                                                   ImageSourceToggledPressed="resources/toolbar-mouse-button-toggled.png"
+                                                   ImageSourceDisabled="resources/toolbar-mouse-button.png"
+                                                   ImageSourceToggledDisabled="resources/toolbar-mouse-button-toggled.png"
+                                                   ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipSelect'}"
+                                                   ch:AttachedProperties.HelpId="DataloggingPrediction"/>
+                    <!-- NavigationToolButton -->
+                    <X3BaseView:ImageToggleButton2 x:Name="DataloggerNavigationToolButton" Click="NavigationToolButton_Click" Height="22" Width="22" Margin="-1,0,0,0"
+                                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                   ImageSource="resources/datalogger-toolbar-pan-button.png"
+                                                   ImageSourcePressed="resources/datalogger-toolbar-pan-button-toggled.png"
+                                                   ImageSourceMouseOver="resources/datalogger-toolbar-pan-button-mouseover.png"
+                                                   ImageSourceToggled="resources/datalogger-toolbar-pan-button-toggled.png"
+                                                   ImageSourceToggledMouseOver="resources/datalogger-toolbar-pan-button-toggled.png"
+                                                   ImageSourceToggledPressed="resources/datalogger-toolbar-pan-button-toggled.png"
+                                                   ImageSourceDisabled="resources/datalogger-toolbar-pan-button.png"
+                                                   ImageSourceToggledDisabled="resources/datalogger-toolbar-pan-button-toggled.png"
+                                                   ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipPan'}"/>
+
+                    <!-- Prediction Button -->
+                    <X3BaseView:ImageToggleButton2 x:Name="DataloggerPredictionToggleButton" Click="DataloggerPredictionButton_Click"
+                                                   Height="22" Width="22" Margin="-1,0,0,0"
+                                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                   ImageSource="resources/datalogger-toolbar-prediction-button.png"
+                                                   ImageSourcePressed="resources/datalogger-toolbar-prediction-button-toggled.png"
+                                                   ImageSourceMouseOver="resources/datalogger-toolbar-prediction-button-mouseover.png"
+                                                   ImageSourceToggled="resources/datalogger-toolbar-prediction-button-toggled.png"
+                                                   ImageSourceToggledMouseOver="resources/datalogger-toolbar-prediction-button-toggled.png"
+                                                   ImageSourceToggledPressed="resources/datalogger-toolbar-prediction-button-toggled.png"
+                                                   ImageSourceDisabled="resources/datalogger-toolbar-prediction-button.png"
+                                                   ImageSourceToggledDisabled="resources/datalogger-toolbar-prediction-button-toggled.png"
+                                                   ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipPrediction'}"
+                                                   ch:AttachedProperties.HelpId="DataloggingPrediction"/>
+                
+                    <!-- Analysis Button -->
+                    <X3BaseView:ImageToggleButton x:Name="AnalysisToggleButton"  Click="DataloggerAnalysisButton_Click"
+                                                  Height="22" Width="22" Margin="7,0,0,0"
+                                                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                  ImageSource="resources/datalogger-toolbar-analysis-button.png"
+                                                  ImageSourcePressed="resources/datalogger-toolbar-analysis-button-pressed.png"
+                                                  ImageSourceMouseOver="resources/datalogger-toolbar-analysis-button-mouseover.png"
+                                                  ImageSourceToggled="resources/datalogger-toolbar-prediction-button-pressed.png"
+                                                  ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipAnalysis'}"
+                                                  ch:AttachedProperties.HelpId="DataloggingAnalysis"/>
+                    <!-- Comment Button -->
+                    <X3BaseView:ImageButton x:Name="DataloggerCommentButton" Click="DataloggerCommentButton_Click" Height="22" Width="22" 
+                                            Margin="-1,0,0,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                            ImageSource="resources/datalogger-toolbar-comment-button.png"
+                                            ImageSourcePressed="resources/datalogger-toolbar-comment-button-pressed.png"
+                                            ImageSourceMouseOver="resources/datalogger-toolbar-comment-button-mouseover.png"
+                                            ImageSourceDisabled="resources/datalogger-toolbar-comment-button.png"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipComment'}"
+                                            ch:AttachedProperties.HelpId="DataloggingComment"/>
+                    <!-- Snapshot Button -->
+                    <X3BaseView:ImageButton x:Name="DataloggerSnapshotButton" Click="DataloggerSnapshotButton_Click" Height="22" Width="22" 
+                                            Margin="-1,0,0,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                            ImageSource="resources/datalogger-toolbar-snapshot-button.png"
+                                            ImageSourcePressed="resources/datalogger-toolbar-snapshot-button-pressed.png"
+                                            ImageSourceMouseOver="resources/datalogger-toolbar-snapshot-button-mouseover.png"
+                                            ImageSourceDisabled="resources/datalogger-toolbar-snapshot-button.png"
+                                            ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipScreenshot'}"
+                                            ch:AttachedProperties.HelpId="DataloggingScreenshot"/>
+                </StackPanel>
+                <!-- SeparationStrokeMiddle -->
+                <Grid Width="2" Margin="7,0,7,0">
+                    <Line X1="0.5" Y1="0" X2="0.5" Y2="31" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"/>
+                    <Line X1="1.5" Y1="0" X2="1.5" Y2="31" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"/>
+                </Grid>
+                <!-- SaveButton -->
+                <X3BaseView:ImageButton x:Name="SaveButton" Click="SaveButton_Click"  Height="22" Width="22" Margin="0,0,0,0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                        ImageSource="resources/toolbar-save-button.png"
+                                        ImageSourcePressed="resources/toolbar-save-button-pressed.png"
+                                        ImageSourceMouseOver="resources/toolbar-save-button-mouseover.png"
+                                        ImageSourceDisabled="resources/toolbar-save-button.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipSave'}"/>
+                <!-- UndoButton -->
+                <X3BaseView:ImageButton x:Name="UndoButton" Click="UndoButton_Click" Height="22" Width="22" Margin="7,0,0,0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                        ImageSource="resources/toolbar-undo-button.png"
+                                        ImageSourcePressed="resources/toolbar-undo-button-pressed.png"
+                                        ImageSourceMouseOver="resources/toolbar-undo-button-mouseover.png"
+                                        ImageSourceDisabled="resources/toolbar-undo-button.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipUndo'}"/>
+                <!-- RedoButton -->
+                <X3BaseView:ImageButton x:Name="RedoButton" Click="RedoButton_Click" Height="22" Width="22" Margin="-1,0,0,0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                        ImageSource="resources/toolbar-redo-button.png"
+                                        ImageSourcePressed="resources/toolbar-redo-button-pressed.png"
+                                        ImageSourceMouseOver="resources/toolbar-redo-button-mouseover.png"
+                                        ImageSourceDisabled="resources/toolbar-redo-button.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipRedo'}"/>
+                <!-- SeparationStokeRight -->
+                <Grid Width="2" Margin="7,0,7,0">
+                    <Line X1="0.5" Y1="0" X2="0.5" Y2="31" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrushWhite}"/>
+                    <Line X1="1.5" Y1="0" X2="1.5" Y2="31" StrokeThickness="1" Stroke="{StaticResource ActivityEditorBorderBrush}"/>
+                </Grid>
+                <!-- Zoom buttons-->
+                <X3BaseView:ImageButton x:Name="ZoomMinusButton" Click="ZoomMinusButton_Click" Width="22" Height="22" Margin="0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center" UseLayoutRounding="True"
+                                        ImageSource="resources/toolbar-zoom-out-button.png"
+                                        ImageSourcePressed="resources/toolbar-zoom-out-button-pressed.png"
+                                        ImageSourceMouseOver="resources/toolbar-zoom-out-button-mouseover.png"
+                                        ImageSourceDisabled="resources/toolbar-zoom-out-button.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipZoomOut'}"/>
+                <X3BaseView:ImageButton x:Name="ZoomPlusButton" Click="ZoomPlusButton_Click" Width="22" Height="22" Margin="-1,0,0,0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center" UseLayoutRounding="True"
+                                        ImageSource="resources/toolbar-zoom-in-button.png"
+                                        ImageSourcePressed="resources/toolbar-zoom-in-button-pressed.png"
+                                        ImageSourceMouseOver="resources/toolbar-zoom-in-button-mouseover.png"
+                                        ImageSourceDisabled="resources/toolbar-zoom-in-button.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipZoomIn'}"/>
+                <X3BaseView:ImageButton x:Name="Zoom100PercentButton" Click="Zoom100PercentButton_Click"  Width="22" Height="22" Margin="-1,0,0,0"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center" UseLayoutRounding="True"
+                                        ImageSource="resources/toolbar-zoom-1-1-button.png"
+                                        ImageSourcePressed="resources/toolbar-zoom-1-1-button-pressed.png"
+                                        ImageSourceMouseOver="resources/toolbar-zoom-1-1-button-mouseover.png"
+                                        ImageSourceDisabled="resources/toolbar-zoom-1-1-button.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipResetZoom'}"/>
+                </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

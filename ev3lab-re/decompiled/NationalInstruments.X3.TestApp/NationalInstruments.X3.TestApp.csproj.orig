@@ -1,0 +1,90 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.TestApp</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="app.xaml" />
+    <Resource Remove="page.xaml" />
+    <Resource Include="app.xaml" LogicalName="app.xaml" />
+    <Resource Include="page.xaml" LogicalName="page.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.PluginInterfaces">
+      <HintPath>xap/NationalInstruments.X3.PluginInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Base">
+      <HintPath>xap/NationalInstruments.X3.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.X3VI.Design">
+      <HintPath>xap/NationalInstruments.X3.X3VI.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Shared">
+      <HintPath>xap/NationalInstruments.X3.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Model">
+      <HintPath>xap/NationalInstruments.X3.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.ClientInterfaces">
+      <HintPath>xap/NationalInstruments.X3.ClientInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools">
+      <HintPath>xap/ImageTools.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools.IO.Png">
+      <HintPath>xap/ImageTools.IO.Png.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools.IO.Jpeg">
+      <HintPath>xap/ImageTools.IO.Jpeg.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Communication.SocketClient">
+      <HintPath>xap/NationalInstruments.X3.Communication.SocketClient.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.LauncherClient">
+      <HintPath>xap/NationalInstruments.X3.LauncherClient.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Localization">
+      <HintPath>xap/NationalInstruments.X3.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.LauncherShared">
+      <HintPath>xap/NationalInstruments.X3.LauncherShared.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ShellControls">
+      <HintPath>xap/NationalInstruments.ShellControls.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools.Utils">
+      <HintPath>xap/ImageTools.Utils.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools.Filtering">
+      <HintPath>xap/ImageTools.Filtering.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

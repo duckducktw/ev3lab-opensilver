@@ -1,0 +1,130 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.DeviceManager.PortViewChildWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.DeviceManager">
+    
+    <UserControl.Resources>
+        <local:BooleanToPortViewImageSourceConverter x:Key="ConfigurationStatusToImageConverter"/>
+    </UserControl.Resources>
+    
+    <Grid x:Name="LayoutRoot" Background="White" Width="640">
+        <Grid x:Name="PortSelectorGrid" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="121"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="274"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="121"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <local:ExpandedPortSelectorControl x:Name="PortAControl" PortID="A" Margin="1" Grid.Row="0" Grid.Column="0" VerticalAlignment="Bottom"/>
+            <local:ExpandedPortSelectorControl x:Name="PortBControl" PortID="B" Margin="1" Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom"/>
+            <local:ExpandedPortSelectorControl x:Name="PortCControl" PortID="C" Margin="1" Grid.Row="0" Grid.Column="2" VerticalAlignment="Bottom"/>
+            <local:ExpandedPortSelectorControl x:Name="PortDControl" PortID="D" Margin="1" Grid.Row="0" Grid.Column="3" VerticalAlignment="Bottom"/>
+            <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.ColumnSpan="4">
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortAControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='AWire'}"
+                       Stretch="None" Margin="61,0,0,0" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortBControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='BWire'}"
+                       Stretch="None" Margin="-22,0,0,0" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortCControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='CWire'}"
+                       Stretch="None" Margin="38,0,0,0" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortDControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='DWire'}"
+                       Stretch="None" Margin="-19,0,0,0" />
+            </StackPanel>
+            <Grid Grid.Row="2" Grid.ColumnSpan="4" Margin="0,1" Width="160" HorizontalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortAControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='A'}"
+                       Grid.Column="0" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortBControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='B'}"
+                       Grid.Column="1" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortCControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='C'}"
+                       Grid.Column="2" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortDControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='D'}"
+                       Grid.Column="3" Stretch="None" />
+            </Grid>
+            <Grid Grid.Row="3" Grid.ColumnSpan="4" Margin="0,1" Width="160" HorizontalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortAControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugTop'}"
+                       Grid.Column="0" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortBControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugTop'}"
+                       Grid.Column="1" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortCControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugTop'}"
+                       Grid.Column="2" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=PortDControl, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugTop'}"
+                       Grid.Column="3" Stretch="None" />
+            </Grid>
+            <Image Source="{Binding ConnectedDeviceImagePath}"
+                   Grid.Row="4" Grid.ColumnSpan="4"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Stretch="None"/>
+            <Grid Grid.Row="5" Grid.ColumnSpan="4" Margin="0,1" Width="160" HorizontalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port1Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugBottom'}"
+                       Grid.Column="0" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port2Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugBottom'}"
+                       Grid.Column="1" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port3Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugBottom'}"
+                       Grid.Column="2" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port4Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='PlugBottom'}"
+                       Grid.Column="3" Stretch="None" />
+            </Grid>
+            <Grid Grid.Row="6" Grid.ColumnSpan="4" Margin="0,1" Width="160" HorizontalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port1Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='1'}"
+                       Grid.Column="0" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port2Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='2'}"
+                       Grid.Column="1" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port3Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='3'}"
+                       Grid.Column="2" Stretch="None" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port4Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='4'}"
+                       Grid.Column="3" Stretch="None" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.ColumnSpan="4">
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port1Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='1Wire'}"
+                       Stretch="None" Margin="62,0,0,0" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port2Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='2Wire'}"
+                       Stretch="None" Margin="-22,0,0,0" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port3Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='3Wire'}"
+                       Stretch="None" Margin="38,0,0,0" />
+                <Image Source="{Binding Path=IsConfigured, ElementName=Port4Control, Converter={StaticResource ConfigurationStatusToImageConverter}, ConverterParameter='4Wire'}"
+                       Stretch="None" Margin="-16,0,0,0" />
+            </StackPanel>
+            <local:ExpandedPortSelectorControl x:Name="Port1Control" PortID="1" Margin="1" Grid.Row="8" Grid.Column="0" VerticalAlignment="Top"/>
+            <local:ExpandedPortSelectorControl x:Name="Port2Control" PortID="2" Margin="1" Grid.Row="8" Grid.Column="1" VerticalAlignment="Top"/>
+            <local:ExpandedPortSelectorControl x:Name="Port3Control" PortID="3" Margin="1" Grid.Row="8" Grid.Column="2" VerticalAlignment="Top"/>
+            <local:ExpandedPortSelectorControl x:Name="Port4Control" PortID="4" Margin="1" Grid.Row="8" Grid.Column="3" VerticalAlignment="Top"/>
+        </Grid>
+    </Grid>
+</UserControl>

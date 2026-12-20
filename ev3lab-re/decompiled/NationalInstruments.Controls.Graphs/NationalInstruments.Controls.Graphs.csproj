@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Graphs</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="cursorlegend.sl.xaml" LogicalName="cursorlegend.sl.xaml" />
+    <Resource Include="graph.sl.xaml" LogicalName="graph.sl.xaml" />
+    <Resource Include="graphinteractionpalette.sl.xaml" LogicalName="graphinteractionpalette.sl.xaml" />
+    <Resource Include="intensitygraph.sl.xaml" LogicalName="intensitygraph.sl.xaml" />
+    <Resource Include="legend.sl.xaml" LogicalName="legend.sl.xaml" />
+    <Resource Include="polargraph.sl.xaml" LogicalName="polargraph.sl.xaml" />
+    <Resource Include="primitives/cartesianinputplotarea.xaml" LogicalName="primitives/cartesianinputplotarea.xaml" />
+    <Resource Include="primitives/cartesianplotarea.xaml" LogicalName="primitives/cartesianplotarea.xaml" />
+    <Resource Include="primitives/legendglyph.xaml" LogicalName="primitives/legendglyph.xaml" />
+    <Resource Include="primitives/polarplotarea.xaml" LogicalName="primitives/polarplotarea.xaml" />
+    <Resource Include="resources/pan.png" LogicalName="resources/pan.png" />
+    <Resource Include="resources/zoomhdrag.png" LogicalName="resources/zoomhdrag.png" />
+    <Resource Include="resources/zoominclick.png" LogicalName="resources/zoominclick.png" />
+    <Resource Include="resources/zoomindrag.png" LogicalName="resources/zoomindrag.png" />
+    <Resource Include="resources/zoomoutclick.png" LogicalName="resources/zoomoutclick.png" />
+    <Resource Include="resources/zoomtofit.png" LogicalName="resources/zoomtofit.png" />
+    <Resource Include="resources/zoomvdrag.png" LogicalName="resources/zoomvdrag.png" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="writablegraph.sl.xaml" LogicalName="writablegraph.sl.xaml" />
+  </ItemGroup>
+</Project>

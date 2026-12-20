@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.ShellControls</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="brusheditor.silverlight.xaml" />
+    <Resource Remove="colorpicker.silverlight.xaml" />
+    <Resource Remove="dynamicbuttontoolbar.xaml" />
+    <Resource Remove="loadinganimation.xaml" />
+    <Resource Remove="nullablenumerictextbox_tdata.sl.xaml" />
+    <Resource Remove="nullableribbonnumerictextbox_tdata.sl.xaml" />
+    <Resource Remove="popupmenuframe.xaml" />
+    <Resource Remove="resources/transparentbox.png" />
+    <Resource Remove="ribboncolorpicker.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Remove="thintextbox.silverlight.xaml" />
+    <Resource Include="brusheditor.silverlight.xaml" LogicalName="brusheditor.silverlight.xaml" />
+    <Resource Include="colorpicker.silverlight.xaml" LogicalName="colorpicker.silverlight.xaml" />
+    <Resource Include="dynamicbuttontoolbar.xaml" LogicalName="dynamicbuttontoolbar.xaml" />
+    <Resource Include="loadinganimation.xaml" LogicalName="loadinganimation.xaml" />
+    <Resource Include="nullablenumerictextbox_tdata.sl.xaml" LogicalName="nullablenumerictextbox_tdata.sl.xaml" />
+    <Resource Include="nullableribbonnumerictextbox_tdata.sl.xaml" LogicalName="nullableribbonnumerictextbox_tdata.sl.xaml" />
+    <Resource Include="popupmenuframe.xaml" LogicalName="popupmenuframe.xaml" />
+    <Resource Include="resources/transparentbox.png" LogicalName="resources/transparentbox.png" />
+    <Resource Include="ribboncolorpicker.xaml" LogicalName="ribboncolorpicker.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="thintextbox.silverlight.xaml" LogicalName="thintextbox.silverlight.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Data">
+      <HintPath>xap/System.Windows.Controls.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Interactivity">
+      <HintPath>xap/System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Divelements.SandRibbon">
+      <HintPath>xap/Divelements.SandRibbon.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Numerics">
+      <HintPath>xap/NationalInstruments.Controls.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Toolkit">
+      <HintPath>xap/System.Windows.Controls.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

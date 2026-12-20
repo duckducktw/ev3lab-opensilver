@@ -1,0 +1,31 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.CommandBar.VIToolsRibbonBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                   
+    xmlns:Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"               
+    Header="Tools"
+    >
+    <smRibbon:RibbonGroup.ItemsPanel>
+        <ItemsPanelTemplate>
+            <Controls:WrapPanel Orientation="Vertical" />
+        </ItemsPanelTemplate>
+    </smRibbon:RibbonGroup.ItemsPanel>
+
+    <smRibbon:RibbonButton x:Name="_editButton" Text="Edit" Size="Large" 
+                            LargeImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png"
+                            SmallImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_16x16.png"/>
+    <smRibbon:RibbonButton x:Name="_operateButton" Text="Operate" Size="Large" 
+                            LargeImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png"
+                            SmallImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_16x16.png"/>
+    <smRibbon:RibbonButton x:Name="_navigateButton" Text="Navigate" Size="Medium" 
+                            LargeImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png"
+                            SmallImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_16x16.png"/>
+    <smRibbon:RibbonButton x:Name="_placementButton" Text="Placement" Size="Medium" 
+                            LargeImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png"
+                            SmallImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_16x16.png"/>
+  <!--<smRibbon:RibbonButton x:Name="_documentButton" Text="Document" Size="Medium" 
+                            LargeImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png"
+                            SmallImage="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_16x16.png"/>-->
+
+</smRibbon:RibbonGroup>

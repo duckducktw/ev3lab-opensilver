@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TestMethodHelper_ExclusiveMethodsInUse" xml:space="preserve"><value>Exclusive methods are in use</value></data>
+  <data name="TagManager_ExpressionEvaluator_ExpectedEndOfTagExpression" xml:space="preserve"><value>Expected end of tag expression "{0}" at position {1}!</value></data>
+  <data name="LogNoException" xml:space="preserve"><value>No Exception was observed. Was expecting a "{0}" type exception.</value></data>
+  <data name="TestClassHelper_ExclusiveClassesInUse" xml:space="preserve"><value>Exclusive classes are in use</value></data>
+  <data name="CompositeWorkItem_Invoke_NoRemainingWorkItems" xml:space="preserve"><value>There are no remaining test work items</value></data>
+  <data name="TagAttribute_ctor_ReservedTag" xml:space="preserve"><value>Tag "{0}" is reserved!</value></data>
+  <data name="UnitTestSystem_Run_NoTestHarnessInSettings" xml:space="preserve"><value>Test harness was not specified on test harness settings object. If a test harness settings object was passed in, please verify that it contains a reference to a test harness.</value></data>
+  <data name="TagAttribute_ctor_ReservedCharacter" xml:space="preserve"><value>The tag "{0}" contains the invalid character "{1}"!</value></data>
+  <data name="UnitTestCompositeWorkItem_ctor_NoTestHarness" xml:space="preserve"><value>No TestHarness is available.</value></data>
+  <data name="UnitTestContext_FeatureNotSupported" xml:space="preserve"><value>The "{0}" functionality is not supported within this unit test system.</value></data>
+  <data name="TagTestRunFilter_TaggingInUse" xml:space="preserve"><value>Tag expression "{0}" is in use.</value></data>
+  <data name="UnitTestHarness_Initialize_UnitTestHarnessInitialize" xml:space="preserve"><value>Initialization of UnitTestHarness</value></data>
+  <data name="UnitTestHarness_TestAssembliesNotActionable" xml:space="preserve"><value>No test classes were selected to be in the test run.</value></data>
+  <data name="TagManager_ExpressionEvaluator_InvalidTagExpression" xml:space="preserve"><value>Invalid tag expression "{0}" (expected "{1}" at position {2})!</value></data>
+  <data name="UnitTestHarness_RunNextStep_NoCompositeWorkItemsExist" xml:space="preserve"><value>No composite work items exist to be cleared.</value></data>
+  <data name="TestMethodManager_CompleteMethod_UnVerifiedBug" xml:space="preserve"><value>The known issue could not be verified. A failure will be recorded. If this bug has been fixed, please mark the Fixed attribute value to True.</value></data>
+  <data name="WorkItemTest_EnqueueWorkItem_AsynchronousFeatureUnavailable" xml:space="preserve"><value>Test bug: A test cannot use Test Task objects, such as callbacks and conditionals, or the PumpMessages feature, unless marked with the [Asynchronous] attribute.</value></data>
+  <data name="TagAttribute_ctor_EmptyTag" xml:space="preserve"><value>Tag cannot be empty!</value></data>
+  <data name="LogIncorrectExceptionType" xml:space="preserve"><value>Incorrect exception type "{0}" received. Was expecting a "{1}" type.</value></data>
+  <data name="TagManager_ExpressionEvaluator_ExpectedTag" xml:space="preserve"><value>Tag expected in expression "{0}" at position {1}!</value></data>
+  <data name="LogException" xml:space="preserve"><value>Exception: Type "{0}" Message "{1}"</value></data>
+  <data name="LogIgnore" xml:space="preserve"><value>Ignoring "{0}"</value></data>
+  <data name="TagManager_ExpressionEvaluator_EmptyTagExpression" xml:space="preserve"><value>tagExpression cannot be empty!</value></data>
+  </root>

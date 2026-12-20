@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.PropertyEditing.Design</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\Divelements.SandRibbon\Divelements.SandRibbon.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Industry\NationalInstruments.Controls.Industry.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Numerics\NationalInstruments.Controls.Numerics.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel.PropertyEditing\NationalInstruments.SourceModel.PropertyEditing.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="brushpropertyeditor.silverlight.xaml" LogicalName="brushpropertyeditor.silverlight.xaml" />
+    <Resource Include="categorycontainer.silverlight.xaml" LogicalName="categorycontainer.silverlight.xaml" />
+    <Resource Include="colorbox.xaml" LogicalName="colorbox.xaml" />
+    <Resource Include="defaultpropertyvalueeditor.xaml" LogicalName="defaultpropertyvalueeditor.xaml" />
+    <Resource Include="doublecollectioneditor.xaml" LogicalName="doublecollectioneditor.xaml" />
+    <Resource Include="enumeditor.xaml" LogicalName="enumeditor.xaml" />
+    <Resource Include="flagsenumeditor.sl.xaml" LogicalName="flagsenumeditor.sl.xaml" />
+    <Resource Include="fonteditor.xaml" LogicalName="fonteditor.xaml" />
+    <Resource Include="imagesourceeditor.silverlight.xaml" LogicalName="imagesourceeditor.silverlight.xaml" />
+    <Resource Include="propertyeditor.silverlight.xaml" LogicalName="propertyeditor.silverlight.xaml" />
+    <Resource Include="propertyeditorholder.xaml" LogicalName="propertyeditorholder.xaml" />
+    <Resource Include="propertyvalueeditors/booleanpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/booleanpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/brushpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/brushpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/doublecollectionpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/doublecollectionpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/doublepropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/doublepropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/enumpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/enumpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/flagspropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/flagspropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/fontpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/fontpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/imagesourcepropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/imagesourcepropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/int16propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/int16propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/int32propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/int32propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/int64propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/int64propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/int8propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/int8propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/pointpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/pointpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/singlepropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/singlepropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/sizepropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/sizepropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/stringpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/stringpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/thicknesspropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/thicknesspropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/transformpropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/transformpropertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/uint16propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/uint16propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/uint32propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/uint32propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/uint64propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/uint64propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/uint8propertyvalueeditor.xaml" LogicalName="propertyvalueeditors/uint8propertyvalueeditor.xaml" />
+    <Resource Include="propertyvalueeditors/uripropertyvalueeditor.xaml" LogicalName="propertyvalueeditors/uripropertyvalueeditor.xaml" />
+    <Resource Include="sizeeditor.xaml" LogicalName="sizeeditor.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="urieditor.xaml" LogicalName="urieditor.xaml" />
+  </ItemGroup>
+</Project>

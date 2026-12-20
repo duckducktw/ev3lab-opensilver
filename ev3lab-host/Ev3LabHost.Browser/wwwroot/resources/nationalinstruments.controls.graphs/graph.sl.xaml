@@ -1,0 +1,84 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niPrimitivesGraphs="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niGraphs="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    xmlns:niRegions="clr-namespace:NationalInstruments.Controls.Primitives.Regions;assembly=NationalInstruments.Controls"
+                    >
+    <Style TargetType="niGraphs:Graph">
+        <Setter Property="UseLayoutRounding" Value="False" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="PlotAreaBackground" Value="White" />
+        <Setter Property="FontFamily" Value="Arial" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niGraphs:Graph">
+                    <niRegions:RegionPanel Name="PART_Root"
+                                           Padding="10,5,0,10"
+                                           Background="{TemplateBinding Background}"
+                                           >
+                        <niRegions:RegionPanel.Layout>
+                            <niRegions:CartesianLayout LayoutMode="Normal" />
+                        </niRegions:RegionPanel.Layout>
+
+                        <niRegions:RegionPanel.LayoutDefinitions>
+                            <niRegions:ContentDefinition x:Name="GraphContent" />
+                            <niRegions:EdgeDefinition x:Name="NearHorizontal"
+                                                      Parent="GraphContent"
+                                                      Location="Outside"
+                                                      From="0,0"
+                                                      To="1,0"
+                                                      UseLayoutRounding="True"
+                                                      />
+                            <niRegions:EdgeDefinition x:Name="FarHorizontal" 
+                                                      Parent="GraphContent"
+                                                      Location="Outside"
+                                                      From="0,1"
+                                                      To="1,1"
+                                                      />
+                            <niRegions:EdgeDefinition x:Name="NearVertical"
+                                                      Parent="GraphContent"
+                                                      Location="Outside"
+                                                      From="0,0"
+                                                      To="0,1"         
+                                                      UseLayoutRounding="True"
+                                                      />
+                            <niRegions:EdgeDefinition x:Name="FarVertical"
+                                                      Parent="GraphContent"
+                                                      Location="Outside"
+                                                      From="1,0"
+                                                      To="1,1"
+                                                      />
+                        </niRegions:RegionPanel.LayoutDefinitions>
+
+                        <niRegions:RegionPanel.RegionChildren>
+                            <niRegions:RegionFigure
+                                                Region="GraphContent" 
+                                                Fill="{TemplateBinding PlotAreaBackground}"
+                                                Stroke="{TemplateBinding PlotAreaBorderBrush}" 
+                                                StrokeThickness=".5" 
+                                                RelativeHeight="1"
+                                                RelativeWidth="1"
+                                                />
+
+                            <niRegions:UIElementHost>
+                                <niRegions:UIElementHost.Child>
+                                    <niPrimitivesGraphs:CartesianPlotArea x:Name="PART_PlotArea"
+                                                                 Background="Transparent"
+                                                                 niRegions:RegionPanel.Region="GraphContent"
+                                                                 niRegions:RegionPanel.RelativeHeight="1"
+                                                                 niRegions:RegionPanel.RelativeWidth="1"
+                                                                 niRegions:UIElementHost.ForceInvalidate="True"
+                                                                 />
+                                </niRegions:UIElementHost.Child>
+                            </niRegions:UIElementHost>
+
+                        </niRegions:RegionPanel.RegionChildren>
+
+                    </niRegions:RegionPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

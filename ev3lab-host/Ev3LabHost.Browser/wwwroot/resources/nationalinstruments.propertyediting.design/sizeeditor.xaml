@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="NationalInstruments.PropertyEditing.Design.SizeEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics">
+
+    <Grid x:Name="_LayoutRoot">
+        <StackPanel>
+            <TextBlock Grid.Column="0" Grid.Row="0" Text="Size" Foreground="{Binding Foreground}"/>
+            <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Top" Text="W" Foreground="{Binding Foreground}"/>
+                <controls:DoubleNumericTextBox BorderBrush="Black" x:Name="_SizeW" Width="30" Height="20" Range="0, 1000000" AllowUndefinedValues="False"/>
+                <TextBlock VerticalAlignment="Top" Text="H" Foreground="{Binding Foreground}"/>
+                <controls:DoubleNumericTextBox BorderBrush="Black" x:Name="_SizeH" Width="30" Height="20" Range="0, 1000000" AllowUndefinedValues="False"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+    
+</UserControl>

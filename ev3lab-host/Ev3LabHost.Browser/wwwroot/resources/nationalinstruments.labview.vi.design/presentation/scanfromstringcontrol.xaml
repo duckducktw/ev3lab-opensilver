@@ -1,0 +1,59 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.ScanFromStringControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:modeling="clr-namespace:NationalInstruments.LabVIEW.VI.SourceModel;assembly=NationalInstruments.LabVIEW.VI.SourceModel">
+    <Grid.Resources>
+        <DataTemplate x:Key="defaultGlyphTemplate">
+            <Grid>
+                <Ellipse HorizontalAlignment="Left" Margin="3,3.5,0,0" VerticalAlignment="Top" Width="7" Height="7"
+                         Stroke="#FF000000"/>
+                <Ellipse HorizontalAlignment="Left" Margin="5,5.5,0,0" VerticalAlignment="Top" Width="3" Height="3"
+                         Fill="#FF000000" Stroke="#FF000000"/>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="outputGlyphTemplate">
+            <!-- This shape is in a separate template so that I can set the Fill color after calling LoadContent(). This control will not
+                 load correctly if the outermost element of this template cannot be cast to a shape. See the UpdateNodeGlyphs() function
+                 in the code behind. -->
+            <Rectangle HorizontalAlignment="Left" VerticalAlignment="Top" Width="12" Height="7"
+                       Fill="Orange" Stroke="#FF000000"/>
+        </DataTemplate>
+    </Grid.Resources>
+
+    <Rectangle Fill="{StaticResource PrimitiveFill}" Stroke="{StaticResource PrimitiveStroke}"
+               Width="28" Height="{Binding Path=Height}"/>
+    <!-- First row, input and output strings-->
+    <Rectangle HorizontalAlignment="Left" Margin="3,3.5,0,0" VerticalAlignment="Top" Width="7" Height="7"
+                   Fill="#FF808080" Stroke="#FF000000"/>
+    <Path HorizontalAlignment="Left" Margin="13,5,0,0" VerticalAlignment="Top" Width="2" Height="4"
+          Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+    <Path HorizontalAlignment="Left" Margin="20,3.5,0,0" VerticalAlignment="Top" Width="5" Height="7"
+          Stretch="Fill" Stroke="#FF000000" Data="M1,0 L0,0 0,1 1,1" Fill="#FF808080"/>
+    <!-- Second row, exclamation marks -->
+    <Grid HorizontalAlignment="Left" Margin="5,17,0,0" VerticalAlignment="Top" Width="2" Height="8">
+        <Rectangle Margin="0,0,0,3" Fill="#FF000000" Stroke="{x:Null}"/>
+        <Rectangle VerticalAlignment="Bottom" Height="2" Fill="#FF000000" Stroke="{x:Null}"/>
+    </Grid>
+    <Grid HorizontalAlignment="Left" Margin="19,17,0,0" VerticalAlignment="Top" Width="2" Height="8">
+        <Rectangle Margin="0,0,0,3" Fill="#FF000000" Stroke="{x:Null}"/>
+        <Rectangle VerticalAlignment="Bottom" Height="2" Fill="#FF000000" Stroke="{x:Null}"/>
+    </Grid>
+    <!-- Third row, indices -->
+    <Grid HorizontalAlignment="Left" Margin="19,33,0,0" VerticalAlignment="Top" Width="6" Height="4">
+        <Path HorizontalAlignment="Left" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+        <Rectangle Margin="0,0.5,0,0.5" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Right" Width="3"/>
+    </Grid>
+    <Grid HorizontalAlignment="Left" Margin="4.5,30.5,0,0" VerticalAlignment="Top" Width="4" Height="6">
+        <Rectangle Margin="0.5,0,0.5,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Bottom" Height="3"/>
+        <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy2"/>
+    </Grid>
+    <!-- Fourth row, curly braces -->
+    <Grid HorizontalAlignment="Left" Margin="3,45,0,0" VerticalAlignment="Top" Width="8" Height="8">
+        <Path HorizontalAlignment="Left" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}"
+              Data="M3,0 L3,1 C3,1 2,1 2,2 2,3 2,3 2,3 2,3 2,4 1,4 1,4 2,4 2,5 2,6 2,6 2,6 2,6 2,7 3,7 L3,8 C3,8 1,8 1,6 1,4 1,5 1,5 1,5 1,4 0,4 0,4 1,4 1,3 1,2 1,2 1,2 1,2 1,0 3,0 z"/>
+        <Path HorizontalAlignment="Right" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}"
+              Data="M0,0 C0,0 2,0 2,2 2,4 2,3 2,3 2,3 2,4 3,4 3,4 2,4 2,5 2,6 2,5 2,6 2,6 2,8 0,8 L0,7 C0,7 1,7 1,6 1,5 1,5 1,5 1,5 1,4 2,4 3,4 2,4 2,4 2,4 1,4 1,3 1,2 1,2 1,2 1,2 1,1 0,1 z"/>
+    </Grid>
+    <!-- Grid for programmatically adding chunk glyphs -->
+    <Grid x:Name="_overlayGrid"/>
+</Grid>

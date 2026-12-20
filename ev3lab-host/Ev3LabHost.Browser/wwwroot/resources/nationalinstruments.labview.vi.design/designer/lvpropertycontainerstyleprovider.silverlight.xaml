@@ -1,0 +1,79 @@
+﻿<shellEdit:PropertyContainerStyleProvider x:Class="NationalInstruments.LabVIEW.VI.Designer.LVPropertyContainerStyleProvider"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Designer"
+    xmlns:sr="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:shellEdit="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design">
+    
+    <shellEdit:PropertyContainerStyleProvider.PropertyContainerStyle>
+        <Style TargetType="shellEdit:PropertyContainer">
+            <Style.Setters>
+                <Setter Property="Margin" Value="4" /> 
+                <Setter Property="InlineRowTemplate">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="shellEdit:PropertyContainer">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width=".4*" />
+                                    <ColumnDefinition Width=".6*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <shellEdit:TrimmingTextBlock TextTrimming="CharacterEllipsis" 
+                                                 TextAlignment="Right" 
+                                                 Text="{Binding Parent.DisplayName}" 
+                                                 Foreground="{TemplateBinding Foreground}" 
+                                                 Margin="0,0,5,0" 
+                                                 shellEdit:ToolTipHelper.ToolTipContent="{Binding Parent.DisplayName}" 
+                                                 VerticalAlignment="Center" >
+                                    <ToolTipService.ToolTip>
+                                        <ToolTip />
+                                    </ToolTipService.ToolTip>
+                                </shellEdit:TrimmingTextBlock>
+                                <ContentPresenter DataContext="{TemplateBinding PropertyValue}"  
+                                                  Content="{TemplateBinding PropertyValue}" 
+                                                  ContentTemplate="{TemplateBinding InlineRowEditorTemplate}" 
+                                                  Grid.Column="1" HorizontalAlignment="Stretch"/>
+                                
+                                <local:PropertyEditorCommandPopup Grid.Column="2" VerticalAlignment="Center" PropertyValue="{Binding}" ToolTipService.ToolTip="Additional Property Options" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ExtendedPinnedRowTemplate">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="shellEdit:PropertyContainer">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <shellEdit:TrimmingTextBlock TextTrimming="CharacterEllipsis" 
+                                                HorizontalAlignment="Left"
+                                                Text="{Binding Parent.DisplayName}" 
+                                                Foreground="{TemplateBinding Foreground}" 
+                                                shellEdit:ToolTipHelper.ToolTipContent="{Binding Parent.DisplayName}">
+                                    <ToolTipService.ToolTip>
+                                        <ToolTip />
+                                    </ToolTipService.ToolTip>
+                                </shellEdit:TrimmingTextBlock>
+                                <local:PropertyEditorCommandPopup Grid.Column="1" VerticalAlignment="Center" PropertyValue="{Binding}" />
+                                
+                                <ContentPresenter DataContext="{TemplateBinding PropertyValue}"  
+                                                  Content="{TemplateBinding PropertyValue}" 
+                                                  ContentTemplate="{TemplateBinding ExtendedEditorTemplate}" 
+                                                  Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style.Setters>
+        </Style>
+    </shellEdit:PropertyContainerStyleProvider.PropertyContainerStyle>
+    
+</shellEdit:PropertyContainerStyleProvider>
+    

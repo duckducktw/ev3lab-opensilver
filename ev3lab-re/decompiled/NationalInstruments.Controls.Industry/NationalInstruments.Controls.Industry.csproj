@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Industry</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Booleans\NationalInstruments.Controls.Booleans.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Numerics\NationalInstruments.Controls.Numerics.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="attitudeindicator.xaml" LogicalName="attitudeindicator.xaml" />
+    <Resource Include="beaker.xaml" LogicalName="beaker.xaml" />
+    <Resource Include="bitswitchnumeric_tdata.xaml" LogicalName="bitswitchnumeric_tdata.xaml" />
+    <Resource Include="bunsenburner.xaml" LogicalName="bunsenburner.xaml" />
+    <Resource Include="compass.sl.xaml" LogicalName="compass.sl.xaml" />
+    <Resource Include="condenser.xaml" LogicalName="condenser.xaml" />
+    <Resource Include="flame.sl.xaml" LogicalName="flame.sl.xaml" />
+    <Resource Include="flare.sl.xaml" LogicalName="flare.sl.xaml" />
+    <Resource Include="fuelgauge.xaml" LogicalName="fuelgauge.xaml" />
+    <Resource Include="glasspipe.xaml" LogicalName="glasspipe.xaml" />
+    <Resource Include="glasspipebend.xaml" LogicalName="glasspipebend.xaml" />
+    <Resource Include="glasstank_tdata.xaml" LogicalName="glasstank_tdata.xaml" />
+    <Resource Include="odometer.sl.xaml" LogicalName="odometer.sl.xaml" />
+    <Resource Include="primitives/attitudenumberstrip.sl.xaml" LogicalName="primitives/attitudenumberstrip.sl.xaml" />
+    <Resource Include="primitives/digitwheel.xaml" LogicalName="primitives/digitwheel.xaml" />
+    <Resource Include="retort.xaml" LogicalName="retort.xaml" />
+    <Resource Include="speedometer.xaml" LogicalName="speedometer.xaml" />
+    <Resource Include="tachometer.xaml" LogicalName="tachometer.xaml" />
+    <Resource Include="testtube.xaml" LogicalName="testtube.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+</Project>

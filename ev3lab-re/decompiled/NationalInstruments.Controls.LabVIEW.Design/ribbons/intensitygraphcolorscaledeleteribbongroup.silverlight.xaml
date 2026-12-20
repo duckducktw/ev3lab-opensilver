@@ -1,0 +1,15 @@
+﻿<local:IntensityGraphRibbonGroupBase x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.IntensityGraphColorScaleDeleteRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Ribbons"
+    smShell:RibbonPlacementProperties.ContextualTabName="IntensityGraphSelectionContext"                    
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"
+    Header="Delete">
+
+    <Grid x:Name="LayoutRoot">
+        <smRibbon:RibbonButton LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/DeleteMarker_32x32.png" ToolTipService.ToolTip="Delete" Text="Delete Marker" Size="Large" Command="{Binding DeleteCommand}"/>
+    </Grid>
+</local:IntensityGraphRibbonGroupBase>

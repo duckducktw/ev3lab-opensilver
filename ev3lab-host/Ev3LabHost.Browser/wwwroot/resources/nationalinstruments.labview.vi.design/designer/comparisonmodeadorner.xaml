@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.ComparisonModeAdorner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:sr="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon">
+    <UserControl.Resources>
+        <local:ComparisonModeToTextConverter x:Key="ComparisonModeToTextConverter"/>
+        <local:ComparisonModeToImageSrcConverter x:Key="ComparisonModeToImageSrcConverter"/>
+        <local:ComparisonModeEqualsCompareAggregates x:Key="ComparisonModeEqualsCompareAggregates"/>
+        <local:ComparisonModeEqualsCompareElements x:Key="ComparisonModeEqualsCompareElements"/>
+    </UserControl.Resources>
+    <sr:Button ToolTipService.ToolTip="{Binding Path=ComparisonMode, Converter={StaticResource ComparisonModeToTextConverter}}" Size="Small"
+               SmallImage="{Binding Path=ComparisonMode, Converter={StaticResource ComparisonModeToImageSrcConverter}}">
+        <sr:RibbonPopup>
+            <sr:MenuItem Image="Resources/BlockDiagram/CompareElements_16x16.png"
+                         IsChecked="{Binding Path=ComparisonMode, Converter={StaticResource ComparisonModeEqualsCompareElements}}"
+                         Text="Compare Elements" Activate="OnCompareElements"/>
+            <sr:MenuItem Image="Resources/BlockDiagram/CompareAggregates_16x16.png"
+                         IsChecked="{Binding Path=ComparisonMode, Converter={StaticResource ComparisonModeEqualsCompareAggregates}}"
+                         Text="Compare Aggregates" Activate="OnCompareAggregates"/>
+        </sr:RibbonPopup>
+    </sr:Button>
+</UserControl>

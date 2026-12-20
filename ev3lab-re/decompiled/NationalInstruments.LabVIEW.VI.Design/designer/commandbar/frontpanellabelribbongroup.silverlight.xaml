@@ -1,0 +1,14 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.CommandBar.FrontPanelLabelRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                            
+    smShell:RibbonPlacementProperties.ForPrimaryTab="True"
+    Header="Appearance"                    
+    
+    smShell:RibbonPlacementProperties.ContextualTabName = "FrontPanelEditingContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"
+    >
+
+    <smRibbon:RibbonCheckBox Content="Lock Label" x:Name="_lockLabel" Margin="2,4,0,0"/>
+</smRibbon:RibbonGroup>

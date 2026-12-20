@@ -1,0 +1,23 @@
+﻿<!--
+ *********************************************************************************************
+ * This code is Copyright 2009 by Philip A. Kin. This work may be                            *
+ * reproduced, in whole or in part, using any medium, including, but not                     *
+ * limited to, electronic transmission, CD-ROM, published in print, under the                *
+ * condition that this copyright notice remains intact.                                      *
+ *********************************************************************************************
+    -->
+
+<UserControl x:Class="NationalInstruments.Controls.RingPopupMenu"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Popup x:Name="_popMenu">
+            <Grid x:Name="_popGrid">
+                <Border Background="#f7f7f0" BorderBrush="#DDDDDD" BorderThickness="1">
+                    <StackPanel x:Name="_pnlRoot">
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Popup>
+    </Grid>
+</UserControl>

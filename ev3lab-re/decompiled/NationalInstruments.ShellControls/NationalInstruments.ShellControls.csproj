@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.ShellControls</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\Divelements.SandRibbon\Divelements.SandRibbon.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls.Numerics\NationalInstruments.Controls.Numerics.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="brusheditor.silverlight.xaml" LogicalName="brusheditor.silverlight.xaml" />
+    <Resource Include="colorpicker.silverlight.xaml" LogicalName="colorpicker.silverlight.xaml" />
+    <Resource Include="dynamicbuttontoolbar.xaml" LogicalName="dynamicbuttontoolbar.xaml" />
+    <Resource Include="loadinganimation.xaml" LogicalName="loadinganimation.xaml" />
+    <Resource Include="nullablenumerictextbox_tdata.sl.xaml" LogicalName="nullablenumerictextbox_tdata.sl.xaml" />
+    <Resource Include="nullableribbonnumerictextbox_tdata.sl.xaml" LogicalName="nullableribbonnumerictextbox_tdata.sl.xaml" />
+    <Resource Include="popupmenuframe.xaml" LogicalName="popupmenuframe.xaml" />
+    <Resource Include="resources/transparentbox.png" LogicalName="resources/transparentbox.png" />
+    <Resource Include="ribboncolorpicker.xaml" LogicalName="ribboncolorpicker.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="thintextbox.silverlight.xaml" LogicalName="thintextbox.silverlight.xaml" />
+  </ItemGroup>
+</Project>

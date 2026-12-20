@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.ContentOverlayHost"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    >
+    <Border BorderThickness="12,0,12,12">
+        
+        <Border.BorderBrush>
+            <SolidColorBrush Color="#70AFAFAF" />
+        </Border.BorderBrush>
+        
+        <Border BorderThickness="1,0,1,1" BorderBrush="#FF666666">
+            <Border.Effect>
+                <DropShadowEffect Opacity=".3" ShadowDepth="4" />
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#E4EBF6" />
+                            <GradientStop Offset="0.35" Color="#D9E7F9" />
+                            <GradientStop Offset="0.35" Color="#CADEF7" />
+                            <GradientStop Offset="1" Color="#DBF4FE" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Stretch">
+                        <TextBlock Text="Project 1 - " VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock.Foreground>
+                    	        <SolidColorBrush Color="#697079" />
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                        <TextBlock Text="Web LabVIEW" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock.Foreground>
+	                            <SolidColorBrush Color="#3E6AAA" />
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="0" Grid.RowSpan="2" x:Name="_contentOverlay" Background="Transparent"/>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

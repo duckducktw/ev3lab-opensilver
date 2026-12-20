@@ -1,0 +1,134 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- Checkbox Style -->
+    <Style x:Key="ShowHideCheckBoxStyle" TargetType="CheckBox">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ColorAnimation Duration="0" To="#FF2C2C2C" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxStrokeColor"/>
+                                        <ColorAnimation Duration="0" To="#FF2C2C2C" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxCheckedStrokeColor"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ColorAnimation Duration="0" To="#FF2C2C2C" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxStrokeColor"/>
+                                        <ColorAnimation Duration="0" To="#FF2C2C2C" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxCheckedStrokeColor"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled"/>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Checked">
+                                    <Storyboard>
+                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BoxChecked"/>
+                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="CheckIcon"/>
+                                        <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BoxUnchecked"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Unchecked"/>
+                                <VisualState x:Name="Indeterminate"/>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused"/>
+                                <VisualState x:Name="Unfocused"/>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid Height="15" Width="15" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0">
+                                <Path x:Name="BoxUnchecked" Margin="1.5" Stretch="Fill" StrokeMiterLimit="2.75" Data="F1 M 2.5,0.5L 9.49998,0.5C 10.6045,0.5 11.5,1.39542 11.5,2.5L 11.5,9.5C 11.5,10.6046 10.6045,11.5 9.49998,11.5L 2.5,11.5C 1.39551,11.5 0.5,10.6046 0.5,9.5L 0.5,2.5C 0.5,1.39542 1.39551,0.5 2.5,0.5 Z " UseLayoutRounding="False">
+                                    <Path.Stroke>
+                                        <SolidColorBrush x:Name="BoxStrokeColor" Color="#FF4C4C4C"/>
+                                    </Path.Stroke>
+                                </Path>
+                                <Path x:Name="BoxChecked" Opacity="0" Margin="1.5" Stretch="Fill" StrokeMiterLimit="2.75" Data="F1 M 12.9997,6.0426L 13,11.0001C 13,12.1046 12.1045,13.0001 11,13.0001L 4,13.0001C 2.89551,13.0001 2,12.1046 2,11.0001L 2,4.00006C 2,2.89551 2.89551,2.00006 4,2.00006L 10.6097,2" UseLayoutRounding="False">
+                                    <Path.Stroke>
+                                        <SolidColorBrush x:Name="BoxCheckedStrokeColor" Color="#FF4C4C4C"/>
+                                    </Path.Stroke>
+                                </Path>
+                                <Path x:Name="CheckIcon" Opacity="0" Width="10.8257" Height="11.11" Stretch="Fill" StrokeThickness="0.5" StrokeLineJoin="Round" Stroke="#FF0096FF"
+                                      Fill="#FF0096FF"  Margin="3.56,0.2,0.44,3.8" Data="F1 M 5.01459,4.83624L 3.81467,6.03619L 6.90015,11.0074L 8.78578,10.8359L 14.1404,1.59607L 13.4547,0.396179L 7.75725,7.75037L 5.01459,4.83624 Z " UseLayoutRounding="False"/>
+                            </Grid>
+                            <Rectangle Fill="Transparent"/>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ShowHideCheckBoxWhiteStyle" TargetType="CheckBox">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ColorAnimation Duration="0" To="#FFFFFFFF" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxStrokeColor"/>
+                                        <ColorAnimation Duration="0" To="#FFFFFFFF" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxCheckedStrokeColor"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ColorAnimation Duration="0" To="#FFFFFFFF" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxStrokeColor"/>
+                                        <ColorAnimation Duration="0" To="#FFFFFFFF" Storyboard.TargetProperty="Color" Storyboard.TargetName="BoxCheckedStrokeColor"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled"/>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="CheckStates">
+                                <VisualState x:Name="Checked">
+                                    <Storyboard>
+                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BoxChecked"/>
+                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="CheckIcon"/>
+                                        <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="BoxUnchecked"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Unchecked"/>
+                                <VisualState x:Name="Indeterminate"/>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused"/>
+                                <VisualState x:Name="Unfocused"/>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid Height="15" Width="15" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0">
+                                <Path x:Name="BoxUnchecked" Margin="1.5" Stretch="Fill" StrokeMiterLimit="2.75" Data="F1 M 2.5,0.5L 9.49998,0.5C 10.6045,0.5 11.5,1.39542 11.5,2.5L 11.5,9.5C 11.5,10.6046 10.6045,11.5 9.49998,11.5L 2.5,11.5C 1.39551,11.5 0.5,10.6046 0.5,9.5L 0.5,2.5C 0.5,1.39542 1.39551,0.5 2.5,0.5 Z " UseLayoutRounding="False">
+                                    <Path.Stroke>
+                                        <SolidColorBrush x:Name="BoxStrokeColor" Color="#FFFFFFFF"/>
+                                    </Path.Stroke>
+                                </Path>
+                                <Path x:Name="BoxChecked" Opacity="0" Margin="1.5" Stretch="Fill" StrokeMiterLimit="2.75" Data="F1 M 12.9997,6.0426L 13,11.0001C 13,12.1046 12.1045,13.0001 11,13.0001L 4,13.0001C 2.89551,13.0001 2,12.1046 2,11.0001L 2,4.00006C 2,2.89551 2.89551,2.00006 4,2.00006L 10.6097,2" UseLayoutRounding="False">
+                                    <Path.Stroke>
+                                        <SolidColorBrush x:Name="BoxCheckedStrokeColor" Color="#FFFFFFFF"/>
+                                    </Path.Stroke>
+                                </Path>
+                                <Path x:Name="CheckIcon" Opacity="0" Width="10.8257" Height="11.11" Stretch="Fill" StrokeThickness="0.5" StrokeLineJoin="Round" Stroke="#FFFFFFFF"
+                                      Fill="#FFFFFFFF"  Margin="3.56,0.2,0.44,3.8" Data="F1 M 5.01459,4.83624L 3.81467,6.03619L 6.90015,11.0074L 8.78578,10.8359L 14.1404,1.59607L 13.4547,0.396179L 7.75725,7.75037L 5.01459,4.83624 Z " UseLayoutRounding="False"/>
+                            </Grid>
+                            <Rectangle Fill="Transparent"/>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

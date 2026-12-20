@@ -1,0 +1,14 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphPlotsDeleteRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="2"
+    Header="Delete">
+
+    <Grid x:Name="LayoutRoot">
+        <smRibbon:RibbonButton LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/DeletePlot_32x32.png" Text="Delete Plot" ToolTipService.ToolTip="Delete Plot" Size="Large" Command="{Binding DeleteCommand}"/>
+    </Grid>
+</smRibbon:RibbonGroup>

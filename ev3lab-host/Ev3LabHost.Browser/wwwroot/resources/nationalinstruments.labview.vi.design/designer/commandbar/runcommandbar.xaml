@@ -1,0 +1,8 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.CommandBar.RunCommandBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"        
+    Header="Run">
+    <smRibbon:RibbonButton x:Name="_runButton" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_abortButton" Size="Large"/>
+</smRibbon:RibbonGroup>

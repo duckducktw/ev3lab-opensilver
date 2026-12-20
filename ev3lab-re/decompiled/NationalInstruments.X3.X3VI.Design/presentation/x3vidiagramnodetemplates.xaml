@@ -1,0 +1,41 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:x3viDesign="clr-namespace:NationalInstruments.X3.X3VI.Design;assembly=NationalInstruments.X3.X3VI.Design"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smDiagramsDesigner="clr-namespace:NationalInstruments.SourceModel.Diagrams.Design;assembly=NationalInstruments.SourceModel"
+    >
+    <DataTemplate x:Key="BooleanConstantFacade">
+        <x3viDesign:BooleanConstantControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.ConfigurableMethodCall">
+        <x3viDesign:X3VIBlockNodeView/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.SourceModel.Modeling.Wire">
+        <x3viDesign:X3WireControl />
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.ConfigurableWhileLoop">
+        <x3viDesign:ConfigurableWhileLoopControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.ConfigurableCaseStructure">
+        <x3viDesign:ConfigurableCaseStructureControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.ConfigurableFlatCaseStructure">
+        <x3viDesign:ConfigurableFlatCaseStructureControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.SequenceNode">
+        <x3viDesign:SequenceNodeControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.ConfigurableLoopTunnel">
+        <x3viDesign:X3TunnelControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.ConfigurableCaseTunnel">
+        <x3viDesign:X3TunnelControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.Comment">
+        <x3viDesign:X3CommentControl/>
+    </DataTemplate>
+    <DataTemplate x:Key="NationalInstruments.LabVIEW.VI.SourceModel.DataAccessor">
+        <Grid Width="0" Height="0"/>
+    </DataTemplate>
+</ResourceDictionary>

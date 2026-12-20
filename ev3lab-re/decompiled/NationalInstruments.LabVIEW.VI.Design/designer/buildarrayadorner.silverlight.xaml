@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.BuildArrayAdorner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:sr="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core">
+    <UserControl.Resources>
+        <coreConverters:BooleanToNotBooleanConverter x:Key="NotBooleanConverter"/>
+        <local:ConcatenateToTextConverter x:Key="ConcatenateToTextConverter"/>
+        <local:ConcatenateToImageSrcConverter x:Key="ConcatenateToImageSrcConverter"/>
+    </UserControl.Resources>
+    <sr:Button ToolTipService.ToolTip="{Binding Path=ConcatenateInputs, Converter={StaticResource ConcatenateToTextConverter}}" Size="Small"
+               SmallImage="{Binding Path=ConcatenateInputs, Converter={StaticResource ConcatenateToImageSrcConverter}}">
+        <sr:RibbonPopup>
+            <sr:MenuItem Image="Resources/BlockDiagram/BuildArray_16x16.png"
+                         IsChecked="{Binding Path=ConcatenateInputs, Converter={StaticResource NotBooleanConverter}}"
+                         Text="Build Array" Activate="OnBuildArray"/>
+            <sr:MenuItem Image="Resources/BlockDiagram/ConcatenateInputs_16x16.png" IsChecked="{Binding Path=ConcatenateInputs}"
+                         Text="Concatenate Inputs" Activate="OnConcatenateInputs"/>
+        </sr:RibbonPopup>
+    </sr:Button>
+</UserControl>

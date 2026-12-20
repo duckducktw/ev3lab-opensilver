@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Microsoft.Silverlight.Testing</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Remove="client/classictestpage.xaml" />
+    <Resource Remove="client/clientbuttons.xaml" />
+    <Resource Remove="client/clientresources.xaml" />
+    <Resource Remove="client/controls/common/common.xaml" />
+    <Resource Remove="client/controls/gridsplitter/gridsplitter.xaml" />
+    <Resource Remove="client/controls/headereditemscontrol/headereditemscontrol.xaml" />
+    <Resource Remove="client/controls/treeview/treeview.xaml" />
+    <Resource Remove="client/controls/treeview/treeviewitem.xaml" />
+    <Resource Remove="client/header.xaml" />
+    <Resource Remove="client/layouttransformer.xaml" />
+    <Resource Remove="client/mobileclientresources.xaml" />
+    <Resource Remove="client/mobilestartup.xaml" />
+    <Resource Remove="client/mobiletestexceptiondetails.xaml" />
+    <Resource Remove="client/mobiletestmethoddetails.xaml" />
+    <Resource Remove="client/mobiletestpage.xaml" />
+    <Resource Remove="client/notifications.xaml" />
+    <Resource Remove="client/slide.xaml" />
+    <Resource Remove="client/tageditor.xaml" />
+    <Resource Remove="client/testexceptiondetails.xaml" />
+    <Resource Remove="client/testmethoddetails.xaml" />
+    <Resource Remove="client/testpage.xaml" />
+    <Resource Remove="customdictionary.xml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="client/classictestpage.xaml" LogicalName="client/classictestpage.xaml" />
+    <Resource Include="client/clientbuttons.xaml" LogicalName="client/clientbuttons.xaml" />
+    <Resource Include="client/clientresources.xaml" LogicalName="client/clientresources.xaml" />
+    <Resource Include="client/controls/common/common.xaml" LogicalName="client/controls/common/common.xaml" />
+    <Resource Include="client/controls/gridsplitter/gridsplitter.xaml" LogicalName="client/controls/gridsplitter/gridsplitter.xaml" />
+    <Resource Include="client/controls/headereditemscontrol/headereditemscontrol.xaml" LogicalName="client/controls/headereditemscontrol/headereditemscontrol.xaml" />
+    <Resource Include="client/controls/treeview/treeview.xaml" LogicalName="client/controls/treeview/treeview.xaml" />
+    <Resource Include="client/controls/treeview/treeviewitem.xaml" LogicalName="client/controls/treeview/treeviewitem.xaml" />
+    <Resource Include="client/header.xaml" LogicalName="client/header.xaml" />
+    <Resource Include="client/layouttransformer.xaml" LogicalName="client/layouttransformer.xaml" />
+    <Resource Include="client/mobileclientresources.xaml" LogicalName="client/mobileclientresources.xaml" />
+    <Resource Include="client/mobilestartup.xaml" LogicalName="client/mobilestartup.xaml" />
+    <Resource Include="client/mobiletestexceptiondetails.xaml" LogicalName="client/mobiletestexceptiondetails.xaml" />
+    <Resource Include="client/mobiletestmethoddetails.xaml" LogicalName="client/mobiletestmethoddetails.xaml" />
+    <Resource Include="client/mobiletestpage.xaml" LogicalName="client/mobiletestpage.xaml" />
+    <Resource Include="client/notifications.xaml" LogicalName="client/notifications.xaml" />
+    <Resource Include="client/slide.xaml" LogicalName="client/slide.xaml" />
+    <Resource Include="client/tageditor.xaml" LogicalName="client/tageditor.xaml" />
+    <Resource Include="client/testexceptiondetails.xaml" LogicalName="client/testexceptiondetails.xaml" />
+    <Resource Include="client/testmethoddetails.xaml" LogicalName="client/testmethoddetails.xaml" />
+    <Resource Include="client/testpage.xaml" LogicalName="client/testpage.xaml" />
+    <Resource Include="customdictionary.xml" LogicalName="customdictionary.xml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTesting.Silverlight">
+      <HintPath>xap/Microsoft.VisualStudio.QualityTools.UnitTesting.Silverlight.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

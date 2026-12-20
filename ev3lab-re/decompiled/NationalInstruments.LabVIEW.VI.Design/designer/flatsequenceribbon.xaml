@@ -1,0 +1,15 @@
+﻿<smRibbon:RibbonTab x:Class="NationalInstruments.LabVIEW.VI.Design.FlatSequenceRibbon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Configuration">
+    <smRibbon:RibbonGroup Header="Structure">
+        <smRibbon:RibbonToggleButton x:Name="_autoGrow" Size="Large"/>
+        <smRibbon:RibbonButton x:Name="_removeStructure" Size="Large"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup Header="Sequence">
+        <smRibbon:RibbonButton x:Name="_addBefore" Size="Large"/>
+        <smRibbon:RibbonButton x:Name="_addAfter" Size="Large"/>
+        <smRibbon:RibbonButton x:Name="_deleteFrame" Size="Large"/>
+    </smRibbon:RibbonGroup>
+</smRibbon:RibbonTab>

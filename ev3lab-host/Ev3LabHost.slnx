@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Ev3LabHost.Browser/Ev3LabHost.Browser.csproj" />
+  <Project Path="Ev3LabHost/Ev3LabHost.csproj" />
+</Solution>

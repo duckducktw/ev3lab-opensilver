@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.EventScriptActionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    MinWidth="310">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <local:ExpressionPropertyValueConverter x:Key="ExpressionPropertyValueConverter"/>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <Border BorderThickness="0" BorderBrush="Black">
+  <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="_scriptValue"
+                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" 
+                 Text="{Binding Script, Mode=TwoWay, Converter={StaticResource ExpressionPropertyValueConverter}}" 
+                 Margin="2"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 ToolTipService.Placement="Bottom">
+        </TextBox>
+    <ScrollViewer Grid.Column="0" Grid.Row="1"  Grid.ColumnSpan="2" Margin="2"
+                  VerticalScrollBarVisibility="Visible"
+                 HorizontalScrollBarVisibility="Auto"
+                HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch">
+    <TextBlock>
+            <Run>Syntax Examples:</Run>
+            <Run>Script Supports:</Run>
+            <LineBreak/>
+            <LineBreak/>
+            <Run>Variable declarations (int x or double y)</Run>
+            <LineBreak/>
+            <Run>Numeric expressions on variables</Run>
+            <LineBreak/>
+            <Run>Math functions</Run>
+            <LineBreak/>
+            <Run>runtime.SetProperty("ControlName.PropertyName", value)</Run>
+            <LineBreak/>
+            <Run>variable = runtime.GetProperty("ControlName.PropertyName")</Run>
+            <LineBreak/>
+            <Run>variable = runtime.Color("Red")</Run>
+            <LineBreak/>
+            <Run>runtime.StartAnimation("ControlName.AnimationName")</Run>
+            <LineBreak/>
+            <Run>runtime.StopAnimation("ControlName.AnimationName")</Run>
+            <LineBreak/>
+            <LineBreak/>
+            <Run>NOTE: Do NOT end lines with a semicolon</Run>
+    </TextBlock>
+    </ScrollViewer>
+    <Button Content="Check syntax" Width="Auto" Grid.Row="2" Grid.Column="0" Click="Button_Click" Margin="2"/>
+  </Grid>
+  </Border>
+</UserControl>

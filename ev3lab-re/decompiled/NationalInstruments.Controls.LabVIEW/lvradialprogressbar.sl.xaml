@@ -1,0 +1,157 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niLabVIEW="clr-namespace:NationalInstruments.Controls"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.LabVIEW;component/Themes/Brushes.xaml" />
+        <ResourceDictionary Source="/NationalInstruments.Controls.LabVIEW;component/Themes/Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="niLabVIEW:LVRadialProgressBar">
+        <Setter Property="Minimum" Value="0" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="Value" Value="75" />
+        <Setter Property="Height" Value="100" />
+        <Setter Property="Width" Value="101" />
+        <Setter Property="Foreground" Value="#FFFC9B18" />
+        <Setter Property="Background" Value="#FFD2D5D8" />
+        <Setter Property="FillBrush" Value="#FF027CB8" />
+        <Setter Property="BorderBrush" Value="{StaticResource System-BorderBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niLabVIEW:LVRadialProgressBar">
+                  <Grid>
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                          <VisualState x:Name="Determinate" />
+                          <VisualState x:Name="Indeterminate">
+                            <Storyboard RepeatBehavior="Forever">
+                              <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="PercentageDisplay" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+                              </DoubleAnimationUsingKeyFrames>
+                              <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="CompleteFill" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+                              </DoubleAnimationUsingKeyFrames>
+                              <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="IndeterminateFill" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+                              </DoubleAnimationUsingKeyFrames>
+                              <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetName="PartialFill" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+                              </DoubleAnimationUsingKeyFrames>
+                              <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.Rotation)" Storyboard.TargetName="IndeterminateFill">
+                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                <EasingDoubleKeyFrame KeyTime="0:0:1" Value="360" />
+                              </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                          </VisualState>
+                        </VisualStateGroup>
+                      </VisualStateManager.VisualStateGroups>
+                    <Viewbox>
+                      <Grid Margin="0" Width="52" Height="52">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.154*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.25*" />
+                          <ColumnDefinition Width="0.25*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.154*" />
+                          <ColumnDefinition Width="0.019*" />
+                          <ColumnDefinition Width="0.019*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.154*" />
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.115*" />
+                          <RowDefinition Height="0.155*" />
+                          <RowDefinition Height="0.152*" />
+                          <RowDefinition Height="0.115*" />
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.154*" />
+                          <RowDefinition Height="0.019*" />
+                          <RowDefinition Height="0.019*" />
+                        </Grid.RowDefinitions>
+
+                        <Path x:Name="Border" Stretch="Fill" Data="F1 M 26,1.52588e-005C 40.3594,1.52588e-005 52,11.6406 52,26C 52,40.3594 40.3594,52 26,52C 11.6406,52 -2.54313e-006,40.3594 -2.54313e-006,26C -2.54313e-006,11.6406 11.6406,1.52588e-005 26,1.52588e-005 Z M 26,12.0001C 18.268,12.0001 12,18.2681 12,26.0001C 12,33.732 18.268,40 26,40C 33.732,40 40,33.732 40,26.0001C 40,18.2681 33.732,12.0001 26,12.0001 Z " Margin="0" UseLayoutRounding="False" Grid.RowSpan="14" Grid.ColumnSpan="14"
+                              Fill="{TemplateBinding BorderBrush}" />
+                    
+                        <Path x:Name="Background" Stretch="Fill" Fill="White" Data="F1 M 26,1.00002C 39.8071,1.00002 51,12.1929 51,26C 51,39.8071 39.8071,51 26,51C 12.1929,51 0.999997,39.8071 0.999997,26C 0.999997,12.1929 12.1929,1.00002 26,1.00002 Z M 26,11.0001C 17.7157,11.0001 11,17.7158 11,26.0001C 11,34.2843 17.7157,41 26,41C 34.2843,41 41,34.2843 41,26.0001C 41,17.7158 34.2843,11.0001 26,11.0001 Z " Margin="0" UseLayoutRounding="False" Grid.Row="1" Grid.RowSpan="12" Grid.Column="1" Grid.ColumnSpan="12" />
+                        <Path x:Name="Track" Stretch="Fill" Fill="{TemplateBinding Background}" Data="F1 M 26,2C 39.2548,2 50,12.7452 50,26C 50,39.2548 39.2548,50 26,50C 12.7452,50 2,39.2548 2,26C 2,12.7452 12.7452,2 26,2 Z M 26,10.0001C 17.1634,10.0001 9.99999,17.1635 9.99999,26.0001C 9.99999,34.8366 17.1634,42.0001 26,42.0001C 34.8365,42.0001 42,34.8366 42,26.0001C 42,17.1635 34.8365,10.0001 26,10.0001 Z " Margin="0" UseLayoutRounding="False" Grid.Row="2" Grid.RowSpan="10" Grid.Column="2" Grid.ColumnSpan="10" />
+
+                        <Ellipse x:Name="CompleteFill" Fill="{Binding FillBrush, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Fill" Grid.Row="2" Grid.RowSpan="10" Grid.Column="2" Grid.ColumnSpan="10" Margin="0" Opacity="0" />
+                        <Path x:Name="PartialFill" Fill="{Binding FillBrush, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,0,-0.141" UseLayoutRounding="False" Grid.Row="2" Grid.RowSpan="10" Grid.Column="2" Grid.ColumnSpan="10" Opacity="1">
+                          <Path.Data>
+                            <PathGeometry FillRule="Nonzero">
+                              <PathFigure x:Name="PART_FillPath" StartPoint="24,24" IsClosed="True">
+                                <LineSegment Point="24,0" />
+                                <ArcSegment x:Name="PART_FillArc" Size="24,24" SweepDirection="Clockwise" Point="48,24" />
+                              </PathFigure>
+                            </PathGeometry>
+                          </Path.Data>
+                        </Path>
+                        <Path x:Name="IndeterminateFill" Stretch="Fill" Data="F1 M 26,2C 39.2548,2 50,12.7452 50,26C 50,39.2548 39.2548,50 26,50C 12.7452,50 2,39.2548 2,26C 2,12.7452 12.7452,2 26,2 Z M 26,10.0001C 17.1634,10.0001 9.99999,17.1635 9.99999,26.0001C 9.99999,34.8366 17.1634,42.0001 26,42.0001C 34.8365,42.0001 42,34.8366 42,26.0001C 42,17.1635 34.8365,10.0001 26,10.0001 Z " Margin="0" UseLayoutRounding="False" Grid.Row="2" Grid.RowSpan="10" Grid.Column="2" Grid.ColumnSpan="10" RenderTransformOrigin="0.5,0.5" Opacity="0">
+                          <Path.RenderTransform>
+                            <CompositeTransform />
+                          </Path.RenderTransform>
+                          <Path.Fill>
+                            <LinearGradientBrush EndPoint="0.691,0.634" SpreadMethod="Repeat" StartPoint="1.862,1.23">
+                              <LinearGradientBrush.Transform>
+                                <TransformGroup>
+                                  <TranslateTransform X="0" />
+                                  <SkewTransform AngleX="-30" />
+                                </TransformGroup>
+                              </LinearGradientBrush.Transform>
+                              <GradientStop Color="Transparent" Offset="0.38" />
+                              <GradientStop Color="#7FFFFFFF" Offset="0.45" />
+                              <GradientStop Color="Transparent" Offset="0.62" />
+                              <GradientStop Color="#99FFFFFF" Offset="0.55" />
+                            </LinearGradientBrush>
+                          </Path.Fill>
+                        </Path>
+                        <Path x:Name="TrackGradient" Stretch="Fill" Data="F1 M 26,2C 39.2548,2 50,12.7452 50,26C 50,39.2548 39.2548,50 26,50C 12.7452,50 2,39.2548 2,26C 2,12.7452 12.7452,2 26,2 Z M 26,10.0001C 17.1634,10.0001 9.99999,17.1635 9.99999,26.0001C 9.99999,34.8366 17.1634,42.0001 26,42.0001C 34.8365,42.0001 42,34.8366 42,26.0001C 42,17.1635 34.8365,10.0001 26,10.0001 Z " Margin="0" UseLayoutRounding="False" Grid.Row="2" Grid.RowSpan="10" Grid.Column="2" Grid.ColumnSpan="10">
+                          <Path.Fill>
+                            <RadialGradientBrush RadiusX="0.5" RadiusY="0.5" Center="0.500651,0.499349" GradientOrigin="0.500651,0.499349">
+                              <RadialGradientBrush.RelativeTransform>
+                                <TransformGroup />
+                              </RadialGradientBrush.RelativeTransform>
+                              <GradientStop Color="#00FFFFFF" Offset="0.621" />
+                              <GradientStop Color="#B3FFFFFF" Offset="0.629" />
+                              <GradientStop Color="#C6FFFFFF" Offset="0.715805" />
+                              <GradientStop Color="#D1FFFFFF" Offset="0.765957" />
+                              <GradientStop Color="#C7FFFFFF" Offset="0.805471" />
+                              <GradientStop Color="#BFFFFFFF" Offset="0.866261" />
+                              <GradientStop Color="#A4FFFFFF" Offset="0.931611" />
+                              <GradientStop Color="#91FFFFFF" Offset="0.977204" />
+                              <GradientStop Color="#73FFFFFF" Offset="1" />
+                            </RadialGradientBrush>
+                          </Path.Fill>
+                        </Path>
+                        <Ellipse x:Name="Cap1" Grid.ColumnSpan="8" Grid.Column="3" Fill="White" Grid.Row="3" Grid.RowSpan="8" />
+                        <Ellipse x:Name="Cap2" Grid.ColumnSpan="6" Grid.Column="4" Fill="{TemplateBinding BorderBrush}" Grid.Row="4" Grid.RowSpan="6" />
+                        <Ellipse x:Name="Cap3" Grid.ColumnSpan="4" Grid.Column="5" Fill="White" Grid.Row="5" Grid.RowSpan="4" />
+                      </Grid>
+                    </Viewbox>
+                    
+                    <StackPanel x:Name="PercentageDisplay" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Visibility="{Binding IsPercentVisible, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibility}}">
+                      <TextBlock Text="{Binding FillPercent, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
+                                  FontFamily="{TemplateBinding FontFamily}" />
+                      <TextBlock Text="%" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
+                                 FontFamily="{TemplateBinding FontFamily}" />
+                    </StackPanel>
+                  </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

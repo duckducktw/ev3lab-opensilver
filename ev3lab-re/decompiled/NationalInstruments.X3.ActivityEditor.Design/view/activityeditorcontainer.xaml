@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.ActivityEditorContainer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"      
+    mc:Ignorable="d"
+    d:DesignHeight="600" d:DesignWidth="800">
+    <UserControl.Resources>
+        <local:ActivitySizingHelper x:Key="ActivitySizingHelper"/>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <!-- this seperates out the parts of the activity control like toolbar, filmstrip and main slide view-->
+
+    <Grid x:Name="LayoutRoot" Margin="0,0,0,0">
+        <Border BorderBrush="{StaticResource ActivityEditorBorderBrush}" CornerRadius="3,0,3,3" BorderThickness="1" Background="#FF41AACD"
+                Visibility="{Binding TeacherMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+        <Border BorderBrush="{StaticResource ActivityEditorBorderBrush}" CornerRadius="3,0,3,3" BorderThickness="1"
+                Visibility="{Binding TeacherMode, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.170056,1.00169" EndPoint="0.170056,-0.00323575">
+                    <LinearGradientBrush.GradientStops>
+                        <GradientStop Color="#FFE4E4E4" Offset="0"/>
+                        <GradientStop Color="#FFEDEDED" Offset="0.266913"/>
+                        <GradientStop Color="#FFF7F7F7" Offset="0.544503"/>
+                        <GradientStop Color="#FFFAFAFA" Offset="0.743455"/>
+                        <GradientStop Color="#FFFEFEFE" Offset="1"/>
+                    </LinearGradientBrush.GradientStops>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <Grid MaxHeight="{Binding EditModeMaxHeight, Source={StaticResource ActivitySizingHelper}}"
+              Margin="{Binding OuterBorderThickness, Source={StaticResource ActivitySizingHelper}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="1">
+                <local:ActivityEditorSlideView x:Name="_slideView"/>
+            </Grid>
+            <Grid Grid.Column="0" Margin="0,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <local:ActivityEditorSlideFilmstrip x:Name="_filmstrip" Grid.Row="0"/>
+                <local:ActivityEditorAddDeleteBar Grid.Row="1" Margin="0"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

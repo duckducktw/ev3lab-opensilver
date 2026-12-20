@@ -1,0 +1,55 @@
+﻿<smRibbon:RibbonTab x:Class="NationalInstruments.LabVIEW.VI.Design.DataAccessorRibbon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    Header="Configuration"
+    >
+    <smRibbon:RibbonTab.Resources>
+        <local:CanEditPropertyConverter x:Key="CanEditPropertyConverter"/>
+        <local:PropertyConverter x:Key="PropertyConverter"/>
+        <local:PropertyIdentifierConverter x:Key="PropertyIdentifierConverter"/>
+        <DataTemplate x:Key="PropertyEntryTemplate">
+            <TextBlock Text="{Binding Path=PropertyName, Converter={StaticResource PropertyConverter}}"/>
+        </DataTemplate>
+        <DataTemplate x:Key="DPBindingTemplate">
+            <TextBlock Text="{Binding Path=PropertyIdentifier, Converter={StaticResource PropertyIdentifierConverter}}" />
+        </DataTemplate>
+    </smRibbon:RibbonTab.Resources>
+    <local:CreateFromTerminalRibbonGroup x:Name="_createGroup"/>
+    <smRibbon:RibbonGroup Header="Replace">
+        <smRibbon:RibbonButton x:Name="_replaceWithTerminal" Size="Large"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup Header="Find">
+        <smRibbon:RibbonButton x:Name="_findControls" Size="Medium"/>
+        <smRibbon:RibbonButton x:Name="_findTerminals" Size="Medium"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup Header="Terminal" x:Name="_terminalGroup">
+        <smRibbon:RibbonLabel Text="Link To"/>
+        <smRibbon:RibbonComboBox x:Name="_linkTo" VerticalAlignment="Bottom" MinWidth="90" MaxWidth="180" MaxHeight="22" Margin="0,0,5,24"/>
+        <smRibbon:RibbonLabel Text="Property" 
+                              Visibility="{Binding Path=DataItemEditor, Converter={StaticResource CanEditPropertyConverter}, ConverterParameter=Multi}"/>
+        <smRibbon:RibbonComboBox x:Name="_emptyProperties" MinWidth="90"
+              Visibility="{Binding Path=DataItemEditor, Converter={StaticResource CanEditPropertyConverter}, ConverterParameter=Zero}"/>
+        <smRibbon:RibbonComboBox x:Name="_properties" MinWidth="90" MaxWidth="180" DropDownOpened="HandlePropertyOpened" DropDownClosed="HandlePropertyClosed" 
+                  Loaded="HandlePropertyLoaded" SelectionChanged="HandlePropertyChanged"
+              Visibility="{Binding Path=DataItemEditor, Converter={StaticResource CanEditPropertyConverter}}"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup Header="Input/Output">
+        <smRibbon:RibbonButton x:Name="_connectorPane" Size="Large">
+            <smRibbon:RibbonPopup>
+                <sdkDesigner:AdornerPopupPanel x:Name="_connectorPanePanel" Title="Modify Parameter on Connector Pane">
+                    <local:DataItemConnectorPaneEditor DataContext="{Binding DataItemEditor}"/>
+                </sdkDesigner:AdornerPopupPanel>
+            </smRibbon:RibbonPopup>
+        </smRibbon:RibbonButton>
+        <smRibbon:RibbonToggleButton x:Name="_read" Size="Medium"/>
+        <smRibbon:RibbonToggleButton x:Name="_write" Size="Medium"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup Header="Data">
+        <smRibbon:RibbonButton x:Name="_type" Size="Large">
+            <smRibbon:RibbonPopup x:Name="_selectTypePanel"/>
+        </smRibbon:RibbonButton>
+    </smRibbon:RibbonGroup>
+</smRibbon:RibbonTab>

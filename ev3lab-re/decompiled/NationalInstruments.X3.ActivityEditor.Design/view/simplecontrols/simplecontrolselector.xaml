@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.SimpleControlSelector"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls"
+    xmlns:ch="clr-namespace:NationalInstruments.ContextHelp;assembly=NationalInstruments.ContextHelp.Associations"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    
+    <UserControl.Resources>
+        <local:AddParameterToFileName x:Key="AddParameterToFileName"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid>
+            <Rectangle Fill="Transparent" StrokeThickness="0"/>
+            <!-- This is to catch hits when we scroll over for-->
+            <Grid>
+                <Viewbox x:Name="_viewbox"/>
+                <Grid x:Name="_nonViewboxGrid">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ItemsControl x:Name="_simpleControlsItemsControl" Margin="0,0,-8,-8" >
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <toolkit:WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,8,8">
+                                        <X3BaseView:ImageButton Click="ChangeSimpleControlButton_Click"
+                                                                ToolTipService.ToolTip="{Binding Name}"
+                                                                ch:AttachedProperties.HelpId="{Binding ContextHelpKey}"
+                                                                ImageSource="{Binding SelectorImagePath}"
+                                                                ImageSourceMouseOver="{Binding SelectorImagePath, Converter={StaticResource AddParameterToFileName}, ConverterParameter='-mouseover'}" 
+                                                                ImageSourcePressed="{Binding SelectorImagePath, Converter={StaticResource AddParameterToFileName}, ConverterParameter='-pressed'}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid x:Name="_moreButton" Visibility="Collapsed" Grid.Column="1">
+                            <Button Click="More_Click" Content="More" Margin="5,0,0,0"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" Padding="15,3,15,3"
+                                    Style="{StaticResource CommonTextButtonStyle}" FontSize="12"/>
+                        </Grid>
+                        <Grid x:Name="_allControls" Visibility="Collapsed">
+                            <ListBox x:Name="_allControlsLisbox" Height="130" Width="130" SelectionChanged="_allControlsLisbox_SelectionChanged">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

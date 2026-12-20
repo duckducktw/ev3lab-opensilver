@@ -1,0 +1,45 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.TerminalDisplayTool"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"                
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+                                IsHitTestVisible="True"
+                                Background="Transparent">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+        <RowDefinition x:Name="_topRow" Height="*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition x:Name="_bottomRow" Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid x:Name="_iconEditorGrid" Grid.Row="1" Grid.Column="2" />
+    
+    <!-- top -->
+    <Rectangle IsHitTestVisible="False" Fill="#F0FFFFFF" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" Stroke="#F0FFFFFF" StrokeThickness="0" />
+    <!-- left -->
+    <Rectangle IsHitTestVisible="False" Fill="#F0FFFFFF" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Stroke="#F0FFFFFF" StrokeThickness="0" Margin="0,-0.1,0,-0.1" />
+    <!-- bottom -->
+    <Rectangle IsHitTestVisible="False" Fill="#F0FFFFFF" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" Stroke="#F0FFFFFF" StrokeThickness="0"  />
+    <!-- right -->
+    <Rectangle IsHitTestVisible="False" Fill="#F0FFFFFF" Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2" Stroke="#F0FFFFFF" StrokeThickness="0" Margin="0,-0.1,0,-0.1"  />
+
+    <TextBlock Text="Inputs" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,0" FontSize="6" Foreground="#FFCCCCCC" />
+    <TextBlock Text="Outputs" Grid.Row="0" Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="2,0,0,0" FontSize="6" Foreground="#FFCCCCCC" />
+    
+    <viDesign:TerminalDisplayGrid Grid.Column="0" x:Name="DisplayGrid" IsHitTestVisible="False" Background="Transparent" DataContext="{Binding Path=Parent.Parent}"
+                                    PlacedTerminalCallDirection="None" Grid.ColumnSpan="5" Grid.RowSpan="3" />
+
+    <viDesign:TerminalDisplayGrid x:Name="InputsCanvas" Background="Transparent" MinWidth="10" IsHitTestVisible="False"
+                                  DataContext="{Binding Path=Parent.Parent}" Height="0" Grid.RowSpan="2"
+                                    PlacedTerminalCallDirection="Input" HorizontalAlignment="Stretch" Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" />
+
+    <viDesign:TerminalDisplayGrid x:Name="OutputsCanvas" Background="Transparent" MinWidth="10" IsHitTestVisible="False"
+                                  DataContext="{Binding Path=Parent.Parent}" Height="0" Grid.RowSpan="2"
+                                    PlacedTerminalCallDirection="Output" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.Row="1" Grid.Column="3" />
+</Grid>

@@ -1,0 +1,29 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.ProjectExplorer.Presentation.ProjectExplorerRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:converters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    Header="Project"    
+                      
+    smShell:RibbonPlacementProperties.ContextualTabName="PROJECTEXPLORER_CONTEXT"
+    >
+    <smRibbon:RibbonGroup.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </smRibbon:RibbonGroup.Resources>
+
+    <smRibbon:RibbonButton x:Name="_NewFolderButton" Visibility="{Binding Path=ShowFolderContent, Converter={StaticResource BooleanToVisibilityConverter}}" Size="Medium" />
+    <smRibbon:RibbonButton x:Name="_RenameItemButton" Size="Medium" />
+    <smRibbon:RibbonButton x:Name="_AddExistingItemButton" Size="Medium" />
+    <StackPanel>
+        <smRibbon:RibbonLabel Text="Sort Option:" Visibility="{Binding Path=ShowFolderContent, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+        <smRibbon:RibbonComboBox x:Name="_SortType" Width="125" SelectionChanged="OnSortTypeChanged" Visibility="{Binding Path=ShowFolderContent, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <smRibbon:RibbonComboBoxItem Name="_SortType_Name">Name</smRibbon:RibbonComboBoxItem>
+            <smRibbon:RibbonComboBoxItem Name="_SortType_Custom">Custom</smRibbon:RibbonComboBoxItem>
+            <smRibbon:RibbonComboBoxItem Name="_SortType_Parent">Same as Parent</smRibbon:RibbonComboBoxItem>
+        </smRibbon:RibbonComboBox>
+    </StackPanel>
+</smRibbon:RibbonGroup>

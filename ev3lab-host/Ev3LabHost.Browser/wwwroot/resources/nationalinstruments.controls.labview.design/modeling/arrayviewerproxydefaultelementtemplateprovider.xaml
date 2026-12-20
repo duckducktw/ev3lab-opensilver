@@ -1,0 +1,9 @@
+<cldm:DataTemplateProvider x:Class="NationalInstruments.Controls.LabVIEW.Design.Modeling.ArrayViewerProxyDefaultElementTemplateProvider"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:cldm="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Modeling"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <DataTemplate>
+        <Rectangle Width="70" Height="70" Fill="#00FF0000" />
+    </DataTemplate>
+</cldm:DataTemplateProvider>

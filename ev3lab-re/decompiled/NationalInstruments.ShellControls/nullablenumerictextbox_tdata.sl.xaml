@@ -1,0 +1,597 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.ShellControls"
+    xmlns:ni="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    >
+
+    <Style TargetType="local:DoubleNullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:DoubleNullableNumericTextBox">
+                    <Grid>
+                        <ni:DoubleNumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:SingleNullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:SingleNullableNumericTextBox">
+                    <Grid>
+                        <ni:SingleNumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int64NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int64NullableNumericTextBox">
+                    <Grid>
+                        <ni:Int64NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int32NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int32NullableNumericTextBox">
+                    <Grid>
+                        <ni:Int32NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int16NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int16NullableNumericTextBox">
+                    <Grid>
+                        <ni:Int16NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:Int8NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:Int8NullableNumericTextBox">
+                    <Grid>
+                        <ni:Int8NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt64NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt64NullableNumericTextBox">
+                    <Grid>
+                        <ni:UInt64NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt32NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt32NullableNumericTextBox">
+                    <Grid>
+                        <ni:UInt32NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt16NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt16NullableNumericTextBox">
+                    <Grid>
+                        <ni:UInt16NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="local:UInt8NullableNumericTextBox">
+        <Setter Property="MinWidth" Value="16"/>
+        <Setter Property="MinHeight" Value="1"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0.506,1.097" StartPoint="0.506,-0.001">
+                    <GradientStop Color="#FFC2C2C2" Offset="0.28"/>
+                    <GradientStop Color="#FF030303" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:UInt8NullableNumericTextBox">
+                    <Grid>
+                        <ni:UInt8NumericTextBox x:Name="PART_CoreNumeric"
+                                                 Background="{TemplateBinding Background}"
+                                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                                 ButtonsLocation="{TemplateBinding ButtonsLocation}"
+                                                 CoercionMode="{TemplateBinding CoercionMode}"
+                                                 Foreground="Transparent"
+                                                 Height="{TemplateBinding Height}"
+                                                 HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                 InteractionMode="{TemplateBinding InteractionMode}"
+                                                 Interval="{TemplateBinding Interval}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 IsHitTestVisible="{TemplateBinding IsHitTestVisible}"
+                                                 MaxHeight="{TemplateBinding MaxHeight}"
+                                                 MaxWidth="{TemplateBinding MaxWidth}"
+                                                 MinHeight="{TemplateBinding MinHeight}"
+                                                 MinWidth="{TemplateBinding MinWidth}"
+                                                 Range="{TemplateBinding Range}"
+                                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}"
+                                                 VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                 Visibility="{TemplateBinding Visibility}"
+                                                 Width="{TemplateBinding Width}"
+                                                 Padding="{TemplateBinding Padding}"
+                                                 />
+                        <TextBlock x:Name="PART_Watermark" 
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Text="       " 
+                                   IsHitTestVisible="False" 
+                                   MinWidth="0" 
+                                   VerticalAlignment="Center" 
+                                   TextAlignment="Right"
+                                   />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

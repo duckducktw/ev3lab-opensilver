@@ -1,0 +1,364 @@
+﻿<coreSupport:BaseWindow x:Class="NationalInstruments.LabVIEW.VI.Design.EditArrayValuesDialog"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+                 xmlns:base="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+                 xmlns:coreSupport="clr-namespace:NationalInstruments.Core.Platform;assembly=NationalInstruments.Core"                      
+                xmlns:ni="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+                xmlns:niLV="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.LabVIEW"
+                 xmlns:mscorlib="clr-namespace:System;assembly=mscorlib"
+                 xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+                 Title="Values">
+    <Grid x:Name="_layoutRoot" Background="#F8F8F8">
+        <Grid.Resources>
+            <coreConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+            <!-- This could be replaced with a class that just has these few properties instead of using a whole TextBox. -->
+            <TextBox x:Key="_externalTextBoxLink" 
+                     x:Name="_externalTextBoxLink" 
+                     AcceptsReturn="True"
+                     />
+
+            <DataTemplate x:Key="_stringTemplate">
+                <niLV:StringControl Width="200" 
+                                          Height="60" 
+                                          MaxHeight="60" 
+                                          Margin="2" 
+                                          FontSize="10" 
+                                          VerticalScrollBarVisibility="Auto" 
+                                          TextWrapping="Wrap"
+                                          AcceptsReturn="{Binding AcceptsReturn, Source={StaticResource _externalTextBoxLink}}" 
+                                          Text="{Binding Path=Value, Mode=TwoWay}"
+                                          BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}" 
+                                          SelectOnFocus ="True"
+                                          >
+                    <niLV:StringControl.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Grid x:Name="RootElement">
+                                            <VisualStateManager.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualState x:Name="Normal" />
+                                                    <VisualState x:Name="MouseOver">
+                                                        <Storyboard>
+                                                            <ColorAnimationUsingKeyFrames Storyboard.TargetName="MouseOverBorder" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)">
+                                                                <SplineColorKeyFrame KeyTime="0" Value="#FF99C1E2" />
+                                                            </ColorAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                    <VisualState x:Name="Disabled">
+                                                        <Storyboard>
+                                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DisabledVisualElement" Storyboard.TargetProperty="Opacity">
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                    <VisualState x:Name="ReadOnly">
+                                                        <Storyboard>
+                                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ReadOnlyVisualElement" Storyboard.TargetProperty="Opacity">
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                </VisualStateGroup>
+                                                <VisualStateGroup x:Name="FocusStates">
+                                                    <VisualState x:Name="Focused">
+                                                        <Storyboard>
+                                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="Opacity">
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                    <VisualState x:Name="Unfocused">
+                                                        <Storyboard>
+                                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="Opacity">
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                </VisualStateGroup>
+                                                <VisualStateGroup x:Name="ValidationStates">
+                                                    <VisualState x:Name="Valid" />
+                                                    <VisualState x:Name="InvalidUnfocused">
+                                                        <!-- Eliminated the validation element -->
+                                                        <Storyboard>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                    <VisualState x:Name="InvalidFocused">
+                                                        <!-- Eliminated the validation element -->
+                                                        <Storyboard>
+                                                        </Storyboard>
+                                                    </VisualState>
+                                                </VisualStateGroup>
+                                            </VisualStateManager.VisualStateGroups>
+                                            <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="1">
+                                                <Grid>
+                                                    <!-- Changed background when readonly -->
+                                                    <Border x:Name="ReadOnlyVisualElement" Opacity="0" Background="White" />
+                                                    <!-- Changed borderthickness in the next line from 1 to 0 -->
+                                                    <Border x:Name="MouseOverBorder" BorderBrush="Transparent" BorderThickness="0">
+                                                        <!-- Removed extraneous grid rows that are needed to center the text on a single line setup. -->
+                                                        <ScrollViewer x:Name="ContentElement" Grid.Row="1" BorderThickness="0" IsTabStop="False" Padding="{TemplateBinding Padding}"/>
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                            <Border x:Name="DisabledVisualElement" IsHitTestVisible="False" Opacity="0" Background="#A5F7F7F7" BorderBrush="#A5F7F7F7" BorderThickness="{TemplateBinding BorderThickness}" />
+                                            <!-- Changed borderthickness in the next line from {TemplateBinding BorderThickness} to 0 -->
+                                            <Border x:Name="FocusVisualElement" Margin="1" IsHitTestVisible="False" Opacity="0" BorderBrush="#FF6DBDD1" BorderThickness="0" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </niLV:StringControl.Style>
+                </niLV:StringControl>
+            </DataTemplate>
+
+            <DataTemplate x:Key="_boolTemplate">
+                <ToggleButton IsChecked="{Binding Path=Value, Mode=TwoWay}">
+                    <ToggleButton.Template>
+                        <ControlTemplate>
+                            <Grid Margin="3">
+                                <Rectangle Width="14" Height="14" Fill="White"  Stroke="Green"/>
+                                <!-- False is always visible, but is hidden behind the True when it is visible -->
+                                <Path Margin="4,2,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="6" Height="10"
+                                      Fill="Green" Stretch="Fill" Data="M0,0 L6,0 6,2 2,2 2,4 5,4 5,6 2,6 2,10 0,10 z"/>
+                                <Rectangle Width="14" Height="14" Fill="Green" Stroke="Green" Visibility="{Binding Path=Value, Converter={StaticResource BooleanToVisibility}}"/>
+                                <Path Margin="3,2,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="8" Height="10" 
+                                      Fill="White" Stretch="Fill" Data="M0,0 L8,0 8,2 5,2 5,10 3,10 3,2 0,2 z"
+                                      Visibility="{Binding Path=Value, Converter={StaticResource BooleanToVisibility}}"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </ToggleButton.Template>
+                </ToggleButton>
+            </DataTemplate>
+
+            <ni:DoubleNumericTextBox x:Key="_externalDoubleNumericTextBox" x:Name="_externalDoubleNumericTextBox"/>
+            <ni:SingleNumericTextBox x:Key="_externalSingleNumericTextBox" x:Name="_externalSingleNumericTextBox"/>
+            <ni:Int64RadixNumericTextBox x:Key="_externalInt64NumericTextBox" x:Name="_externalInt64NumericTextBox"/>
+            <ni:Int32RadixNumericTextBox x:Key="_externalInt32NumericTextBox" x:Name="_externalInt32NumericTextBox"/>
+            <ni:Int16RadixNumericTextBox x:Key="_externalInt16NumericTextBox" x:Name="_externalInt16NumericTextBox"/>
+            <ni:Int8RadixNumericTextBox x:Key="_externalInt8NumericTextBox" x:Name="_externalInt8NumericTextBox"/>
+            <ni:UInt64RadixNumericTextBox x:Key="_externalUInt64NumericTextBox" x:Name="_externalUInt64NumericTextBox"/>
+            <ni:UInt32RadixNumericTextBox x:Key="_externalUInt32NumericTextBox" x:Name="_externalUInt32NumericTextBox"/>
+            <ni:UInt16RadixNumericTextBox x:Key="_externalUInt16NumericTextBox" x:Name="_externalUInt16NumericTextBox"/>
+            <ni:UInt8RadixNumericTextBox x:Key="_externalUInt8NumericTextBox" x:Name="_externalUInt8NumericTextBox"/>
+
+            <Style TargetType="TextBox" x:Key="_textBoxForSingleLineValueAdorners">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Grid x:Name="RootElement">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="MouseOver">
+                                            <Storyboard>
+                                                <ColorAnimationUsingKeyFrames Storyboard.TargetName="MouseOverBorder" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)">
+                                                    <SplineColorKeyFrame KeyTime="0" Value="#FF99C1E2" />
+                                                </ColorAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DisabledVisualElement" Storyboard.TargetProperty="Opacity">
+                                                    <SplineDoubleKeyFrame KeyTime="0" Value="1" />
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ReadOnly">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ReadOnlyVisualElement" Storyboard.TargetProperty="Opacity">
+                                                    <SplineDoubleKeyFrame KeyTime="0" Value="1" />
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="FocusStates">
+                                        <VisualState x:Name="Focused">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="Opacity">
+                                                    <SplineDoubleKeyFrame KeyTime="0" Value="1" />
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="Opacity">
+                                                    <SplineDoubleKeyFrame KeyTime="0" Value="0" />
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="ValidationStates">
+                                        <VisualState x:Name="Valid" />
+                                        <VisualState x:Name="InvalidUnfocused">
+                                            <!-- Eliminated the validation element -->
+                                            <Storyboard>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="InvalidFocused">
+                                            <!-- Eliminated the validation element -->
+                                            <Storyboard>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="1">
+                                    <Grid>
+                                        <!-- Changed background when readonly -->
+                                        <Border x:Name="ReadOnlyVisualElement" Opacity="0" Background="White" />
+                                        <!-- Changed borderthickness in the next line from 1 to 0 -->
+                                        <Border x:Name="MouseOverBorder" BorderBrush="Transparent" BorderThickness="0">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+                                                <ScrollViewer x:Name="ContentElement" Grid.Row="1" BorderThickness="0" IsTabStop="False" Padding="{TemplateBinding Padding}"/>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <Border x:Name="DisabledVisualElement" IsHitTestVisible="False" Opacity="0" Background="#A5F7F7F7" BorderBrush="#A5F7F7F7" BorderThickness="{TemplateBinding BorderThickness}" />
+                                <!-- Changed borderthickness in the next line from {TemplateBinding BorderThickness} to 0 -->
+                                <Border x:Name="FocusVisualElement" Margin="1" IsHitTestVisible="False" Opacity="0" BorderBrush="#FF6DBDD1" BorderThickness="0" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <DataTemplate x:Key="_doubleTemplate">
+                <ni:DoubleNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                  Width="100"
+                                                  BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                  Interval="{Binding Interval, Source={StaticResource _externalDoubleNumericTextBox}}"
+                                                  local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                  SelectOnFocus="True"
+                                                  />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_singleTemplate">
+                <ni:SingleNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                  Width="100"
+                                                  BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                  Interval="{Binding Interval, Source={StaticResource _externalSingleNumericTextBox}}"
+                                                  local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                  SelectOnFocus="True"
+                                                  />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_int64Template">
+                <ni:Int64RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                      Width="160"
+                                                      BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                      Interval="{Binding Interval, Source={StaticResource _externalInt64NumericTextBox}}"
+                                                      RadixBase="{Binding RadixBase, Source={StaticResource _externalInt64NumericTextBox}, Mode=TwoWay}"
+                                                      RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalInt64NumericTextBox}}"
+                                                      local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                      SelectOnFocus="True"
+                                                      />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_int32Template">
+                <ni:Int32RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                      Width="100"
+                                                      BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                      Interval="{Binding Interval, Source={StaticResource _externalInt32NumericTextBox}}"
+                                                      RadixBase="{Binding RadixBase, Source={StaticResource _externalInt32NumericTextBox}, Mode=TwoWay}"
+                                                      RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalInt32NumericTextBox}}"
+                                                      local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                      SelectOnFocus="True"
+                                                      />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_int16Template">
+                <ni:Int16RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                      Width="100"
+                                                      BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                      Interval="{Binding Interval, Source={StaticResource _externalInt16NumericTextBox}}"
+                                                      RadixBase="{Binding RadixBase, Source={StaticResource _externalInt16NumericTextBox}, Mode=TwoWay}"
+                                                      RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalInt16NumericTextBox}}"
+                                                      local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                      SelectOnFocus="True"
+                                                      />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_int8Template">
+                <ni:Int8RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                     Width="100"
+                                                     BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                     Interval="{Binding Interval, Source={StaticResource _externalInt8NumericTextBox}}"
+                                                     RadixBase="{Binding RadixBase, Source={StaticResource _externalInt8NumericTextBox}, Mode=TwoWay}"
+                                                     RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalInt8NumericTextBox}}"
+                                                     local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                     SelectOnFocus="True"
+                                                     />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_uInt64Template">
+                <ni:UInt64RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                       Width="160"
+                                                       BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                       Interval="{Binding Interval, Source={StaticResource _externalUInt64NumericTextBox}}"
+                                                       RadixBase="{Binding RadixBase, Source={StaticResource _externalUInt64NumericTextBox}, Mode=TwoWay}"
+                                                       RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalUInt64NumericTextBox}}"     
+                                                       local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                       SelectOnFocus="True"
+                                                       />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_uInt32Template">
+                <ni:UInt32RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                       Width="100"
+                                                       BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                       Interval="{Binding Interval, Source={StaticResource _externalUInt32NumericTextBox}}"
+                                                       RadixBase="{Binding RadixBase, Source={StaticResource _externalUInt32NumericTextBox}, Mode=TwoWay}"
+                                                       RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalUInt32NumericTextBox}}"                                                       
+                                                       local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                       SelectOnFocus="True"
+                                                       />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_uInt16Template">
+                <ni:UInt16RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                       Width="100"
+                                                       BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                       Interval="{Binding Interval, Source={StaticResource _externalUInt16NumericTextBox}}"
+                                                       RadixBase="{Binding RadixBase, Source={StaticResource _externalUInt16NumericTextBox}, Mode=TwoWay}"
+                                                       RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalUInt16NumericTextBox}}"          
+                                                       local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                       SelectOnFocus="True"
+                                                       />
+            </DataTemplate>
+
+            <DataTemplate x:Key="_uInt8Template">
+                <ni:UInt8RadixNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}"
+                                                      Width="100"
+                                                      BorderBrush="{Binding BorderBrush, Source={StaticResource _externalTextBoxLink}}"
+                                                      Interval="{Binding Interval, Source={StaticResource _externalUInt8NumericTextBox}}"
+                                                      RadixBase="{Binding RadixBase, Source={StaticResource _externalUInt8NumericTextBox}, Mode=TwoWay}"
+                                                      RadixVisibility="{Binding RadixVisibility, Source={StaticResource _externalUInt8NumericTextBox}}" 
+                                                      local:EditBoundValueAdorner.UpdateNumericStyleAfterLoad="{StaticResource _textBoxForSingleLineValueAdorners}"
+                                                      SelectOnFocus="True"
+                                                      />
+            </DataTemplate>
+            
+        </Grid.Resources>
+        <StackPanel Orientation="Vertical" Margin="7">
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <Image x:Name="_typeImage" Stretch="None"/>
+                <TextBlock x:Name="_typeString" Margin="4,0,0,0" Text="Double"/>
+            </StackPanel>
+            <ni:ArrayViewer x:Name="_array" Margin="5" VisibleRows="10" VisibleColumns="1" Value="{Binding Path=Value, Mode=TwoWay}" 
+                                    ArrayRank="1" Orientation="Vertical"/>
+            <StackPanel Margin="5,10,5,5" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="OK" Click="OKClick" Margin="0,0,10,0"/>
+                <Button Content="Cancel" Click="CancelClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</coreSupport:BaseWindow>

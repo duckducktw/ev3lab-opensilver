@@ -1,0 +1,15 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.TabConfigRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:div="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0" 
+    Header="Configure"
+    >
+  <StackPanel Orientation="Vertical">
+    <TextBlock Text="Tab Strip Placement"/>
+    <smRibbon:RibbonComboBox x:Name="_tabStripPlacementCombo" SelectedItem="{Binding Value, Mode=TwoWay}" Margin="2"/>
+  </StackPanel>
+</smRibbon:RibbonGroup>

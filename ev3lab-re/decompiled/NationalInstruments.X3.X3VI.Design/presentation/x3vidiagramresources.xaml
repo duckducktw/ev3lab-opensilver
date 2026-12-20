@@ -1,0 +1,23 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:x3viDesign="clr-namespace:NationalInstruments.X3.X3VI.Design;assembly=NationalInstruments.X3.X3VI.Design"
+>
+    <RadialGradientBrush x:Key="WireBrush">
+        <GradientStop Color="Yellow" Offset="0.0" />
+        <GradientStop Color="Red" Offset="0.25" />
+        <GradientStop Color="Blue" Offset="0.75" />
+        <GradientStop Color="LimeGreen" Offset="1.0" />
+    </RadialGradientBrush>
+    <x3viDesign:TypeToBrushConverter x:Key="TypeToBrush"/>
+    <x3viDesign:TypeToWidthConverter x:Key="DataTypeToWidth"/>
+    <DataTemplate x:Key="ConfigurableMethodCallTerminalVisual">
+        <x3viDesign:TerminalWiringControl />
+    </DataTemplate>
+    <DataTemplate x:Key="TunnelTerminalVisual">
+        <x3viDesign:TerminalWiringControl />
+    </DataTemplate>
+    <DataTemplate x:Key="SequenceTerminalVisual">
+        <x3viDesign:TerminalWiringControl />
+    </DataTemplate>
+</ResourceDictionary>

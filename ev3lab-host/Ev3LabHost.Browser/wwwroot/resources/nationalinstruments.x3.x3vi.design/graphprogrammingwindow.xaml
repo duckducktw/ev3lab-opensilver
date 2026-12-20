@@ -1,0 +1,115 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.GraphProgrammingWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x3viDesign="clr-namespace:NationalInstruments.X3.X3VI.Design;assembly=NationalInstruments.X3.X3VI.Design"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <Style x:Key="EditZoneButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="rectangle" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="TopTabBorder" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="TopTabWhiteRect" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="MiddleTabBorder" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="MiddleTabWhiteRect" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="BottomTabBorder" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="BottomTabWhiteRect" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="rectangle" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="TopTabBorder" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="TopTabWhiteRect" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="TopTabBlueRect" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="MiddleTabBorder" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="MiddleTabWhiteRect" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD"
+                                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="BottomTabBorder" d:IsOptimized="True"/>
+                                            <ColorAnimation Duration="0" To="White"
+                                                            Storyboard.TargetProperty="(Rectangle.Fill).(SolidColorBrush.Color)"
+                                                            Storyboard.TargetName="BottomTabWhiteRect" d:IsOptimized="True"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="rectangle" Background="Transparent" BorderBrush="Transparent" BorderThickness="2"
+                                    CornerRadius="2"/>
+                            <Border x:Name="TopTabBorder" CornerRadius="2,0,0,2" BorderBrush="Transparent"
+                                    BorderThickness="2,2,0,2" Width="49" Height="27" IsHitTestVisible="False"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-49,0,0,0" Visibility="Collapsed"/>
+                            <Rectangle x:Name="TopTabWhiteRect" Fill="Transparent" Width="3" Height="23" Margin="0,2,0,0"
+                                       HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed"/>
+                            <Rectangle x:Name="TopTabBlueRect" Fill="Transparent" Width="3" Height="2" Margin="0,0,0,0"
+                                       HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed"/> <!-- Fixes corner -->
+                            
+                            <Border x:Name="MiddleTabBorder" CornerRadius="2,0,0,2" BorderBrush="Transparent"
+                                    BorderThickness="2,2,0,2" Width="49" Height="27" IsHitTestVisible="False"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-49,29,0,0" Visibility="Collapsed"/>
+                            <Rectangle x:Name="MiddleTabWhiteRect" Fill="Transparent" Width="3" Height="23" Margin="0,31,0,0"
+                                       HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed"/>
+
+                            <Border x:Name="BottomTabBorder" CornerRadius="2,0,0,2" BorderBrush="Transparent"
+                                    BorderThickness="2,2,0,2" Width="49" Height="27" IsHitTestVisible="False"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-48,58,0,0" Visibility="Collapsed"/>
+                            <Rectangle x:Name="BottomTabWhiteRect" Fill="Transparent" Width="3" Height="23" Margin="0,60,0,0"
+                                       HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot">
+        <Grid x:Name="_documentHost" />
+        <Rectangle x:Name="MinimizedBorderHider" Stroke="White" StrokeThickness="2" Margin="-2"/> <!-- Cheating way to hide the border... -->
+        <Button x:Name="ExpandCanvasButton" Margin="-5" Style="{StaticResource EditZoneButtonStyle}" Click="ExpandCanvasButton_Click"
+                ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipOpenGraphProgrammingPalette'}"/>
+        <Rectangle x:Name="TopTabWhiteRectExpanded" Fill="Transparent" Width="1" Height="25" Margin="-5,0,0,-48" Visibility="Collapsed"
+                   HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
+        <Rectangle x:Name="MiddleTabWhiteRectExpanded" Fill="Transparent" Width="1" Height="25" Margin="-5,0,0,-77" Visibility="Collapsed"
+                   HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
+        <Rectangle x:Name="BottomTabWhiteRectExpanded" Fill="Transparent" Width="1" Height="25" Margin="-5,0,0,-106" Visibility="Collapsed"
+                   HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
+        <Rectangle x:Name="DisableRect" Fill="Gray" Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

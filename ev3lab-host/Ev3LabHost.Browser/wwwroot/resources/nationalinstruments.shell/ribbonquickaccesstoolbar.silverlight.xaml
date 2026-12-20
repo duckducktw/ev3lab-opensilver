@@ -1,0 +1,14 @@
+﻿<ribbon:QuickAccessToolBar x:Class="NationalInstruments.Shell.StudioRibbonQuickAccessToolBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:ribbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"             
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"                          
+    >
+
+    <smRibbon:RibbonButton x:Name="_runButton" ToolTipService.ToolTip="Run" Size="Small"/>
+    <smRibbon:RibbonButton x:Name="_saveButton" ToolTipService.ToolTip="Save" Size="Small" SmallImage="Images/bp_save_16x16.png"/>
+    <smRibbon:RibbonButton x:Name="_saveAllButton" ToolTipService.ToolTip="Save All" Size="Small"/>
+    <smRibbon:RibbonButton x:Name="_undoButton" ToolTipService.ToolTip="Undo" Size="Small"/>
+    <smRibbon:RibbonButton x:Name="_redoButton" ToolTipService.ToolTip="Redo" Size="Small"/>
+
+</ribbon:QuickAccessToolBar>

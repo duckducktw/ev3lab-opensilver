@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.Industry;component/Themes/Brushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="niIndustry:Beaker">
+        <Setter Property="Background" Value="Red" />
+        <Setter Property="BubbleBrush" Value="{StaticResource DefaultBubbleBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:Beaker">
+                    <Viewbox Stretch="Fill">
+                        <Grid Width="100" Height="130">
+                            <Rectangle Fill="{TemplateBinding Background}" Margin="10,10,10,10" RenderTransformOrigin="0.5,1.0">
+                                <Rectangle.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform x:Name="PART_DepthScale" />
+                                    </TransformGroup>
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                            <ni:Bubbles x:Name="PART_Bubbles" Margin="10,10,10,10" RenderTransformOrigin="0.5,1.0" Background="#00FFFFFF" BubbleCount="{TemplateBinding BubbleCount}" BubbleSize="{TemplateBinding BubbleSize}" BubbleGrowTime="{TemplateBinding BubbleGrowTime}" BubbleRiseTime="{TemplateBinding BubbleRiseTime}" DisplayBubbles="{TemplateBinding DisplayBubbles}" BubbleBrush="{TemplateBinding BubbleBrush}">
+                                <ni:Bubbles.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform x:Name="PART_DepthScale2" />
+                                    </TransformGroup>
+                                </ni:Bubbles.RenderTransform>
+                            </ni:Bubbles>
+                            <Grid HorizontalAlignment="Left" Width="96.505" VerticalAlignment="Top" Height="130">
+                                <Path Fill="#6DFFFFFF" Stretch="Fill" Margin="1.144,1.583,1.083,1.417" Data="M3.7628,0.5 L8.1754971,0.5 5.1129999,1.2756355 11.218397,27.276819 11.218397,120.23839 C11.218398,123.5585 13.809966,126.25 17.006826,126.25 L88.966568,126.25 C92.163429,126.25 94.754997,123.5585 94.754997,120.23839 L94.754997,7.3238945 94.754997,6.5118823 94.754997,0.50027299 96.004997,0.50027299 96.004997,6.6672597 96.004997,7.500257 96.004997,123.33302 C96.004997,126.73894 93.243927,129.5 89.837975,129.5 L13.171738,129.5 C9.7657871,129.5 7.0047188,126.73894 7.0047183,123.33302 L7.0047183,27.968864 0.5,1.2956827 z" />
+                            </Grid>
+                            <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Width="96.505" Height="130">
+                                <Path Stretch="Fill"
+                                      Stroke="#FFABABAB"
+                                      Data="M3.7627997,0.5 L46.255343,0.5 89.837974,0.50027299 96.004996,0.50027299 96.004996,6.6672602 96.004996,7.5002575 96.004996,123.33302 C96.004996,126.73894 93.243926,129.5 89.837974,129.5 L13.171738,129.5 C9.7657871,129.5 7.0047188,126.73894 7.0047188,123.33302 L7.0047188,27.968864 0.5,1.2956822 z"
+                                      Fill="{StaticResource GlasswareBrush1}" />
+                                <Path Fill="#6DFFFFFF" Stretch="Fill" Margin="0.666,2.001,1.561,0.999" Data="M3.7628,0.5 L8.1754971,0.5 5.1129999,1.2756355 11.218397,27.276819 11.218397,120.23839 C11.218398,123.5585 13.809966,126.25 17.006826,126.25 L88.966568,126.25 C92.163429,126.25 94.754997,123.5585 94.754997,120.23839 L94.754997,7.3238945 94.754997,6.5118823 94.754997,0.50027299 96.004997,0.50027299 96.004997,6.6672597 96.004997,7.500257 96.004997,123.33302 C96.004997,126.73894 93.243927,129.5 89.837975,129.5 L13.171738,129.5 C9.7657871,129.5 7.0047188,126.73894 7.0047183,123.33302 L7.0047183,27.968864 0.5,1.2956827 z" />
+                                <Rectangle Fill="#6DFFFFFF" HorizontalAlignment="Left" Margin="31.505,1.25,0,4.667" Width="4.666" />
+                                <Rectangle Fill="#6DFFFFFF" HorizontalAlignment="Right" Margin="0,0,-26.999,4.667" Width="2.666" />
+                                <Rectangle Fill="#6DFFFFFF" HorizontalAlignment="Left" Margin="15.172,1,0,4.667" Width="12.333" />
+                                <Rectangle Fill="#6DFFFFFF" HorizontalAlignment="Right" Margin="0,1.001,8,4.667" Width="4.666" />
+                            </Grid>
+                        </Grid>
+                    </Viewbox>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

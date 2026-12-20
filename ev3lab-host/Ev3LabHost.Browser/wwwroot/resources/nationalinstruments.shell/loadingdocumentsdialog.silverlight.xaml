@@ -1,0 +1,42 @@
+﻿<coreSupport:BaseWindow
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:sdkSL="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    xmlns:coreSupport="clr-namespace:NationalInstruments.Core.Platform;assembly=NationalInstruments.Core"                      
+	x:Class="NationalInstruments.Shell.LoadingDocumentsDialog"
+	Width="400" Height="Auto" Title="Loading Documents">
+    <coreSupport:BaseWindow.Resources>
+        <sdkSL:BindingHelper x:Key="self" />
+    </coreSupport:BaseWindow.Resources>
+	<Grid Background="White">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+		<TextBlock Grid.Row="0" Text="Loading documents, please wait..." Margin="15,25,15,0" HorizontalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="10,10,10,0" HorizontalAlignment="Center">
+            <TextBlock Text="Remaining documents: "  />
+            <TextBlock Text="{Binding Source={StaticResource self}, Path=Value.StorageManager.OpenReadStreamQueueCount, FallbackValue=(Unknown)}" />
+        </StackPanel>
+        
+        <ProgressBar x:Name="_progressBar" Grid.Row="2" IsIndeterminate="True" Height="20" Width="300" Margin="10" />
+        <TextBlock Grid.Row="3" Text="Press Cancel to abort this request." Margin="15,5,15,5" HorizontalAlignment="Center" />
+		<Grid Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="Auto"/>
+			</Grid.ColumnDefinitions>
+			<!--<Button Click="OnDelete" Grid.Column="1" HorizontalAlignment="Center" Width="92" Margin="3,8,3,10">
+				<TextBlock Margin="4,0,4,0" Foreground="Black"><Run Text="Delete All"/></TextBlock>
+			</Button>-->
+			<Button Click="OnCancel" Grid.Column="2" HorizontalAlignment="Center" Width="75" Margin="5,8,5,10">
+				<TextBlock Margin="4,0,4,0" Foreground="Black"><Run Text="Cancel"/></TextBlock>
+			</Button>
+		</Grid>            
+	</Grid>
+</coreSupport:BaseWindow>

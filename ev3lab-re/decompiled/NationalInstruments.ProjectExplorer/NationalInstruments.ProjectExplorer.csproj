@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.ProjectExplorer</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Shell\NationalInstruments.Shell.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images/addexistingitem.png" LogicalName="images/addexistingitem.png" />
+    <Resource Include="images/deletedocument_16x16.png" LogicalName="images/deletedocument_16x16.png" />
+    <Resource Include="images/deletedocument_32x32.png" LogicalName="images/deletedocument_32x32.png" />
+    <Resource Include="images/explorer.png" LogicalName="images/explorer.png" />
+    <Resource Include="images/exportdocument_16x16.png" LogicalName="images/exportdocument_16x16.png" />
+    <Resource Include="images/exportdocument_32x32.png" LogicalName="images/exportdocument_32x32.png" />
+    <Resource Include="images/folder.png" LogicalName="images/folder.png" />
+    <Resource Include="images/folderopen.png" LogicalName="images/folderopen.png" />
+    <Resource Include="images/opendocument_32x32.png" LogicalName="images/opendocument_32x32.png" />
+    <Resource Include="images/removefromproject_32x32.png" LogicalName="images/removefromproject_32x32.png" />
+    <Resource Include="images/renameitem.png" LogicalName="images/renameitem.png" />
+    <Resource Include="images/save_16x16.png" LogicalName="images/save_16x16.png" />
+    <Resource Include="images/save_32x32.png" LogicalName="images/save_32x32.png" />
+    <Resource Include="images/typefilteredfolder.png" LogicalName="images/typefilteredfolder.png" />
+    <Resource Include="images/typefilteredfolderopen.png" LogicalName="images/typefilteredfolderopen.png" />
+    <Resource Include="presentation/projectexplorerfileribbongroup.xaml" LogicalName="presentation/projectexplorerfileribbongroup.xaml" />
+    <Resource Include="presentation/projectexplorerribbongroup.xaml" LogicalName="presentation/projectexplorerribbongroup.xaml" />
+    <Resource Include="presentation/projectexplorerwindowcontrol.xaml" LogicalName="presentation/projectexplorerwindowcontrol.xaml" />
+    <Resource Include="presentation/projectinsertionadorner.xaml" LogicalName="presentation/projectinsertionadorner.xaml" />
+    <Resource Include="presentation/projectitemcontrol.xaml" LogicalName="presentation/projectitemcontrol.xaml" />
+    <Resource Include="themes/generic.silverlight.xaml" LogicalName="themes/generic.silverlight.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niLabVIEW="clr-namespace:NationalInstruments.Controls"
+                    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls"
+                    >
+    <Style TargetType="niLabVIEW:LVMediaViewer">
+        <Setter Property="Background" Value="Black"/>
+        <Setter Property="BorderBrush" Value="#FF999999"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niLabVIEW:LVMediaViewer">
+                    <Grid>
+                        <controls:MediaViewer x:Name="PART_MediaViewer" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="UseLayoutRounding" Value="False"/>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,1131 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.LabVIEW.VI.Design</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="NationalInstruments.LabVIEW.VI.Designer.Resources.SystemPropertyMetadataSL.xml" />
+    <None Remove="NationalInstruments.LabVIEW.VI.Designer.Resources.DiagramPaletteControls.xml" />
+    <None Remove="NationalInstruments.LabVIEW.VI.Designer.Resources.IconPaletteControls.xml" />
+    <EmbeddedResource Include="NationalInstruments.LabVIEW.VI.Designer.Resources.SystemPropertyMetadataSL.xml" LogicalName="NationalInstruments.LabVIEW.VI.Designer.Resources.SystemPropertyMetadataSL.xml" />
+    <EmbeddedResource Include="NationalInstruments.LabVIEW.VI.Designer.Resources.DiagramPaletteControls.xml" LogicalName="NationalInstruments.LabVIEW.VI.Designer.Resources.DiagramPaletteControls.xml" />
+    <EmbeddedResource Include="NationalInstruments.LabVIEW.VI.Designer.Resources.IconPaletteControls.xml" LogicalName="NationalInstruments.LabVIEW.VI.Designer.Resources.IconPaletteControls.xml" />
+    <Resource Remove="designer/advanceddataaccessordataitemoptions.xaml" />
+    <Resource Remove="designer/animationcategoryeditorresources.xaml" />
+    <Resource Remove="designer/animationcolorvalueeditor.silverlight.xaml" />
+    <Resource Remove="designer/animationdoublevalueeditor.silverlight.xaml" />
+    <Resource Remove="designer/animationeditor.silverlight.xaml" />
+    <Resource Remove="designer/animationpropertiespropertyeditorui.silverlight.xaml" />
+    <Resource Remove="designer/animationpropertiespropertyvalueeditor.silverlight.xaml" />
+    <Resource Remove="designer/animationscategoryeditorui.xaml" />
+    <Resource Remove="designer/arrayconstantadorner.xaml" />
+    <Resource Remove="designer/brushcategoryeditorresources.xaml" />
+    <Resource Remove="designer/brushcategoryeditorui.silverlight.xaml" />
+    <Resource Remove="designer/buildarrayadorner.silverlight.xaml" />
+    <Resource Remove="designer/buildarrayribbongroup.xaml" />
+    <Resource Remove="designer/casestructureribbongroup.xaml" />
+    <Resource Remove="designer/commandbar/frontpanelappearanceribbonbar.silverlight.xaml" />
+    <Resource Remove="designer/commandbar/frontpanelfindribbongroup.xaml" />
+    <Resource Remove="designer/commandbar/frontpanelioribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/commandbar/frontpanellabelribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/commandbar/frontpanelmoderibbongroup.xaml" />
+    <Resource Remove="designer/commandbar/frontpanelvaluescommandbar.xaml" />
+    <Resource Remove="designer/commandbar/images/abort_16x16.png" />
+    <Resource Remove="designer/commandbar/images/abort_32x32.png" />
+    <Resource Remove="designer/commandbar/images/arrange_32x32.png" />
+    <Resource Remove="designer/commandbar/images/autoplay.png" />
+    <Resource Remove="designer/commandbar/images/autorefresh.png" />
+    <Resource Remove="designer/commandbar/images/blockdiagram_24x24.png" />
+    <Resource Remove="designer/commandbar/images/blockdiagram_32x32.png" />
+    <Resource Remove="designer/commandbar/images/bp_highlightexecution_16x16.png" />
+    <Resource Remove="designer/commandbar/images/bp_reentrant_execution_32x32.png" />
+    <Resource Remove="designer/commandbar/images/bp_run_32x32.png" />
+    <Resource Remove="designer/commandbar/images/bp_setpassword_32x32.png" />
+    <Resource Remove="designer/commandbar/images/bp_startdebugging_16x16.png" />
+    <Resource Remove="designer/commandbar/images/broken_run_32x32.png" />
+    <Resource Remove="designer/commandbar/images/changevalues_16x16.png" />
+    <Resource Remove="designer/commandbar/images/changevalues_32x32.png" />
+    <Resource Remove="designer/commandbar/images/control16x16.png" />
+    <Resource Remove="designer/commandbar/images/controltoindicator_32x32.png" />
+    <Resource Remove="designer/commandbar/images/copy_16x16.png" />
+    <Resource Remove="designer/commandbar/images/designpanel_24x24.png" />
+    <Resource Remove="designer/commandbar/images/designpanel_32x32.png" />
+    <Resource Remove="designer/commandbar/images/editpanel_16x16.png" />
+    <Resource Remove="designer/commandbar/images/editpanel_32x32.png" />
+    <Resource Remove="designer/commandbar/images/export.png" />
+    <Resource Remove="designer/commandbar/images/exporttoexcel.png" />
+    <Resource Remove="designer/commandbar/images/iconeditor_16x16.png" />
+    <Resource Remove="designer/commandbar/images/iconeditor_32x32.png" />
+    <Resource Remove="designer/commandbar/images/indicator16x16.png" />
+    <Resource Remove="designer/commandbar/images/makevaluesdefault.png" />
+    <Resource Remove="designer/commandbar/images/printer_48x48.png" />
+    <Resource Remove="designer/commandbar/images/refreshvalues.png" />
+    <Resource Remove="designer/commandbar/images/reverttodefaults_16x16.png" />
+    <Resource Remove="designer/commandbar/images/reverttodefaults_32x32.png" />
+    <Resource Remove="designer/commandbar/images/run_16x16.png" />
+    <Resource Remove="designer/commandbar/images/run_32x32.png" />
+    <Resource Remove="designer/commandbar/images/saveasdefaults_16x16.png" />
+    <Resource Remove="designer/commandbar/images/saveasdefaults_32x32.png" />
+    <Resource Remove="designer/commandbar/images/window.png" />
+    <Resource Remove="designer/commandbar/runcommandbar.xaml" />
+    <Resource Remove="designer/commandbar/standardarrangementribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/commandbar/vidataribbonbar.silverlight.xaml" />
+    <Resource Remove="designer/commandbar/vioptionsribbonbar.xaml" />
+    <Resource Remove="designer/commandbar/visecurityribbonbar.silverlight.xaml" />
+    <Resource Remove="designer/commandbar/vitoolsribbonbar.silverlight.xaml" />
+    <Resource Remove="designer/commentattachtool.xaml" />
+    <Resource Remove="designer/commentcontroladorner.xaml" />
+    <Resource Remove="designer/commentribbongroup.xaml" />
+    <Resource Remove="designer/comparisonmodeadorner.xaml" />
+    <Resource Remove="designer/comparisonnoderibbongroup.xaml" />
+    <Resource Remove="designer/dataaccessoradorner.xaml" />
+    <Resource Remove="designer/dataaccessorribbon.xaml" />
+    <Resource Remove="designer/dataitembindingeditorui.silverlight.xaml" />
+    <Resource Remove="designer/dataitemconnectorpaneadorner.xaml" />
+    <Resource Remove="designer/dataitemribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/dataitemsgrid.silverlight.xaml" />
+    <Resource Remove="designer/dataitemtyperibbongroup.xaml" />
+    <Resource Remove="designer/datatypegallery.xaml" />
+    <Resource Remove="designer/diagramunplacedelementdrawer.xaml" />
+    <Resource Remove="designer/editarrayvaluesdialog.xaml" />
+    <Resource Remove="designer/editboundvalueadorner.sl.xaml" />
+    <Resource Remove="designer/editorselectiondogear.xaml" />
+    <Resource Remove="designer/eventactionpage.silverlight.xaml" />
+    <Resource Remove="designer/eventanimationactionpage.silverlight.xaml" />
+    <Resource Remove="designer/eventpropertiespropertyeditorui.silverlight.xaml" />
+    <Resource Remove="designer/eventpropertiespropertyvalueeditor.silverlight.xaml" />
+    <Resource Remove="designer/eventpropertydialog.xaml" />
+    <Resource Remove="designer/eventscategoryeditorresources.xaml" />
+    <Resource Remove="designer/eventscategoryeditorui.xaml" />
+    <Resource Remove="designer/eventscriptactionpage.silverlight.xaml" />
+    <Resource Remove="designer/eventsetpropertyactionpage.silverlight.xaml" />
+    <Resource Remove="designer/flatsequenceframeadorner.xaml" />
+    <Resource Remove="designer/flatsequenceribbon.xaml" />
+    <Resource Remove="designer/fontsizepropertyvalueeditor.xaml" />
+    <Resource Remove="designer/frontpanelmargingrid.xaml" />
+    <Resource Remove="designer/frontpaneltool.xaml" />
+    <Resource Remove="designer/iconappearanceribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/iconshowpropertiesribbongroup.xaml" />
+    <Resource Remove="designer/icontemplateribbongroup.xaml" />
+    <Resource Remove="designer/iconunplacedelementdrawer.xaml" />
+    <Resource Remove="designer/literalribbongroup.xaml" />
+    <Resource Remove="designer/loopconditionadorner.xaml" />
+    <Resource Remove="designer/loopconditionribbon.xaml" />
+    <Resource Remove="designer/loopribbon.xaml" />
+    <Resource Remove="designer/looptunneladorner.xaml" />
+    <Resource Remove="designer/looptunnelribbon.xaml" />
+    <Resource Remove="designer/lvpropertycontainerstyleprovider.silverlight.xaml" />
+    <Resource Remove="designer/panelunplacedelementdrawer.xaml" />
+    <Resource Remove="designer/propertyeditorcommandpopup.silverlight.xaml" />
+    <Resource Remove="designer/resources/arrowdown.png" />
+    <Resource Remove="designer/resources/arrowup.png" />
+    <Resource Remove="designer/resources/blankimage.png" />
+    <Resource Remove="designer/resources/blockdiagram/absolutevalue_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/addarrayelements_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/addshiftregister_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/addshiftregister_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_constant.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_control.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_frame16.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_frame32.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_frame_after16.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_frame_after32.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_frame_before16.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_frame_before32.png" />
+    <Resource Remove="designer/resources/blockdiagram/add_indicator.png" />
+    <Resource Remove="designer/resources/blockdiagram/andarrayelements_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/and_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/applicationurl_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/arrayconstant1d_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/arrayconstantdeleteelement16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/arrayconstantinsertafter16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/arrayconstantinsertbefore16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/arraymaxandmin.png" />
+    <Resource Remove="designer/resources/blockdiagram/arraysize.png" />
+    <Resource Remove="designer/resources/blockdiagram/arraysubset.png" />
+    <Resource Remove="designer/resources/blockdiagram/arrayterminal1d_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/attach_style16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/attach_style32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/attach_to16.png" />
+    <Resource Remove="designer/resources/blockdiagram/attach_to32.png" />
+    <Resource Remove="designer/resources/blockdiagram/autoindextunnel16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/autoindextunnel32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/auto_grow16.png" />
+    <Resource Remove="designer/resources/blockdiagram/auto_grow32.png" />
+    <Resource Remove="designer/resources/blockdiagram/auto_size16.png" />
+    <Resource Remove="designer/resources/blockdiagram/bd_literal_35x35.png" />
+    <Resource Remove="designer/resources/blockdiagram/bd_outputparameter_35x35.png" />
+    <Resource Remove="designer/resources/blockdiagram/bd_product_35x35.png" />
+    <Resource Remove="designer/resources/blockdiagram/bd_randomnumbers_35x35.png" />
+    <Resource Remove="designer/resources/blockdiagram/bindings32.png" />
+    <Resource Remove="designer/resources/blockdiagram/booleanarraytonumber_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/booleanterminal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/booleantointeger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/buildarray.png" />
+    <Resource Remove="designer/resources/blockdiagram/buildarray_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/buildarray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/bundleerror_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/bundlepoint_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/callchain_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/carriagereturn_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/casestructure_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_addcaseafter_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_addcaseafter_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_addcasebefore_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_addcasebefore_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_deletecase_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_deletecase_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_deleteemptycases_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_duplicatecase_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_duplicatecase_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_makedefaultcase_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_makedefaultcase_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_removedefault_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/case_removedefault_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/change_to_constant16.png" />
+    <Resource Remove="designer/resources/blockdiagram/change_to_constant32.png" />
+    <Resource Remove="designer/resources/blockdiagram/change_to_terminal16.png" />
+    <Resource Remove="designer/resources/blockdiagram/change_to_terminal32.png" />
+    <Resource Remove="designer/resources/blockdiagram/closeniauthsession_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/collapsed_size16.png" />
+    <Resource Remove="designer/resources/blockdiagram/comment_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/compareaggregates_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/compareaggregates_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/compareelements_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/compareelements_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/concatenateinputs_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/concatenateinputs_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/concatenatestrings_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/continueiftrue.png" />
+    <Resource Remove="designer/resources/blockdiagram/convert_to_tunnel16.png" />
+    <Resource Remove="designer/resources/blockdiagram/convert_to_tunnel32.png" />
+    <Resource Remove="designer/resources/blockdiagram/cosecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/cosine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/cotangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/createcolor_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/create_constant16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/create_constant32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/create_input_terminal16.png" />
+    <Resource Remove="designer/resources/blockdiagram/create_input_terminal32.png" />
+    <Resource Remove="designer/resources/blockdiagram/create_output_terminal16.png" />
+    <Resource Remove="designer/resources/blockdiagram/create_output_terminal32.png" />
+    <Resource Remove="designer/resources/blockdiagram/dataaccessorread_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/dataaccessorwrite_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/data_type32.png" />
+    <Resource Remove="designer/resources/blockdiagram/decimate1darray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/decrement_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/deletebytes_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/deletecontrolsnotterminals16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/deletecontrolsnotterminals32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/deletefromarray.png" />
+    <Resource Remove="designer/resources/blockdiagram/deletestring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/deleteterminalsnotcontrols16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/deleteterminalsnotcontrols32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/delete_frame16.png" />
+    <Resource Remove="designer/resources/blockdiagram/delete_frame32.png" />
+    <Resource Remove="designer/resources/blockdiagram/displaydebug_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/divide_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/duplicateterminal16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/duplicateterminal32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/escapehttpurlstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/escapexmlstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/exclusiveor_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/exponential2_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/exponential_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/e_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/falseconstant_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/falseconstant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/findallxmlnodes_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/findfirstxmlnode_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/find_data_item16.png" />
+    <Resource Remove="designer/resources/blockdiagram/flatsequence_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/forloop_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/formatintostring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/free_style16.png" />
+    <Resource Remove="designer/resources/blockdiagram/getbytes_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/getniauthsessiondetails_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/getstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/hyperboliccosecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/hyperboliccosine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/hyperboliccotangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/hyperbolicsecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/hyperbolicsine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/hyperbolictangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/implies_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/increment_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/indexarray.png" />
+    <Resource Remove="designer/resources/blockdiagram/initializearray.png" />
+    <Resource Remove="designer/resources/blockdiagram/inrangeandcoerce_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/insertintoarray.png" />
+    <Resource Remove="designer/resources/blockdiagram/interleave1darray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/interpolate1darray.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversecosecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversecosine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversecotangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversehyperboliccosecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversehyperboliccosine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversehyperboliccotangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversehyperbolicsecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversehyperbolicsine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversehyperbolictangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversesecant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversesine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversetangent2_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/inversetangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isemptyarray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isequalto0_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isequal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isgreaterorequalto0_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isgreaterorequal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isgreaterthan0_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isgreater_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/islessorequalto0_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/islessorequal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/islessthan0_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isless_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isnotanumber_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isnotequalto0_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/isnotequal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/joinnumbers_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/linefeed_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/logarithmbase10_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/logarithmbase2_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/logarithmbasex_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/logmessage_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/machineepsilon_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/mantissaandexponent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/manual_size16.png" />
+    <Resource Remove="designer/resources/blockdiagram/matchpattern_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/maxandmin_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/merge_with32.png" />
+    <Resource Remove="designer/resources/blockdiagram/multiplyarrayelements_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/multiply_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/naturallogarithm2_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/naturallogarithm_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/negate_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/negativeinfinity_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/notand_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/notexclusiveor_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/notor_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/not_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/numbertobooleanarray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/numbertodecimalstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/numbertohexadecimalstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/numbertooctalstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/openniauthsession_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/orarrayelements_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/or_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/pi_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/positiveinfinity_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/postbytes_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/poststring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/powerof10_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/powerof2_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/powerofx_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/putbytes_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/putstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/quotientandremainder_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/readxmlstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/reciprocal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/reference_style16.png" />
+    <Resource Remove="designer/resources/blockdiagram/relative_style16.png" />
+    <Resource Remove="designer/resources/blockdiagram/replacearraysubset.png" />
+    <Resource Remove="designer/resources/blockdiagram/replacesubstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/replacewithshift16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/replacewithshift32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/reshapearray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/reverse1darray.png" />
+    <Resource Remove="designer/resources/blockdiagram/reversestring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/rotate1darray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/rotatestring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/roundtonearest_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/roundtowardnegativeinfinity_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/roundtowardpositiveinfinity_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/scalebypowerof2_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/scanfromstring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/scanvalue_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/search1darray.png" />
+    <Resource Remove="designer/resources/blockdiagram/searchandreplacestring_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/secant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/select_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/sign_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/sinc_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/sineandcosine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/sine_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/size_mode16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/size_mode32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/sort1darray.png" />
+    <Resource Remove="designer/resources/blockdiagram/split1darray.png" />
+    <Resource Remove="designer/resources/blockdiagram/splitnumber_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/squareroot_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/square_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/stopiftrue.png" />
+    <Resource Remove="designer/resources/blockdiagram/stringconstant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/stringlength_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/stringsubset_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/stringterminal_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/structures.png" />
+    <Resource Remove="designer/resources/blockdiagram/subtract_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/swapbytes_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/swapwords_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tangent_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/threshold1darray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tickcount_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tobyteinteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/todoubleprecisionfloat_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tolonginteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tolowercase_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tomorespecificclass_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/toquadinteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tosingleprecisionfloat_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tounsignedbyteinteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tounsignedlonginteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tounsignedquadinteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/tounsignedwordinteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/touppercase_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/towordinteger_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/transpose2darray_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/trueconstant_16x16.png" />
+    <Resource Remove="designer/resources/blockdiagram/trueconstant_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/unbundleerror_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/unbundlepoint_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/used_type16.png" />
+    <Resource Remove="designer/resources/blockdiagram/used_type32.png" />
+    <Resource Remove="designer/resources/blockdiagram/wait_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/whileloop_32x32.png" />
+    <Resource Remove="designer/resources/blockdiagram/ythrootofx_32x32.png" />
+    <Resource Remove="designer/resources/bp_editconnector_16x16.png" />
+    <Resource Remove="designer/resources/bp_editconnector_32x32.png" />
+    <Resource Remove="designer/resources/callees_32x32.png" />
+    <Resource Remove="designer/resources/callers_32x32.png" />
+    <Resource Remove="designer/resources/datatype.multipletypes_16.png" />
+    <Resource Remove="designer/resources/datatype.multipletypes_32.png" />
+    <Resource Remove="designer/resources/datatype.system.bool_16.png" />
+    <Resource Remove="designer/resources/datatype.system.bool_32.png" />
+    <Resource Remove="designer/resources/datatype.system.decimal_16.png" />
+    <Resource Remove="designer/resources/datatype.system.decimal_32.png" />
+    <Resource Remove="designer/resources/datatype.system.double_16.png" />
+    <Resource Remove="designer/resources/datatype.system.double_32.png" />
+    <Resource Remove="designer/resources/datatype.system.int08_16.png" />
+    <Resource Remove="designer/resources/datatype.system.int08_32.png" />
+    <Resource Remove="designer/resources/datatype.system.int16_16.png" />
+    <Resource Remove="designer/resources/datatype.system.int16_32.png" />
+    <Resource Remove="designer/resources/datatype.system.int32_16.png" />
+    <Resource Remove="designer/resources/datatype.system.int32_32.png" />
+    <Resource Remove="designer/resources/datatype.system.int64_16.png" />
+    <Resource Remove="designer/resources/datatype.system.int64_32.png" />
+    <Resource Remove="designer/resources/datatype.system.single_16.png" />
+    <Resource Remove="designer/resources/datatype.system.single_32.png" />
+    <Resource Remove="designer/resources/datatype.system.string_16.png" />
+    <Resource Remove="designer/resources/datatype.system.string_32.png" />
+    <Resource Remove="designer/resources/datatype.system.uint08_16.png" />
+    <Resource Remove="designer/resources/datatype.system.uint08_32.png" />
+    <Resource Remove="designer/resources/datatype.system.uint16_16.png" />
+    <Resource Remove="designer/resources/datatype.system.uint16_32.png" />
+    <Resource Remove="designer/resources/datatype.system.uint32_16.png" />
+    <Resource Remove="designer/resources/datatype.system.uint32_32.png" />
+    <Resource Remove="designer/resources/datatype.system.uint64_16.png" />
+    <Resource Remove="designer/resources/datatype.system.uint64_32.png" />
+    <Resource Remove="designer/resources/decreaseiconheight_16x16.png" />
+    <Resource Remove="designer/resources/decreaseiconwidthheight_32x32.png" />
+    <Resource Remove="designer/resources/decreaseiconwidth_16x16.png" />
+    <Resource Remove="designer/resources/dogear_top.png" />
+    <Resource Remove="designer/resources/findcontrols_16x16.png" />
+    <Resource Remove="designer/resources/findterminals_16x16.png" />
+    <Resource Remove="designer/resources/findterminals_32x32.png" />
+    <Resource Remove="designer/resources/frontpanel/diagrambinding.png" />
+    <Resource Remove="designer/resources/frontpanel/editvalues16x16.png" />
+    <Resource Remove="designer/resources/frontpanel/editvalues32x32.png" />
+    <Resource Remove="designer/resources/frontpanel/inputbinding.png" />
+    <Resource Remove="designer/resources/frontpanel/inputoutputbinding.png" />
+    <Resource Remove="designer/resources/frontpanel/outputbinding.png" />
+    <Resource Remove="designer/resources/increaseiconheight_16x16.png" />
+    <Resource Remove="designer/resources/increaseiconwidthheight_32x32.png" />
+    <Resource Remove="designer/resources/increaseiconwidth_16x16.png" />
+    <Resource Remove="designer/resources/missingimage.png" />
+    <Resource Remove="designer/resources/ng_editorlistboxmovedown_24x24.png" />
+    <Resource Remove="designer/resources/ng_editorlistboxmoveup_24x24.png" />
+    <Resource Remove="designer/resources/palettecategory_16x16.png" />
+    <Resource Remove="designer/resources/pinned_12x12.png" />
+    <Resource Remove="designer/resources/removewhileloop_32x32.png" />
+    <Resource Remove="designer/resources/replacewithforloop_32x32.png" />
+    <Resource Remove="designer/resources/replacewithwhileloop_32x32.png" />
+    <Resource Remove="designer/resources/resettodefaulticon_16x16.png" />
+    <Resource Remove="designer/resources/resettodefaulticon_32x32.png" />
+    <Resource Remove="designer/resources/showiconproperties_32x32.png" />
+    <Resource Remove="designer/resources/showvidata_32x32.png" />
+    <Resource Remove="designer/resources/subvicaller_56x56sl.xaml" />
+    <Resource Remove="designer/resources/unpinned_12x12.png" />
+    <Resource Remove="designer/resources/vi_not_param_16x16.png" />
+    <Resource Remove="designer/showhideribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/subvipreviewcontrol.xaml" />
+    <Resource Remove="designer/tabstopribbongroup.silverlight.xaml" />
+    <Resource Remove="designer/terminaldisplaytool.xaml" />
+    <Resource Remove="designer/terminaldisplaytoolitem.xaml" />
+    <Resource Remove="designer/unplaceddataitemcontrol.xaml" />
+    <Resource Remove="designer/unplaceddataitemterminal.xaml" />
+    <Resource Remove="designer/unplacedelementdrawer.xaml" />
+    <Resource Remove="designer/unplacedterminaldisplaytoolitem.xaml" />
+    <Resource Remove="designer/vieditoptionscontrol.xaml" />
+    <Resource Remove="designer/viglobalapplicationresources.silverlight.xaml" />
+    <Resource Remove="designer/vihierarchyribbongroup.xaml" />
+    <Resource Remove="designer/viiconeditorcontrol.xaml" />
+    <Resource Remove="designer/vipanelcontrol.xaml" />
+    <Resource Remove="designer/whileloopadorner.xaml" />
+    <Resource Remove="presentation/arraysubsetcontrol.xaml" />
+    <Resource Remove="presentation/buildarraycontrol.xaml" />
+    <Resource Remove="presentation/caseselectorcontrol.xaml" />
+    <Resource Remove="presentation/casestructurecontrol.xaml" />
+    <Resource Remove="presentation/comparisonnodecontrol.xaml" />
+    <Resource Remove="presentation/concatenatestringscontrol.xaml" />
+    <Resource Remove="presentation/dataaccessorcontrol.xaml" />
+    <Resource Remove="presentation/decimate1darraycontrol.xaml" />
+    <Resource Remove="presentation/deletefromarraycontrol.xaml" />
+    <Resource Remove="presentation/flatsequencecontrol.silverlight.xaml" />
+    <Resource Remove="presentation/flatsequenceframe.xaml" />
+    <Resource Remove="presentation/forloopcontrol.xaml" />
+    <Resource Remove="presentation/formatintostringcontrol.xaml" />
+    <Resource Remove="presentation/indexarraycontrol.xaml" />
+    <Resource Remove="presentation/initializearraycontrol.xaml" />
+    <Resource Remove="presentation/insertintoarraycontrol.xaml" />
+    <Resource Remove="presentation/interleave1darraycontrol.xaml" />
+    <Resource Remove="presentation/joinnumberscontrol.xaml" />
+    <Resource Remove="presentation/leftshiftregistercontrol.xaml" />
+    <Resource Remove="presentation/literalcontrol.xaml" />
+    <Resource Remove="presentation/loopconditioncontrol.xaml" />
+    <Resource Remove="presentation/loopcountcontrol.xaml" />
+    <Resource Remove="presentation/loopiterationcontrol.xaml" />
+    <Resource Remove="presentation/looptunnelcontrol.xaml" />
+    <Resource Remove="presentation/methodcallcontrol.xaml" />
+    <Resource Remove="presentation/primitivecontrol.xaml" />
+    <Resource Remove="presentation/replacearraysubsetcontrol.xaml" />
+    <Resource Remove="presentation/reshapearraycontrol.xaml" />
+    <Resource Remove="presentation/resources/bp_vi_16x16.png" />
+    <Resource Remove="presentation/resources/earth_32x32.png" />
+    <Resource Remove="presentation/resources/http_32x32.png" />
+    <Resource Remove="presentation/resources/newvi_16x16.png" />
+    <Resource Remove="presentation/resources/newvi_32x32.png" />
+    <Resource Remove="presentation/rightshiftregistercontrol.xaml" />
+    <Resource Remove="presentation/scanfromstringcontrol.xaml" />
+    <Resource Remove="presentation/scanvaluecontrol.xaml" />
+    <Resource Remove="presentation/splitnumbercontrol.xaml" />
+    <Resource Remove="presentation/terminalcontrol.xaml" />
+    <Resource Remove="presentation/tomorespecificclasscontrol.xaml" />
+    <Resource Remove="presentation/verticallygrowablenodecontrol.xaml" />
+    <Resource Remove="presentation/vidiagramfacadetemplates.xaml" />
+    <Resource Remove="presentation/vidiagramnodetemplates.xaml" />
+    <Resource Remove="presentation/vidiagramprimitivetemplates.xaml" />
+    <Resource Remove="presentation/vidiagramresources.xaml" />
+    <Resource Remove="presentation/vidiagramstockresources.xaml" />
+    <Resource Remove="presentation/vidiagramstockshapes.xaml" />
+    <Resource Remove="presentation/vinodecontrol.xaml" />
+    <Resource Remove="presentation/waitmscontrol.xaml" />
+    <Resource Remove="resources/devresources_16x16.png" />
+    <Resource Remove="resources/examplecode_16x16.png" />
+    <Resource Remove="resources/gettingstarted_16x16.png" />
+    <Resource Remove="resources/onlinedocs_16x16.png" />
+    <Resource Remove="resources/support_16x16.png" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="designer/advanceddataaccessordataitemoptions.xaml" LogicalName="designer/advanceddataaccessordataitemoptions.xaml" />
+    <Resource Include="designer/animationcategoryeditorresources.xaml" LogicalName="designer/animationcategoryeditorresources.xaml" />
+    <Resource Include="designer/animationcolorvalueeditor.silverlight.xaml" LogicalName="designer/animationcolorvalueeditor.silverlight.xaml" />
+    <Resource Include="designer/animationdoublevalueeditor.silverlight.xaml" LogicalName="designer/animationdoublevalueeditor.silverlight.xaml" />
+    <Resource Include="designer/animationeditor.silverlight.xaml" LogicalName="designer/animationeditor.silverlight.xaml" />
+    <Resource Include="designer/animationpropertiespropertyeditorui.silverlight.xaml" LogicalName="designer/animationpropertiespropertyeditorui.silverlight.xaml" />
+    <Resource Include="designer/animationpropertiespropertyvalueeditor.silverlight.xaml" LogicalName="designer/animationpropertiespropertyvalueeditor.silverlight.xaml" />
+    <Resource Include="designer/animationscategoryeditorui.xaml" LogicalName="designer/animationscategoryeditorui.xaml" />
+    <Resource Include="designer/arrayconstantadorner.xaml" LogicalName="designer/arrayconstantadorner.xaml" />
+    <Resource Include="designer/brushcategoryeditorresources.xaml" LogicalName="designer/brushcategoryeditorresources.xaml" />
+    <Resource Include="designer/brushcategoryeditorui.silverlight.xaml" LogicalName="designer/brushcategoryeditorui.silverlight.xaml" />
+    <Resource Include="designer/buildarrayadorner.silverlight.xaml" LogicalName="designer/buildarrayadorner.silverlight.xaml" />
+    <Resource Include="designer/buildarrayribbongroup.xaml" LogicalName="designer/buildarrayribbongroup.xaml" />
+    <Resource Include="designer/casestructureribbongroup.xaml" LogicalName="designer/casestructureribbongroup.xaml" />
+    <Resource Include="designer/commandbar/frontpanelappearanceribbonbar.silverlight.xaml" LogicalName="designer/commandbar/frontpanelappearanceribbonbar.silverlight.xaml" />
+    <Resource Include="designer/commandbar/frontpanelfindribbongroup.xaml" LogicalName="designer/commandbar/frontpanelfindribbongroup.xaml" />
+    <Resource Include="designer/commandbar/frontpanelioribbongroup.silverlight.xaml" LogicalName="designer/commandbar/frontpanelioribbongroup.silverlight.xaml" />
+    <Resource Include="designer/commandbar/frontpanellabelribbongroup.silverlight.xaml" LogicalName="designer/commandbar/frontpanellabelribbongroup.silverlight.xaml" />
+    <Resource Include="designer/commandbar/frontpanelmoderibbongroup.xaml" LogicalName="designer/commandbar/frontpanelmoderibbongroup.xaml" />
+    <Resource Include="designer/commandbar/frontpanelvaluescommandbar.xaml" LogicalName="designer/commandbar/frontpanelvaluescommandbar.xaml" />
+    <Resource Include="designer/commandbar/images/abort_16x16.png" LogicalName="designer/commandbar/images/abort_16x16.png" />
+    <Resource Include="designer/commandbar/images/abort_32x32.png" LogicalName="designer/commandbar/images/abort_32x32.png" />
+    <Resource Include="designer/commandbar/images/arrange_32x32.png" LogicalName="designer/commandbar/images/arrange_32x32.png" />
+    <Resource Include="designer/commandbar/images/autoplay.png" LogicalName="designer/commandbar/images/autoplay.png" />
+    <Resource Include="designer/commandbar/images/autorefresh.png" LogicalName="designer/commandbar/images/autorefresh.png" />
+    <Resource Include="designer/commandbar/images/blockdiagram_24x24.png" LogicalName="designer/commandbar/images/blockdiagram_24x24.png" />
+    <Resource Include="designer/commandbar/images/blockdiagram_32x32.png" LogicalName="designer/commandbar/images/blockdiagram_32x32.png" />
+    <Resource Include="designer/commandbar/images/bp_highlightexecution_16x16.png" LogicalName="designer/commandbar/images/bp_highlightexecution_16x16.png" />
+    <Resource Include="designer/commandbar/images/bp_reentrant_execution_32x32.png" LogicalName="designer/commandbar/images/bp_reentrant execution_32x32.png" />
+    <Resource Include="designer/commandbar/images/bp_run_32x32.png" LogicalName="designer/commandbar/images/bp_run_32x32.png" />
+    <Resource Include="designer/commandbar/images/bp_setpassword_32x32.png" LogicalName="designer/commandbar/images/bp_setpassword_32x32.png" />
+    <Resource Include="designer/commandbar/images/bp_startdebugging_16x16.png" LogicalName="designer/commandbar/images/bp_startdebugging_16x16.png" />
+    <Resource Include="designer/commandbar/images/broken_run_32x32.png" LogicalName="designer/commandbar/images/broken_run_32x32.png" />
+    <Resource Include="designer/commandbar/images/changevalues_16x16.png" LogicalName="designer/commandbar/images/changevalues_16x16.png" />
+    <Resource Include="designer/commandbar/images/changevalues_32x32.png" LogicalName="designer/commandbar/images/changevalues_32x32.png" />
+    <Resource Include="designer/commandbar/images/control16x16.png" LogicalName="designer/commandbar/images/control16x16.png" />
+    <Resource Include="designer/commandbar/images/controltoindicator_32x32.png" LogicalName="designer/commandbar/images/controltoindicator_32x32.png" />
+    <Resource Include="designer/commandbar/images/copy_16x16.png" LogicalName="designer/commandbar/images/copy_16x16.png" />
+    <Resource Include="designer/commandbar/images/designpanel_24x24.png" LogicalName="designer/commandbar/images/designpanel_24x24.png" />
+    <Resource Include="designer/commandbar/images/designpanel_32x32.png" LogicalName="designer/commandbar/images/designpanel_32x32.png" />
+    <Resource Include="designer/commandbar/images/editpanel_16x16.png" LogicalName="designer/commandbar/images/editpanel_16x16.png" />
+    <Resource Include="designer/commandbar/images/editpanel_32x32.png" LogicalName="designer/commandbar/images/editpanel_32x32.png" />
+    <Resource Include="designer/commandbar/images/export.png" LogicalName="designer/commandbar/images/export.png" />
+    <Resource Include="designer/commandbar/images/exporttoexcel.png" LogicalName="designer/commandbar/images/exporttoexcel.png" />
+    <Resource Include="designer/commandbar/images/iconeditor_16x16.png" LogicalName="designer/commandbar/images/iconeditor_16x16.png" />
+    <Resource Include="designer/commandbar/images/iconeditor_32x32.png" LogicalName="designer/commandbar/images/iconeditor_32x32.png" />
+    <Resource Include="designer/commandbar/images/indicator16x16.png" LogicalName="designer/commandbar/images/indicator16x16.png" />
+    <Resource Include="designer/commandbar/images/makevaluesdefault.png" LogicalName="designer/commandbar/images/makevaluesdefault.png" />
+    <Resource Include="designer/commandbar/images/printer_48x48.png" LogicalName="designer/commandbar/images/printer_48x48.png" />
+    <Resource Include="designer/commandbar/images/refreshvalues.png" LogicalName="designer/commandbar/images/refreshvalues.png" />
+    <Resource Include="designer/commandbar/images/reverttodefaults_16x16.png" LogicalName="designer/commandbar/images/reverttodefaults_16x16.png" />
+    <Resource Include="designer/commandbar/images/reverttodefaults_32x32.png" LogicalName="designer/commandbar/images/reverttodefaults_32x32.png" />
+    <Resource Include="designer/commandbar/images/run_16x16.png" LogicalName="designer/commandbar/images/run_16x16.png" />
+    <Resource Include="designer/commandbar/images/run_32x32.png" LogicalName="designer/commandbar/images/run_32x32.png" />
+    <Resource Include="designer/commandbar/images/saveasdefaults_16x16.png" LogicalName="designer/commandbar/images/saveasdefaults_16x16.png" />
+    <Resource Include="designer/commandbar/images/saveasdefaults_32x32.png" LogicalName="designer/commandbar/images/saveasdefaults_32x32.png" />
+    <Resource Include="designer/commandbar/images/window.png" LogicalName="designer/commandbar/images/window.png" />
+    <Resource Include="designer/commandbar/runcommandbar.xaml" LogicalName="designer/commandbar/runcommandbar.xaml" />
+    <Resource Include="designer/commandbar/standardarrangementribbongroup.silverlight.xaml" LogicalName="designer/commandbar/standardarrangementribbongroup.silverlight.xaml" />
+    <Resource Include="designer/commandbar/vidataribbonbar.silverlight.xaml" LogicalName="designer/commandbar/vidataribbonbar.silverlight.xaml" />
+    <Resource Include="designer/commandbar/vioptionsribbonbar.xaml" LogicalName="designer/commandbar/vioptionsribbonbar.xaml" />
+    <Resource Include="designer/commandbar/visecurityribbonbar.silverlight.xaml" LogicalName="designer/commandbar/visecurityribbonbar.silverlight.xaml" />
+    <Resource Include="designer/commandbar/vitoolsribbonbar.silverlight.xaml" LogicalName="designer/commandbar/vitoolsribbonbar.silverlight.xaml" />
+    <Resource Include="designer/commentattachtool.xaml" LogicalName="designer/commentattachtool.xaml" />
+    <Resource Include="designer/commentcontroladorner.xaml" LogicalName="designer/commentcontroladorner.xaml" />
+    <Resource Include="designer/commentribbongroup.xaml" LogicalName="designer/commentribbongroup.xaml" />
+    <Resource Include="designer/comparisonmodeadorner.xaml" LogicalName="designer/comparisonmodeadorner.xaml" />
+    <Resource Include="designer/comparisonnoderibbongroup.xaml" LogicalName="designer/comparisonnoderibbongroup.xaml" />
+    <Resource Include="designer/dataaccessoradorner.xaml" LogicalName="designer/dataaccessoradorner.xaml" />
+    <Resource Include="designer/dataaccessorribbon.xaml" LogicalName="designer/dataaccessorribbon.xaml" />
+    <Resource Include="designer/dataitembindingeditorui.silverlight.xaml" LogicalName="designer/dataitembindingeditorui.silverlight.xaml" />
+    <Resource Include="designer/dataitemconnectorpaneadorner.xaml" LogicalName="designer/dataitemconnectorpaneadorner.xaml" />
+    <Resource Include="designer/dataitemribbongroup.silverlight.xaml" LogicalName="designer/dataitemribbongroup.silverlight.xaml" />
+    <Resource Include="designer/dataitemsgrid.silverlight.xaml" LogicalName="designer/dataitemsgrid.silverlight.xaml" />
+    <Resource Include="designer/dataitemtyperibbongroup.xaml" LogicalName="designer/dataitemtyperibbongroup.xaml" />
+    <Resource Include="designer/datatypegallery.xaml" LogicalName="designer/datatypegallery.xaml" />
+    <Resource Include="designer/diagramunplacedelementdrawer.xaml" LogicalName="designer/diagramunplacedelementdrawer.xaml" />
+    <Resource Include="designer/editarrayvaluesdialog.xaml" LogicalName="designer/editarrayvaluesdialog.xaml" />
+    <Resource Include="designer/editboundvalueadorner.sl.xaml" LogicalName="designer/editboundvalueadorner.sl.xaml" />
+    <Resource Include="designer/editorselectiondogear.xaml" LogicalName="designer/editorselectiondogear.xaml" />
+    <Resource Include="designer/eventactionpage.silverlight.xaml" LogicalName="designer/eventactionpage.silverlight.xaml" />
+    <Resource Include="designer/eventanimationactionpage.silverlight.xaml" LogicalName="designer/eventanimationactionpage.silverlight.xaml" />
+    <Resource Include="designer/eventpropertiespropertyeditorui.silverlight.xaml" LogicalName="designer/eventpropertiespropertyeditorui.silverlight.xaml" />
+    <Resource Include="designer/eventpropertiespropertyvalueeditor.silverlight.xaml" LogicalName="designer/eventpropertiespropertyvalueeditor.silverlight.xaml" />
+    <Resource Include="designer/eventpropertydialog.xaml" LogicalName="designer/eventpropertydialog.xaml" />
+    <Resource Include="designer/eventscategoryeditorresources.xaml" LogicalName="designer/eventscategoryeditorresources.xaml" />
+    <Resource Include="designer/eventscategoryeditorui.xaml" LogicalName="designer/eventscategoryeditorui.xaml" />
+    <Resource Include="designer/eventscriptactionpage.silverlight.xaml" LogicalName="designer/eventscriptactionpage.silverlight.xaml" />
+    <Resource Include="designer/eventsetpropertyactionpage.silverlight.xaml" LogicalName="designer/eventsetpropertyactionpage.silverlight.xaml" />
+    <Resource Include="designer/flatsequenceframeadorner.xaml" LogicalName="designer/flatsequenceframeadorner.xaml" />
+    <Resource Include="designer/flatsequenceribbon.xaml" LogicalName="designer/flatsequenceribbon.xaml" />
+    <Resource Include="designer/fontsizepropertyvalueeditor.xaml" LogicalName="designer/fontsizepropertyvalueeditor.xaml" />
+    <Resource Include="designer/frontpanelmargingrid.xaml" LogicalName="designer/frontpanelmargingrid.xaml" />
+    <Resource Include="designer/frontpaneltool.xaml" LogicalName="designer/frontpaneltool.xaml" />
+    <Resource Include="designer/iconappearanceribbongroup.silverlight.xaml" LogicalName="designer/iconappearanceribbongroup.silverlight.xaml" />
+    <Resource Include="designer/iconshowpropertiesribbongroup.xaml" LogicalName="designer/iconshowpropertiesribbongroup.xaml" />
+    <Resource Include="designer/icontemplateribbongroup.xaml" LogicalName="designer/icontemplateribbongroup.xaml" />
+    <Resource Include="designer/iconunplacedelementdrawer.xaml" LogicalName="designer/iconunplacedelementdrawer.xaml" />
+    <Resource Include="designer/literalribbongroup.xaml" LogicalName="designer/literalribbongroup.xaml" />
+    <Resource Include="designer/loopconditionadorner.xaml" LogicalName="designer/loopconditionadorner.xaml" />
+    <Resource Include="designer/loopconditionribbon.xaml" LogicalName="designer/loopconditionribbon.xaml" />
+    <Resource Include="designer/loopribbon.xaml" LogicalName="designer/loopribbon.xaml" />
+    <Resource Include="designer/looptunneladorner.xaml" LogicalName="designer/looptunneladorner.xaml" />
+    <Resource Include="designer/looptunnelribbon.xaml" LogicalName="designer/looptunnelribbon.xaml" />
+    <Resource Include="designer/lvpropertycontainerstyleprovider.silverlight.xaml" LogicalName="designer/lvpropertycontainerstyleprovider.silverlight.xaml" />
+    <Resource Include="designer/panelunplacedelementdrawer.xaml" LogicalName="designer/panelunplacedelementdrawer.xaml" />
+    <Resource Include="designer/propertyeditorcommandpopup.silverlight.xaml" LogicalName="designer/propertyeditorcommandpopup.silverlight.xaml" />
+    <Resource Include="designer/resources/arrowdown.png" LogicalName="designer/resources/arrowdown.png" />
+    <Resource Include="designer/resources/arrowup.png" LogicalName="designer/resources/arrowup.png" />
+    <Resource Include="designer/resources/blankimage.png" LogicalName="designer/resources/blankimage.png" />
+    <Resource Include="designer/resources/blockdiagram/absolutevalue_32x32.png" LogicalName="designer/resources/blockdiagram/absolutevalue_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/addarrayelements_32x32.png" LogicalName="designer/resources/blockdiagram/addarrayelements_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/addshiftregister_16x16.png" LogicalName="designer/resources/blockdiagram/addshiftregister_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/addshiftregister_32x32.png" LogicalName="designer/resources/blockdiagram/addshiftregister_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/add_32x32.png" LogicalName="designer/resources/blockdiagram/add_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/add_constant.png" LogicalName="designer/resources/blockdiagram/add_constant.png" />
+    <Resource Include="designer/resources/blockdiagram/add_control.png" LogicalName="designer/resources/blockdiagram/add_control.png" />
+    <Resource Include="designer/resources/blockdiagram/add_frame16.png" LogicalName="designer/resources/blockdiagram/add_frame16.png" />
+    <Resource Include="designer/resources/blockdiagram/add_frame32.png" LogicalName="designer/resources/blockdiagram/add_frame32.png" />
+    <Resource Include="designer/resources/blockdiagram/add_frame_after16.png" LogicalName="designer/resources/blockdiagram/add_frame_after16.png" />
+    <Resource Include="designer/resources/blockdiagram/add_frame_after32.png" LogicalName="designer/resources/blockdiagram/add_frame_after32.png" />
+    <Resource Include="designer/resources/blockdiagram/add_frame_before16.png" LogicalName="designer/resources/blockdiagram/add_frame_before16.png" />
+    <Resource Include="designer/resources/blockdiagram/add_frame_before32.png" LogicalName="designer/resources/blockdiagram/add_frame_before32.png" />
+    <Resource Include="designer/resources/blockdiagram/add_indicator.png" LogicalName="designer/resources/blockdiagram/add_indicator.png" />
+    <Resource Include="designer/resources/blockdiagram/andarrayelements_32x32.png" LogicalName="designer/resources/blockdiagram/andarrayelements_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/and_32x32.png" LogicalName="designer/resources/blockdiagram/and_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/applicationurl_32x32.png" LogicalName="designer/resources/blockdiagram/applicationurl_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/arrayconstant1d_32x32.png" LogicalName="designer/resources/blockdiagram/arrayconstant1d_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/arrayconstantdeleteelement16x16.png" LogicalName="designer/resources/blockdiagram/arrayconstantdeleteelement16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/arrayconstantinsertafter16x16.png" LogicalName="designer/resources/blockdiagram/arrayconstantinsertafter16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/arrayconstantinsertbefore16x16.png" LogicalName="designer/resources/blockdiagram/arrayconstantinsertbefore16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/arraymaxandmin.png" LogicalName="designer/resources/blockdiagram/arraymaxandmin.png" />
+    <Resource Include="designer/resources/blockdiagram/arraysize.png" LogicalName="designer/resources/blockdiagram/arraysize.png" />
+    <Resource Include="designer/resources/blockdiagram/arraysubset.png" LogicalName="designer/resources/blockdiagram/arraysubset.png" />
+    <Resource Include="designer/resources/blockdiagram/arrayterminal1d_32x32.png" LogicalName="designer/resources/blockdiagram/arrayterminal1d_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/attach_style16x16.png" LogicalName="designer/resources/blockdiagram/attach_style16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/attach_style32x32.png" LogicalName="designer/resources/blockdiagram/attach_style32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/attach_to16.png" LogicalName="designer/resources/blockdiagram/attach_to16.png" />
+    <Resource Include="designer/resources/blockdiagram/attach_to32.png" LogicalName="designer/resources/blockdiagram/attach_to32.png" />
+    <Resource Include="designer/resources/blockdiagram/autoindextunnel16x16.png" LogicalName="designer/resources/blockdiagram/autoindextunnel16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/autoindextunnel32x32.png" LogicalName="designer/resources/blockdiagram/autoindextunnel32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/auto_grow16.png" LogicalName="designer/resources/blockdiagram/auto_grow16.png" />
+    <Resource Include="designer/resources/blockdiagram/auto_grow32.png" LogicalName="designer/resources/blockdiagram/auto_grow32.png" />
+    <Resource Include="designer/resources/blockdiagram/auto_size16.png" LogicalName="designer/resources/blockdiagram/auto_size16.png" />
+    <Resource Include="designer/resources/blockdiagram/bd_literal_35x35.png" LogicalName="designer/resources/blockdiagram/bd_literal_35x35.png" />
+    <Resource Include="designer/resources/blockdiagram/bd_outputparameter_35x35.png" LogicalName="designer/resources/blockdiagram/bd_outputparameter_35x35.png" />
+    <Resource Include="designer/resources/blockdiagram/bd_product_35x35.png" LogicalName="designer/resources/blockdiagram/bd_product_35x35.png" />
+    <Resource Include="designer/resources/blockdiagram/bd_randomnumbers_35x35.png" LogicalName="designer/resources/blockdiagram/bd_randomnumbers_35x35.png" />
+    <Resource Include="designer/resources/blockdiagram/bindings32.png" LogicalName="designer/resources/blockdiagram/bindings32.png" />
+    <Resource Include="designer/resources/blockdiagram/booleanarraytonumber_32x32.png" LogicalName="designer/resources/blockdiagram/booleanarraytonumber_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/booleanterminal_32x32.png" LogicalName="designer/resources/blockdiagram/booleanterminal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/booleantointeger_32x32.png" LogicalName="designer/resources/blockdiagram/booleantointeger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/buildarray.png" LogicalName="designer/resources/blockdiagram/buildarray.png" />
+    <Resource Include="designer/resources/blockdiagram/buildarray_16x16.png" LogicalName="designer/resources/blockdiagram/buildarray_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/buildarray_32x32.png" LogicalName="designer/resources/blockdiagram/buildarray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/bundleerror_32x32.png" LogicalName="designer/resources/blockdiagram/bundleerror_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/bundlepoint_32x32.png" LogicalName="designer/resources/blockdiagram/bundlepoint_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/callchain_32x32.png" LogicalName="designer/resources/blockdiagram/callchain_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/carriagereturn_32x32.png" LogicalName="designer/resources/blockdiagram/carriagereturn_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/casestructure_32x32.png" LogicalName="designer/resources/blockdiagram/casestructure_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_addcaseafter_16x16.png" LogicalName="designer/resources/blockdiagram/case_addcaseafter_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/case_addcaseafter_32x32.png" LogicalName="designer/resources/blockdiagram/case_addcaseafter_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_addcasebefore_16x16.png" LogicalName="designer/resources/blockdiagram/case_addcasebefore_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/case_addcasebefore_32x32.png" LogicalName="designer/resources/blockdiagram/case_addcasebefore_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_deletecase_16x16.png" LogicalName="designer/resources/blockdiagram/case_deletecase_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/case_deletecase_32x32.png" LogicalName="designer/resources/blockdiagram/case_deletecase_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_deleteemptycases_32x32.png" LogicalName="designer/resources/blockdiagram/case_deleteemptycases_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_duplicatecase_16x16.png" LogicalName="designer/resources/blockdiagram/case_duplicatecase_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/case_duplicatecase_32x32.png" LogicalName="designer/resources/blockdiagram/case_duplicatecase_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_makedefaultcase_16x16.png" LogicalName="designer/resources/blockdiagram/case_makedefaultcase_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/case_makedefaultcase_32x32.png" LogicalName="designer/resources/blockdiagram/case_makedefaultcase_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/case_removedefault_16x16.png" LogicalName="designer/resources/blockdiagram/case_removedefault_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/case_removedefault_32x32.png" LogicalName="designer/resources/blockdiagram/case_removedefault_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/change_to_constant16.png" LogicalName="designer/resources/blockdiagram/change_to_constant16.png" />
+    <Resource Include="designer/resources/blockdiagram/change_to_constant32.png" LogicalName="designer/resources/blockdiagram/change_to_constant32.png" />
+    <Resource Include="designer/resources/blockdiagram/change_to_terminal16.png" LogicalName="designer/resources/blockdiagram/change_to_terminal16.png" />
+    <Resource Include="designer/resources/blockdiagram/change_to_terminal32.png" LogicalName="designer/resources/blockdiagram/change_to_terminal32.png" />
+    <Resource Include="designer/resources/blockdiagram/closeniauthsession_32x32.png" LogicalName="designer/resources/blockdiagram/closeniauthsession_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/collapsed_size16.png" LogicalName="designer/resources/blockdiagram/collapsed_size16.png" />
+    <Resource Include="designer/resources/blockdiagram/comment_32x32.png" LogicalName="designer/resources/blockdiagram/comment_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/compareaggregates_16x16.png" LogicalName="designer/resources/blockdiagram/compareaggregates_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/compareaggregates_32x32.png" LogicalName="designer/resources/blockdiagram/compareaggregates_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/compareelements_16x16.png" LogicalName="designer/resources/blockdiagram/compareelements_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/compareelements_32x32.png" LogicalName="designer/resources/blockdiagram/compareelements_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/concatenateinputs_16x16.png" LogicalName="designer/resources/blockdiagram/concatenateinputs_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/concatenateinputs_32x32.png" LogicalName="designer/resources/blockdiagram/concatenateinputs_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/concatenatestrings_32x32.png" LogicalName="designer/resources/blockdiagram/concatenatestrings_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/continueiftrue.png" LogicalName="designer/resources/blockdiagram/continueiftrue.png" />
+    <Resource Include="designer/resources/blockdiagram/convert_to_tunnel16.png" LogicalName="designer/resources/blockdiagram/convert_to_tunnel16.png" />
+    <Resource Include="designer/resources/blockdiagram/convert_to_tunnel32.png" LogicalName="designer/resources/blockdiagram/convert_to_tunnel32.png" />
+    <Resource Include="designer/resources/blockdiagram/cosecant_32x32.png" LogicalName="designer/resources/blockdiagram/cosecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/cosine_32x32.png" LogicalName="designer/resources/blockdiagram/cosine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/cotangent_32x32.png" LogicalName="designer/resources/blockdiagram/cotangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/createcolor_32x32.png" LogicalName="designer/resources/blockdiagram/createcolor_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/create_constant16x16.png" LogicalName="designer/resources/blockdiagram/create_constant16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/create_constant32x32.png" LogicalName="designer/resources/blockdiagram/create_constant32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/create_input_terminal16.png" LogicalName="designer/resources/blockdiagram/create_input_terminal16.png" />
+    <Resource Include="designer/resources/blockdiagram/create_input_terminal32.png" LogicalName="designer/resources/blockdiagram/create_input_terminal32.png" />
+    <Resource Include="designer/resources/blockdiagram/create_output_terminal16.png" LogicalName="designer/resources/blockdiagram/create_output_terminal16.png" />
+    <Resource Include="designer/resources/blockdiagram/create_output_terminal32.png" LogicalName="designer/resources/blockdiagram/create_output_terminal32.png" />
+    <Resource Include="designer/resources/blockdiagram/dataaccessorread_16x16.png" LogicalName="designer/resources/blockdiagram/dataaccessorread_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/dataaccessorwrite_16x16.png" LogicalName="designer/resources/blockdiagram/dataaccessorwrite_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/data_type32.png" LogicalName="designer/resources/blockdiagram/data_type32.png" />
+    <Resource Include="designer/resources/blockdiagram/decimate1darray_32x32.png" LogicalName="designer/resources/blockdiagram/decimate1darray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/decrement_32x32.png" LogicalName="designer/resources/blockdiagram/decrement_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/deletebytes_32x32.png" LogicalName="designer/resources/blockdiagram/deletebytes_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/deletecontrolsnotterminals16x16.png" LogicalName="designer/resources/blockdiagram/deletecontrolsnotterminals16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/deletecontrolsnotterminals32x32.png" LogicalName="designer/resources/blockdiagram/deletecontrolsnotterminals32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/deletefromarray.png" LogicalName="designer/resources/blockdiagram/deletefromarray.png" />
+    <Resource Include="designer/resources/blockdiagram/deletestring_32x32.png" LogicalName="designer/resources/blockdiagram/deletestring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/deleteterminalsnotcontrols16x16.png" LogicalName="designer/resources/blockdiagram/deleteterminalsnotcontrols16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/deleteterminalsnotcontrols32x32.png" LogicalName="designer/resources/blockdiagram/deleteterminalsnotcontrols32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/delete_frame16.png" LogicalName="designer/resources/blockdiagram/delete_frame16.png" />
+    <Resource Include="designer/resources/blockdiagram/delete_frame32.png" LogicalName="designer/resources/blockdiagram/delete_frame32.png" />
+    <Resource Include="designer/resources/blockdiagram/displaydebug_32x32.png" LogicalName="designer/resources/blockdiagram/displaydebug_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/divide_32x32.png" LogicalName="designer/resources/blockdiagram/divide_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/duplicateterminal16x16.png" LogicalName="designer/resources/blockdiagram/duplicateterminal16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/duplicateterminal32x32.png" LogicalName="designer/resources/blockdiagram/duplicateterminal32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/escapehttpurlstring_32x32.png" LogicalName="designer/resources/blockdiagram/escapehttpurlstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/escapexmlstring_32x32.png" LogicalName="designer/resources/blockdiagram/escapexmlstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/exclusiveor_32x32.png" LogicalName="designer/resources/blockdiagram/exclusiveor_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/exponential2_32x32.png" LogicalName="designer/resources/blockdiagram/exponential2_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/exponential_32x32.png" LogicalName="designer/resources/blockdiagram/exponential_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/e_32x32.png" LogicalName="designer/resources/blockdiagram/e_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/falseconstant_16x16.png" LogicalName="designer/resources/blockdiagram/falseconstant_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/falseconstant_32x32.png" LogicalName="designer/resources/blockdiagram/falseconstant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/findallxmlnodes_32x32.png" LogicalName="designer/resources/blockdiagram/findallxmlnodes_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/findfirstxmlnode_32x32.png" LogicalName="designer/resources/blockdiagram/findfirstxmlnode_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/find_data_item16.png" LogicalName="designer/resources/blockdiagram/find_data_item16.png" />
+    <Resource Include="designer/resources/blockdiagram/flatsequence_32x32.png" LogicalName="designer/resources/blockdiagram/flatsequence_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/forloop_32x32.png" LogicalName="designer/resources/blockdiagram/forloop_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/formatintostring_32x32.png" LogicalName="designer/resources/blockdiagram/formatintostring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/free_style16.png" LogicalName="designer/resources/blockdiagram/free_style16.png" />
+    <Resource Include="designer/resources/blockdiagram/getbytes_32x32.png" LogicalName="designer/resources/blockdiagram/getbytes_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/getniauthsessiondetails_32x32.png" LogicalName="designer/resources/blockdiagram/getniauthsessiondetails_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/getstring_32x32.png" LogicalName="designer/resources/blockdiagram/getstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/hyperboliccosecant_32x32.png" LogicalName="designer/resources/blockdiagram/hyperboliccosecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/hyperboliccosine_32x32.png" LogicalName="designer/resources/blockdiagram/hyperboliccosine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/hyperboliccotangent_32x32.png" LogicalName="designer/resources/blockdiagram/hyperboliccotangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/hyperbolicsecant_32x32.png" LogicalName="designer/resources/blockdiagram/hyperbolicsecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/hyperbolicsine_32x32.png" LogicalName="designer/resources/blockdiagram/hyperbolicsine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/hyperbolictangent_32x32.png" LogicalName="designer/resources/blockdiagram/hyperbolictangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/implies_32x32.png" LogicalName="designer/resources/blockdiagram/implies_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/increment_32x32.png" LogicalName="designer/resources/blockdiagram/increment_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/indexarray.png" LogicalName="designer/resources/blockdiagram/indexarray.png" />
+    <Resource Include="designer/resources/blockdiagram/initializearray.png" LogicalName="designer/resources/blockdiagram/initializearray.png" />
+    <Resource Include="designer/resources/blockdiagram/inrangeandcoerce_32x32.png" LogicalName="designer/resources/blockdiagram/inrangeandcoerce_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/insertintoarray.png" LogicalName="designer/resources/blockdiagram/insertintoarray.png" />
+    <Resource Include="designer/resources/blockdiagram/interleave1darray_32x32.png" LogicalName="designer/resources/blockdiagram/interleave1darray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/interpolate1darray.png" LogicalName="designer/resources/blockdiagram/interpolate1darray.png" />
+    <Resource Include="designer/resources/blockdiagram/inversecosecant_32x32.png" LogicalName="designer/resources/blockdiagram/inversecosecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversecosine_32x32.png" LogicalName="designer/resources/blockdiagram/inversecosine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversecotangent_32x32.png" LogicalName="designer/resources/blockdiagram/inversecotangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversehyperboliccosecant_32x32.png" LogicalName="designer/resources/blockdiagram/inversehyperboliccosecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversehyperboliccosine_32x32.png" LogicalName="designer/resources/blockdiagram/inversehyperboliccosine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversehyperboliccotangent_32x32.png" LogicalName="designer/resources/blockdiagram/inversehyperboliccotangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversehyperbolicsecant_32x32.png" LogicalName="designer/resources/blockdiagram/inversehyperbolicsecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversehyperbolicsine_32x32.png" LogicalName="designer/resources/blockdiagram/inversehyperbolicsine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversehyperbolictangent_32x32.png" LogicalName="designer/resources/blockdiagram/inversehyperbolictangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversesecant_32x32.png" LogicalName="designer/resources/blockdiagram/inversesecant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversesine_32x32.png" LogicalName="designer/resources/blockdiagram/inversesine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversetangent2_32x32.png" LogicalName="designer/resources/blockdiagram/inversetangent2_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/inversetangent_32x32.png" LogicalName="designer/resources/blockdiagram/inversetangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isemptyarray_32x32.png" LogicalName="designer/resources/blockdiagram/isemptyarray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isequalto0_32x32.png" LogicalName="designer/resources/blockdiagram/isequalto0_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isequal_32x32.png" LogicalName="designer/resources/blockdiagram/isequal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isgreaterorequalto0_32x32.png" LogicalName="designer/resources/blockdiagram/isgreaterorequalto0_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isgreaterorequal_32x32.png" LogicalName="designer/resources/blockdiagram/isgreaterorequal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isgreaterthan0_32x32.png" LogicalName="designer/resources/blockdiagram/isgreaterthan0_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isgreater_32x32.png" LogicalName="designer/resources/blockdiagram/isgreater_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/islessorequalto0_32x32.png" LogicalName="designer/resources/blockdiagram/islessorequalto0_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/islessorequal_32x32.png" LogicalName="designer/resources/blockdiagram/islessorequal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/islessthan0_32x32.png" LogicalName="designer/resources/blockdiagram/islessthan0_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isless_32x32.png" LogicalName="designer/resources/blockdiagram/isless_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isnotanumber_32x32.png" LogicalName="designer/resources/blockdiagram/isnotanumber_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isnotequalto0_32x32.png" LogicalName="designer/resources/blockdiagram/isnotequalto0_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/isnotequal_32x32.png" LogicalName="designer/resources/blockdiagram/isnotequal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/joinnumbers_32x32.png" LogicalName="designer/resources/blockdiagram/joinnumbers_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/linefeed_32x32.png" LogicalName="designer/resources/blockdiagram/linefeed_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/logarithmbase10_32x32.png" LogicalName="designer/resources/blockdiagram/logarithmbase10_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/logarithmbase2_32x32.png" LogicalName="designer/resources/blockdiagram/logarithmbase2_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/logarithmbasex_32x32.png" LogicalName="designer/resources/blockdiagram/logarithmbasex_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/logmessage_32x32.png" LogicalName="designer/resources/blockdiagram/logmessage_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/machineepsilon_32x32.png" LogicalName="designer/resources/blockdiagram/machineepsilon_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/mantissaandexponent_32x32.png" LogicalName="designer/resources/blockdiagram/mantissaandexponent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/manual_size16.png" LogicalName="designer/resources/blockdiagram/manual_size16.png" />
+    <Resource Include="designer/resources/blockdiagram/matchpattern_32x32.png" LogicalName="designer/resources/blockdiagram/matchpattern_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/maxandmin_32x32.png" LogicalName="designer/resources/blockdiagram/maxandmin_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/merge_with32.png" LogicalName="designer/resources/blockdiagram/merge_with32.png" />
+    <Resource Include="designer/resources/blockdiagram/multiplyarrayelements_32x32.png" LogicalName="designer/resources/blockdiagram/multiplyarrayelements_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/multiply_32x32.png" LogicalName="designer/resources/blockdiagram/multiply_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/naturallogarithm2_32x32.png" LogicalName="designer/resources/blockdiagram/naturallogarithm2_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/naturallogarithm_32x32.png" LogicalName="designer/resources/blockdiagram/naturallogarithm_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/negate_32x32.png" LogicalName="designer/resources/blockdiagram/negate_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/negativeinfinity_32x32.png" LogicalName="designer/resources/blockdiagram/negativeinfinity_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/notand_32x32.png" LogicalName="designer/resources/blockdiagram/notand_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/notexclusiveor_32x32.png" LogicalName="designer/resources/blockdiagram/notexclusiveor_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/notor_32x32.png" LogicalName="designer/resources/blockdiagram/notor_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/not_32x32.png" LogicalName="designer/resources/blockdiagram/not_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/numbertobooleanarray_32x32.png" LogicalName="designer/resources/blockdiagram/numbertobooleanarray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/numbertodecimalstring_32x32.png" LogicalName="designer/resources/blockdiagram/numbertodecimalstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/numbertohexadecimalstring_32x32.png" LogicalName="designer/resources/blockdiagram/numbertohexadecimalstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/numbertooctalstring_32x32.png" LogicalName="designer/resources/blockdiagram/numbertooctalstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/openniauthsession_32x32.png" LogicalName="designer/resources/blockdiagram/openniauthsession_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/orarrayelements_32x32.png" LogicalName="designer/resources/blockdiagram/orarrayelements_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/or_32x32.png" LogicalName="designer/resources/blockdiagram/or_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/pi_32x32.png" LogicalName="designer/resources/blockdiagram/pi_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/positiveinfinity_32x32.png" LogicalName="designer/resources/blockdiagram/positiveinfinity_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/postbytes_32x32.png" LogicalName="designer/resources/blockdiagram/postbytes_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/poststring_32x32.png" LogicalName="designer/resources/blockdiagram/poststring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/powerof10_32x32.png" LogicalName="designer/resources/blockdiagram/powerof10_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/powerof2_32x32.png" LogicalName="designer/resources/blockdiagram/powerof2_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/powerofx_32x32.png" LogicalName="designer/resources/blockdiagram/powerofx_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/putbytes_32x32.png" LogicalName="designer/resources/blockdiagram/putbytes_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/putstring_32x32.png" LogicalName="designer/resources/blockdiagram/putstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/quotientandremainder_32x32.png" LogicalName="designer/resources/blockdiagram/quotientandremainder_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/readxmlstring_32x32.png" LogicalName="designer/resources/blockdiagram/readxmlstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/reciprocal_32x32.png" LogicalName="designer/resources/blockdiagram/reciprocal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/reference_style16.png" LogicalName="designer/resources/blockdiagram/reference_style16.png" />
+    <Resource Include="designer/resources/blockdiagram/relative_style16.png" LogicalName="designer/resources/blockdiagram/relative_style16.png" />
+    <Resource Include="designer/resources/blockdiagram/replacearraysubset.png" LogicalName="designer/resources/blockdiagram/replacearraysubset.png" />
+    <Resource Include="designer/resources/blockdiagram/replacesubstring_32x32.png" LogicalName="designer/resources/blockdiagram/replacesubstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/replacewithshift16x16.png" LogicalName="designer/resources/blockdiagram/replacewithshift16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/replacewithshift32x32.png" LogicalName="designer/resources/blockdiagram/replacewithshift32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/reshapearray_32x32.png" LogicalName="designer/resources/blockdiagram/reshapearray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/reverse1darray.png" LogicalName="designer/resources/blockdiagram/reverse1darray.png" />
+    <Resource Include="designer/resources/blockdiagram/reversestring_32x32.png" LogicalName="designer/resources/blockdiagram/reversestring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/rotate1darray_32x32.png" LogicalName="designer/resources/blockdiagram/rotate1darray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/rotatestring_32x32.png" LogicalName="designer/resources/blockdiagram/rotatestring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/roundtonearest_32x32.png" LogicalName="designer/resources/blockdiagram/roundtonearest_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/roundtowardnegativeinfinity_32x32.png" LogicalName="designer/resources/blockdiagram/roundtowardnegativeinfinity_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/roundtowardpositiveinfinity_32x32.png" LogicalName="designer/resources/blockdiagram/roundtowardpositiveinfinity_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/scalebypowerof2_32x32.png" LogicalName="designer/resources/blockdiagram/scalebypowerof2_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/scanfromstring_32x32.png" LogicalName="designer/resources/blockdiagram/scanfromstring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/scanvalue_32x32.png" LogicalName="designer/resources/blockdiagram/scanvalue_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/search1darray.png" LogicalName="designer/resources/blockdiagram/search1darray.png" />
+    <Resource Include="designer/resources/blockdiagram/searchandreplacestring_32x32.png" LogicalName="designer/resources/blockdiagram/searchandreplacestring_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/secant_32x32.png" LogicalName="designer/resources/blockdiagram/secant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/select_32x32.png" LogicalName="designer/resources/blockdiagram/select_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/sign_32x32.png" LogicalName="designer/resources/blockdiagram/sign_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/sinc_32x32.png" LogicalName="designer/resources/blockdiagram/sinc_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/sineandcosine_32x32.png" LogicalName="designer/resources/blockdiagram/sineandcosine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/sine_32x32.png" LogicalName="designer/resources/blockdiagram/sine_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/size_mode16x16.png" LogicalName="designer/resources/blockdiagram/size_mode16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/size_mode32x32.png" LogicalName="designer/resources/blockdiagram/size_mode32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/sort1darray.png" LogicalName="designer/resources/blockdiagram/sort1darray.png" />
+    <Resource Include="designer/resources/blockdiagram/split1darray.png" LogicalName="designer/resources/blockdiagram/split1darray.png" />
+    <Resource Include="designer/resources/blockdiagram/splitnumber_32x32.png" LogicalName="designer/resources/blockdiagram/splitnumber_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/squareroot_32x32.png" LogicalName="designer/resources/blockdiagram/squareroot_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/square_32x32.png" LogicalName="designer/resources/blockdiagram/square_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/stopiftrue.png" LogicalName="designer/resources/blockdiagram/stopiftrue.png" />
+    <Resource Include="designer/resources/blockdiagram/stringconstant_32x32.png" LogicalName="designer/resources/blockdiagram/stringconstant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/stringlength_32x32.png" LogicalName="designer/resources/blockdiagram/stringlength_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/stringsubset_32x32.png" LogicalName="designer/resources/blockdiagram/stringsubset_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/stringterminal_32x32.png" LogicalName="designer/resources/blockdiagram/stringterminal_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/structures.png" LogicalName="designer/resources/blockdiagram/structures.png" />
+    <Resource Include="designer/resources/blockdiagram/subtract_32x32.png" LogicalName="designer/resources/blockdiagram/subtract_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/swapbytes_32x32.png" LogicalName="designer/resources/blockdiagram/swapbytes_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/swapwords_32x32.png" LogicalName="designer/resources/blockdiagram/swapwords_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tangent_32x32.png" LogicalName="designer/resources/blockdiagram/tangent_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/threshold1darray_32x32.png" LogicalName="designer/resources/blockdiagram/threshold1darray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tickcount_32x32.png" LogicalName="designer/resources/blockdiagram/tickcount_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tobyteinteger_32x32.png" LogicalName="designer/resources/blockdiagram/tobyteinteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/todoubleprecisionfloat_32x32.png" LogicalName="designer/resources/blockdiagram/todoubleprecisionfloat_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tolonginteger_32x32.png" LogicalName="designer/resources/blockdiagram/tolonginteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tolowercase_32x32.png" LogicalName="designer/resources/blockdiagram/tolowercase_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tomorespecificclass_32x32.png" LogicalName="designer/resources/blockdiagram/tomorespecificclass_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/toquadinteger_32x32.png" LogicalName="designer/resources/blockdiagram/toquadinteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tosingleprecisionfloat_32x32.png" LogicalName="designer/resources/blockdiagram/tosingleprecisionfloat_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tounsignedbyteinteger_32x32.png" LogicalName="designer/resources/blockdiagram/tounsignedbyteinteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tounsignedlonginteger_32x32.png" LogicalName="designer/resources/blockdiagram/tounsignedlonginteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tounsignedquadinteger_32x32.png" LogicalName="designer/resources/blockdiagram/tounsignedquadinteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/tounsignedwordinteger_32x32.png" LogicalName="designer/resources/blockdiagram/tounsignedwordinteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/touppercase_32x32.png" LogicalName="designer/resources/blockdiagram/touppercase_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/towordinteger_32x32.png" LogicalName="designer/resources/blockdiagram/towordinteger_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/transpose2darray_32x32.png" LogicalName="designer/resources/blockdiagram/transpose2darray_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/trueconstant_16x16.png" LogicalName="designer/resources/blockdiagram/trueconstant_16x16.png" />
+    <Resource Include="designer/resources/blockdiagram/trueconstant_32x32.png" LogicalName="designer/resources/blockdiagram/trueconstant_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/unbundleerror_32x32.png" LogicalName="designer/resources/blockdiagram/unbundleerror_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/unbundlepoint_32x32.png" LogicalName="designer/resources/blockdiagram/unbundlepoint_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/used_type16.png" LogicalName="designer/resources/blockdiagram/used_type16.png" />
+    <Resource Include="designer/resources/blockdiagram/used_type32.png" LogicalName="designer/resources/blockdiagram/used_type32.png" />
+    <Resource Include="designer/resources/blockdiagram/wait_32x32.png" LogicalName="designer/resources/blockdiagram/wait_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/whileloop_32x32.png" LogicalName="designer/resources/blockdiagram/whileloop_32x32.png" />
+    <Resource Include="designer/resources/blockdiagram/ythrootofx_32x32.png" LogicalName="designer/resources/blockdiagram/ythrootofx_32x32.png" />
+    <Resource Include="designer/resources/bp_editconnector_16x16.png" LogicalName="designer/resources/bp_editconnector_16x16.png" />
+    <Resource Include="designer/resources/bp_editconnector_32x32.png" LogicalName="designer/resources/bp_editconnector_32x32.png" />
+    <Resource Include="designer/resources/callees_32x32.png" LogicalName="designer/resources/callees_32x32.png" />
+    <Resource Include="designer/resources/callers_32x32.png" LogicalName="designer/resources/callers_32x32.png" />
+    <Resource Include="designer/resources/datatype.multipletypes_16.png" LogicalName="designer/resources/datatype.multipletypes_16.png" />
+    <Resource Include="designer/resources/datatype.multipletypes_32.png" LogicalName="designer/resources/datatype.multipletypes_32.png" />
+    <Resource Include="designer/resources/datatype.system.bool_16.png" LogicalName="designer/resources/datatype.system.bool_16.png" />
+    <Resource Include="designer/resources/datatype.system.bool_32.png" LogicalName="designer/resources/datatype.system.bool_32.png" />
+    <Resource Include="designer/resources/datatype.system.decimal_16.png" LogicalName="designer/resources/datatype.system.decimal_16.png" />
+    <Resource Include="designer/resources/datatype.system.decimal_32.png" LogicalName="designer/resources/datatype.system.decimal_32.png" />
+    <Resource Include="designer/resources/datatype.system.double_16.png" LogicalName="designer/resources/datatype.system.double_16.png" />
+    <Resource Include="designer/resources/datatype.system.double_32.png" LogicalName="designer/resources/datatype.system.double_32.png" />
+    <Resource Include="designer/resources/datatype.system.int08_16.png" LogicalName="designer/resources/datatype.system.int08_16.png" />
+    <Resource Include="designer/resources/datatype.system.int08_32.png" LogicalName="designer/resources/datatype.system.int08_32.png" />
+    <Resource Include="designer/resources/datatype.system.int16_16.png" LogicalName="designer/resources/datatype.system.int16_16.png" />
+    <Resource Include="designer/resources/datatype.system.int16_32.png" LogicalName="designer/resources/datatype.system.int16_32.png" />
+    <Resource Include="designer/resources/datatype.system.int32_16.png" LogicalName="designer/resources/datatype.system.int32_16.png" />
+    <Resource Include="designer/resources/datatype.system.int32_32.png" LogicalName="designer/resources/datatype.system.int32_32.png" />
+    <Resource Include="designer/resources/datatype.system.int64_16.png" LogicalName="designer/resources/datatype.system.int64_16.png" />
+    <Resource Include="designer/resources/datatype.system.int64_32.png" LogicalName="designer/resources/datatype.system.int64_32.png" />
+    <Resource Include="designer/resources/datatype.system.single_16.png" LogicalName="designer/resources/datatype.system.single_16.png" />
+    <Resource Include="designer/resources/datatype.system.single_32.png" LogicalName="designer/resources/datatype.system.single_32.png" />
+    <Resource Include="designer/resources/datatype.system.string_16.png" LogicalName="designer/resources/datatype.system.string_16.png" />
+    <Resource Include="designer/resources/datatype.system.string_32.png" LogicalName="designer/resources/datatype.system.string_32.png" />
+    <Resource Include="designer/resources/datatype.system.uint08_16.png" LogicalName="designer/resources/datatype.system.uint08_16.png" />
+    <Resource Include="designer/resources/datatype.system.uint08_32.png" LogicalName="designer/resources/datatype.system.uint08_32.png" />
+    <Resource Include="designer/resources/datatype.system.uint16_16.png" LogicalName="designer/resources/datatype.system.uint16_16.png" />
+    <Resource Include="designer/resources/datatype.system.uint16_32.png" LogicalName="designer/resources/datatype.system.uint16_32.png" />
+    <Resource Include="designer/resources/datatype.system.uint32_16.png" LogicalName="designer/resources/datatype.system.uint32_16.png" />
+    <Resource Include="designer/resources/datatype.system.uint32_32.png" LogicalName="designer/resources/datatype.system.uint32_32.png" />
+    <Resource Include="designer/resources/datatype.system.uint64_16.png" LogicalName="designer/resources/datatype.system.uint64_16.png" />
+    <Resource Include="designer/resources/datatype.system.uint64_32.png" LogicalName="designer/resources/datatype.system.uint64_32.png" />
+    <Resource Include="designer/resources/decreaseiconheight_16x16.png" LogicalName="designer/resources/decreaseiconheight_16x16.png" />
+    <Resource Include="designer/resources/decreaseiconwidthheight_32x32.png" LogicalName="designer/resources/decreaseiconwidthheight_32x32.png" />
+    <Resource Include="designer/resources/decreaseiconwidth_16x16.png" LogicalName="designer/resources/decreaseiconwidth_16x16.png" />
+    <Resource Include="designer/resources/dogear_top.png" LogicalName="designer/resources/dogear_top.png" />
+    <Resource Include="designer/resources/findcontrols_16x16.png" LogicalName="designer/resources/findcontrols_16x16.png" />
+    <Resource Include="designer/resources/findterminals_16x16.png" LogicalName="designer/resources/findterminals_16x16.png" />
+    <Resource Include="designer/resources/findterminals_32x32.png" LogicalName="designer/resources/findterminals_32x32.png" />
+    <Resource Include="designer/resources/frontpanel/diagrambinding.png" LogicalName="designer/resources/frontpanel/diagrambinding.png" />
+    <Resource Include="designer/resources/frontpanel/editvalues16x16.png" LogicalName="designer/resources/frontpanel/editvalues16x16.png" />
+    <Resource Include="designer/resources/frontpanel/editvalues32x32.png" LogicalName="designer/resources/frontpanel/editvalues32x32.png" />
+    <Resource Include="designer/resources/frontpanel/inputbinding.png" LogicalName="designer/resources/frontpanel/inputbinding.png" />
+    <Resource Include="designer/resources/frontpanel/inputoutputbinding.png" LogicalName="designer/resources/frontpanel/inputoutputbinding.png" />
+    <Resource Include="designer/resources/frontpanel/outputbinding.png" LogicalName="designer/resources/frontpanel/outputbinding.png" />
+    <Resource Include="designer/resources/increaseiconheight_16x16.png" LogicalName="designer/resources/increaseiconheight_16x16.png" />
+    <Resource Include="designer/resources/increaseiconwidthheight_32x32.png" LogicalName="designer/resources/increaseiconwidthheight_32x32.png" />
+    <Resource Include="designer/resources/increaseiconwidth_16x16.png" LogicalName="designer/resources/increaseiconwidth_16x16.png" />
+    <Resource Include="designer/resources/missingimage.png" LogicalName="designer/resources/missingimage.png" />
+    <Resource Include="designer/resources/ng_editorlistboxmovedown_24x24.png" LogicalName="designer/resources/ng_editorlistboxmovedown_24x24.png" />
+    <Resource Include="designer/resources/ng_editorlistboxmoveup_24x24.png" LogicalName="designer/resources/ng_editorlistboxmoveup_24x24.png" />
+    <Resource Include="designer/resources/palettecategory_16x16.png" LogicalName="designer/resources/palettecategory_16x16.png" />
+    <Resource Include="designer/resources/pinned_12x12.png" LogicalName="designer/resources/pinned_12x12.png" />
+    <Resource Include="designer/resources/removewhileloop_32x32.png" LogicalName="designer/resources/removewhileloop_32x32.png" />
+    <Resource Include="designer/resources/replacewithforloop_32x32.png" LogicalName="designer/resources/replacewithforloop_32x32.png" />
+    <Resource Include="designer/resources/replacewithwhileloop_32x32.png" LogicalName="designer/resources/replacewithwhileloop_32x32.png" />
+    <Resource Include="designer/resources/resettodefaulticon_16x16.png" LogicalName="designer/resources/resettodefaulticon_16x16.png" />
+    <Resource Include="designer/resources/resettodefaulticon_32x32.png" LogicalName="designer/resources/resettodefaulticon_32x32.png" />
+    <Resource Include="designer/resources/showiconproperties_32x32.png" LogicalName="designer/resources/showiconproperties_32x32.png" />
+    <Resource Include="designer/resources/showvidata_32x32.png" LogicalName="designer/resources/showvidata_32x32.png" />
+    <Resource Include="designer/resources/subvicaller_56x56sl.xaml" LogicalName="designer/resources/subvicaller_56x56sl.xaml" />
+    <Resource Include="designer/resources/unpinned_12x12.png" LogicalName="designer/resources/unpinned_12x12.png" />
+    <Resource Include="designer/resources/vi_not_param_16x16.png" LogicalName="designer/resources/vi_not_param_16x16.png" />
+    <Resource Include="designer/showhideribbongroup.silverlight.xaml" LogicalName="designer/showhideribbongroup.silverlight.xaml" />
+    <Resource Include="designer/subvipreviewcontrol.xaml" LogicalName="designer/subvipreviewcontrol.xaml" />
+    <Resource Include="designer/tabstopribbongroup.silverlight.xaml" LogicalName="designer/tabstopribbongroup.silverlight.xaml" />
+    <Resource Include="designer/terminaldisplaytool.xaml" LogicalName="designer/terminaldisplaytool.xaml" />
+    <Resource Include="designer/terminaldisplaytoolitem.xaml" LogicalName="designer/terminaldisplaytoolitem.xaml" />
+    <Resource Include="designer/unplaceddataitemcontrol.xaml" LogicalName="designer/unplaceddataitemcontrol.xaml" />
+    <Resource Include="designer/unplaceddataitemterminal.xaml" LogicalName="designer/unplaceddataitemterminal.xaml" />
+    <Resource Include="designer/unplacedelementdrawer.xaml" LogicalName="designer/unplacedelementdrawer.xaml" />
+    <Resource Include="designer/unplacedterminaldisplaytoolitem.xaml" LogicalName="designer/unplacedterminaldisplaytoolitem.xaml" />
+    <Resource Include="designer/vieditoptionscontrol.xaml" LogicalName="designer/vieditoptionscontrol.xaml" />
+    <Resource Include="designer/viglobalapplicationresources.silverlight.xaml" LogicalName="designer/viglobalapplicationresources.silverlight.xaml" />
+    <Resource Include="designer/vihierarchyribbongroup.xaml" LogicalName="designer/vihierarchyribbongroup.xaml" />
+    <Resource Include="designer/viiconeditorcontrol.xaml" LogicalName="designer/viiconeditorcontrol.xaml" />
+    <Resource Include="designer/vipanelcontrol.xaml" LogicalName="designer/vipanelcontrol.xaml" />
+    <Resource Include="designer/whileloopadorner.xaml" LogicalName="designer/whileloopadorner.xaml" />
+    <Resource Include="presentation/arraysubsetcontrol.xaml" LogicalName="presentation/arraysubsetcontrol.xaml" />
+    <Resource Include="presentation/buildarraycontrol.xaml" LogicalName="presentation/buildarraycontrol.xaml" />
+    <Resource Include="presentation/caseselectorcontrol.xaml" LogicalName="presentation/caseselectorcontrol.xaml" />
+    <Resource Include="presentation/casestructurecontrol.xaml" LogicalName="presentation/casestructurecontrol.xaml" />
+    <Resource Include="presentation/comparisonnodecontrol.xaml" LogicalName="presentation/comparisonnodecontrol.xaml" />
+    <Resource Include="presentation/concatenatestringscontrol.xaml" LogicalName="presentation/concatenatestringscontrol.xaml" />
+    <Resource Include="presentation/dataaccessorcontrol.xaml" LogicalName="presentation/dataaccessorcontrol.xaml" />
+    <Resource Include="presentation/decimate1darraycontrol.xaml" LogicalName="presentation/decimate1darraycontrol.xaml" />
+    <Resource Include="presentation/deletefromarraycontrol.xaml" LogicalName="presentation/deletefromarraycontrol.xaml" />
+    <Resource Include="presentation/flatsequencecontrol.silverlight.xaml" LogicalName="presentation/flatsequencecontrol.silverlight.xaml" />
+    <Resource Include="presentation/flatsequenceframe.xaml" LogicalName="presentation/flatsequenceframe.xaml" />
+    <Resource Include="presentation/forloopcontrol.xaml" LogicalName="presentation/forloopcontrol.xaml" />
+    <Resource Include="presentation/formatintostringcontrol.xaml" LogicalName="presentation/formatintostringcontrol.xaml" />
+    <Resource Include="presentation/indexarraycontrol.xaml" LogicalName="presentation/indexarraycontrol.xaml" />
+    <Resource Include="presentation/initializearraycontrol.xaml" LogicalName="presentation/initializearraycontrol.xaml" />
+    <Resource Include="presentation/insertintoarraycontrol.xaml" LogicalName="presentation/insertintoarraycontrol.xaml" />
+    <Resource Include="presentation/interleave1darraycontrol.xaml" LogicalName="presentation/interleave1darraycontrol.xaml" />
+    <Resource Include="presentation/joinnumberscontrol.xaml" LogicalName="presentation/joinnumberscontrol.xaml" />
+    <Resource Include="presentation/leftshiftregistercontrol.xaml" LogicalName="presentation/leftshiftregistercontrol.xaml" />
+    <Resource Include="presentation/literalcontrol.xaml" LogicalName="presentation/literalcontrol.xaml" />
+    <Resource Include="presentation/loopconditioncontrol.xaml" LogicalName="presentation/loopconditioncontrol.xaml" />
+    <Resource Include="presentation/loopcountcontrol.xaml" LogicalName="presentation/loopcountcontrol.xaml" />
+    <Resource Include="presentation/loopiterationcontrol.xaml" LogicalName="presentation/loopiterationcontrol.xaml" />
+    <Resource Include="presentation/looptunnelcontrol.xaml" LogicalName="presentation/looptunnelcontrol.xaml" />
+    <Resource Include="presentation/methodcallcontrol.xaml" LogicalName="presentation/methodcallcontrol.xaml" />
+    <Resource Include="presentation/primitivecontrol.xaml" LogicalName="presentation/primitivecontrol.xaml" />
+    <Resource Include="presentation/replacearraysubsetcontrol.xaml" LogicalName="presentation/replacearraysubsetcontrol.xaml" />
+    <Resource Include="presentation/reshapearraycontrol.xaml" LogicalName="presentation/reshapearraycontrol.xaml" />
+    <Resource Include="presentation/resources/bp_vi_16x16.png" LogicalName="presentation/resources/bp_vi_16x16.png" />
+    <Resource Include="presentation/resources/earth_32x32.png" LogicalName="presentation/resources/earth_32x32.png" />
+    <Resource Include="presentation/resources/http_32x32.png" LogicalName="presentation/resources/http_32x32.png" />
+    <Resource Include="presentation/resources/newvi_16x16.png" LogicalName="presentation/resources/newvi_16x16.png" />
+    <Resource Include="presentation/resources/newvi_32x32.png" LogicalName="presentation/resources/newvi_32x32.png" />
+    <Resource Include="presentation/rightshiftregistercontrol.xaml" LogicalName="presentation/rightshiftregistercontrol.xaml" />
+    <Resource Include="presentation/scanfromstringcontrol.xaml" LogicalName="presentation/scanfromstringcontrol.xaml" />
+    <Resource Include="presentation/scanvaluecontrol.xaml" LogicalName="presentation/scanvaluecontrol.xaml" />
+    <Resource Include="presentation/splitnumbercontrol.xaml" LogicalName="presentation/splitnumbercontrol.xaml" />
+    <Resource Include="presentation/terminalcontrol.xaml" LogicalName="presentation/terminalcontrol.xaml" />
+    <Resource Include="presentation/tomorespecificclasscontrol.xaml" LogicalName="presentation/tomorespecificclasscontrol.xaml" />
+    <Resource Include="presentation/verticallygrowablenodecontrol.xaml" LogicalName="presentation/verticallygrowablenodecontrol.xaml" />
+    <Resource Include="presentation/vidiagramfacadetemplates.xaml" LogicalName="presentation/vidiagramfacadetemplates.xaml" />
+    <Resource Include="presentation/vidiagramnodetemplates.xaml" LogicalName="presentation/vidiagramnodetemplates.xaml" />
+    <Resource Include="presentation/vidiagramprimitivetemplates.xaml" LogicalName="presentation/vidiagramprimitivetemplates.xaml" />
+    <Resource Include="presentation/vidiagramresources.xaml" LogicalName="presentation/vidiagramresources.xaml" />
+    <Resource Include="presentation/vidiagramstockresources.xaml" LogicalName="presentation/vidiagramstockresources.xaml" />
+    <Resource Include="presentation/vidiagramstockshapes.xaml" LogicalName="presentation/vidiagramstockshapes.xaml" />
+    <Resource Include="presentation/vinodecontrol.xaml" LogicalName="presentation/vinodecontrol.xaml" />
+    <Resource Include="presentation/waitmscontrol.xaml" LogicalName="presentation/waitmscontrol.xaml" />
+    <Resource Include="resources/devresources_16x16.png" LogicalName="resources/devresources_16x16.png" />
+    <Resource Include="resources/examplecode_16x16.png" LogicalName="resources/examplecode_16x16.png" />
+    <Resource Include="resources/gettingstarted_16x16.png" LogicalName="resources/gettingstarted_16x16.png" />
+    <Resource Include="resources/onlinedocs_16x16.png" LogicalName="resources/onlinedocs_16x16.png" />
+    <Resource Include="resources/support_16x16.png" LogicalName="resources/support_16x16.png" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.Design">
+      <HintPath>xap/NationalInstruments.LabVIEW.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel.PropertyEditing">
+      <HintPath>xap/NationalInstruments.SourceModel.PropertyEditing.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ShellControls">
+      <HintPath>xap/NationalInstruments.ShellControls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.VI.SourceModel">
+      <HintPath>xap/NationalInstruments.LabVIEW.VI.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Numerics">
+      <HintPath>xap/NationalInstruments.Controls.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.PropertyEditing.Design">
+      <HintPath>xap/NationalInstruments.PropertyEditing.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.LabVIEW">
+      <HintPath>xap/NationalInstruments.Controls.LabVIEW.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.FrontPanelRuntime">
+      <HintPath>xap/NationalInstruments.LabVIEW.FrontPanelRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="Divelements.SandRibbon">
+      <HintPath>xap/Divelements.SandRibbon.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.ExecutionFramework.Interfaces">
+      <HintPath>xap/NationalInstruments.LabVIEW.ExecutionFramework.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Toolkit">
+      <HintPath>xap/System.Windows.Controls.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Data">
+      <HintPath>xap/System.Windows.Controls.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.CoreRuntime">
+      <HintPath>xap/NationalInstruments.LabVIEW.CoreRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp">
+      <HintPath>xap/Microsoft.CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Web.Projects">
+      <HintPath>xap/NationalInstruments.Web.Projects.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

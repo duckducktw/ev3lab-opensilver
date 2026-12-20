@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.MethodCallControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    Background="White" 
+    BorderBrush="Black" 
+    BorderThickness="1"
+    Width="{Binding Path=Width}" 
+    Height="{Binding Path=Height}"
+    MinWidth="14" 
+	MinHeight="14">
+    <Grid IsHitTestVisible="True">
+        <ContentPresenter x:Name="_iconPresenter" />
+    </Grid>
+</UserControl>

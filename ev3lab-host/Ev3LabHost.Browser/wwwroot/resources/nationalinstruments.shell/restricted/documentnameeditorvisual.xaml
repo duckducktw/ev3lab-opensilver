@@ -1,0 +1,9 @@
+﻿<Grid x:Class="NationalInstruments.Shell.Restricted.DocumentNameEditorVisual"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shellRestricted="clr-namespace:NationalInstruments.Shell.Restricted;assembly=NationalInstruments.Shell"
+    Margin="0" ShowGridLines="False">
+    <StackPanel x:Name="_stackPanel" Orientation="Horizontal" Margin="0">
+        <!--<shellRestricted:X3ThinTextBox Name="_text" Background="Transparent" Foreground="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  BorderThickness="0" />-->
+    </StackPanel>
+</Grid>

@@ -1,0 +1,195 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls.SimpleBuildInstructionsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View.SimpleControls;assembly=NationalInstruments.X3.ActivityEditor.Design"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="EditMode"/>
+                <VisualState x:Name="ViewMode">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editToolBar">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editOptions">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_simpleControlOptionsOverlay">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_thumbnails">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_editModeBorder">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="_slideNumbers">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <!-- Edit Image + options (move left, move right, delete) -->
+        <Grid Grid.Row="0" Margin="0">
+            <Border x:Name="_editModeBorder" BorderBrush="{StaticResource ActivityEditorBorderBrush}" BorderThickness="1" Background="Transparent"/>
+            <Grid>
+                <ScrollViewer x:Name="_imageScrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" BorderThickness="0" Margin="0" Padding="0"
+                              Style="{StaticResource CustomBoxScrollViewerStyle2}" IsTabStop="False">
+                    <Image x:Name="_image" IsHitTestVisible="False"/>
+                </ScrollViewer>
+                
+                <!-- This cheating margin prevents blocking out scroll bar-->
+                <Grid x:Name="_editOptions" Margin="0"
+                      MouseEnter="_editOptions_MouseEnter" MouseLeave="_editOptions_MouseLeave" MouseMove="_editOptions_MouseMove">
+                    <Border Background="Transparent"/> <!-- empty border to pick up mouse events-->
+                    <StackPanel x:Name="_editOptionsStackPanel" Visibility="Collapsed" Orientation="Horizontal"
+                                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,6">
+                        <X3BaseView:ImageButton Click="MoveImageLeft_Click" Width="22" Height="22" Margin="0,0,0,0"
+                                                ImageSource="Resources/move-left-button.png"
+                                                ImageSourceDisabled="Resources/move-left-button.png"
+                                                ImageSourceMouseOver="Resources/move-left-button-mouseover.png"
+                                                ImageSourcePressed="Resources/move-left-button-pressed.png"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='FakeEmpire', Key='ActivityMoveImageLeft'}"/>
+                        <X3BaseView:ImageButton Click="MoveImageRight_Click" Width="22" Height="22" Margin="6,0,0,0"
+                                                ImageSource="Resources/move-right-button.png"
+                                                ImageSourceDisabled="Resources/move-right-button.png"
+                                                ImageSourceMouseOver="Resources/move-right-button-mouseover.png"
+                                                ImageSourcePressed="Resources/move-right-button-pressed.png"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='FakeEmpire', Key='ActivityMoveImageRight'}"/>
+                        <X3BaseView:ImageButton Click="DeleteImage_Click" Width="22" Height="22" Margin="6,0,0,0"
+                                                ImageSource="Resources/trash-button.png"
+                                                ImageSourceDisabled="Resources/trash-button.png"
+                                                ImageSourceMouseOver="Resources/trash-button-mouseover.png"
+                                                ImageSourcePressed="Resources/trash-button-pressed.png"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='FakeEmpire', Key='ActivityRemoveImage'}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="_slideNumbers"  Grid.Row="1" Height="27">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <X3BaseView:ImageButton Click="LeftArrow_Click" Grid.Column="1" Width="17" Height="21" VerticalAlignment="Center" Margin="0,0,0,0"
+                                    ImageSource="Resources/build-instructions-arrow-left.png"
+                                    ImageSourceMouseOver="Resources/build-instructions-arrow-left.png"
+                                    ImageSourcePressed="Resources/build-instructions-arrow-left.png"/>
+            <Grid Width="100" Margin="0,0,0,0" Grid.Column="2">
+                <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+                    <TextBox x:Name="_currentSlideNumber" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0"
+                             Style="{StaticResource SelectableTextBlockTextBoxStyle}" IsReadOnly="False"
+                             KeyDown="_currentSlideNumber_KeyDown"
+                             LostFocus="_currentSlideNumber_LostFocus"/>
+                    <TextBlock Text="/" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                    <TextBlock x:Name="_totalSlideCount" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                </StackPanel>
+            </Grid>
+            <X3BaseView:ImageButton Click="RightArrow_Click" Grid.Column="3" Width="17" Height="21" VerticalAlignment="Center" Margin="0,0,0,0"
+                                    ImageSource="Resources/build-instructions-arrow-right.png"
+                                    ImageSourceDisabled="Resources/build-instructions-arrow-right.png"
+                                    ImageSourceMouseOver="Resources/build-instructions-arrow-right.png"
+                                    ImageSourcePressed="Resources/build-instructions-arrow-right.png"/>
+        </Grid>
+        
+        <!-- Thumbnails -->
+        <Grid x:Name="_thumbnails" Grid.Row="1" Height="60">
+            <Border CornerRadius="3" Margin="0,2,0,0" BorderBrush="#FF757574" BorderThickness="1" Background="White">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="0,0,0,0">
+                    <Image x:Name="_dotDotDotLeft" Source="Resources/dot-dot-dot.png" VerticalAlignment="Center" Stretch="None" Margin="0,0,15,0" Opacity="0"/>
+                    <Border Margin="0,2,5,2" Width="104" VerticalAlignment="Stretch">
+                        <Grid x:Name="_thumbnailGrid0" Visibility="Collapsed">
+                            <Button Click="GoToThumbnail0_Click" Opacity="0"/>
+                            <Rectangle Fill="White" RadiusX="2" RadiusY="2" Stroke="#FF757574" StrokeThickness="1"
+                                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
+                            <Image x:Name="_thumbnailImage0" Margin="2" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <Border Margin="0,2,5,2" Width="104" VerticalAlignment="Stretch">
+                        <Grid x:Name="_thumbnailGrid1" Visibility="Collapsed">
+                            <Button Click="GoToThumbnail1_Click" Opacity="0"/>
+                            <Rectangle Fill="White" RadiusX="2" RadiusY="2" Stroke="#FF757574" StrokeThickness="1"
+                                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
+                            <Image x:Name="_thumbnailImage1" Margin="2" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <!-- Current Image one -->
+                    <Border Margin="0,2,5,2" Width="104" VerticalAlignment="Stretch">
+                        <Grid x:Name="_thumbnailGrid2" Visibility="Collapsed">
+                            <Rectangle Fill="White" RadiusX="2" RadiusY="2" Stroke="#FF2B94FA" StrokeThickness="1"
+                                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
+                            <Image x:Name="_thumbnailImage2" Margin="2" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <Border Margin="0,2,5,2" Width="104" VerticalAlignment="Stretch">
+                        <Grid x:Name="_thumbnailGrid3" Visibility="Collapsed">
+                            <Button Click="GoToThumbnail3_Click" Opacity="0"/>
+                            <Rectangle Fill="White" RadiusX="2" RadiusY="2" Stroke="#FF757574" StrokeThickness="1"
+                                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
+                            <Image x:Name="_thumbnailImage3" Margin="2" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <Border Margin="0,2,0,2" Width="104" VerticalAlignment="Stretch">
+                        <Grid x:Name="_thumbnailGrid4" Visibility="Collapsed">
+                            <Button Click="GoToThumbnail4_Click" Opacity="0"/>
+                            <Rectangle Fill="White" RadiusX="2" RadiusY="2" Stroke="#FF757574" StrokeThickness="1"
+                                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
+                            <Image x:Name="_thumbnailImage4" Margin="2" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                    <Image x:Name="_dotDotDotRight" Source="Resources/dot-dot-dot.png" VerticalAlignment="Center" Stretch="None" Margin="15,0,0,0" Opacity="0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StackPanel x:Name="_editToolBar" Grid.Row="2" Orientation="Horizontal" Margin="3,3,0,0">
+            <X3BaseView:ImageButton x:Name="BrowseButton"  Click="Browse_Click" Width="22" Height="22" Margin="0,0,0,0"
+                                    ImageSource="Resources/plus-button.png"
+                                    ImageSourceDisabled="Resources/plus-button.png"
+                                    ImageSourceMouseOver="Resources/plus-button-mouseover.png"
+                                    ImageSourcePressed="Resources/plus-button-pressed.png"/>
+            <X3BaseView:ImageButton x:Name="DiskBrowseButton" Click="SelectDiskImages_Click"
+                                    Width="22" Height="22" Visibility="Collapsed" Margin="0,0,0,0"
+                                    ToolTipService.ToolTip="Target Images On Disk"
+                                    ImageSource="Resources/browse-disk.png"
+                                    ImageSourceDisabled="Resources/browse-disk.png"
+                                    ImageSourceMouseOver="Resources/browse-disk-mouseover.png"
+                                    ImageSourcePressed="Resources/browse-disk-pressed.png"/>
+            <X3BaseView:ImageButton Click="DeleteImage_Click" Width="22" Height="22" Margin="-1,0,0,0"
+                                    ImageSource="Resources/minus-button.png"
+                                    ImageSourceDisabled="Resources/minus-button.png"
+                                    ImageSourceMouseOver="Resources/minus-button-mouseover.png"
+                                    ImageSourcePressed="Resources/minus-button-pressed.png"/>
+        </StackPanel>
+
+
+        <Grid x:Name="_simpleControlOptionsOverlay" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3">
+            <local:SimpleControlOptionsOverlay/>
+        </Grid>
+        
+        <X3BaseView:ProgressDialog x:Name="_progressDialog" Visibility="Collapsed" Grid.RowSpan="3"/>
+    </Grid>
+</UserControl>

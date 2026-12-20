@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="IsLessOrEqualTo0_Description" xml:space="preserve"><value /></data>
+  <data name="Decrement_Name" xml:space="preserve"><value>Decrement</value></data>
+  <data name="CaseStructure_Name" xml:space="preserve"><value>Case Structure</value></data>
+  <data name="RotateRightWithCarry_Name" xml:space="preserve"><value>Rotate Right With Carry</value></data>
+  <data name="ComplexToPolar_Description" xml:space="preserve"><value /></data>
+  <data name="InverseTangent2_Name" xml:space="preserve"><value>Inverse Tangent (2 Input)</value></data>
+  <data name="UnflattenFromXML_Name" xml:space="preserve"><value>Unflatten From XML</value></data>
+  <data name="Divide_Name" xml:space="preserve"><value>Divide</value></data>
+  <data name="IsEqualTo0_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToDecimalString_Name" xml:space="preserve"><value>Number To Decimal String</value></data>
+  <data name="InitializeArray_Name" xml:space="preserve"><value>Initialize Array</value></data>
+  <data name="Increment_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedWordInteger_Description" xml:space="preserve"><value /></data>
+  <data name="Sort1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="StringSubset_Name" xml:space="preserve"><value>String Subset</value></data>
+  <data name="MatchFirstString_Name" xml:space="preserve"><value>Match First String</value></data>
+  <data name="FormatIntoString_Description" xml:space="preserve"><value /></data>
+  <data name="SplitNumber_Name" xml:space="preserve"><value>Split Number</value></data>
+  <data name="Bundle_Name" xml:space="preserve"><value>Bundle</value></data>
+  <data name="AppendBooleanString_Description" xml:space="preserve"><value /></data>
+  <data name="NotExclusiveOr_Name" xml:space="preserve"><value>Not Exclusive Or</value></data>
+  <data name="AppendBooleanString_Name" xml:space="preserve"><value>Append Boolean String</value></data>
+  <data name="PickLine_Description" xml:space="preserve"><value /></data>
+  <data name="ScanFromString_Description" xml:space="preserve"><value /></data>
+  <data name="JoinNumbers_Description" xml:space="preserve"><value /></data>
+  <data name="OrArrayElements_Name" xml:space="preserve"><value>Or Array Elements</value></data>
+  <data name="UTF8ToText_Name" xml:space="preserve"><value>UTF8 To Text</value></data>
+  <data name="ReplaceSubstring_Description" xml:space="preserve"><value /></data>
+  <data name="LoopCount_Description" xml:space="preserve"><value /></data>
+  <data name="RotateString_Description" xml:space="preserve"><value /></data>
+  <data name="SearchSplitString_Description" xml:space="preserve"><value /></data>
+  <data name="IsGreaterOrEqualTo0_Name" xml:space="preserve"><value>Is Greater Or Equal To 0?</value></data>
+  <data name="Sine_Description" xml:space="preserve"><value /></data>
+  <data name="CaseSelector_Description" xml:space="preserve"><value /></data>
+  <data name="IsWhiteSpace_Name" xml:space="preserve"><value>Is White Space?</value></data>
+  <data name="SwapWords_Name" xml:space="preserve"><value>Swap Words</value></data>
+  <data name="IsEqual_Name" xml:space="preserve"><value>Is Equal?</value></data>
+  <data name="Add_Description" xml:space="preserve"><value /></data>
+  <data name="StringLength_Name" xml:space="preserve"><value>String Length</value></data>
+  <data name="MatchFirstString_Description" xml:space="preserve"><value /></data>
+  <data name="DateTimeToSeconds_Name" xml:space="preserve"><value>Date Time To Seconds</value></data>
+  <data name="InverseHyperbolicCosecant_Name" xml:space="preserve"><value>Inverse Hyperbolic Cosecant</value></data>
+  <data name="PowerOf2_Name" xml:space="preserve"><value>Power Of 2</value></data>
+  <data name="Sinc_Description" xml:space="preserve"><value /></data>
+  <data name="InverseHyperbolicSine_Name" xml:space="preserve"><value>Inverse Hyperbolic Sine</value></data>
+  <data name="Flatten_Description" xml:space="preserve"><value /></data>
+  <data name="ToWordInteger_Name" xml:space="preserve"><value>To Signed 16-bit Integer</value></data>
+  <data name="HyperbolicSecant_Description" xml:space="preserve"><value /></data>
+  <data name="WaitMs_Name" xml:space="preserve"><value>Wait</value></data>
+  <data name="InsertIntoArray_Name" xml:space="preserve"><value>Insert Into Array</value></data>
+  <data name="IndexStringArray_Name" xml:space="preserve"><value>Index String Array</value></data>
+  <data name="RoundToNearest_Name" xml:space="preserve"><value>Round To Nearest</value></data>
+  <data name="LeftShiftRegister_Description" xml:space="preserve"><value /></data>
+  <data name="DecimalStringToNumber_Name" xml:space="preserve"><value>Decimal String To Number</value></data>
+  <data name="ComplexConjugate_Name" xml:space="preserve"><value>Complex Conjugate</value></data>
+  <data name="ToExtendedPrecisionFloat_Name" xml:space="preserve"><value>To Extended Precision Float</value></data>
+  <data name="QuotientAndRemainder_Name" xml:space="preserve"><value>Quotient And Remainder</value></data>
+  <data name="LogarithmBase10_Name" xml:space="preserve"><value>Logarithm Base 10</value></data>
+  <data name="LexicalClass_Description" xml:space="preserve"><value /></data>
+  <data name="InverseSecant_Name" xml:space="preserve"><value>Inverse Secant</value></data>
+  <data name="Negate_Description" xml:space="preserve"><value /></data>
+  <data name="ScanFromString_Name" xml:space="preserve"><value>Scan From String</value></data>
+  <data name="RoundToNearest_Description" xml:space="preserve"><value /></data>
+  <data name="FrontPanel_Name" xml:space="preserve"><value>Front Panel</value></data>
+  <data name="Exponential_Name" xml:space="preserve"><value>Exponential</value></data>
+  <data name="NumberToEngineeringString_Description" xml:space="preserve"><value /></data>
+  <data name="CaseTunnel_Name" xml:space="preserve"><value>Tunnel</value></data>
+  <data name="InverseCosine_Name" xml:space="preserve"><value>Inverse Cosine</value></data>
+  <data name="IsGreaterThan0_Name" xml:space="preserve"><value>Is Greater Than 0?</value></data>
+  <data name="InverseCotangent_Description" xml:space="preserve"><value /></data>
+  <data name="CoerceToType_Name" xml:space="preserve"><value>Coerce To Type</value></data>
+  <data name="ReplaceArraySubset_Description" xml:space="preserve"><value /></data>
+  <data name="ArraySize_Description" xml:space="preserve"><value /></data>
+  <data name="PowerOf10_Name" xml:space="preserve"><value>Power Of 10</value></data>
+  <data name="SwapWords_Description" xml:space="preserve"><value /></data>
+  <data name="LogarithmBaseX_Name" xml:space="preserve"><value>Logarithm Base X</value></data>
+  <data name="FormatValue_Description" xml:space="preserve"><value /></data>
+  <data name="ToByteInteger_Name" xml:space="preserve"><value>To Signed 8-bit Integer</value></data>
+  <data name="None_Description" xml:space="preserve"><value /></data>
+  <data name="IsNotANumberOrPathOrRefnum_Description" xml:space="preserve"><value /></data>
+  <data name="Message_LabVIEWRules_0" xml:space="preserve"><value>Cannot delete loop built-in of type {0} from loop of type {1}</value></data>
+  <data name="ArrayIndex_Name" xml:space="preserve"><value>Index Array</value></data>
+  <data name="Transpose2DArray_Description" xml:space="preserve"><value /></data>
+  <data name="ToLongInteger_Description" xml:space="preserve"><value /></data>
+  <data name="ComplexToRealImaginary_Name" xml:space="preserve"><value>Complex To Real Imaginary</value></data>
+  <data name="QuotientAndRemainder_Description" xml:space="preserve"><value /></data>
+  <data name="OctalStringToNumber_Name" xml:space="preserve"><value>Octal String To Number</value></data>
+  <data name="BooleanToInteger_Name" xml:space="preserve"><value>Boolean To Integer</value></data>
+  <data name="ToDoublePrecisionFloat_Description" xml:space="preserve"><value /></data>
+  <data name="IsEmptyArray_Name" xml:space="preserve"><value>Is Empty Array?</value></data>
+  <data name="Reciprocal_Description" xml:space="preserve"><value /></data>
+  <data name="InverseHyperbolicSine_Description" xml:space="preserve"><value /></data>
+  <data name="TypeCast_Name" xml:space="preserve"><value>Type Cast</value></data>
+  <data name="SwapVectorElement_Description" xml:space="preserve"><value /></data>
+  <data name="InverseHyperbolicCotangent_Description" xml:space="preserve"><value /></data>
+  <data name="UnflattenFromString_Name" xml:space="preserve"><value>Unflatten From String</value></data>
+  <data name="ClusterToArray_Name" xml:space="preserve"><value>Cluster To Array</value></data>
+  <data name="Reciprocal_Name" xml:space="preserve"><value>Reciprocal</value></data>
+  <data name="WhileLoop_Name" xml:space="preserve"><value>While Loop</value></data>
+  <data name="SineAndCosine_Description" xml:space="preserve"><value /></data>
+  <data name="Search1DArray_Name" xml:space="preserve"><value>Search 1D Array</value></data>
+  <data name="MatchPattern_Name" xml:space="preserve"><value>Match Pattern</value></data>
+  <data name="ToLowerCase_Description" xml:space="preserve"><value /></data>
+  <data name="LogarithmBase2_Description" xml:space="preserve"><value /></data>
+  <data name="BooleanToInteger_Description" xml:space="preserve"><value /></data>
+  <data name="MatchBooleanString_Description" xml:space="preserve"><value /></data>
+  <data name="ToQuadInteger_Description" xml:space="preserve"><value /></data>
+  <data name="MultiplyArrayElements_Description" xml:space="preserve"><value /></data>
+  <data name="InverseCosecant_Name" xml:space="preserve"><value>Inverse Cosecant</value></data>
+  <data name="LoopTunnel_Name" xml:space="preserve"><value>Tunnel</value></data>
+  <data name="InverseHyperbolicSecant_Name" xml:space="preserve"><value>Inverse Hyperbolic Secant</value></data>
+  <data name="MantissaAndExponent_Name" xml:space="preserve"><value>Mantissa And Exponent</value></data>
+  <data name="ToWordInteger_Description" xml:space="preserve"><value /></data>
+  <data name="SwapBytes_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedLongInteger_Description" xml:space="preserve"><value /></data>
+  <data name="IsGreaterThan0_Description" xml:space="preserve"><value /></data>
+  <data name="LoopCondition_Description" xml:space="preserve"><value /></data>
+  <data name="InverseSine_Name" xml:space="preserve"><value>Inverse Sine</value></data>
+  <data name="ComplexToPolar_Name" xml:space="preserve"><value>Complex To Polar</value></data>
+  <data name="AndArrayElements_Name" xml:space="preserve"><value>And Array Elements</value></data>
+  <data name="GetDateTimeString_Description" xml:space="preserve"><value /></data>
+  <data name="LoopIteration_Name" xml:space="preserve"><value>Iteration</value></data>
+  <data name="Reverse1DArray_Name" xml:space="preserve"><value>Reverse 1D Array</value></data>
+  <data name="ScanValue_Name" xml:space="preserve"><value>Scan Value</value></data>
+  <data name="SearchAndReplaceString_Name" xml:space="preserve"><value>Search And Replace String</value></data>
+  <data name="IsDecimalDigit_Name" xml:space="preserve"><value>Is Decimal Digit?</value></data>
+  <data name="IsLessOrEqualTo0_Name" xml:space="preserve"><value>Is Less Or Equal To 0?</value></data>
+  <data name="Not_Name" xml:space="preserve"><value>Not</value></data>
+  <data name="PowerOf2_Description" xml:space="preserve"><value /></data>
+  <data name="AndArrayElements_Description" xml:space="preserve"><value /></data>
+  <data name="InverseCosecant_Description" xml:space="preserve"><value /></data>
+  <data name="InverseTangent2_Description" xml:space="preserve"><value /></data>
+  <data name="NotAnd_Name" xml:space="preserve"><value>Not And</value></data>
+  <data name="ToDoublePrecisionComplex_Description" xml:space="preserve"><value /></data>
+  <data name="Literal_Name" xml:space="preserve"><value>Constant</value></data>
+  <data name="PowerOfX_Name" xml:space="preserve"><value>Power Of X</value></data>
+  <data name="NumberToEngineeringString_Name" xml:space="preserve"><value>Number To Engineering String</value></data>
+  <data name="MaxAndMin_Description" xml:space="preserve"><value /></data>
+  <data name="PolarToComplex_Description" xml:space="preserve"><value /></data>
+  <data name="Flatten_Name" xml:space="preserve"><value>Flatten</value></data>
+  <data name="MatchBooleanString_Name" xml:space="preserve"><value>Match Boolean String</value></data>
+  <data name="HyperbolicCotangent_Name" xml:space="preserve"><value>Hyperbolic Cotangent</value></data>
+  <data name="SplitNumber_Description" xml:space="preserve"><value /></data>
+  <data name="ArrayToSpreadsheetString_Description" xml:space="preserve"><value /></data>
+  <data name="Decrement_Description" xml:space="preserve"><value /></data>
+  <data name="RightShiftRegister_Description" xml:space="preserve"><value /></data>
+  <data name="UnflattenFromXML_Description" xml:space="preserve"><value /></data>
+  <data name="PolarToRealAndImaginary_Description" xml:space="preserve"><value /></data>
+  <data name="CoerceToType_Description" xml:space="preserve"><value /></data>
+  <data name="IsNotEqual_Name" xml:space="preserve"><value>Is Not Equal?</value></data>
+  <data name="ComplexToRealImaginary_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedLongInteger_Name" xml:space="preserve"><value>To Unsigned 32-bit Integer</value></data>
+  <data name="IsEmptyStringPath_Name" xml:space="preserve"><value>Is Empty String Path?</value></data>
+  <data name="Primitive_Description" xml:space="preserve"><value /></data>
+  <data name="IsLessOrEqual_Name" xml:space="preserve"><value>Is Less Or Equal?</value></data>
+  <data name="IsEqualTo0_Name" xml:space="preserve"><value>Is Equal To 0?</value></data>
+  <data name="InsertIntoArray_Description" xml:space="preserve"><value /></data>
+  <data name="LogicalShift_Name" xml:space="preserve"><value>Logical Shift</value></data>
+  <data name="RandomNumber_Description" xml:space="preserve"><value /></data>
+  <data name="Unbundle_Description" xml:space="preserve"><value /></data>
+  <data name="ClusterToArray_Description" xml:space="preserve"><value /></data>
+  <data name="FractionalExponentStringToNumber_Description" xml:space="preserve"><value /></data>
+  <data name="ToTimeStamp_Name" xml:space="preserve"><value>To Time Stamp</value></data>
+  <data name="Subtract_Name" xml:space="preserve"><value>Subtract</value></data>
+  <data name="HexadecimalStringToNumber_Description" xml:space="preserve"><value /></data>
+  <data name="FlattenToString_Name" xml:space="preserve"><value>Flatten To String</value></data>
+  <data name="Sign_Name" xml:space="preserve"><value>Sign</value></data>
+  <data name="AbsoluteValue_Name" xml:space="preserve"><value>Absolute Value</value></data>
+  <data name="InverseHyperbolicCosine_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicTangent_Name" xml:space="preserve"><value>Hyperbolic Tangent</value></data>
+  <data name="NaturalLogarithm_Description" xml:space="preserve"><value /></data>
+  <data name="IsDecimalDigit_Description" xml:space="preserve"><value /></data>
+  <data name="IsHexDigit_Description" xml:space="preserve"><value /></data>
+  <data name="TickCount_Description" xml:space="preserve"><value /></data>
+  <data name="InverseTangent_Description" xml:space="preserve"><value /></data>
+  <data name="IsEmptyStringPath_Description" xml:space="preserve"><value /></data>
+  <data name="DeleteFromArray_Description" xml:space="preserve"><value /></data>
+  <data name="AddArrayElements_Name" xml:space="preserve"><value>Add Array Elements</value></data>
+  <data name="Select_Name" xml:space="preserve"><value>Select</value></data>
+  <data name="Square_Description" xml:space="preserve"><value /></data>
+  <data name="IsHexDigit_Name" xml:space="preserve"><value>Is Hex Digit?</value></data>
+  <data name="OrArrayElements_Description" xml:space="preserve"><value /></data>
+  <data name="Rotate1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="CastUnitBases_Description" xml:space="preserve"><value /></data>
+  <data name="Sort1DArray_Name" xml:space="preserve"><value>Sort 1D Array</value></data>
+  <data name="RoundTowardNegativeInfinity_Name" xml:space="preserve"><value>Round Toward Negative Infinity</value></data>
+  <data name="Tangent_Name" xml:space="preserve"><value>Tangent</value></data>
+  <data name="IsNotEqualTo0_Name" xml:space="preserve"><value>Is Not Equal To 0?</value></data>
+  <data name="SortArrayOfString_Name" xml:space="preserve"><value>Sort Array Of String</value></data>
+  <data name="Implies_Description" xml:space="preserve"><value /></data>
+  <data name="RotateString_Name" xml:space="preserve"><value>Rotate String</value></data>
+  <data name="NumberToExponentialString_Description" xml:space="preserve"><value /></data>
+  <data name="TextToUTF8_Description" xml:space="preserve"><value /></data>
+  <data name="InverseHyperbolicCosine_Name" xml:space="preserve"><value>Inverse Hyperbolic Cosine</value></data>
+  <data name="StringSubset_Description" xml:space="preserve"><value /></data>
+  <data name="OctalStringToNumber_Description" xml:space="preserve"><value /></data>
+  <data name="Tangent_Description" xml:space="preserve"><value /></data>
+  <data name="ToUpperCase_Name" xml:space="preserve"><value>To Upper Case</value></data>
+  <data name="RealAndImaginaryToComplex_Name" xml:space="preserve"><value>Real And Imaginary To Complex</value></data>
+  <data name="NumberToHexadecimalString_Name" xml:space="preserve"><value>Number To Hexadecimal String</value></data>
+  <data name="Select_Description" xml:space="preserve"><value /></data>
+  <data name="FlattenToXML_Description" xml:space="preserve"><value /></data>
+  <data name="YthRootOfX_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToOctalString_Name" xml:space="preserve"><value>Number To Octal String</value></data>
+  <data name="Reverse1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="IsFloatingPointEqual_Name" xml:space="preserve"><value>Is Floating Point Equal?</value></data>
+  <data name="SpreadsheetStringToArray_Name" xml:space="preserve"><value>Spreadsheet String To Array</value></data>
+  <data name="RoundTowardPositiveInfinity_Name" xml:space="preserve"><value>Round Toward Positive Infinity</value></data>
+  <data name="SquareRoot_Name" xml:space="preserve"><value>Square Root</value></data>
+  <data name="IsOctalDigit_Name" xml:space="preserve"><value>Is Octal Digit?</value></data>
+  <data name="RealAndImaginaryToPolar_Name" xml:space="preserve"><value>Real And Imaginary To Polar</value></data>
+  <data name="DateTimeToSeconds_Description" xml:space="preserve"><value /></data>
+  <data name="JoinNumbers_Name" xml:space="preserve"><value>Join Numbers</value></data>
+  <data name="ToLowerCase_Name" xml:space="preserve"><value>To Lower Case</value></data>
+  <data name="ArraySize_Name" xml:space="preserve"><value>Array Size</value></data>
+  <data name="ArrayMaxAndMin_Description" xml:space="preserve"><value /></data>
+  <data name="LogarithmBase2_Name" xml:space="preserve"><value>Logarithm Base 2</value></data>
+  <data name="SecondsToDateTime_Description" xml:space="preserve"><value /></data>
+  <data name="ArraySubset_Name" xml:space="preserve"><value>Array Subset</value></data>
+  <data name="SquareRoot_Description" xml:space="preserve"><value /></data>
+  <data name="ToExtendedPrecisionFloat_Description" xml:space="preserve"><value /></data>
+  <data name="Sign_Description" xml:space="preserve"><value /></data>
+  <data name="Or_Description" xml:space="preserve"><value /></data>
+  <data name="ScanValue_Description" xml:space="preserve"><value /></data>
+  <data name="YthRootOfX_Name" xml:space="preserve"><value>Yth Root Of X</value></data>
+  <data name="FractionalExponentStringToNumber_Name" xml:space="preserve"><value>Fractional Exponent String To Number</value></data>
+  <data name="Implies_Name" xml:space="preserve"><value>Implies</value></data>
+  <data name="SearchSplitString_Name" xml:space="preserve"><value>Search Split String</value></data>
+  <data name="ReverseString_Description" xml:space="preserve"><value /></data>
+  <data name="DeleteFromArray_Name" xml:space="preserve"><value>Delete From Array</value></data>
+  <data name="IsEmptyArray_Description" xml:space="preserve"><value /></data>
+  <data name="InverseHyperbolicTangent_Description" xml:space="preserve"><value /></data>
+  <data name="ToByteInteger_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToOctalString_Description" xml:space="preserve"><value /></data>
+  <data name="NaturalLogarithm2_Name" xml:space="preserve"><value>Natural Logarithm 2</value></data>
+  <data name="Cotangent_Name" xml:space="preserve"><value>Cotangent</value></data>
+  <data name="ToSinglePrecisionFloat_Description" xml:space="preserve"><value /></data>
+  <data name="ArrayToCluster_Name" xml:space="preserve"><value>Array To Cluster</value></data>
+  <data name="InRangeAndCoerce_Name" xml:space="preserve"><value>In Range And Coerce</value></data>
+  <data name="ToDoublePrecisionFloat_Name" xml:space="preserve"><value>To Double Precision Float</value></data>
+  <data name="FormatDateTimeString_Name" xml:space="preserve"><value>Format Date Time String</value></data>
+  <data name="IsGreaterOrEqual_Description" xml:space="preserve"><value /></data>
+  <data name="ToDoublePrecisionComplex_Name" xml:space="preserve"><value>To Double Precision Complex</value></data>
+  <data name="Exponential_Description" xml:space="preserve"><value /></data>
+  <data name="ArrayToCluster_Description" xml:space="preserve"><value /></data>
+  <data name="FlatSequence_Name" xml:space="preserve"><value>Flat Sequence</value></data>
+  <data name="StringLength_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToExponentialString_Name" xml:space="preserve"><value>Number To Exponential String</value></data>
+  <data name="InverseHyperbolicTangent_Name" xml:space="preserve"><value>Inverse Hyperbolic Tangent</value></data>
+  <data name="NotAnd_Description" xml:space="preserve"><value /></data>
+  <data name="Threshold1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="GetDateTimeInSeconds_Name" xml:space="preserve"><value>Get Date Time In Seconds</value></data>
+  <data name="ReverseString_Name" xml:space="preserve"><value>Reverse String</value></data>
+  <data name="ToSinglePrecisionComplex_Description" xml:space="preserve"><value /></data>
+  <data name="MultiplyArrayElements_Name" xml:space="preserve"><value>Multiply Array Elements</value></data>
+  <data name="ToUnsignedQuadInteger_Name" xml:space="preserve"><value>To Unsigned 64-bit Integer</value></data>
+  <data name="ArrayToSpreadsheetString_Name" xml:space="preserve"><value>Array To Spreadsheet String</value></data>
+  <data name="Cosine_Name" xml:space="preserve"><value>Cosine</value></data>
+  <data name="ToExtendedPrecisionComplex_Description" xml:space="preserve"><value /></data>
+  <data name="Interpolate1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="IsGreater_Name" xml:space="preserve"><value>Is Greater?</value></data>
+  <data name="NumberToBooleanArray_Name" xml:space="preserve"><value>Number To Boolean Array</value></data>
+  <data name="FormatValue_Name" xml:space="preserve"><value>Format Value</value></data>
+  <data name="DecimalStringToNumber_Description" xml:space="preserve"><value /></data>
+  <data name="InverseCotangent_Name" xml:space="preserve"><value>Inverse Cotangent</value></data>
+  <data name="IsGreater_Description" xml:space="preserve"><value /></data>
+  <data name="Subtract_Description" xml:space="preserve"><value /></data>
+  <data name="IsEqual_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicCosine_Description" xml:space="preserve"><value /></data>
+  <data name="BooleanArrayToNumber_Name" xml:space="preserve"><value>Boolean Array To Number</value></data>
+  <data name="SineAndCosine_Name" xml:space="preserve"><value>Sine And Cosine</value></data>
+  <data name="WaitMs_Description" xml:space="preserve"><value /></data>
+  <data name="GetDateTimeString_Name" xml:space="preserve"><value>Get Date Time String</value></data>
+  <data name="IsWhiteSpace_Description" xml:space="preserve"><value /></data>
+  <data name="BuildArray_Name" xml:space="preserve"><value>Build Array</value></data>
+  <data name="InverseHyperbolicSecant_Description" xml:space="preserve"><value /></data>
+  <data name="ExclusiveOr_Name" xml:space="preserve"><value>Exclusive Or</value></data>
+  <data name="IsLessThan0_Name" xml:space="preserve"><value>Is Less Than 0?</value></data>
+  <data name="Divide_Description" xml:space="preserve"><value /></data>
+  <data name="SwapVectorElement_Name" xml:space="preserve"><value>Swap Vector Element</value></data>
+  <data name="IsGreaterOrEqualTo0_Description" xml:space="preserve"><value /></data>
+  <data name="Threshold1DArray_Name" xml:space="preserve"><value>Threshold 1D Array</value></data>
+  <data name="ReplaceArraySubset_Name" xml:space="preserve"><value>Replace Array Subset</value></data>
+  <data name="HyperbolicSecant_Name" xml:space="preserve"><value>Hyperbolic Secant</value></data>
+  <data name="RotateRightWithCarry_Description" xml:space="preserve"><value /></data>
+  <data name="ByteArrayToString_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicCosine_Name" xml:space="preserve"><value>Hyperbolic Cosine</value></data>
+  <data name="IsNotANumberOrPathOrRefnum_Name" xml:space="preserve"><value>Is Not A Number?</value></data>
+  <data name="Cotangent_Description" xml:space="preserve"><value /></data>
+  <data name="FlattenToXML_Name" xml:space="preserve"><value>Flatten To XML</value></data>
+  <data name="None_Name" xml:space="preserve"><value /></data>
+  <data name="CastUnitBases_Name" xml:space="preserve"><value>Cast Unit Bases</value></data>
+  <data name="BooleanArrayToNumber_Description" xml:space="preserve"><value /></data>
+  <data name="ForLoop_Name" xml:space="preserve"><value>For Loop</value></data>
+  <data name="Cosecant_Name" xml:space="preserve"><value>Cosecant</value></data>
+  <data name="Cosecant_Description" xml:space="preserve"><value /></data>
+  <data name="ToLongInteger_Name" xml:space="preserve"><value>To Signed 32-bit Integer</value></data>
+  <data name="Or_Name" xml:space="preserve"><value>Or</value></data>
+  <data name="Search1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="LogicalShift_Description" xml:space="preserve"><value /></data>
+  <data name="PickLine_Name" xml:space="preserve"><value>Pick Line</value></data>
+  <data name="Secant_Description" xml:space="preserve"><value /></data>
+  <data name="Sinc_Name" xml:space="preserve"><value>Sinc</value></data>
+  <data name="PolarToRealAndImaginary_Name" xml:space="preserve"><value>Polar To Real And Imaginary</value></data>
+  <data name="RightShiftRegister_Name" xml:space="preserve"><value>Shift Register</value></data>
+  <data name="CaseSelector_Name" xml:space="preserve"><value>Selector</value></data>
+  <data name="InverseHyperbolicCotangent_Name" xml:space="preserve"><value>Inverse Hyperbolic Cotangent</value></data>
+  <data name="ToUpperCase_Description" xml:space="preserve"><value /></data>
+  <data name="ScaleByPowerOf2_Description" xml:space="preserve"><value /></data>
+  <data name="IsPrintable_Name" xml:space="preserve"><value>Is Printable?</value></data>
+  <data name="Rotate1DArray_Name" xml:space="preserve"><value>Rotate 1D Array</value></data>
+  <data name="PowerOfX_Description" xml:space="preserve"><value /></data>
+  <data name="SwapBytes_Name" xml:space="preserve"><value>Swap Bytes</value></data>
+  <data name="IndexStringArray_Description" xml:space="preserve"><value /></data>
+  <data name="LexicalClass_Name" xml:space="preserve"><value>Lexical Class</value></data>
+  <data name="RotateLeftWithCarry_Name" xml:space="preserve"><value>Rotate Left With Carry</value></data>
+  <data name="Split1DArray_Description" xml:space="preserve"><value /></data>
+  <data name="Square_Name" xml:space="preserve"><value>Square</value></data>
+  <data name="Multiply_Name" xml:space="preserve"><value>Multiply</value></data>
+  <data name="IsPrintable_Description" xml:space="preserve"><value /></data>
+  <data name="PolarToComplex_Name" xml:space="preserve"><value>Polar To Complex</value></data>
+  <data name="LoopIteration_Description" xml:space="preserve"><value /></data>
+  <data name="ToExtendedPrecisionComplex_Name" xml:space="preserve"><value>To Extended Precision Complex</value></data>
+  <data name="ReplaceSubstring_Name" xml:space="preserve"><value>Replace Substring</value></data>
+  <data name="ComplexConjugate_Description" xml:space="preserve"><value /></data>
+  <data name="Negate_Name" xml:space="preserve"><value>Negate</value></data>
+  <data name="RandomNumber_Name" xml:space="preserve"><value>Random Number</value></data>
+  <data name="IsNotEqual_Description" xml:space="preserve"><value /></data>
+  <data name="Sine_Name" xml:space="preserve"><value>Sine</value></data>
+  <data name="ByteArrayToString_Name" xml:space="preserve"><value>Byte Array To String</value></data>
+  <data name="NumberToDecimalString_Description" xml:space="preserve"><value /></data>
+  <data name="SortArrayOfString_Description" xml:space="preserve"><value /></data>
+  <data name="PowerOf10_Description" xml:space="preserve"><value /></data>
+  <data name="ScaleByPowerOf2_Name" xml:space="preserve"><value>Scale By Power Of 2</value></data>
+  <data name="StringToByteArray_Description" xml:space="preserve"><value /></data>
+  <data name="RealAndImaginaryToPolar_Description" xml:space="preserve"><value /></data>
+  <data name="IsLess_Name" xml:space="preserve"><value>Is Less?</value></data>
+  <data name="WhileLoop_Description" xml:space="preserve"><value /></data>
+  <data name="LoopCondition_Name" xml:space="preserve"><value>Condition</value></data>
+  <data name="HyperbolicSine_Name" xml:space="preserve"><value>Hyperbolic Sine</value></data>
+  <data name="NumberToFractionalString_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedWordInteger_Name" xml:space="preserve"><value>To Unsigned 16-bit Integer</value></data>
+  <data name="DataAccessor_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedQuadInteger_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedByteInteger_Name" xml:space="preserve"><value>To Unsigned 8-bit Integer</value></data>
+  <data name="MaxAndMin_Name" xml:space="preserve"><value>Max And Min</value></data>
+  <data name="LogarithmBase10_Description" xml:space="preserve"><value /></data>
+  <data name="RotateLeftWithCarry_Description" xml:space="preserve"><value /></data>
+  <data name="FrontPanel_Description" xml:space="preserve"><value /></data>
+  <data name="ToQuadInteger_Name" xml:space="preserve"><value>To Signed 64-bit Integer</value></data>
+  <data name="TextToUTF8_Name" xml:space="preserve"><value>Text To UTF8</value></data>
+  <data name="And_Name" xml:space="preserve"><value>And</value></data>
+  <data name="Split1DArray_Name" xml:space="preserve"><value>Split 1D Array</value></data>
+  <data name="Exponential2_Name" xml:space="preserve"><value>Exponential (Arg) - 1</value></data>
+  <data name="CaseStructure_Description" xml:space="preserve"><value /></data>
+  <data name="InverseCosine_Description" xml:space="preserve"><value /></data>
+  <data name="LoopTunnel_Description" xml:space="preserve"><value /></data>
+  <data name="ArrayMaxAndMin_Name" xml:space="preserve"><value>Array Max And Min</value></data>
+  <data name="Transpose2DArray_Name" xml:space="preserve"><value>Transpose 2D Array</value></data>
+  <data name="SpreadsheetStringToArray_Description" xml:space="preserve"><value /></data>
+  <data name="UnflattenFromString_Description" xml:space="preserve"><value /></data>
+  <data name="SearchAndReplaceString_Description" xml:space="preserve"><value /></data>
+  <data name="IsOctalDigit_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicCosecant_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicTangent_Description" xml:space="preserve"><value /></data>
+  <data name="DataAccessor_Name" xml:space="preserve"><value>Terminal</value></data>
+  <data name="ConcatenateStrings_Description" xml:space="preserve"><value /></data>
+  <data name="Interpolate1DArray_Name" xml:space="preserve"><value>Interpolate 1D Array</value></data>
+  <data name="FormatDateTimeString_Description" xml:space="preserve"><value /></data>
+  <data name="IsLessOrEqual_Description" xml:space="preserve"><value /></data>
+  <data name="Cosine_Description" xml:space="preserve"><value /></data>
+  <data name="BuildArray_Description" xml:space="preserve"><value /></data>
+  <data name="NotOr_Description" xml:space="preserve"><value /></data>
+  <data name="NotExclusiveOr_Description" xml:space="preserve"><value /></data>
+  <data name="LogarithmBaseX_Description" xml:space="preserve"><value /></data>
+  <data name="IsLess_Description" xml:space="preserve"><value /></data>
+  <data name="InRangeAndCoerce_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToBooleanArray_Description" xml:space="preserve"><value /></data>
+  <data name="NaturalLogarithm_Name" xml:space="preserve"><value>Natural Logarithm</value></data>
+  <data name="Primitive_Name" xml:space="preserve"><value>Primitive</value></data>
+  <data name="HyperbolicCosecant_Name" xml:space="preserve"><value>Hyperbolic Cosecant</value></data>
+  <data name="Rotate_Name" xml:space="preserve"><value>Rotate</value></data>
+  <data name="AbsoluteValue_Description" xml:space="preserve"><value /></data>
+  <data name="SecondsToDateTime_Name" xml:space="preserve"><value>Seconds To Date Time</value></data>
+  <data name="TypeCast_Description" xml:space="preserve"><value /></data>
+  <data name="FormatIntoString_Name" xml:space="preserve"><value>Format Into String</value></data>
+  <data name="NaturalLogarithm2_Description" xml:space="preserve"><value /></data>
+  <data name="Rotate_Description" xml:space="preserve"><value /></data>
+  <data name="Unflatten_Name" xml:space="preserve"><value>Unflatten</value></data>
+  <data name="HexadecimalStringToNumber_Name" xml:space="preserve"><value>Hexadecimal String To Number</value></data>
+  <data name="InverseTangent_Name" xml:space="preserve"><value>Inverse Tangent</value></data>
+  <data name="LeftShiftRegister_Name" xml:space="preserve"><value>Shift Register</value></data>
+  <data name="IsGreaterOrEqual_Name" xml:space="preserve"><value>Is Greater Or Equal?</value></data>
+  <data name="Multiply_Description" xml:space="preserve"><value /></data>
+  <data name="MantissaAndExponent_Description" xml:space="preserve"><value /></data>
+  <data name="AddArrayElements_Description" xml:space="preserve"><value /></data>
+  <data name="GetDateTimeInSeconds_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicCotangent_Description" xml:space="preserve"><value /></data>
+  <data name="Increment_Name" xml:space="preserve"><value>Increment</value></data>
+  <data name="InverseSine_Description" xml:space="preserve"><value /></data>
+  <data name="FlatSequence_Description" xml:space="preserve"><value /></data>
+  <data name="IsNotEqualTo0_Description" xml:space="preserve"><value /></data>
+  <data name="Unbundle_Name" xml:space="preserve"><value>Unbundle</value></data>
+  <data name="NotOr_Name" xml:space="preserve"><value>Not Or</value></data>
+  <data name="Bundle_Description" xml:space="preserve"><value /></data>
+  <data name="FlattenToString_Description" xml:space="preserve"><value /></data>
+  <data name="MatchPattern_Description" xml:space="preserve"><value /></data>
+  <data name="Secant_Name" xml:space="preserve"><value>Secant</value></data>
+  <data name="Exponential2_Description" xml:space="preserve"><value /></data>
+  <data name="ExclusiveOr_Description" xml:space="preserve"><value /></data>
+  <data name="ForLoop_Description" xml:space="preserve"><value /></data>
+  <data name="IsFloatingPointEqual_Description" xml:space="preserve"><value /></data>
+  <data name="ToUnsignedByteInteger_Description" xml:space="preserve"><value /></data>
+  <data name="ToSinglePrecisionComplex_Name" xml:space="preserve"><value>To Single Precision Complex</value></data>
+  <data name="TickCount_Name" xml:space="preserve"><value>Tick Count</value></data>
+  <data name="Literal_Description" xml:space="preserve"><value /></data>
+  <data name="UTF8ToText_Description" xml:space="preserve"><value /></data>
+  <data name="InverseHyperbolicCosecant_Description" xml:space="preserve"><value /></data>
+  <data name="ArraySubset_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToHexadecimalString_Description" xml:space="preserve"><value /></data>
+  <data name="NumberToFractionalString_Name" xml:space="preserve"><value>Number To Fractional String</value></data>
+  <data name="Not_Description" xml:space="preserve"><value /></data>
+  <data name="StringToByteArray_Name" xml:space="preserve"><value>String To Byte Array</value></data>
+  <data name="Add_Name" xml:space="preserve"><value>Add</value></data>
+  <data name="InverseSecant_Description" xml:space="preserve"><value /></data>
+  <data name="ToSinglePrecisionFloat_Name" xml:space="preserve"><value>To Single Precision Float</value></data>
+  <data name="LoopCount_Name" xml:space="preserve"><value>Count</value></data>
+  <data name="CaseTunnel_Description" xml:space="preserve"><value /></data>
+  <data name="RoundTowardPositiveInfinity_Description" xml:space="preserve"><value /></data>
+  <data name="IsLessThan0_Description" xml:space="preserve"><value /></data>
+  <data name="Unflatten_Description" xml:space="preserve"><value /></data>
+  <data name="ArrayIndex_Description" xml:space="preserve"><value /></data>
+  <data name="RoundTowardNegativeInfinity_Description" xml:space="preserve"><value /></data>
+  <data name="And_Description" xml:space="preserve"><value /></data>
+  <data name="RealAndImaginaryToComplex_Description" xml:space="preserve"><value /></data>
+  <data name="ToTimeStamp_Description" xml:space="preserve"><value /></data>
+  <data name="HyperbolicSine_Description" xml:space="preserve"><value /></data>
+  <data name="InitializeArray_Description" xml:space="preserve"><value /></data>
+  <data name="ConcatenateStrings_Name" xml:space="preserve"><value>Concatenate Strings</value></data>
+  </root>

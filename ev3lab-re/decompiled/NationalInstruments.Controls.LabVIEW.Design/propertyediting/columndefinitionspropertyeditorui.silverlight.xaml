@@ -1,0 +1,58 @@
+﻿<UserControl x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.ColumnDefinitionsPropertyEditorUI"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:sltoolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    xmlns:cldp="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:cld="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+    >
+    <Grid x:Name="LayoutRoot">
+        <TextBox x:Name="_mixedEditor" IsReadOnly="True" Text="Multiple Values" />
+        <StackPanel x:Name="_normalEditor" Visibility="Collapsed" >
+            <cldp:CollectionEditor x:Name="_collectionEditor" RemoveItem="OnRemoveItem" >
+                <cldp:CollectionEditor.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Width" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <cld:GridLengthEditor GridLength="{Binding Width, Mode=TwoWay}" />
+                            <sltoolkit:Expander Grid.Row="1" Grid.ColumnSpan="2" IsTabStop="False" >
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width=".4*"/>
+                                            <ColumnDefinition Width="4" />
+                                            <ColumnDefinition Width=".6*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Min Width" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        <controls:DoubleNumericTextBox Value="{Binding MinWidth, Mode=TwoWay}" 
+                                                                       Grid.Column="2" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width=".4*"/>
+                                            <ColumnDefinition Width="4" />
+                                            <ColumnDefinition Width=".6*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Max Width" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        <controls:DoubleNumericTextBox Value="{Binding MaxWidth, Mode=TwoWay}"
+                                                                       Grid.Column="2" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </StackPanel>
+                            </sltoolkit:Expander>
+                        </Grid>
+                    </DataTemplate>
+                    </cldp:CollectionEditor.ItemTemplate>
+                </cldp:CollectionEditor>
+            <Button Content="Add new" Click="OnAddButtonClick"  />
+        </StackPanel>
+    </Grid>
+</UserControl>
+

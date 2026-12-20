@@ -1,0 +1,3 @@
+namespace NationalInstruments.PlatformFramework.Diagnostics;
+
+public delegate ITreeElementViewModel TreeBookmarkElementAccessorFunc();

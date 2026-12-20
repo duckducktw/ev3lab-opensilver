@@ -1,0 +1,278 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphPlotsStyleRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="2"
+    Header="Style" ShowDialogLauncher="True" LaunchDialog="RibbonGroupLaunchDialog">
+
+    
+	<Grid x:Name="LayoutRoot">
+        <Grid.Resources>
+        	
+			<LinearGradientBrush x:Name="GradientBorderBrush"  EndPoint="0,1">
+		        <GradientStopCollection>
+								<GradientStop
+									Color="#00cbcbcb"
+									Offset="0" />
+								<GradientStop
+									Color="#FFcbcbcb"
+									Offset="0.205" />
+								<GradientStop
+									Color="#FFcbcbcb"
+									Offset="0.738" />
+								<GradientStop
+									Color="#00cbcbcb"
+									Offset="0.988" />
+							</GradientStopCollection>
+		    </LinearGradientBrush>
+			
+            <local:FrameworkElementCollection x:Key="LineStyles">
+                <!--
+                Note that there is no "empty line" selection. This is because Silverlight
+                still renders some parts of a line even with StrokeDashArray=0. The line
+                can still be turned off by setting the thickness to 0 or the brush to
+                transparent.
+                -->
+                <Line StrokeThickness="2" Stroke="Black" Height="10" Y1="5" Y2="5"
+                      X2="20" VerticalAlignment="Center"
+                      />
+                <Line StrokeThickness="2" Stroke="Black" Height="10" Y1="5" Y2="5"
+                      X2="20" VerticalAlignment="Center"
+                      StrokeDashArray="2,1"/>
+                <Line StrokeThickness="2" Stroke="Black" Height="10" Y1="5" Y2="5"
+                      X2="20" VerticalAlignment="Center"
+                      StrokeDashArray="1,1"/>
+                <Line StrokeThickness="2" Stroke="Black" Height="10" Y1="5" Y2="5"
+                      X2="20" VerticalAlignment="Center"
+                      StrokeDashArray="2,1,1,1"/>
+            </local:FrameworkElementCollection>
+
+            <local:FrameworkElementCollection x:Key="PointStyles">
+                <Path Fill="Black" Margin="20,9,0,0">
+                    <Path.Data>
+                        <EllipseGeometry RadiusX="5" RadiusY="5" Center="0, 0"/>
+                    </Path.Data>
+                </Path>
+                <Path Fill="Black" Margin="20,9,0,0">
+                    <Path.Data>
+                        <RectangleGeometry Rect="-5,-5,10,10"/>
+                    </Path.Data>
+                </Path>
+                <Path Fill="Black" Margin="20,9,0,0">
+                    <Path.Data>
+                        <RectangleGeometry Rect="-5,-5,10,10" RadiusX="2" RadiusY="2"/>
+                    </Path.Data>
+                </Path>
+                <Path Fill="Black" Margin="20,9,0,0">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure StartPoint="-5, 0" IsClosed="True">
+                                <LineSegment Point="0, -5"/>
+                                <LineSegment Point="5, 0"/>
+                                <LineSegment Point="0, 5"/>
+                                <LineSegment Point="-5, 0"/>
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+            </local:FrameworkElementCollection>
+        </Grid.Resources>
+        
+		<Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <smRibbon:RibbonButton x:Name="_plotStyleSelector" ToolTipService.ToolTip="Common Styles" Text="Common Styles" Size="Large" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/Plot.png" Grid.RowSpan="2">
+            <smRibbon:RibbonPopup>
+                <smRibbon:RibbonMenuItem Text="Line" Image="Resources/LineStyle.png" x:Name="_lineStyle" Command="{Binding SelectedItem.PlotStyleCommand}" CommandParameter="LineStyle"/>
+                <smRibbon:RibbonMenuItem Text="Point" Image="Resources/PointStyle.png" x:Name="_pointStyle" Command="{Binding SelectedItem.PlotStyleCommand}" CommandParameter="PointStyle"/>
+                <smRibbon:RibbonMenuItem Text="Line &amp; Point" Image="Resources/LineAndPointStyle.png" x:Name="_lineAndPointStyle" Command="{Binding SelectedItem.PlotStyleCommand}" CommandParameter="LineAndPointStyle"/>
+                <smRibbon:RibbonMenuItem Text="Fill" Image="Resources/FillToZeroStyle.png" x:Name="_fillStyle" Command="{Binding SelectedItem.PlotStyleCommand}" CommandParameter="FillStyle"/>
+                <smRibbon:RibbonMenuItem Text="Comb" Image="Resources/CombStyle.png" x:Name="_combStyle" Command="{Binding SelectedItem.PlotStyleCommand}" CommandParameter="CombStyle"/>
+                <smRibbon:RibbonMenuItem Text="Bar" Image="Resources/BarStyle.png" x:Name="_barStyle" Command="{Binding SelectedItem.PlotStyleCommand}" CommandParameter="BarStyle"/>
+            </smRibbon:RibbonPopup>
+        </smRibbon:RibbonButton>
+		<Border Grid.Column="1" Grid.RowSpan="2" Margin="2,0,2,0" Padding="7,0,7,0" BorderBrush="{StaticResource GradientBorderBrush}" BorderThickness="1,0,1,0" >
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition/>
+					<ColumnDefinition/>
+				</Grid.ColumnDefinitions>
+		        <Grid.RowDefinitions>
+		            <RowDefinition/>
+		            <RowDefinition/>
+					<RowDefinition/>
+		        </Grid.RowDefinitions>
+                
+				<Grid Grid.Row="0" Grid.ColumnSpan="2" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <smRibbon:RibbonButton Size="Small" 	SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Activate="RecentPointFill_Activate"/>
+                    <Rectangle x:Name="_pointFillRect"  Width="16" Height="4" Margin="6,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+					
+					<smRibbon:RibbonButton Grid.Column="1" Text="Point Fill" HorizontalAlignment="Left">
+                        <smRibbon:RibbonPopup>
+                          <shellControls:RibbonColorPicker Brush="{Binding SelectedItem.PointFill, Mode=TwoWay}" x:Name="_pointFillColorPicker"/>
+                        </smRibbon:RibbonPopup>
+                    </smRibbon:RibbonButton>
+				</Grid>
+				
+				
+                <TextBlock Text="Point Style" 								Grid.Column="0" Grid.Row="1" VerticalAlignment="Center"/>
+                <smRibbon:RibbonComboBox x:Name="_plotPointStyleSelector" 	Grid.Column="1" Grid.Row="1" Width="60" SelectionChanged="PointStyle_SelectionChanged" ItemsSource="{StaticResource PointStyles}" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="0,2"/>
+                
+				<TextBlock Text="Point Size" 								Grid.Column="0" Grid.Row="2" VerticalAlignment="Center"/>
+                <smRibbon:RibbonComboBox x:Name="_plotPointSizeSelector" 		Grid.Column="1" Grid.Row="2" Width="60" SelectionChanged="PointSize_SelectionChanged" VerticalAlignment="Center" HorizontalContentAlignment="Center">
+                	<smRibbon:RibbonComboBox.ItemTemplate>
+                    	<DataTemplate>
+                        	<Grid Width="30" Margin="5,0,0,0">
+                            	<Ellipse Fill="Black" Width="{Binding Width}" Height="{Binding Height}" HorizontalAlignment="Center" />
+							</Grid>
+						</DataTemplate>
+					</smRibbon:RibbonComboBox.ItemTemplate>
+                    <Size>4,4</Size>
+                    <Size>6,6</Size>
+                    <Size>8,8</Size>
+                    <Size>12,12</Size>
+                    
+				</smRibbon:RibbonComboBox>
+				
+                
+			</Grid>
+		</Border>
+        <Border Grid.Column="2" Grid.RowSpan="2" Margin="0,0,2,0" Padding="0,0,7,0" BorderBrush="{StaticResource GradientBorderBrush}" BorderThickness="0,0,1,0">
+			<Grid>
+                <Grid.ColumnDefinitions>
+					<ColumnDefinition/>
+					<ColumnDefinition/>
+				</Grid.ColumnDefinitions>
+		        <Grid.RowDefinitions>
+		            <RowDefinition/>
+		            <RowDefinition/>
+					<RowDefinition/>
+		        </Grid.RowDefinitions>
+                
+				<Grid Grid.Row="0" Grid.ColumnSpan="2">
+					
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <smRibbon:RibbonButton Size="Small" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Activate="RecentLineColor_Activate"/>
+                    <Rectangle x:Name="_lineColorRect" Width="16" Height="4" Margin="6,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+					
+					<smRibbon:RibbonButton Grid.Column="1" Text="Line Color">
+                        <smRibbon:RibbonPopup>
+                          <shellControls:RibbonColorPicker Brush="{Binding SelectedItem.LineStroke, Mode=TwoWay}" x:Name="_lineStrokeColorPicker"/>
+                        </smRibbon:RibbonPopup>
+                    </smRibbon:RibbonButton> 
+				</Grid>
+				
+				<TextBlock Text="Line Style" 							Grid.Column="0" Grid.Row="1"  Margin="5,0,5,0" VerticalAlignment="Center"/>
+                <smRibbon:RibbonComboBox x:Name="_plotLineStyleSelector" 	Grid.Column="1" Grid.Row="1" ItemsSource="{StaticResource LineStyles}" SelectionChanged="LineStyle_SelectionChanged" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                
+				<TextBlock Text="Line Width" 							Grid.Column="0" Grid.Row="2"  Margin="5,0,5,0" VerticalAlignment="Center"/>
+                	<smRibbon:RibbonComboBox x:Name="_plotLineWidthSelector" Grid.Column="1" Grid.Row="2" SelectionChanged="LineWidth_SelectionChanged" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                    	<smRibbon:RibbonComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <Line StrokeThickness="{Binding}" Stroke="Black" Height="10" Y1="5" Y2="5"
+		                    X2="20" VerticalAlignment="Center"
+		                    />
+                            </DataTemplate>
+                        </smRibbon:RibbonComboBox.ItemTemplate>
+                        <sys:Double>1</sys:Double>
+                        <sys:Double>2</sys:Double>
+                        <sys:Double>4</sys:Double>
+                        <sys:Double>6</sys:Double>
+                    </smRibbon:RibbonComboBox>
+				
+                
+			</Grid>
+		</Border>
+		
+        <Border Grid.Column="3" Grid.RowSpan="2" Margin="0,0,4,0" Padding="0,0,4,0" BorderBrush="{StaticResource GradientBorderBrush}" BorderThickness="0,0,1,0">
+			<Grid>
+		        <Grid.RowDefinitions>
+		            <RowDefinition/>
+		            <RowDefinition/>
+					<RowDefinition/>
+		        </Grid.RowDefinitions>
+		        <Grid x:Name="_fillColorGroup" Grid.Row="0">
+		            <Grid.ColumnDefinitions>
+		                <ColumnDefinition Width="*"/>
+		                <ColumnDefinition Width="Auto"/>
+		            </Grid.ColumnDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <smRibbon:RibbonButton Grid.Column="0" Size="Small" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Activate="RecentAreaFill_Activate"/>
+                        <smRibbon:RibbonButton Grid.Column="1" Text="Area Fill">
+                            <smRibbon:RibbonPopup>
+                              <shellControls:RibbonColorPicker Brush="{Binding SelectedItem.AreaFill, Mode=TwoWay}" x:Name="_areaFillColorPicker"/>
+                            </smRibbon:RibbonPopup>
+                        </smRibbon:RibbonButton>
+                        <Rectangle x:Name="_areaFillRect" Grid.Column="0" Width="16" Height="4" Margin="6,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </Grid>
+		        </Grid>
+				
+				<Grid x:Name="_fillStyleGroup" Grid.Row="1">
+		            <smRibbon:RibbonButton x:Name="_plotFillStyleSelector" Text="Fill Style">
+	                	<smRibbon:RibbonPopup>
+	                    <smRibbon:RibbonMenuItem Text="Zero" Command="{Binding SelectedItem.FillToBaselineCommand}" CommandParameter="FillToZero" IsChecked="{Binding SelectedItem.IsFillToZeroChecked}"/>
+	                    <smRibbon:RibbonMenuItem Text="-Infinity" Command="{Binding SelectedItem.FillToBaselineCommand}" CommandParameter="FillToNegativeInfinity" IsChecked="{Binding SelectedItem.IsFillToNegativeInfinityChecked}"/>
+	                    <smRibbon:RibbonMenuItem Text="Infinity" Command="{Binding SelectedItem.FillToBaselineCommand}" CommandParameter="FillToInfinity" IsChecked="{Binding SelectedItem.IsFillToInfinityChecked}"/>
+	                	</smRibbon:RibbonPopup>
+	            	</smRibbon:RibbonButton>
+		        </Grid>
+		        
+			</Grid>
+		</Border>
+		
+        <Border Grid.Column="4" Grid.RowSpan="2">
+			<Grid>
+		        <Grid.RowDefinitions>
+		            <RowDefinition/>
+		            <RowDefinition/>
+					<RowDefinition/>
+		        </Grid.RowDefinitions>
+                                
+				<Grid Grid.Row="0" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <smRibbon:RibbonButton Grid.Column="0" Size="Small" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Activate="RecentBarFill_Activate"/>
+                    <smRibbon:RibbonButton Grid.Column="1" Text="Bar Fill">
+                        <smRibbon:RibbonPopup>
+                          <shellControls:RibbonColorPicker Brush="{Binding SelectedItem.BarFill, Mode=TwoWay}" x:Name="_barFillColorPicker"/>
+                        </smRibbon:RibbonPopup>
+                    </smRibbon:RibbonButton>
+                    <Rectangle x:Name="_barFillRect" Grid.Column="0" Width="16" Height="4" Margin="6,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                </Grid>
+				
+				<Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Bar Width" HorizontalAlignment="Right" Margin="5,0,5,0" VerticalAlignment="Center"/>
+                    <controls:DoubleNumericTextBox Value="{Binding SelectedItem.BarWidth, Mode=TwoWay}" Grid.Column="1" MinWidth="40" Interval=".125" Range="0, 1" VerticalAlignment="Center"/>
+                </Grid>
+                
+			</Grid>
+		</Border>
+    </Grid>
+</smRibbon:RibbonGroup>

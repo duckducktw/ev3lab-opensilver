@@ -1,0 +1,10 @@
+<propEdit:PropertyValueEditor x:Class="NationalInstruments.PropertyEditing.Design.DefaultPropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:propEdit="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing">
+    <propEdit:PropertyValueEditor.InlineEditorTemplate>
+        <DataTemplate>
+            <TextBox Background="Red" Foreground="Black" Text="This property has no editor" IsReadOnly="True" />
+        </DataTemplate>
+    </propEdit:PropertyValueEditor.InlineEditorTemplate>
+</propEdit:PropertyValueEditor>

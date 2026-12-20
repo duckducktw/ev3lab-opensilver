@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Microsoft.Silverlight.Testing</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\Microsoft.VisualStudio.QualityTools.UnitTesting.Silverlight\Microsoft.VisualStudio.QualityTools.UnitTesting.Silverlight.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="client/classictestpage.xaml" LogicalName="client/classictestpage.xaml" />
+    <Resource Include="client/clientbuttons.xaml" LogicalName="client/clientbuttons.xaml" />
+    <Resource Include="client/clientresources.xaml" LogicalName="client/clientresources.xaml" />
+    <Resource Include="client/controls/common/common.xaml" LogicalName="client/controls/common/common.xaml" />
+    <Resource Include="client/controls/gridsplitter/gridsplitter.xaml" LogicalName="client/controls/gridsplitter/gridsplitter.xaml" />
+    <Resource Include="client/controls/headereditemscontrol/headereditemscontrol.xaml" LogicalName="client/controls/headereditemscontrol/headereditemscontrol.xaml" />
+    <Resource Include="client/controls/treeview/treeview.xaml" LogicalName="client/controls/treeview/treeview.xaml" />
+    <Resource Include="client/controls/treeview/treeviewitem.xaml" LogicalName="client/controls/treeview/treeviewitem.xaml" />
+    <Resource Include="client/header.xaml" LogicalName="client/header.xaml" />
+    <Resource Include="client/layouttransformer.xaml" LogicalName="client/layouttransformer.xaml" />
+    <Resource Include="client/mobileclientresources.xaml" LogicalName="client/mobileclientresources.xaml" />
+    <Resource Include="client/mobilestartup.xaml" LogicalName="client/mobilestartup.xaml" />
+    <Resource Include="client/mobiletestexceptiondetails.xaml" LogicalName="client/mobiletestexceptiondetails.xaml" />
+    <Resource Include="client/mobiletestmethoddetails.xaml" LogicalName="client/mobiletestmethoddetails.xaml" />
+    <Resource Include="client/mobiletestpage.xaml" LogicalName="client/mobiletestpage.xaml" />
+    <Resource Include="client/notifications.xaml" LogicalName="client/notifications.xaml" />
+    <Resource Include="client/slide.xaml" LogicalName="client/slide.xaml" />
+    <Resource Include="client/tageditor.xaml" LogicalName="client/tageditor.xaml" />
+    <Resource Include="client/testexceptiondetails.xaml" LogicalName="client/testexceptiondetails.xaml" />
+    <Resource Include="client/testmethoddetails.xaml" LogicalName="client/testmethoddetails.xaml" />
+    <Resource Include="client/testpage.xaml" LogicalName="client/testpage.xaml" />
+    <Resource Include="customdictionary.xml" LogicalName="customdictionary.xml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+</Project>

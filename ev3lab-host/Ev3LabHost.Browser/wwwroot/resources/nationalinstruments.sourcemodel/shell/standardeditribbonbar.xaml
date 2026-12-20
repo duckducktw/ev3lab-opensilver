@@ -1,0 +1,17 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.SourceModel.Shell.StandardEditRibbonBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell"
+    Header="Editing"
+    >
+    <!--Image="Images/bp_paste_32x32.png"-->
+    <smRibbon:RibbonButton Size="Large" x:Name="_paste" />
+    <smRibbon:RibbonButton Size="Medium" x:Name="_cut"/>
+    <smRibbon:RibbonButton Size="Medium" x:Name="_copy" />
+    <smRibbon:RibbonButton Size="Medium" x:Name="_delete" />
+
+    <smRibbon:RibbonButton Size="Medium" x:Name="_selectAll" />
+    <smRibbon:RibbonButton Size="Medium" x:Name="_undo"/>
+    <smRibbon:RibbonButton Size="Medium" x:Name="_redo"/>
+</smRibbon:RibbonGroup>

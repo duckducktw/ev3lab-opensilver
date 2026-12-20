@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Booleans</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="arrowbutton.sl.xaml" />
+    <Resource Remove="nibutton.sl.xaml" />
+    <Resource Remove="powerswitch.sl.xaml" />
+    <Resource Remove="roundbutton.sl.xaml" />
+    <Resource Remove="roundled.sl.xaml" />
+    <Resource Remove="roundswitch.sl.xaml" />
+    <Resource Remove="sliderswitch.sl.xaml" />
+    <Resource Remove="sliderswitchhorizontal.sl.xaml" />
+    <Resource Remove="squareled.sl.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Include="arrowbutton.sl.xaml" LogicalName="arrowbutton.sl.xaml" />
+    <Resource Include="nibutton.sl.xaml" LogicalName="nibutton.sl.xaml" />
+    <Resource Include="powerswitch.sl.xaml" LogicalName="powerswitch.sl.xaml" />
+    <Resource Include="roundbutton.sl.xaml" LogicalName="roundbutton.sl.xaml" />
+    <Resource Include="roundled.sl.xaml" LogicalName="roundled.sl.xaml" />
+    <Resource Include="roundswitch.sl.xaml" LogicalName="roundswitch.sl.xaml" />
+    <Resource Include="sliderswitch.sl.xaml" LogicalName="sliderswitch.sl.xaml" />
+    <Resource Include="sliderswitchhorizontal.sl.xaml" LogicalName="sliderswitchhorizontal.sl.xaml" />
+    <Resource Include="squareled.sl.xaml" LogicalName="squareled.sl.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

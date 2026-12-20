@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="NationalInstruments.PlatformFramework.Diagnostics.ProjectItemControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Height="Auto" Width="Auto"
+    MouseLeftButtonDown="OnPreviewMouseLeftButtonDown"
+    MouseMove="OnPreviewMouseMove"
+    MouseLeftButtonUp="OnPreviewMouseLeftButtonUp"
+    MouseLeave="OnMouseLeave"
+    Background="Transparent"         
+    ToolTipService.ToolTip="{Binding Path=FullProjectPath}"
+             AutomationProperties.Name="{Binding Path=Name}"
+    >
+
+    <StackPanel Margin="2,2,0,1" Orientation="Horizontal" Background="{Binding Path=Color}">
+        <Image Source="{Binding Path=Icon}" Width="16" Height="16"/>
+        <TextBlock VerticalAlignment="Center" Margin="3,0,0,0" Text="{Binding Path=DirtyName}"/>
+    </StackPanel>
+</UserControl>

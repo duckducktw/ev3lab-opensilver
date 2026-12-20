@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="NationalInstruments.Shell.EnvironmentPreferences"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    MinWidth="300" MinHeight="300">
+    <!--xmlns:l10n="clr-namespace:NationalInstruments.Core.Localization.Restricted;assembly=NationalInstruments.Core"-->
+    <StackPanel Margin="0,0,0,0">
+        <StackPanel Margin="0,10,0,0">
+            <Border Padding="6,0,0,0" Margin="0,0,0,4" Background="#F0F0F0" Height="18">
+                <TextBlock x:Name="_language" />
+                <!--<TextBlock x:Name="_language" Text="{l10n:Localizer}"/>-->
+            </Border>
+            <ComboBox x:Name="_languageList" Margin="20,2,10,0">
+                <!--<ComboBoxItem>English</ComboBoxItem>-->
+            </ComboBox>
+            <StackPanel Margin="20,10,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="_currentLanguageLabel" Padding="6,0,0,0" Margin="0,0,0,4" Grid.Column="0" />
+                    <!--<TextBlock x:Name="_currentLanguageLabel" Padding="6,0,0,0" Margin="0,0,0,4" Grid.Column="0" Text="{l10n:Localizer Key=CurrentLanguageLabel}" />-->
+                    <TextBlock x:Name="_currentEditorLanguage" Padding="6,0,0,0" Margin="0,0,0,4" Grid.Column="1" />
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+        <!--<TextBox Margin="10,10">* These options are not yet implemented.</TextBox>-->
+    </StackPanel>
+</UserControl>

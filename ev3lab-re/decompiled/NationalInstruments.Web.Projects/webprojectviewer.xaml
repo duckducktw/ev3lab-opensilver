@@ -1,0 +1,98 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:sdkSL="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport;assembly=NationalInstruments.SourceModel"
+    xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:data="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Data"
+    xmlns:prim="clr-namespace:System.Windows.Controls.Primitives;assembly=System.Windows.Controls.Data"
+    xmlns:scm="clr-namespace:System.ComponentModel;assembly=System.Windows"
+    xmlns:local="clr-namespace:NationalInstruments.Web.Projects"
+    x:Class="NationalInstruments.Web.Projects.WebProjectViewer"
+    Width="Auto" Height="Auto">
+    <UserControl.Resources>
+        <local:DateTimeToStringConverter x:Key="DateTimeToStringConverter" />
+        <coreConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <sdkSL:BindingHelper x:Key="quota"/>
+        <sdkSL:BindingHelper x:Key="self"/>
+        <CollectionViewSource x:Name="_ProjectCollectionView">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="ModificationDate" Direction="Descending" />
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+    </UserControl.Resources>
+    <Grid MinWidth="450">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!-- Project Storage Location Panel-->
+        <StackPanel HorizontalAlignment="Stretch" Grid.Row="0" Visibility="{Binding Source={StaticResource self}, Path=Value.ShowStorageTypes, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border Background="#DDDDDD">
+                <TextBlock Padding="3" Text="Project Storage" Margin="5,0,0,0" />
+            </Border>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Location" Margin="20,12,5,12" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" />
+                <ComboBox x:Name="_projectStorageLocation" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="3,15,15,3" Grid.Column="1" Grid.Row="0" Padding="8,3,2,3" Width="Auto" 
+                          IsEnabled="{Binding Source={StaticResource self}, Path=Value.CanChangeStorageType, Mode=OneWay}" SelectionChanged="OnProjectStorageSelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path=Metadata.Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Grid x:Name="_ProjectsQuotaPanel" Grid.Column="1" Grid.Row="1" Height="Auto" Margin="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="{Binding Source={StaticResource quota}, Path=Value.QuotaSummary, Mode=OneWay}"/>
+                        <TextBlock Text=" of storage used" />
+                    </StackPanel>
+                    <HyperlinkButton Grid.Row="2" Grid.Column="1" Foreground="Black" HorizontalAlignment="Right" Margin="21,1,8,1" IsEnabled="{Binding Source={StaticResource quota}, Path=Value.CanIncreaseQuota, Mode=OneWay}" Click="IncreaseQuota_Click">
+                        <TextBlock Text="Add Storage" TextDecorations="Underline" />
+                    </HyperlinkButton>
+                </Grid>
+            </Grid>
+        </StackPanel>
+        <!-- Projects Panel -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Background="#DDDDDD" Grid.Row="0">
+                <TextBlock Padding="3" Text="Projects" Margin="5,0,0,0" />
+            </Border>
+            <Grid MinHeight="200" Grid.Row="1">
+                <Grid x:Name="_ProjectsLoadingPanel" Visibility="Collapsed" Height="Auto">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="Loading Projects..." FontSize="12" />
+                        <ProgressBar x:Name="_progressBar" Height="20" Width="200" />
+                    </StackPanel>
+                </Grid>
+                <Grid x:Name="_ProjectsPanel" Margin="3,3,3,3">
+                    <local:DataGrid x:Name="_Projects" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single" VerticalScrollBarVisibility="Visible" ItemsSource="{Binding Source={StaticResource _ProjectCollectionView}}"
+                                    BorderThickness="0" AlternatingRowBackground="White" RowBackground="White" SelectedIndex="1" GridLinesVisibility="None" HeadersVisibility="Column" Margin="15,0,15,0">
+                        <data:DataGrid.Columns>
+                            <data:DataGridTextColumn Width="205" Header="Name" Binding="{Binding ProjectName}" CanUserReorder="True" CanUserSort="True" />
+                            <data:DataGridTextColumn Header="Modification Date" Binding="{Binding ModificationDate, Converter={StaticResource DateTimeToStringConverter}}" CanUserReorder="True" CanUserSort="True" SortMemberPath="" />
+                            <data:DataGridTextColumn Header="Creation Date" Binding="{Binding CreationDate, Converter={StaticResource DateTimeToStringConverter}}" CanUserReorder="True" CanUserSort="True" SortMemberPath="" />
+                        </data:DataGrid.Columns>
+                    </local:DataGrid>
+                </Grid>
+                <ScrollViewer x:Name="_ProjectsErrorPanel" Margin="3,3,3,3" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <local:WebProjectErrorControl></local:WebProjectErrorControl>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,247 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.TerminalPiano"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base">
+    <Grid x:Name="LayoutRoot">
+        <local:AdornerBackground x:Name="Adorner">
+            <local:AdornerBackground.HeaderContent>
+                <!-- Header -->
+                <Border Margin="-2,2,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Width="23" Height="16"
+                        Background="White" BorderBrush="#FFD2D2D2" CornerRadius="2" BorderThickness="1">
+                    <TextBlock x:Name="ControlValueTextBlock" Foreground="#FF585858" FontSize="9" TextAlignment="Center"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="-1,0,0,0" FlowDirection="LeftToRight"/>
+                </Border>
+            </local:AdornerBackground.HeaderContent>
+            <local:AdornerBackground.BodyContent>
+                <!-- Body -->
+                <Grid>
+                    <!-- WhiteKeysStackPanel -->
+                    <StackPanel Orientation="Horizontal" Height="44" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <!-- 4C -->
+                        <X3BaseView:ImageToggleButton Tag="C4" ToolTipService.ToolTip="C4" Click="Key_Click"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 4D -->
+                        <X3BaseView:ImageToggleButton Tag="D4" ToolTipService.ToolTip="D4" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 4E -->
+                        <X3BaseView:ImageToggleButton Tag="E4" ToolTipService.ToolTip="E4" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 4F -->
+                        <X3BaseView:ImageToggleButton Tag="F4" ToolTipService.ToolTip="F4" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 4G -->
+                        <X3BaseView:ImageToggleButton Tag="G4" ToolTipService.ToolTip="G4" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 4A -->
+                        <X3BaseView:ImageToggleButton Tag="A4" ToolTipService.ToolTip="A4" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 4B -->
+                        <X3BaseView:ImageToggleButton Tag="B4" ToolTipService.ToolTip="B4" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5C -->
+                        <X3BaseView:ImageToggleButton Tag="C5" ToolTipService.ToolTip="C5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5D -->
+                        <X3BaseView:ImageToggleButton Tag="D5" ToolTipService.ToolTip="D5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5E -->
+                        <X3BaseView:ImageToggleButton Tag="E5" ToolTipService.ToolTip="E5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5F -->
+                        <X3BaseView:ImageToggleButton Tag="F5" ToolTipService.ToolTip="F5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5G -->
+                        <X3BaseView:ImageToggleButton Tag="G5" ToolTipService.ToolTip="G5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5A -->
+                        <X3BaseView:ImageToggleButton Tag="A5" ToolTipService.ToolTip="A5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 5B -->
+                        <X3BaseView:ImageToggleButton Tag="B5" ToolTipService.ToolTip="B5" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6C -->
+                        <X3BaseView:ImageToggleButton Tag="C6" ToolTipService.ToolTip="C6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6D -->
+                        <X3BaseView:ImageToggleButton Tag="D6" ToolTipService.ToolTip="D6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6E -->
+                        <X3BaseView:ImageToggleButton Tag="E6" ToolTipService.ToolTip="E6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6F -->
+                        <X3BaseView:ImageToggleButton Tag="F6" ToolTipService.ToolTip="F6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6G -->
+                        <X3BaseView:ImageToggleButton Tag="G6" ToolTipService.ToolTip="G6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6A -->
+                        <X3BaseView:ImageToggleButton Tag="A6" ToolTipService.ToolTip="A6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                        <!-- 6B -->
+                        <X3BaseView:ImageToggleButton Tag="B6" ToolTipService.ToolTip="B6" Click="Key_Click" Margin="-1,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-white-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-white-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-white-key-clicked.png"/>
+                    </StackPanel>
+                    <!-- BlackKeysStackPanel -->
+                    <StackPanel Orientation="Horizontal" Height="26" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <!-- 4C# -->
+                        <X3BaseView:ImageToggleButton Tag="C#4" ToolTipService.ToolTip="C#4" Click="Key_Click" Margin="10,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 4D# -->
+                        <X3BaseView:ImageToggleButton Tag="D#4" ToolTipService.ToolTip="D#4" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 4F# -->
+                        <X3BaseView:ImageToggleButton Tag="F#4" ToolTipService.ToolTip="F#4" Click="Key_Click" Margin="19,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 4G# -->
+                        <X3BaseView:ImageToggleButton Tag="G#4" ToolTipService.ToolTip="G#4" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 4A# -->
+                        <X3BaseView:ImageToggleButton Tag="A#4" ToolTipService.ToolTip="A#4" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 5C# -->
+                        <X3BaseView:ImageToggleButton Tag="C#5" ToolTipService.ToolTip="C#5" Click="Key_Click" Margin="19,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 5D# -->
+                        <X3BaseView:ImageToggleButton Tag="D#5" ToolTipService.ToolTip="D#5" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 5F# -->
+                        <X3BaseView:ImageToggleButton Tag="F#5" ToolTipService.ToolTip="F#5" Click="Key_Click" Margin="19,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 5G# -->
+                        <X3BaseView:ImageToggleButton Tag="G#5" ToolTipService.ToolTip="G#5" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 5A# -->
+                        <X3BaseView:ImageToggleButton Tag="A#5" ToolTipService.ToolTip="A#5" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 6C# -->
+                        <X3BaseView:ImageToggleButton Tag="C#6" ToolTipService.ToolTip="C#6" Click="Key_Click" Margin="19,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 6D# -->
+                        <X3BaseView:ImageToggleButton Tag="D#6" ToolTipService.ToolTip="D#6" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 6F# -->
+                        <X3BaseView:ImageToggleButton Tag="F#6" ToolTipService.ToolTip="F#6" Click="Key_Click" Margin="19,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 6G# -->
+                        <X3BaseView:ImageToggleButton Tag="G#6" ToolTipService.ToolTip="G#6" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                        <!-- 6A# -->
+                        <X3BaseView:ImageToggleButton Tag="A#6" ToolTipService.ToolTip="A#6" Click="Key_Click" Margin="6,0,0,0"
+                                                      ImageSource="Resources/adorner-piano-black-key.png"
+                                                      ImageSourceMouseOver="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourcePressed="Resources/adorner-piano-black-key-clicked.png"
+                                                      ImageSourceToggled="Resources/adorner-piano-black-key-clicked.png"/>
+                    </StackPanel>
+                </Grid>
+            </local:AdornerBackground.BodyContent>
+        </local:AdornerBackground>
+    </Grid>
+</UserControl>

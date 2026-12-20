@@ -1,0 +1,29 @@
+﻿<Grid x:Class="NationalInstruments.LabVIEW.VI.Design.TerminalDisplayToolItem"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsHitTestVisible="True"
+    HorizontalAlignment="Left"
+    VerticalAlignment="Top"
+    Height="14"
+    Background="Transparent"
+    >
+    <StackPanel Name="_contentPanel" Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="True">
+        <Path Name="_deleteVisual" Margin="0,0,0.5,0" Visibility="Collapsed" Width="2" Height="2" VerticalAlignment="Center" StrokeThickness="0.5" Fill="Red" Stroke="Red"
+        Data="M 0,0 L 2,2 M 0,2 L 2,0">
+        </Path>
+
+        <Path Name="_leftDragVisual" Margin="1,0,1.5,0" Visibility="Collapsed" Width="2" Height="2" VerticalAlignment="Center" StrokeThickness="0.2" Stroke="Black"
+        Data="M 0,0.1 L 2,0.1 M 0,1 L 2,1 M 0,1.9 L 2,1.9" IsHitTestVisible="True" />
+
+        <Rectangle Name="_leftRect" Visibility="Collapsed" Width="0.75" Height="0.1" StrokeThickness="0.1" VerticalAlignment="Center" Stroke="Black" Fill="Black" IsHitTestVisible="True"/>
+        <Ellipse Name="_leftEllipse" Margin="0,0,1.5,0" Visibility="Collapsed" Width="2" Height="2" VerticalAlignment="Center" StrokeThickness="0.1" Stroke="Black"
+            Fill="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" IsHitTestVisible="True"/>
+        <TextBlock Name="_textName" Text="{Binding Path=Name, Mode=OneWay}" FontSize="2.25" VerticalAlignment="Center" IsHitTestVisible="True" Margin="0,0.5,0,0.5" />
+        <Ellipse Name="_rightEllipse" Margin="1.5,0,0,0" Visibility="Collapsed" Width="2" Height="2" VerticalAlignment="Center" StrokeThickness="0.1" Stroke="Black"
+            Fill="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" IsHitTestVisible="True"/>
+        <Rectangle Name="_rightRect" Visibility="Collapsed"  Width="0.75" Height="0.1" StrokeThickness="0.1" VerticalAlignment="Center" Stroke="Black" Fill="Black" IsHitTestVisible="True"/>
+
+        <Path Name="_rightDragVisual" Margin="1.5,0,1,0" Visibility="Collapsed" Width="2" Height="2" VerticalAlignment="Center" StrokeThickness="0.2" Stroke="Black" 
+        Data="M 0,0.1 L 2,0.1 M 0,1 L 2,1 M 0,1.9 L 2,1.9" IsHitTestVisible="True"/>
+    </StackPanel>
+</Grid>

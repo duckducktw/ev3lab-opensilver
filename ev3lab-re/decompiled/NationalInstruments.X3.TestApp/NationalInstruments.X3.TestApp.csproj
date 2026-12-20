@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.TestApp</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\ImageTools\ImageTools.csproj" />
+    <ProjectReference Include="..\ImageTools.Filtering\ImageTools.Filtering.csproj" />
+    <ProjectReference Include="..\ImageTools.IO.Jpeg\ImageTools.IO.Jpeg.csproj" />
+    <ProjectReference Include="..\ImageTools.IO.Png\ImageTools.IO.Png.csproj" />
+    <ProjectReference Include="..\ImageTools.Utils\ImageTools.Utils.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Base\NationalInstruments.X3.Base.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.ClientInterfaces\NationalInstruments.X3.ClientInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Communication.SocketClient\NationalInstruments.X3.Communication.SocketClient.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.LauncherClient\NationalInstruments.X3.LauncherClient.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.LauncherShared\NationalInstruments.X3.LauncherShared.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Localization\NationalInstruments.X3.Localization.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Model\NationalInstruments.X3.Model.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.PluginInterfaces\NationalInstruments.X3.PluginInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Shared\NationalInstruments.X3.Shared.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.X3VI.Design\NationalInstruments.X3.X3VI.Design.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="NationalInstruments.X3.TestApp/App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </ApplicationDefinition>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="page.xaml" LogicalName="page.xaml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niLabVIEW="clr-namespace:NationalInstruments.Controls"
+                    xmlns:ni="http://schemas.ni.com/controls/2009/xaml/presentation"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls.LabVIEW;component/Themes/ControlStyles.SL.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <Style TargetType="niLabVIEW:EnumControl">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                    <GradientStop Color="#FFE4E4E4" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niLabVIEW:EnumControl">
+                    <Border BorderThickness="1" BorderBrush="Black">
+                        <Grid x:Name="ringGrid" Background="{TemplateBinding Background}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="4*" />
+                            </Grid.ColumnDefinitions>
+                            <RepeatButton Style="{StaticResource RoundButton}" x:Name="PART_PrevRepeatButton" Grid.Row="0" Grid.Column="0" />
+                            <RepeatButton Style="{StaticResource RoundButton2}" x:Name="PART_NextRepeatButton" Grid.Row="1" Grid.Column="0" />
+                            <TextBlock x:Name="PART_RingTextBlock" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5" />
+                            <ni:RingPopupMenu x:Name="ringPopup" Background="Transparent" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

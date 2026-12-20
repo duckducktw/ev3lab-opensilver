@@ -1,0 +1,977 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DataTemplate x:Key="Foreground_Add">
+        <Path HorizontalAlignment="Left" Margin="6,0,0,0" Width="8" Fill="#FF000000" Stretch="Fill" Data="M3,0 L5,0 5,3 8,3 8,5 5,5 5,8 3,8 3,5 0,5 0,3 3,3 3,0 z" Height="8" VerticalAlignment="Center"/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Subtract">
+        <Rectangle HorizontalAlignment="Left" Margin="6,0,0,0" Width="8" Fill="#FF000000" VerticalAlignment="Center" Height="2"/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Multiply">
+        <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.5 12.6667,6 13.7,6 15,7.86896 16.5,6 17.4267,6 15.5527,8.5 17.52,11 16.5,11 15,9 13.7,11 12.6667,11 z" Margin="6,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="8" Height="8" />
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Divide">
+        <Path Data="M0,3 L8,3 L8,5 L0,5 z M5,1 C5,1.5522847 4.5522847,2 4,2 C3.4477153,2 3,1.5522847 3,1 C3,0.44771525 3.4477153,0 4,0 C4.5522847,0 5,0.44771525 5,1 z M5,7 C5,7.5522847 4.5522847,8 4,8 C3.4477153,8 3,7.5522847 3,7 C3,6.4477153 3.4477153,6 4,6 C4.5522847,6 5,6.4477153 5,7 z" Fill="#FF000000" HorizontalAlignment="Left" Height="8" Margin="6,0,0,0" Stretch="Fill" VerticalAlignment="Center" Width="8" />
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_QuotientAndRemainder">
+        <Grid>
+            <Rectangle HorizontalAlignment="Left" Margin="3,8,0,0" Width="8" Fill="#FF000000" VerticalAlignment="Top" Height="2"/>
+            <Ellipse Fill="#FF000000" HorizontalAlignment="Left" Margin="6,5,0,0" VerticalAlignment="Top" Width="2" Height="2"/>
+            <Ellipse Fill="#FF000000" HorizontalAlignment="Left" Margin="6,11,0,0" VerticalAlignment="Top" Width="2" Height="2"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M 18.0667,12L 18.0667,4.32L 20.3833,4.32C 21.2422,4.32 21.8353,4.50972 22.1625,4.88917C 22.4897,5.26861 22.6533,5.70389 22.6533,6.195C 22.6533,6.48056 22.5975,6.76306 22.4858,7.0425C 22.3742,7.32195 22.2153,7.57056 22.0092,7.78833C 21.8031,8.00611 21.5217,8.19 21.165,8.34L 23.5283,12L 22.1733,12L 20.15,8.69333L 19.1333,8.69333L 19.1333,12L 18.0667,12 Z M 19.1333,7.94667L 19.4933,7.94667C 20.3156,7.94667 20.87,7.77417 21.1567,7.42917C 21.4433,7.08417 21.5867,6.70556 21.5867,6.29333C 21.5867,6.04778 21.5328,5.83361 21.425,5.65083C 21.3172,5.46806 21.1497,5.325 20.9225,5.22167C 20.6953,5.11833 20.3317,5.06667 19.8317,5.06667L 19.1333,5.06667L 19.1333,7.94667 Z " HorizontalAlignment="Right" Margin="0,4,3,0" VerticalAlignment="Top" Width="5" Height="7"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M31.56,13.6167 C30.3656,13.2233 29.3644,12.7556 28.5567,12.2133 28.2267,12.2133 27.9717,12.2133 27.7917,12.2133 27.1383,12.2133 26.5286,12.0439 25.9625,11.705 25.3964,11.3661 24.97,10.8819 24.6833,10.2525 24.3967,9.62306 24.2533,8.92556 24.2533,8.16 24.2533,7.39444 24.3947,6.69778 24.6775,6.07 24.9603,5.44222 25.3806,4.95806 25.9383,4.6175 26.4961,4.27695 27.1433,4.10667&#xd;&#xa;27.88,4.10667 28.6211,4.10667 29.2703,4.27833 29.8275,4.62167 30.3847,4.965 30.8039,5.45139 31.085,6.08083 31.3661,6.71028 31.5067,7.41222 31.5067,8.18667 31.5067,8.98111 31.3592,9.70361 31.0642,10.3542 30.7692,11.0047 30.2772,11.5128 29.5883,11.8783 30.445,12.2839 31.3333,12.5733 32.2533,12.7467 L31.56,13.6167 z M27.88,11.180726 C28.6878,11.180726 29.3164,10.886526 29.7658,10.298226 30.2153,9.709856 30.393455,8.9255191 30.393455,7.8977391 30.393455,6.8699591 30.2153,6.610144 29.7658,6.021804 29.3164,5.433474 28.6878,5.139304 27.88,5.139304 27.0722,5.139304 26.4436,5.433474 25.9942,6.021804 25.5447,6.610144 25.343272,7.12889 25.343272,8.15 25.343272,9.17333 25.5428,9.695976 25.9883,10.289826 26.4339,10.883726 27.0644,11.180726&#xd;&#xa;27.88,11.180726 z" HorizontalAlignment="Right" Margin="0,0,3,3" VerticalAlignment="Bottom" Width="6" Height="8"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Increment">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="6,0,0,0" Width="7" Fill="#FF000000" Stretch="Fill" Data="M3,0 L4,0 4,3 7,3 7,4 4,4 4,7 3,7 3,4 0,4 0,3 3,3 3,0z" VerticalAlignment="Center" Height="7"/>
+            <Path HorizontalAlignment="Left" Margin="14,0,0,0" VerticalAlignment="Center" Width="4" Height="8" Fill="#FF000000" Stretch="Fill" Data="M1,2 L0,2 0,1 C0,1 1,1 1,0 L1,0 2,0 2,5 3,5 3,6 0,6 0,5 1,5 z" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Decrement">
+        <Grid>
+            <Rectangle Fill="#FF000000" HorizontalAlignment="Left" Margin="6,0,0,0" Width="6" VerticalAlignment="Center" Height="2"/>
+            <Path HorizontalAlignment="Left" Margin="14,0,0,0" VerticalAlignment="Center" Width="4" Height="8" Fill="#FF000000" Stretch="Fill" Data="M1,2 L0,2 0,1 C0,1 1,1 1,0 L1,0 2,0 2,5 3,5 3,6 0,6 0,5 1,5 z" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_AddArrayElements">
+        <Path HorizontalAlignment="Left" Margin="8,0,0,0" VerticalAlignment="Center" Width="7" Height="10" Fill="#FF000000" Data="M0,0 L7,0 7,2 3,2 5,5 3,8 7,8 7,10 0,10 0,9 3,5 0,1 0,0 z" />
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_MultiplyArrayElements">
+        <Path HorizontalAlignment="Left" Margin="6,0,0,0" VerticalAlignment="Center" Width="10" Height="8" Fill="#FF000000" Data="M8,8 L6,8 6,2 4,2 4,8 2,8 2,2 0,2 0,0 10,0 10,2 8,2 z" />
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_AbsoluteValue">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="6,3,0,0" VerticalAlignment="Top" Width="2" Height="8" Fill="#FF000000" Data="M0,0 L2,0 2,8 0,8 0,0z" />
+            <Path HorizontalAlignment="Left" Margin="12,3,0,0" VerticalAlignment="Top" Width="2" Height="8" Fill="#FF000000" Data="M0,0 L2,0 2,8 0,8 0,0z"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_RoundToNearest">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="6,3,0,0" VerticalAlignment="Top" Width="4" Height="8" Fill="#FF000000" Data="M0,0 L4,0 4,2 2,2 2,6 4,6 4,8 0,8 0,0z" />
+            <Path HorizontalAlignment="Left" Margin="12,3,0,0" VerticalAlignment="Top" Width="4" Height="8" Fill="#FF000000" Data="M0,0 L4,0 4,8 0,8 0,6 2,6 2,2 0,2 0,0z"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_RoundTowardNegativeInfinity">
+        <Grid>
+            <!--<Path Margin="0,0,0,0" VerticalAlignment="Top" Fill="{StaticResource PrimitiveFill}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L21,0 28,7 21,14 0,14 0,0 z" HorizontalAlignment="Left" Width="28" Height="14"/>-->
+            <Path HorizontalAlignment="Left" Margin="6,2,0,0" VerticalAlignment="Top" Width="5" Height="9.5" Fill="{StaticResource PrimitiveFill}" Stretch="Fill" Stroke="#FF000000" Data="M3,8 L0,8 0,0" StrokeThickness="2"/>
+            <Path HorizontalAlignment="Left" Margin="11,2,0,0" VerticalAlignment="Top" Width="5" Height="9.5" Fill="{StaticResource PrimitiveFill}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="2" Data="M14,4 L14,12 11,12"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_RoundTowardPositiveInfinity">
+        <Grid>
+            <!--<Path Margin="0,0,0,0" VerticalAlignment="Top" Fill="{DynamicResource LV prim brush}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L21,0 28,7 21,14 0,14 0,0 z" HorizontalAlignment="Left" Width="28" Height="14"/>-->
+            <Path HorizontalAlignment="Left" Margin="6,3,0,0" VerticalAlignment="Top" Width="5" Height="9.5" Fill="{StaticResource PrimitiveFill}" Stretch="Fill" Stroke="#FF000000" Data="M3,0 L0,0 0,8" StrokeThickness="2"/>
+            <Path HorizontalAlignment="Left" Margin="11,3,0,0" VerticalAlignment="Top" Width="5" Height="9.5" Fill="{StaticResource PrimitiveFill}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="2" Data="M11,4 L14,4 14,12"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_SquareRoot">
+        <Path HorizontalAlignment="Left" Margin="6,0,0,0" VerticalAlignment="Center" Width="12" Height="8" Stretch="Fill" Stroke="#FF000000" Data="M4.5,14 L7.7,14 11,20 14,9 22,9"/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Square">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="9,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="4" Height="6" />
+            <Path HorizontalAlignment="Left" Margin="14,2,0,0" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 C3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.5,3.375 1.5,5 1.5,5 L4,5 4,6 0,6 0,5 C0,5 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 z" x:Name="_2" VerticalAlignment="Top" Height="5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Reciprocal">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="14,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="5" Height="5" />
+            <Path HorizontalAlignment="Left" Margin="6,3,0,0" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1.1180551,1.7638898 L0,1.7638898 L0,1 C0,1 1,1 1,0 L1,0 L1.8819449,0 L1.8819449,5.1180553 L3,5.1180553 L3,6 L0,6 L0,5.1180553 L1.1180551,5.1180553 z" x:Name="_1_Copy" VerticalAlignment="Top" Height="6" />
+            <Path Stretch="Fill" Margin="9,3,0,0" Data="M10,11 L16,5" Stroke="Black" Width="6" HorizontalAlignment="Left" VerticalAlignment="Top" Height="8"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Negate">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="12,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="5" Height="5" />
+            <Path HorizontalAlignment="Left" Margin="6,3,0,0" VerticalAlignment="Top" Width="2" Height="8" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 C1,2 1,6 3,8 L2,8 C0,6 0,2 2,0 z" x:Name="left_parenthesis_Copy" />
+            <Path HorizontalAlignment="Left" Margin="17,3,0,0" VerticalAlignment="Top" Width="2" Height="8" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 C3,2 3,6 1,8 L0,8 C2,6 2,2 0,0" x:Name="right_parenthesis_Copy"/>
+            <Rectangle Fill="#FF000000" HorizontalAlignment="Left" Margin="8,0,0,0" Width="3" VerticalAlignment="Center" Height="1"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Sign">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="4,0,0,0" VerticalAlignment="Center" Width="5" Height="1" Fill="#FF000000" Stretch="Fill" Data="M5,2 L5,3 0,3 0,2 z" />
+            <Path HorizontalAlignment="Left" Margin="10,0,0,0" VerticalAlignment="Center" Width="5" Height="5" Fill="#FF000000" Stretch="Fill" Data="M2,0 L3,0 3,2 5,2 5,3 3,3 3,5 2,5 2,3 0,3 0,2 2,2 2,0 z" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M 20.56,6.54875C 20.52,6.78292 20.5231,7.02871 20.44,7.25125C 20.3667,7.44754 20.2428,7.62667 20.1,7.78C 19.9496,7.94141 19.7635,8.0687 19.5738,8.18125C 19.3544,8.31136 19.1112,8.39625 18.88,8.50375L 18.88,9.4L 17.52,9.4L 17.52,8.075C 17.6935,8.02438 17.8729,7.99048 18.0406,7.92313C 18.2107,7.85484 18.3795,7.77638 18.5287,7.67C 18.9106,7.39782 19.1591,6.56077 18.7794,6.28563C 18.177,5.84916 17.3039,6.52 16.56,6.52L 16.56,5.33375C 17.6592,5.02658 19.058,4.75964 19.9825,5.42875C 20.3228,5.67501 20.3675,6.17542 20.56,6.54875 Z M 19.04,11L 17.44,11L 17.44,9.96L 19.04,9.96L 19.04,11 Z " HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" Height="7.5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsEqualTo0">
+        <TextBlock Margin="4,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">= 0</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsNotEqualTo0">
+        <TextBlock Margin="4,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">≠ 0</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsGreaterThan0">
+        <TextBlock Margin="4,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">&gt; 0</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsLessThan0">
+        <TextBlock Margin="4,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">&lt; 0</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsGreaterOrEqualTo0">
+        <TextBlock Margin="4,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">≥ 0</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsLessOrEqualTo0">
+        <TextBlock Margin="4,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">≤ 0</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToUpperCase">
+        <TextBlock Margin="2,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">a→A</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToLowerCase">
+        <TextBlock Margin="2,-1,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" FontFamily="Calibri">A→a</TextBlock>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_StringLength">
+        <Canvas Width="28" Height="14" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="14" Stroke="{StaticResource PrimitiveStroke}" />
+            <Rectangle HorizontalAlignment="Left" Margin="4,4,0,0" VerticalAlignment="Top" Width="8" Height="6" Fill="#FF808080" Stroke="#FF000000"/>
+            <Grid HorizontalAlignment="Left" Margin="16,3.5,0,0" VerticalAlignment="Top" Width="9" Height="7" x:Name="dimension">
+                <Path HorizontalAlignment="Left" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Margin="0,1.5,1,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+                <Path HorizontalAlignment="Left" Margin="1,1.5,0,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,1 L1,0 1,2 0,1z" x:Name="arrowhead_Copy1"/>
+                <Path Margin="2.5,3,2.5,3" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M5,21 L8,21"/>
+            </Grid>
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Not">
+        <Grid Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Path Stretch="Fill" Data="F1 M1,1 L26,15 1,29 z" Fill="{StaticResource PrimitiveFill}" Stroke="{StaticResource PrimitiveStroke}"/>
+            <!--<Path Margin="2,6,0,0" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L8,0 8,5" Width="5" Height="3" HorizontalAlignment="Left" VerticalAlignment="Top"/>-->
+            <Ellipse HorizontalAlignment="Right" Margin="0,0,-4,0" Width="6" Height="6" StrokeThickness="1"
+                     Stroke="{StaticResource PrimitiveStroke}" Fill="White" VerticalAlignment="Center"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_And">
+        <Path HorizontalAlignment="Left" Margin="8,8,0,0" VerticalAlignment="Top" Width="12" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,4L2,0 4,4" StrokeThickness="2"/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Or">
+        <Path HorizontalAlignment="Left" Margin="8,8,0,0" VerticalAlignment="Top" Width="12" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0L2,4 4,0" StrokeThickness="2"/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_NotAnd">
+        <Grid HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28">
+            <!-- The following ellipse should have a margin of "0,0,-5,0", but it gets hidden underneath the wire. Temporarily moving it inside the node
+                 for EAR until we can fix the wire to terminate at the correct place. -->
+            <Ellipse HorizontalAlignment="Right" Margin="0,0,1,0" Width="6" StrokeThickness="1" Stroke="{StaticResource PrimitiveStroke}"
+                     Fill="White" Height="6" VerticalAlignment="Center"/>
+            <Path HorizontalAlignment="Left" Margin="8,8,0,0" VerticalAlignment="Top" Width="12" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="2" Data="M0,4L2,0 4,4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_AndArrayElements">
+        <Path HorizontalAlignment="Left" Margin="6,2,0,0" VerticalAlignment="Top" Width="8" Height="10" Fill="#FF000000" Stretch="Fill" Data="M1.75,2.75 L3.25,2.75 2.5,5.5 z   M0,0 L1,0 1.5,1.75 3.5,1.75 4,0 5,0 3,7 2,7 0,0 z"/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_BooleanArrayToNumber">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="18,4,0,0" VerticalAlignment="Top" Width="7" Height="7" Fill="#FF000000" Stretch="Fill" Data="M3,3 L3,4 4,4 4,3 3,3 z M2,0 L3,0 3,2 4,2 4,0 5,0 5,2 7,2 7,3 5,3 5,4 7,4 7,5 5,5 5,7 4,7 4,5 3,5 3,7 2,7 2,5 0,5 0,4 2,4 2,3 0,3 0,2 2,2 2,0 z"/>
+            <Grid HorizontalAlignment="Left" Margin="5,4,0,0" VerticalAlignment="Top" Width="12" Height="6">
+                <Path HorizontalAlignment="Left" Width="3" Stretch="Fill" Stroke="#FF000000" Data="M3,0 L0,0 0,7 3,7"/>
+                <Path HorizontalAlignment="Right" Width="3" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,7 0,7"/>
+                <Rectangle HorizontalAlignment="Left" Margin="2,2,0,2" Width="2" Fill="#FF000000"/>
+                <Rectangle Margin="5,2,5,2" Fill="#FF000000"/>
+                <Rectangle HorizontalAlignment="Right" Margin="0,2,2,2" Width="2" Fill="#FF000000"/>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_BooleanToInteger">
+        <Grid>
+            <Path VerticalAlignment="Top" Height="1" Fill="#FF000000" Stretch="Fill"  Data="M0,0 L2,0 2,1 0,1 z" HorizontalAlignment="Right" Margin="0,5,8,0" Width="3"/>
+            <Path VerticalAlignment="Bottom" Height="1" Fill="#FF000000" Stretch="Fill"  Data="M0,0 L2,0 2,1 0,1 z" HorizontalAlignment="Right" Margin="0,0,8,5" Width="3"/>
+            <Path HorizontalAlignment="Left" Width="3" Fill="#FF000000" Stretch="Fill"  Data="M1,1 L2,1 2,5 1,5 z M1.5,0 C2.5,0 3,0.5 3,1 3,2 3,4 3,5 3,5.5 2.5,6 1.5,6 0.5,6 0,5.5 0,5 0,4 0,2 0,1 0,0.5 0.5,0 1.5,0 z" Margin="21,4,0,0" VerticalAlignment="Top" Height="6" x:Name="_0"/>
+            <Path x:Name="QuestionMark" Stretch="Fill" Fill="#FF000000" Data="F1 M 20.56,6.54875C 20.52,6.78292 20.5231,7.02871 20.44,7.25125C 20.3667,7.44754 20.2428,7.62667 20.1,7.78C 19.9496,7.94141 19.7635,8.0687 19.5738,8.18125C 19.3544,8.31136 19.1112,8.39625 18.88,8.50375L 18.88,9.4L 17.52,9.4L 17.52,8.075C 17.6935,8.02438 17.8729,7.99048 18.0406,7.92313C 18.2107,7.85484 18.3795,7.77638 18.5287,7.67C 18.9106,7.39782 19.1591,6.56077 18.7794,6.28563C 18.177,5.84916 17.3039,6.52 16.56,6.52L 16.56,5.33375C 17.6592,5.02658 19.058,4.75964 19.9825,5.42875C 20.3228,5.67501 20.3675,6.17542 20.56,6.54875 Z M 19.04,11L 17.44,11L 17.44,9.96L 19.04,9.96L 19.04,11 Z " HorizontalAlignment="Left" Margin="6,0,0,0" VerticalAlignment="Center" Width="4" Height="7.5"/>
+            <Path HorizontalAlignment="Left" Margin="13,0,0,0" VerticalAlignment="Center" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Data="M1,2 L0,2 0,1 C0,1 1,1 1,0 L1,0 2,0 2,5 3,5 3,6 0,6 0,5 1,5 z" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ExclusiveOr">
+        <Grid HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28">
+            <Path Stretch="Fill" StrokeThickness="1" Data="M0,28 C0,28 5.5,20 5.5,14 C5.5,8 0,0 0,0" Stroke="{StaticResource PrimitiveStroke}"
+                  HorizontalAlignment="Left" Width="6.37" Height="28" Margin="-3,0,0,0"/>
+            <Grid HorizontalAlignment="Left" Margin="6,8,0,0" VerticalAlignment="Top" Width="Auto" Height="Auto">
+                <Path Margin="2,0,2,0" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0L2,4 4,0" StrokeThickness="2"
+                      HorizontalAlignment="Left" VerticalAlignment="Top" Width="12" Height="12"/>
+                <Path Margin="0,0,0,0" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="2" Data="M0,0 L18,0"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" Height="Auto"/>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_NotOr">
+        <Grid HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28">
+            <!-- The following ellipse should have a margin of "0,0,-5,0", but it gets hidden underneath the wire. Temporarily moving it inside the node
+                 for EAR until we can fix the wire to terminate at the correct place. -->
+            <Ellipse HorizontalAlignment="Right" Margin="0,0,1,0" Width="6" StrokeThickness="1" Stroke="{StaticResource PrimitiveStroke}"
+                     Fill="White" Height="6" VerticalAlignment="Center"/>
+            <Path HorizontalAlignment="Left" Margin="8,8,0,0" VerticalAlignment="Top" Width="12" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0L2,4 4,0" StrokeThickness="2"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_NotExclusiveOr">
+        <Grid HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28">
+            <!-- The following ellipse should have a margin of "0,0,-5,0", but it gets hidden underneath the wire. Temporarily moving it inside the node
+                 for EAR until we can fix the wire to terminate at the correct place. -->
+            <Ellipse HorizontalAlignment="Right" Margin="0,0,1,0" Width="6" StrokeThickness="1" Stroke="{StaticResource PrimitiveStroke}"
+                     Fill="White" Height="6" VerticalAlignment="Center"/>
+            <Grid HorizontalAlignment="Left" Margin="6,8,0,0" VerticalAlignment="Top" Width="Auto" Height="Auto">
+                <Path Margin="2,0,2,0" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0L2,4 4,0" StrokeThickness="2"
+                      HorizontalAlignment="Left" VerticalAlignment="Top" Width="12" Height="12"/>
+                <Path Margin="0,0,0,0" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="2"
+                      Data="M0,0 L18,0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" Height="Auto"/>
+            </Grid>
+            <Path Stretch="Fill" StrokeThickness="1" Data="M0,28 C0,28 5.5,20 5.5,14 C5.5,8 0,0 0,0" Stroke="{StaticResource PrimitiveStroke}"
+                  HorizontalAlignment="Left" Width="6.37" Height="28" Margin="-3,0,0,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_NumberToBooleanArray">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="5,3,0,0" VerticalAlignment="Top" Width="7" Height="7" Fill="#FF000000" Stretch="Fill" Data="M3,3 L3,4 4,4 4,3 3,3 z M2,0 L3,0 3,2 4,2 4,0 5,0 5,2 7,2 7,3 5,3 5,4 7,4 7,5 5,5 5,7 4,7 4,5 3,5 3,7 2,7 2,5 0,5 0,4 2,4 2,3 0,3 0,2 2,2 2,0 z"/>
+            <Grid HorizontalAlignment="Left" Margin="13,4,0,0" VerticalAlignment="Top" Width="12" Height="6">
+                <Path HorizontalAlignment="Left" Width="3" Stretch="Fill" Stroke="#FF000000" Data="M3,0 L0,0 0,7 3,7"/>
+                <Path HorizontalAlignment="Right" Width="3" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,7 0,7"/>
+                <Rectangle HorizontalAlignment="Left" Margin="2,2,0,2" Width="2" Fill="#FF000000"/>
+                <Rectangle Margin="5,2,5,2" Fill="#FF000000"/>
+                <Rectangle HorizontalAlignment="Right" Margin="0,2,2,2" Width="2" Fill="#FF000000"/>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_OrArrayElements">
+        <Path HorizontalAlignment="Left" Margin="6,2,0,0" VerticalAlignment="Top" Width="6" Height="10" Fill="#FF000000" Stretch="Fill" Data="M0,0 L4,0 4,7 0,7 0,6 3,6 3,4 1,4 1,3 3,3 3,1 0,1 0,0 z "/>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToByteInteger">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M7.7958298,6.7687502 C6.9097199,6.12569 6.46667,5.3868098 6.46667,4.5520802 C6.46667,3.8173599 6.72118,3.2305601 7.2302098,2.7916701 C7.7392402,2.3527801 8.4187498,2.1333301 9.2687502,2.1333301 C10.0701,2.1333301 10.6924,2.31493 11.1354,2.6781299 C11.5785,3.0413201 11.8,3.5527799 11.8,4.2125001 C11.8,5.1958299 11.2278,6.02847 10.0833,6.7104201 C10.875,7.1798601 11.4257,7.6177101 11.7354,8.0239601 C12.0451,8.4302101 12.2,8.9159698 12.2,9.4812498 C12.2,10.2896 11.9049,10.9559 11.3146,11.4802 C10.7243,12.0045 9.9736099,12.2667 9.0625,12.2667 C8.1722202,12.2667 7.4503498,12.0198 6.8968701,11.526 C6.3434,11.0323 6.0666699,10.3903 6.0666699,9.6000004 C6.0666699,8.4430599 6.6430502,7.49931 7.7958298,6.7687502 z M8.4854202,7.2916698 C7.7618098,7.96667 7.4000001,8.68542 7.4000001,9.4479198 C7.4000001,10.0076 7.56493,10.372406 7.8947902,10.721006 C8.2246504,11.069607 8.65625,11.243906 9.18958,11.243906 C9.6645803,11.243906 10.0628,11.093206 10.3844,10.791906 C10.7059,10.490506 10.8667,10.2049 10.8667,9.7562504 C10.8667,9.0479202 10.3625,8.3958302 9.3541698,7.8000002 L8.4854202,7.2916698 z M9.34583,6.2750001 C10.1819,5.7388902 10.6,5.1152802 10.6,4.40417 C10.6,4 10.4653,3.765434 10.1958,3.5216842 C9.9263897,3.2779341 9.5701399,3.156064 9.12708,3.156064 C8.6840296,3.156064 8.3298597,3.2741141 8.06458,3.5102241 C7.7993002,3.7463441 7.6666698,3.9736099 7.6666698,4.3708301 C7.6666698,4.9791698 8.1069403,5.5437498 8.9875002,6.06458 L9.34583,6.2750001 z" HorizontalAlignment="Left" Margin="13,0,0,0" Width="4" VerticalAlignment="Center" Height="6"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M6.1733298,12 L6.1733298,10.891788 L8.6666698,10.891788 L8.6666698,3.8681834 L6.1733298,3.8681834 L6.1733298,2.76 L12.6267,2.76 L12.6267,3.8681834 L10.1333,3.8681834 L10.1333,10.891788 L12.6267,10.891788 L12.6267,12 L6.1733298,12 z" HorizontalAlignment="Left" Width="4" Height="6" Margin="8,0,0,0" VerticalAlignment="Center"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToWordInteger">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M6.1733298,12 L6.1733298,10.791003 L8.6666698,10.791003 L8.6666698,3.9689672 L6.1733298,3.9689672 L6.1733298,2.76 L12.6267,2.76 L12.6267,3.9689672 L10.1333,3.9689672 L10.1333,10.791003 L12.6267,10.791003 L12.6267,12 L6.1733298,12 z" HorizontalAlignment="Left" Margin="6,0,0,0" Width="4" Height="6" VerticalAlignment="Center"/>
+            <Path Width="4" Stretch="Fill" Fill="#FF000000" Data="F1 M13.6,0.354166 L13.6,1.4333301 C12.8292,1.1 12.2146,0.93333399 11.7562,0.93333399 C10.941,0.93333399 10.3111,1.2854199 9.8666601,1.98958 C9.4222202,2.6937499 9.1999998,3.69028 9.1999998,4.9791698 C9.7708302,4.1486101 10.5083,3.73333 11.4125,3.73333 C12.1708,3.73333 12.8139,4.0250001 13.3417,4.6083298 C13.8694,5.1916699 14.1333,5.90347 14.1333,6.7437501 C14.1333,7.7284698 13.8486,8.5395803 13.2792,9.1770802 C12.7097,9.81458 11.984,10.1333 11.1021,10.1333 C10.0535,10.1333 9.25208,9.71632 8.6979198,8.8822899 C8.1437502,8.0482597 7.8666701,6.8402801 7.8666701,5.2583299 C7.8666701,3.6638899 8.2097197,2.38889 8.8958302,1.4333301 C9.5819502,0.477777 10.4965,0 11.6396,0 C12.1687,0 12.8222,0.118055 13.6,0.354166 z M11.2062,9.0000792 C11.6757,9.0000792 12.0587,8.7976494 12.3552,8.3927889 C12.6517,7.9879289 12.8,7.6631899 12.8,7.0187502 C12.8,6.3173599 12.641,5.75 12.3229,5.3166699 C12.0049,4.8833299 11.5875,4.6666698 11.0708,4.6666698 C10.5514,4.6666698 10.1368,4.8562498 9.8270798,5.2354202 C9.5173597,5.6145802 9.3625002,6.1194501 9.3625002,6.75 C9.3625002,7.5 9.52882,7.8959084 9.8614597,8.3375797 C10.1941,8.7792492 10.6424,9.0000792 11.2062,9.0000792 z" HorizontalAlignment="Left" Margin="15,0,0,0" Height="6" VerticalAlignment="Center"/>
+            <Path HorizontalAlignment="Left" Margin="11,4,0,0" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1.1180551,1.7638898 L0,1.7638898 L0,1 C0,1 1,1 1,0 L1,0 L1.8819449,0 L1.8819449,5.1180553 L3,5.1180553 L3,6 L0,6 L0,5.1180553 L1.1180551,5.1180553 z" x:Name="_1_Copy" VerticalAlignment="Top" Height="6" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToLongInteger">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M6.1733298,12 L6.1733298,10.787444 L8.6666698,10.787444 L8.6666698,3.9725258 L6.1733298,3.9725258 L6.1733298,2.76 L12.6267,2.76 L12.6267,3.9725258 L10.1333,3.9725258 L10.1333,10.787444 L12.6267,10.787444 L12.6267,12 L6.1733298,12 z" HorizontalAlignment="Left" Margin="6,0,0,0" Width="4" VerticalAlignment="Center" Height="6"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M13.4667,-0.0104179 L13.4667,-1.3267446 C14.35,-1.0225765 15.0285,-0.87049252 15.5021,-0.87049252 C16.091,-0.87049252 16.565599,-1.0503515 16.926001,-1.4100745 C17.286501,-1.7697945 17.4667,-2.0388899 17.4667,-2.625 C17.4667,-3.27917 17.255199,-3.6810777 16.8323,-4.0345478 C16.409401,-4.3880181 15.8069,-4.5647578 15.025,-4.5647578 L14.4,-4.5647578 L14.4,-5.7019119 L14.7646,-5.7019119 C15.3229,-5.7019119 15.7309,-5.7383718 15.9885,-5.8112822 C16.246201,-5.884202 16.481899,-6.0283022 16.695801,-6.2435822 C17.0319,-6.5866323 17.200001,-6.9270802 17.200001,-7.46875 C17.200001,-7.9215298 17.0632,-8.074995 16.7896,-8.3367949 C16.516001,-8.5986052 16.1451,-8.7295046 15.6771,-8.7295046 C15.0215,-8.7295046 14.3292,-8.5538149 13.6,-8.202425 L13.6,-9.5104198 C14.3139,-9.7479095 15.0368,-9.8666601 15.7687,-9.8666601 C16.635401,-9.8666601 17.312799,-9.6718798 17.801001,-9.2822905 C18.2892,-8.8927097 18.5333,-8.3520803 18.5333,-7.6604199 C18.5333,-6.5812502 17.9562,-5.7715302 16.802099,-5.2312498 C18.134001,-4.7673602 18.799999,-3.90417 18.799999,-2.64167 C18.799999,-1.75278 18.4986,-1.04583 17.8958,-0.520832 C17.2931,0.0041656499 16.4806,0.26666799 15.4583,0.26666799 C14.8222,0.26666799 14.1583,0.174307 13.4667,-0.0104179 z" Height="6" Margin="11,0,0,0" VerticalAlignment="Center" Width="4" HorizontalAlignment="Left"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M21.0667,0 L21.0667,-1.2651305 C21.5944,-2.2984605 22.381901,-3.14167 23.429199,-4.1916699 L24.006201,-4.7770801 C24.802099,-5.5784702 25.200001,-6.1876493 25.200001,-7.0015392 C25.200001,-7.5265393 25.048599,-7.9466786 24.7458,-8.2619486 C24.4431,-8.5772285 24.0382,-8.734868 23.5312,-8.734868 C22.916,-8.734868 22.1833,-8.5091782 21.3333,-8.0577888 L21.3333,-9.375 C22.1208,-9.7027798 22.891001,-9.8666601 23.6437,-9.8666601 C24.513201,-9.8666601 25.2122,-9.62708 25.740601,-9.1479101 C26.2691,-8.6687498 26.5333,-8.0368004 26.5333,-7.25208 C26.5333,-6.7395802 26.4111,-6.2579799 26.1667,-5.8072901 C25.922199,-5.3565998 25.508301,-4.8534698 24.924999,-4.2979202 L24.385401,-3.77917 C23.391001,-2.8333299 22.7931,-2.1276207 22.5917,-1.2651305 L26.5333,-1.2651305 L26.5333,0 L21.0667,0 z" Height="6" HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToQuadInteger">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M6.1733298,12 L6.1733298,10.826154 L8.6666698,10.826154 L8.6666698,3.9338162 L6.1733298,3.9338162 L6.1733298,2.76 L12.6267,2.76 L12.6267,3.9338162 L10.1333,3.9338162 L10.1333,10.826154 L12.6267,10.826154 L12.6267,12 L6.1733298,12 z" HorizontalAlignment="Left" Margin="6,0,0,0" Width="4" VerticalAlignment="Center" Height="6"/>
+            <Path Width="4" Stretch="Fill" Fill="#FF000000" Data="F1 M13.6,0.354166 L13.6,1.4333301 C12.8292,1.1 12.2146,0.93333399 11.7562,0.93333399 C10.941,0.93333399 10.3111,1.2854199 9.8666601,1.98958 C9.4222202,2.6937499 9.1999998,3.69028 9.1999998,4.9791698 C9.7708302,4.1486101 10.5083,3.73333 11.4125,3.73333 C12.1708,3.73333 12.8139,4.0250001 13.3417,4.6083298 C13.8694,5.1916699 14.1333,5.90347 14.1333,6.7437501 C14.1333,7.7284698 13.8486,8.5395803 13.2792,9.1770802 C12.7097,9.81458 11.984,10.1333 11.1021,10.1333 C10.0535,10.1333 9.25208,9.71632 8.6979198,8.8822899 C8.1437502,8.0482597 7.8666701,6.8402801 7.8666701,5.2583299 C7.8666701,3.6638899 8.2097197,2.38889 8.8958302,1.4333301 C9.5819502,0.477777 10.4965,0 11.6396,0 C12.1687,0 12.8222,0.118055 13.6,0.354166 z M11.2062,8.9183035 C11.6757,8.9183035 12.0587,8.7158737 12.3552,8.3110132 C12.6517,7.9061532 12.8,7.6631899 12.8,7.0187502 C12.8,6.3173599 12.641,5.75 12.3229,5.3166699 C12.0049,4.8833299 11.5875,4.6666698 11.0708,4.6666698 C10.5514,4.6666698 10.1368,4.8562498 9.8270798,5.2354202 C9.5173597,5.6145802 9.3625002,6.1194501 9.3625002,6.75 C9.3625002,7.5 9.52882,7.8141327 9.8614597,8.2558041 C10.1941,8.6974735 10.6424,8.9183035 11.2062,8.9183035 z" HorizontalAlignment="Left" Margin="11,0,0,0" VerticalAlignment="Center" Height="6"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M32.755955,25 L32.755955,22.733572 L29,22.733572 L29,21.385401 L32.843262,15.4 L34.0154,15.4 L34.0154,21.553366 L35.687199,21.553366 L35.687199,22.733572 L34.0154,22.733572 L34.0154,25 L32.755955,25 z M30.191509,21.553366 L32.755955,21.553366 L32.755955,17.392824 L30.191509,21.553366 z" Height="6" HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToUnsignedByteInteger">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M7.7958298,6.7687502 C6.9097199,6.12569 6.46667,5.3868098 6.46667,4.5520802 C6.46667,3.8173599 6.72118,3.2305601 7.2302098,2.7916701 C7.7392402,2.3527801 8.4187498,2.1333301 9.2687502,2.1333301 C10.0701,2.1333301 10.6924,2.31493 11.1354,2.6781299 C11.5785,3.0413201 11.8,3.5527799 11.8,4.2125001 C11.8,5.1958299 11.2278,6.02847 10.0833,6.7104201 C10.875,7.1798601 11.4257,7.6177101 11.7354,8.0239601 C12.0451,8.4302101 12.2,8.9159698 12.2,9.4812498 C12.2,10.2896 11.9049,10.9559 11.3146,11.4802 C10.7243,12.0045 9.9736099,12.2667 9.0625,12.2667 C8.1722202,12.2667 7.4503498,12.0198 6.8968701,11.526 C6.3434,11.0323 6.0666699,10.3903 6.0666699,9.6000004 C6.0666699,8.4430599 6.6430502,7.49931 7.7958298,6.7687502 z M8.4854202,7.2916698 C7.7618098,7.96667 7.4000001,8.68542 7.4000001,9.4479198 C7.4000001,10.0076 7.56493,10.323969 7.8947902,10.672569 C8.2246504,11.02117 8.65625,11.195469 9.18958,11.195469 C9.6645803,11.195469 10.0628,11.044769 10.3844,10.743469 C10.7059,10.442069 10.8667,10.2049 10.8667,9.7562504 C10.8667,9.0479202 10.3625,8.3958302 9.3541698,7.8000002 L8.4854202,7.2916698 z M9.34583,6.2750001 C10.1819,5.7388902 10.6,5.1152802 10.6,4.40417 C10.6,4 10.4653,3.8138702 10.1958,3.5701203 C9.9263897,3.3263702 9.5701399,3.2045002 9.12708,3.2045002 C8.6840296,3.2045002 8.3298597,3.3225503 8.06458,3.5586603 C7.7993002,3.7947803 7.6666698,3.9736099 7.6666698,4.3708301 C7.6666698,4.9791698 8.1069403,5.5437498 8.9875002,6.06458 L9.34583,6.2750001 z" HorizontalAlignment="Left" Margin="13,0,0,0" Width="4" VerticalAlignment="Center" Height="6" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M5.02667,-9.2399998 L6.49333,-9.2399998 L6.49333,-3.55667 C6.49333,-2.56514 6.64573,-1.9763687 6.95052,-1.5310287 C7.2553101,-1.0856737 7.7476401,-0.86300272 8.4274998,-0.86300272 C9.1455498,-0.86300272 9.6627102,-1.0856737 9.97896,-1.5310287 C10.2952,-1.9763687 10.4533,-2.5773599 10.4533,-3.5933299 L10.4533,-9.2399998 L11.6267,-9.2399998 L11.6267,-3.8339601 C11.6267,-2.6682601 11.4915,-1.83181 11.221,-1.32458 C10.6481,-0.24597199 9.7024298,0.29333299 8.3839598,0.29333299 C7.2411799,0.29333299 6.3959398,-0.0259743 5.8482299,-0.66458499 C5.3005199,-1.3032 5.02667,-2.28479 5.02667,-3.60938 L5.02667,-9.2399998 z" HorizontalAlignment="Left" Width="4" Margin="8,0,0,0" Height="6" VerticalAlignment="Center" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToUnsignedWordInteger">
+        <Grid>
+            <Path Width="4" Height="6" Stretch="Fill" Fill="#FF000000" Data="F1 M13.6,0.354166 L13.6,1.4333301 C12.8292,1.1 12.2146,0.93333399 11.7562,0.93333399 C10.941,0.93333399 10.3111,1.2854199 9.8666601,1.98958 C9.4222202,2.6937499 9.1999998,3.69028 9.1999998,4.9791698 C9.7708302,4.1486101 10.5083,3.73333 11.4125,3.73333 C12.1708,3.73333 12.8139,4.0250001 13.3417,4.6083298 C13.8694,5.1916699 14.1333,5.90347 14.1333,6.7437501 C14.1333,7.7284698 13.8486,8.5395803 13.2792,9.1770802 C12.7097,9.81458 11.984,10.1333 11.1021,10.1333 C10.0535,10.1333 9.25208,9.71632 8.6979198,8.8822899 C8.1437502,8.0482597 7.8666701,6.8402801 7.8666701,5.2583299 C7.8666701,3.6638899 8.2097197,2.38889 8.8958302,1.4333301 C9.5819502,0.477777 10.4965,0 11.6396,0 C12.1687,0 12.8222,0.118055 13.6,0.354166 z M11.2062,8.9789114 C11.6757,8.9789114 12.0587,8.7764816 12.3552,8.3716211 C12.6517,7.9667611 12.8,7.6631899 12.8,7.0187502 C12.8,6.3173599 12.641,5.75 12.3229,5.3166699 C12.0049,4.8833299 11.5875,4.6666698 11.0708,4.6666698 C10.5514,4.6666698 10.1368,4.8562498 9.8270798,5.2354202 C9.5173597,5.6145802 9.3625002,6.1194501 9.3625002,6.75 C9.3625002,7.5 9.52882,7.8747406 9.8614597,8.316412 C10.1941,8.7580814 10.6424,8.9789114 11.2062,8.9789114 z" HorizontalAlignment="Left" Margin="15,4,0,4" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M5.02667,-9.2399998 L6.49333,-9.2399998 L6.49333,-3.55667 C6.49333,-2.56514 6.64573,-2.0546992 6.95052,-1.6093593 C7.2553101,-1.1640042 7.7476401,-0.94133312 8.4274998,-0.94133312 C9.1455498,-0.94133312 9.6627102,-1.1640042 9.97896,-1.6093593 C10.2952,-2.0546992 10.4533,-2.5773599 10.4533,-3.5933299 L10.4533,-9.2399998 L11.6267,-9.2399998 L11.6267,-3.8339601 C11.6267,-2.6682601 11.4915,-1.83181 11.221,-1.32458 C10.6481,-0.24597199 9.7024298,0.29333299 8.3839598,0.29333299 C7.2411799,0.29333299 6.3959398,-0.0259743 5.8482299,-0.66458499 C5.3005199,-1.3032 5.02667,-2.28479 5.02667,-3.60938 L5.02667,-9.2399998 z" HorizontalAlignment="Left" Width="4" Height="6" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            <Path HorizontalAlignment="Left" Margin="11,4,0,0" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1.1180551,1.7638898 L0,1.7638898 L0,1 C0,1 1,1 1,0 L1,0 L1.8819449,0 L1.8819449,5.1180553 L3,5.1180553 L3,6 L0,6 L0,5.1180553 L1.1180551,5.1180553 z" x:Name="_1_Copy" VerticalAlignment="Top"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToUnsignedLongInteger">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M5.02667,-9.2399998 L6.49333,-9.2399998 L6.49333,-3.55667 C6.49333,-2.56514 6.64573,-2.0434582 6.95052,-1.5981183 C7.2553101,-1.1527632 7.7476401,-0.93009216 8.4274998,-0.93009216 C9.1455498,-0.93009216 9.6627102,-1.1527632 9.97896,-1.5981183 C10.2952,-2.0434582 10.4533,-2.5773599 10.4533,-3.5933299 L10.4533,-9.2399998 L11.6267,-9.2399998 L11.6267,-3.8339601 C11.6267,-2.6682601 11.4915,-1.83181 11.221,-1.32458 C10.6481,-0.24597199 9.7024298,0.29333299 8.3839598,0.29333299 C7.2411799,0.29333299 6.3959398,-0.0259743 5.8482299,-0.66458499 C5.3005199,-1.3032 5.02667,-2.28479 5.02667,-3.60938 L5.02667,-9.2399998 z" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center" Width="4" Margin="6,0,0,0"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M13.4667,-0.0104179 L13.4667,-1.3267446 C14.35,-1.0225765 15.0285,-0.87049252 15.5021,-0.87049252 C16.091,-0.87049252 16.565599,-1.0503515 16.926001,-1.4100745 C17.286501,-1.7697945 17.4667,-2.0388899 17.4667,-2.625 C17.4667,-3.27917 17.255199,-3.6810777 16.8323,-4.0345478 C16.409401,-4.3880181 15.8069,-4.5647578 15.025,-4.5647578 L14.4,-4.5647578 L14.4,-5.7019119 L14.7646,-5.7019119 C15.3229,-5.7019119 15.7309,-5.7383718 15.9885,-5.8112822 C16.246201,-5.884202 16.481899,-6.0283022 16.695801,-6.2435822 C17.0319,-6.5866323 17.200001,-6.9270802 17.200001,-7.46875 C17.200001,-7.9215298 17.0632,-8.074995 16.7896,-8.3367949 C16.516001,-8.5986052 16.1451,-8.7295046 15.6771,-8.7295046 C15.0215,-8.7295046 14.3292,-8.5538149 13.6,-8.202425 L13.6,-9.5104198 C14.3139,-9.7479095 15.0368,-9.8666601 15.7687,-9.8666601 C16.635401,-9.8666601 17.312799,-9.6718798 17.801001,-9.2822905 C18.2892,-8.8927097 18.5333,-8.3520803 18.5333,-7.6604199 C18.5333,-6.5812502 17.9562,-5.7715302 16.802099,-5.2312498 C18.134001,-4.7673602 18.799999,-3.90417 18.799999,-2.64167 C18.799999,-1.75278 18.4986,-1.04583 17.8958,-0.520832 C17.2931,0.0041656499 16.4806,0.26666799 15.4583,0.26666799 C14.8222,0.26666799 14.1583,0.174307 13.4667,-0.0104179 z" Height="6" Margin="11,0,0,0" VerticalAlignment="Center" Width="4" HorizontalAlignment="Left"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M21.0667,0 L21.0667,-1.2651305 C21.5944,-2.2984605 22.381901,-3.14167 23.429199,-4.1916699 L24.006201,-4.7770801 C24.802099,-5.5784702 25.200001,-6.1876493 25.200001,-7.0015392 C25.200001,-7.5265393 25.048599,-7.9466786 24.7458,-8.2619486 C24.4431,-8.5772285 24.0382,-8.734868 23.5312,-8.734868 C22.916,-8.734868 22.1833,-8.5091782 21.3333,-8.0577888 L21.3333,-9.375 C22.1208,-9.7027798 22.891001,-9.8666601 23.6437,-9.8666601 C24.513201,-9.8666601 25.2122,-9.62708 25.740601,-9.1479101 C26.2691,-8.6687498 26.5333,-8.0368004 26.5333,-7.25208 C26.5333,-6.7395802 26.4111,-6.2579799 26.1667,-5.8072901 C25.922199,-5.3565998 25.508301,-4.8534698 24.924999,-4.2979202 L24.385401,-3.77917 C23.391001,-2.8333299 22.7931,-2.1276207 22.5917,-1.2651305 L26.5333,-1.2651305 L26.5333,0 L21.0667,0 z" Height="6" HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToUnsignedQuadInteger">
+        <Grid>
+            <Path Width="4" Stretch="Fill" Fill="#FF000000" Data="F1 M13.6,0.354166 L13.6,1.4333301 C12.8292,1.1 12.2146,0.93333399 11.7562,0.93333399 C10.941,0.93333399 10.3111,1.2854199 9.8666601,1.98958 C9.4222202,2.6937499 9.1999998,3.69028 9.1999998,4.9791698 C9.7708302,4.1486101 10.5083,3.73333 11.4125,3.73333 C12.1708,3.73333 12.8139,4.0250001 13.3417,4.6083298 C13.8694,5.1916699 14.1333,5.90347 14.1333,6.7437501 C14.1333,7.7284698 13.8486,8.5395803 13.2792,9.1770802 C12.7097,9.81458 11.984,10.1333 11.1021,10.1333 C10.0535,10.1333 9.25208,9.71632 8.6979198,8.8822899 C8.1437502,8.0482597 7.8666701,6.8402801 7.8666701,5.2583299 C7.8666701,3.6638899 8.2097197,2.38889 8.8958302,1.4333301 C9.5819502,0.477777 10.4965,0 11.6396,0 C12.1687,0 12.8222,0.118055 13.6,0.354166 z M11.2062,8.9183035 C11.6757,8.9183035 12.0587,8.7158737 12.3552,8.3110132 C12.6517,7.9061532 12.8,7.6631899 12.8,7.0187502 C12.8,6.3173599 12.641,5.75 12.3229,5.3166699 C12.0049,4.8833299 11.5875,4.6666698 11.0708,4.6666698 C10.5514,4.6666698 10.1368,4.8562498 9.8270798,5.2354202 C9.5173597,5.6145802 9.3625002,6.1194501 9.3625002,6.75 C9.3625002,7.5 9.52882,7.8141327 9.8614597,8.2558041 C10.1941,8.6974735 10.6424,8.9183035 11.2062,8.9183035 z" HorizontalAlignment="Left" Margin="11,0,0,0" VerticalAlignment="Center" Height="6"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M5.02667,-9.2399998 L6.49333,-9.2399998 L6.49333,-3.55667 C6.49333,-2.56514 6.64573,-2.1117182 6.95052,-1.6663783 C7.2553101,-1.2210232 7.7476401,-0.99835235 8.4274998,-0.99835235 C9.1455498,-0.99835235 9.6627102,-1.2210232 9.97896,-1.6663783 C10.2952,-2.1117182 10.4533,-2.5773599 10.4533,-3.5933299 L10.4533,-9.2399998 L11.6267,-9.2399998 L11.6267,-3.8339601 C11.6267,-2.6682601 11.4915,-1.83181 11.221,-1.32458 C10.6481,-0.24597199 9.7024298,0.29333299 8.3839598,0.29333299 C7.2411799,0.29333299 6.3959398,-0.0259743 5.8482299,-0.66458499 C5.3005199,-1.3032 5.02667,-2.28479 5.02667,-3.60938 L5.02667,-9.2399998 z" Height="6" HorizontalAlignment="Left" Margin="6,0,0,0" VerticalAlignment="Center" Width="4" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M32.755955,25 L32.755955,22.733572 L29,22.733572 L29,21.385401 L32.843262,15.4 L34.0154,15.4 L34.0154,21.553366 L35.687199,21.553366 L35.687199,22.733572 L34.0154,22.733572 L34.0154,25 L32.755955,25 z M30.191509,21.553366 L32.755955,21.553366 L32.755955,17.392824 L30.191509,21.553366 z" Height="6" HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToSinglePrecisionFloat">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M8.3999996,28.8521 L8.3999996,30.112555 C7.4847202,29.747253 6.6701398,29.564653 5.9562502,29.564653 C4.8298602,29.564653 4.2666702,29.968853 4.2666702,30.777153 C4.2666702,31.095253 4.3718801,31.351154 4.5822902,31.544853 C4.7927098,31.738653 5.1819401,31.7736 5.75,31.9792 L6.5458298,32.2687 L7.3041701,32.5354 C8.4791698,32.9632 9.0666704,33.6875 9.0666704,34.708302 C9.0666704,35.484699 8.7677097,36.105202 8.1697903,36.569801 C7.5718699,37.034401 6.7708302,37.266701 5.7666702,37.266701 C5.0708299,37.266701 4.1708298,37.117401 3.0666699,36.818699 L3.0666699,35.402042 C4.1777802,35.913143 5.0993099,36.168644 5.8312502,36.168644 C6.4506898,36.168644 6.9447899,36.040241 7.31354,35.783241 C7.6822901,35.526344 7.8666701,35.180443 7.8666701,34.745743 C7.8666701,34.423542 7.7562499,34.333 7.5354199,34.144798 C7.31458,33.9566 6.8590298,33.734001 6.1687498,33.4771 L5.3187499,33.1646 C4.4743099,32.8465 3.88785,32.519402 3.55937,32.1833 C3.2309,31.8472 3.0666699,31.4 3.0666699,30.8417 C3.0666699,30.0875 3.3163199,29.503099 3.8156199,29.088499 C4.31493,28.674 5.0166702,28.4667 5.9208298,28.4667 C6.65556,28.4667 7.4819398,28.5951 8.3999996,28.8521 z" HorizontalAlignment="Left" Margin="6,0,0,0" Width="4" VerticalAlignment="Center" Height="6"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M17.200001,28.8333 L17.200001,30.158453 C16.3472,29.762554 15.5507,29.564653 14.8104,29.564653 C13.9549,29.564653 13.2503,29.890354 12.6969,30.541754 C12.1434,31.193153 11.8667,31.858299 11.8667,32.866699 C11.8667,33.8792 12.1764,34.545441 12.7958,35.194744 C13.4153,35.844044 14.2056,36.168644 15.1667,36.168644 C15.3847,36.168644 15.471651,36.141644 15.809151,36.087444 L15.809151,33.9333 L14.5333,33.9333 L14.5333,33 L17.3333,33 L17.3333,36.8521 C16.4667,37.128502 15.6458,37.266701 14.8708,37.266701 C13.5861,37.266701 12.542,36.863201 11.7385,36.056301 C10.9351,35.249298 10.5333,34.200001 10.5333,32.908298 C10.5333,31.5875 10.9323,30.517 11.7302,29.696899 C12.5281,28.876699 13.5708,28.4667 14.8583,28.4667 C15.5875,28.4667 16.368099,28.5889 17.200001,28.8333 z" Height="6" Margin="11,0,0,0" VerticalAlignment="Center" Width="4" HorizontalAlignment="Left"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M19.4667,37 L19.4667,28.6 L20.960911,28.6 L20.960911,35.909527 L25.200001,35.909527 L25.200001,37 L19.4667,37 z" Height="6" HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToDoublePrecisionFloat">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M19.4667,37 L19.4667,28.6 L20.938385,28.6 L20.938385,35.93153 L25.200001,35.93153 L25.200001,37 L19.4667,37 z" Height="6" HorizontalAlignment="Left" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.4,24.4 L12.4,16 L15.0833,16 C17.0278,16 18,16.6444 18,17.9333 C18,18.426399 17.8319,18.8514 17.4958,19.2083 C17.1597,19.5653 16.6896,19.819401 16.0854,19.9708 C17.6285,20.2917 18.4,21.0375 18.4,22.2083 C18.4,22.8778 18.173599,23.4014 17.7208,23.7792 C17.427799,24.0306 17.093399,24.196899 16.717699,24.278099 C16.341999,24.3594 15.7375,24.4 14.9042,24.4 L12.4,24.4 z M13.878121,19.532417 L14.1667,19.532417 C15.8333,19.532417 16.6667,19.115299 16.6667,18.1458 C16.6667,17.669399 16.5056,17.483467 16.1833,17.317467 C15.8611,17.151466 15.2368,17.068466 14.3104,17.068466 L13.878121,17.068466 L13.878121,19.532417 z M13.878121,23.331533 L14.875,23.331533 C15.7083,23.331533 16.2819,23.241934 16.5958,23.062735 C16.9097,22.883533 17.0667,22.6903 17.0667,22.2125 C17.0667,21.6569 16.809,21.283583 16.293699,20.957184 C15.7785,20.630783 15.0792,20.467583 14.1958,20.467583 L13.878121,20.467583 L13.878121,23.331533 z" Height="6" Margin="11,0,0,0" VerticalAlignment="Center" Width="4" HorizontalAlignment="Left"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M4,24.4 L4,16 L6.5124998,16 C9.2819405,16 10.6667,17.3444 10.6667,20.0333 C10.6667,21.2778 10.366,22.284 9.7645798,23.052099 C9.3881903,23.5368 8.9239597,23.882601 8.37187,24.0896 C7.8197899,24.296499 7.0854201,24.4 6.1687498,24.4 L4,24.4 z M5.4942436,23.331533 L5.9729199,23.331533 C7.18542,23.331533 8.0486097,23.084234 8.5625,22.589834 C9.0763903,22.095434 9.3333302,21.4007 9.3333302,20.235399 C9.3333302,19.053499 9.1010399,18.342766 8.6364603,17.833067 C8.1718798,17.323366 7.3979201,17.068466 6.31458,17.068466 L5.4942436,17.068466 L5.4942436,23.331533 z" HorizontalAlignment="Left" Margin="6,0,0,0" Width="4" VerticalAlignment="Center" Height="6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToSinglePrecisionComplex">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M18.4667,12.8542 C17.613899,13.1292 16.8111,13.2667 16.0583,13.2667 C14.7403,13.2667 13.6788,12.8663 12.874,12.0656 C12.0691,11.2649 11.6667,10.2125 11.6667,8.90833 C11.6667,7.5875001 12.0656,6.5170102 12.8635,5.6968699 C13.6615,4.87673 14.7042,4.46667 15.9917,4.46667 C16.7208,4.46667 17.5014,4.5888901 18.3333,4.8333302 L18.3333,6.1591468 C17.4806,5.7633166 16.684,5.5653968 15.9437,5.5653968 C15.0882,5.5653968 14.3837,5.8910866 13.8302,6.5424767 C13.2767,7.1938667 13,7.8583298 13,8.8666697 C13,9.8833303 13.3135,10.549902 13.9406,11.197103 C14.5677,11.844302 15.3736,12.167902 16.358299,12.167902 C16.955601,12.167902 17.6583,12.011703 18.4667,11.699203 L18.4667,12.8542 z" Margin="6,0,0,0" Width="4" HorizontalAlignment="Left" VerticalAlignment="Center" Height="6"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M8.3999996,28.8521 L8.3999996,30.112555 C7.4847202,29.747253 6.6701398,29.564653 5.9562502,29.564653 C4.8298602,29.564653 4.2666702,29.968853 4.2666702,30.777153 C4.2666702,31.095253 4.3718801,31.351154 4.5822902,31.544853 C4.7927098,31.738653 5.1819401,31.7736 5.75,31.9792 L6.5458298,32.2687 L7.3041701,32.5354 C8.4791698,32.9632 9.0666704,33.6875 9.0666704,34.708302 C9.0666704,35.484699 8.7677097,36.105202 8.1697903,36.569801 C7.5718699,37.034401 6.7708302,37.266701 5.7666702,37.266701 C5.0708299,37.266701 4.1708298,37.117401 3.0666699,36.818699 L3.0666699,35.402042 C4.1777802,35.913143 5.0993099,36.168644 5.8312502,36.168644 C6.4506898,36.168644 6.9447899,36.040241 7.31354,35.783241 C7.6822901,35.526344 7.8666701,35.180443 7.8666701,34.745743 C7.8666701,34.423542 7.7562499,34.333 7.5354199,34.144798 C7.31458,33.9566 6.8590298,33.734001 6.1687498,33.4771 L5.3187499,33.1646 C4.4743099,32.8465 3.88785,32.519402 3.55937,32.1833 C3.2309,31.8472 3.0666699,31.4 3.0666699,30.8417 C3.0666699,30.0875 3.3163199,29.503099 3.8156199,29.088499 C4.31493,28.674 5.0166702,28.4667 5.9208298,28.4667 C6.65556,28.4667 7.4819398,28.5951 8.3999996,28.8521 z" HorizontalAlignment="Left" Margin="11,0,0,0" Width="4" VerticalAlignment="Center" Height="6" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M17.200001,28.8333 L17.200001,30.158453 C16.3472,29.762554 15.5507,29.564653 14.8104,29.564653 C13.9549,29.564653 13.2503,29.890354 12.6969,30.541754 C12.1434,31.193153 11.8667,31.858299 11.8667,32.866699 C11.8667,33.8792 12.1764,34.545441 12.7958,35.194744 C13.4153,35.844044 14.2056,36.168644 15.1667,36.168644 C15.3847,36.168644 15.471651,36.141644 15.809151,36.087444 L15.809151,33.9333 L14.5333,33.9333 L14.5333,33 L17.3333,33 L17.3333,36.8521 C16.4667,37.128502 15.6458,37.266701 14.8708,37.266701 C13.5861,37.266701 12.542,36.863201 11.7385,36.056301 C10.9351,35.249298 10.5333,34.200001 10.5333,32.908298 C10.5333,31.5875 10.9323,30.517 11.7302,29.696899 C12.5281,28.876699 13.5708,28.4667 14.8583,28.4667 C15.5875,28.4667 16.368099,28.5889 17.200001,28.8333 z" Height="6" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" HorizontalAlignment="Left" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ToDoublePrecisionComplex">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M18.4667,12.8542 C17.613899,13.1292 16.8111,13.2667 16.0583,13.2667 C14.7403,13.2667 13.6788,12.8663 12.874,12.0656 C12.0691,11.2649 11.6667,10.2125 11.6667,8.90833 C11.6667,7.5875001 12.0656,6.5170102 12.8635,5.6968699 C13.6615,4.87673 14.7042,4.46667 15.9917,4.46667 C16.7208,4.46667 17.5014,4.5888901 18.3333,4.8333302 L18.3333,6.1406102 C17.4806,5.7447801 16.684,5.5468602 15.9437,5.5468602 C15.0882,5.5468602 14.3837,5.87255 13.8302,6.5239401 C13.2767,7.1753302 13,7.8583298 13,8.8666697 C13,9.8833303 13.3135,10.568439 13.9406,11.21564 C14.5677,11.86284 15.3736,12.18644 16.358299,12.18644 C16.955601,12.18644 17.6583,12.03024 18.4667,11.71774 L18.4667,12.8542 z" Margin="6,0,0,0" Height="6" Width="4" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.4,24.4 L12.4,16 L15.0833,16 C17.0278,16 18,16.6444 18,17.9333 C18,18.426399 17.8319,18.8514 17.4958,19.2083 C17.1597,19.5653 16.6896,19.819401 16.0854,19.9708 C17.6285,20.2917 18.4,21.0375 18.4,22.2083 C18.4,22.8778 18.173599,23.4014 17.7208,23.7792 C17.427799,24.0306 17.093399,24.196899 16.717699,24.278099 C16.341999,24.3594 15.7375,24.4 14.9042,24.4 L12.4,24.4 z M13.878121,19.532417 L14.1667,19.532417 C15.8333,19.532417 16.6667,19.115299 16.6667,18.1458 C16.6667,17.669399 16.5056,17.483467 16.1833,17.317467 C15.8611,17.151466 15.2368,17.068466 14.3104,17.068466 L13.878121,17.068466 L13.878121,19.532417 z M13.878121,23.331533 L14.875,23.331533 C15.7083,23.331533 16.2819,23.241934 16.5958,23.062735 C16.9097,22.883533 17.0667,22.6903 17.0667,22.2125 C17.0667,21.6569 16.809,21.283583 16.293699,20.957184 C15.7785,20.630783 15.0792,20.467583 14.1958,20.467583 L13.878121,20.467583 L13.878121,23.331533 z" Height="6" Margin="16,0,0,0" VerticalAlignment="Center" Width="4" HorizontalAlignment="Left" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M4,24.4 L4,16 L6.5124998,16 C9.2819405,16 10.6667,17.3444 10.6667,20.0333 C10.6667,21.2778 10.366,22.284 9.7645798,23.052099 C9.3881903,23.5368 8.9239597,23.882601 8.37187,24.0896 C7.8197899,24.296499 7.0854201,24.4 6.1687498,24.4 L4,24.4 z M5.4942436,23.331533 L5.9729199,23.331533 C7.18542,23.331533 8.0486097,23.084234 8.5625,22.589834 C9.0763903,22.095434 9.3333302,21.4007 9.3333302,20.235399 C9.3333302,19.053499 9.1010399,18.342766 8.6364603,17.833067 C8.1718798,17.323366 7.3979201,17.068466 6.31458,17.068466 L5.4942436,17.068466 L5.4942436,23.331533 z" HorizontalAlignment="Left" Margin="11,0,0,0" Width="4" VerticalAlignment="Center" Height="6" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ArraySize">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,2,0,0" VerticalAlignment="Top" Width="10" Height="10" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L9,0 9,1 10,1 10,10 1,10 1,9 0,9 0,5 0,4 0,0z M1,1 L1,4 4,4 4,1 1,1z M1,5 L1,8 4,8 4,5 1,5z M5,1 L5,4 8,4 8,1 5,1z M5,5 L5,8 8,8 8,5 5,5z"/>
+            <Path HorizontalAlignment="Left" Margin="15,2,0,0" VerticalAlignment="Top" Width="6" Height="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z"/>
+            <Path HorizontalAlignment="Left" Margin="23,6,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z"/>
+            <Path HorizontalAlignment="Left" Margin="17,5,0,0" VerticalAlignment="Top" Width="6" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M17,5 L16.988985,9.0909091 22.072803,9.0909091 22.072803,7.4545454 18.683591,7.4545454 18.683591,5 z"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Reverse1DArray">
+        <Grid>
+            <!--<Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="14" Fill="{DynamicResource LV prim brush}" Stroke="#FF000000"/>-->
+            <Grid HorizontalAlignment="Left" Margin="3,2,0,0" VerticalAlignment="Top" Width="4" Height="10">
+                <Rectangle Margin="0.5,0,0.5,0.5" Fill="#FFC8C8C8" Stroke="{x:Null}" VerticalAlignment="Bottom" Height="3"/>
+                <Rectangle Margin="0.5,0.5,0.5,0" Fill="#FF808080" Stroke="{x:Null}" VerticalAlignment="Top" Height="3"/>
+                <Path Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 4,0 4,10 0,10 z M.75,.75 3.25,.75 3.25,3.25 .75,3.25 z M.75,3.75 3.25,3.75 3.25,6.25 .75,6.25 z M.75,6.75 3.25,6.75 3.25,9.25 .75,9.25 z"/>
+            </Grid>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L4,0 2,2 z" x:Name="arrowhead_down" HorizontalAlignment="Left" Margin="8,10,0,0" Width="4"/>
+            <Grid HorizontalAlignment="Left" Margin="21,2,0,0" VerticalAlignment="Top" Width="4" Height="10">
+                <Rectangle Margin="0.5,0,0.5,0.5" Fill="#FF808080" Stroke="{x:Null}" VerticalAlignment="Bottom" Height="3"/>
+                <Rectangle Margin="0.5,0.5,0.5,0" Fill="#FFC8C8C8" Stroke="{x:Null}" VerticalAlignment="Top" Height="3"/>
+                <Path Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 4,0 4,10 0,10 z M.75,.75 3.25,.75 3.25,3.25 .75,3.25 z M.75,3.75 3.25,3.75 3.25,6.25 .75,6.25 z M.75,6.75 3.25,6.75 3.25,9.25 .75,9.25 z"/>
+            </Grid>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_up" HorizontalAlignment="Left" Width="4" Margin="16,2,0,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Rotate1DArray">
+        <Grid>
+            <Grid HorizontalAlignment="Left" Margin="3,14,0,0" VerticalAlignment="Top" Width="21" Height="5">
+                <Rectangle HorizontalAlignment="Right" Margin="0,1,1,1" Width="3" Fill="#FF808080" Stroke="{x:Null}"/>
+                <Path Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L21,0 21,5 0,5 z M1,1 4,1 4,4 1,4 z M5,1 8,1 8,4 5,4 z M9,1 12,1 12,4 9,4 z M13,1 16,1 16,4 13,4 z M17,1 20,1 20,4 17,4 z" Fill="#FF000000" x:Name="_1x3"/>
+                <Rectangle HorizontalAlignment="Left" Margin="1,1,0,1" Width="3" Fill="#FFC8C8C8" Stroke="{x:Null}"/>
+            </Grid>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L4,0 2,2 z" x:Name="arrowhead_Copy" HorizontalAlignment="Left" Margin="4,11,0,0" Width="4"/>
+            <Path HorizontalAlignment="Left" Margin="5.5,6,0,0" VerticalAlignment="Top" Width="16" Height="7.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M22,13.8 L22,6 5,6 5,11.848145"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Split1DArray">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="4,2,0,0" x:Name="_1d_array" VerticalAlignment="Top" Width="5" Height="17" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L5,0 5,17 0,17 0,0 z M1,1 L1,4 4,4 4,1 1,1 z M1,5 L1,8 4,8 4,5 1,5 z M1,9 L1,12 4,12 4,9 1,9 z M1,13 L1,16 4,16 4,13 1,13 z"/>
+            <Rectangle Margin="5,3,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" Width="3" VerticalAlignment="Top" Height="3"/>
+            <Rectangle Margin="5,7,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" Width="3" VerticalAlignment="Top" Height="3"/>
+            <Path HorizontalAlignment="Left" Margin="19,2,0,0" VerticalAlignment="Top" Width="5" Height="9" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L5,0 5,9 0,9 0,0z M1,1 4,1 4,4 1,4 1,1z M1,5 4,5 4,8 1,8 1,5z" Fill="#FF000000"/>
+            <Path HorizontalAlignment="Left" Margin="19,15,0,0" VerticalAlignment="Top" Width="5" Height="9" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L5,0 5,9 0,9 0,0z M1,1 4,1 4,4 1,4 1,1z M1,5 4,5 4,8 1,8 1,5z" Fill="#FF000000"/>
+            <Rectangle Margin="20,3,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" Width="3" VerticalAlignment="Top" Height="3"/>
+            <Rectangle Margin="20,7,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" Width="3" VerticalAlignment="Top" Height="3"/>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy" HorizontalAlignment="Left" Margin="4,20,0,0" Width="4"/>
+            <Rectangle Margin="4.5,23,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Path HorizontalAlignment="Left" Margin="13,5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+            <Path HorizontalAlignment="Left" Margin="13,15,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy1"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ArrayMaxAndMin">
+        <Grid>
+            <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="56" Fill="{StaticResource PrimitiveFill}" Stroke="{StaticResource PrimitiveStroke}"/>
+            <Path HorizontalAlignment="Left" Margin="3,21,0,0" x:Name="_2x3_array" VerticalAlignment="Top" Width="10" Height="14" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L9,0 9,1 10,1 10,14 1,14 1,13 0,13 0,5 0,4 0,0z M1,1 L1,4 4,4 4,1 1,1z M1,5 L1,8 4,8 4,5 1,5z M5,1 L5,4 8,4 8,1 5,1z M5,5 L5,8 8,8 8,5 5,5z M1,9 L4,9 4,12 1,12 1,9z M5,9 L8,9 8,12 5,12 5,9z"/>
+            <Rectangle Margin="21,19.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Rectangle Margin="21,47.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Path HorizontalAlignment="Left" Margin="16.5,5,0,0" VerticalAlignment="Top" Width="7" Height="6" Fill="#FF808080" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L0,1 1,1 1,0 0,0z"/>
+            <Path HorizontalAlignment="Left" Margin="23,3.5,0,0" VerticalAlignment="Top" Width="3" Height="7" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,6 0,7"/>
+            <Path HorizontalAlignment="Left" Margin="14.5,2.5,0,0" VerticalAlignment="Top" Width="9.5" Height="9" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 1.5,0 M1.5,0 L9,0 9,9 1.5,9 1.5,0z"/>
+            <Path HorizontalAlignment="Left" Margin="16.5,37,0,0" VerticalAlignment="Top" Width="7" Height="2" Fill="#FF808080" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L0,1 1,1 1,0 0,0z"/>
+            <Path HorizontalAlignment="Left" Margin="23,31.5,0,0" VerticalAlignment="Top" Width="3" Height="7" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,6 0,7"/>
+            <Path HorizontalAlignment="Left" Margin="14.5,30.5,0,0" VerticalAlignment="Top" Width="9.5" Height="9" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 1.5,0 M1.5,0 L9,0 9,9 1.5,9 1.5,0z"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Interpolate1DArray">
+        <Grid>
+            <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28" Fill="{StaticResource PrimitiveFill}" Stroke="{StaticResource PrimitiveStroke}"/>
+            <Path HorizontalAlignment="Left" Margin="9,19,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2.25 3,0 4,0 4,1 2.75,3 4,5 4,6 3,6 2,3.75 1,6 0,6 0,5 1.25,3 0,1 z" x:Name="X"/>
+            <Path HorizontalAlignment="Left" Margin="21,16,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2 3,0 4,0 4,1 2.5,3.25 2.5,6 1.5,6 1.5,3.25 0,1 z" x:Name="Y"/>
+            <Path HorizontalAlignment="Left" Margin="2,10,0,0" VerticalAlignment="Top" Width="13" Height="5" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L13,0 13,5 0,5 z M1,1 4,1 4,4 1,4 z M5,1 8,1 8,4 5,4 z M9,1 12,1 12,4 9,4 z" Fill="#FF000000" x:Name="_1x3"/>
+            <Path HorizontalAlignment="Left" Margin="10,4.5,0,0" VerticalAlignment="Top" Width="13" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" Data="M0,0 L1,0"/>
+            <Rectangle HorizontalAlignment="Left" Margin="4,9,0,0" VerticalAlignment="Top" Width="1" Height="1" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Rectangle HorizontalAlignment="Left" Margin="8,7,0,0" VerticalAlignment="Top" Width="1" Height="3" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Rectangle HorizontalAlignment="Left" Margin="12,3,0,0" VerticalAlignment="Top" Width="1" Height="7" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Rectangle HorizontalAlignment="Left" Margin="20,10,0,0" VerticalAlignment="Top" Width="5" Height="5" Fill="{x:Null}" Stroke="#FF000000"/>
+            <Rectangle HorizontalAlignment="Left" Margin="22,5,0,0" VerticalAlignment="Top" Width="1" Height="5" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy" HorizontalAlignment="Left" Margin="8.5,16,0,0" Width="4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Sort1DArray">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="13,5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+            <Grid HorizontalAlignment="Left" Margin="4,2,0,0" VerticalAlignment="Top" Width="4" Height="10">
+                <Rectangle Margin="0.5,0,0.5,0.5" Fill="#FFC8C8C8" Stroke="{x:Null}" VerticalAlignment="Bottom" Height="3"/>
+                <Rectangle Margin="0.5,0.5,0.5,0" Fill="#FF808080" Stroke="{x:Null}" VerticalAlignment="Top" Height="3"/>
+                <Path Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 4,0 4,10 0,10 z M.75,.75 3.25,.75 3.25,3.25 .75,3.25 z M.75,3.75 3.25,3.75 3.25,6.25 .75,6.25 z M.75,6.75 3.25,6.75 3.25,9.25 .75,9.25 z"/>
+            </Grid>
+            <Grid HorizontalAlignment="Left" Margin="20,2,0,0" VerticalAlignment="Top" Width="4" Height="10">
+                <Rectangle Margin="0.5,0,0.5,0.5" Fill="#FF808080" Stroke="{x:Null}" VerticalAlignment="Bottom" Height="3"/>
+                <Rectangle Margin="0.5,3.5,0.5,0" Fill="#FFC8C8C8" Stroke="{x:Null}" VerticalAlignment="Top" Height="3"/>
+                <Path Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 4,0 4,10 0,10 z M.75,.75 3.25,.75 3.25,3.25 .75,3.25 z M.75,3.75 3.25,3.75 3.25,6.25 .75,6.25 z M.75,6.75 3.25,6.75 3.25,9.25 .75,9.25 z"/>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsEmptyArray">
+        <Grid>
+            <Path HorizontalAlignment="Left" Width="3" Stretch="Fill" Stroke="#FF000000" Data="M3,0 L0,0 0,7 3,7" VerticalAlignment="Top" Height="6" Margin="4,4,0,0"/>
+            <Path HorizontalAlignment="Left" Width="3" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,7 0,7" Margin="8,4,0,0" VerticalAlignment="Top" Height="6"/>
+            <Path x:Name="QuestionMark" Stretch="Fill" Fill="#FF000000" Data="F1 M 20.56,6.54875C 20.52,6.78292 20.5231,7.02871 20.44,7.25125C 20.3667,7.44754 20.2428,7.62667 20.1,7.78C 19.9496,7.94141 19.7635,8.0687 19.5738,8.18125C 19.3544,8.31136 19.1112,8.39625 18.88,8.50375L 18.88,9.4L 17.52,9.4L 17.52,8.075C 17.6935,8.02438 17.8729,7.99048 18.0406,7.92313C 18.2107,7.85484 18.3795,7.77638 18.5287,7.67C 18.9106,7.39782 19.1591,6.56077 18.7794,6.28563C 18.177,5.84916 17.3039,6.52 16.56,6.52L 16.56,5.33375C 17.6592,5.02658 19.058,4.75964 19.9825,5.42875C 20.3228,5.67501 20.3675,6.17542 20.56,6.54875 Z M 19.04,11L 17.44,11L 17.44,9.96L 19.04,9.96L 19.04,11 Z " HorizontalAlignment="Left" Margin="14,0,0,0" VerticalAlignment="Center" Width="4" Height="7.5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Search1DArray">
+        <Grid>
+            <!--<Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="42" Fill="{DynamicResource LV prim brush}" Stroke="#FF000000"/>-->
+            <Rectangle HorizontalAlignment="Left" Margin="16,5,0,0" VerticalAlignment="Top" Width="3" Height="3" Fill="#FF808080" Stroke="{x:Null}"/>
+            <Path HorizontalAlignment="Left" Margin="3,4,0,0" VerticalAlignment="Top" Width="21" Height="5" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L21,0 21,5 0,5 z M1,1 4,1 4,4 1,4 z M5,1 8,1 8,4 5,4 z M9,1 12,1 12,4 9,4 z M13,1 16,1 16,4 13,4 z M17,1 20,1 20,4 17,4 z" Fill="#FF000000" x:Name="_1x3"/>
+            <Grid HorizontalAlignment="Left" Margin="4,32,0,0" VerticalAlignment="Top" Width="4" Height="6">
+                <Rectangle Margin="0.5,0,0.5,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Bottom" Height="3"/>
+                <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy"/>
+            </Grid>
+            <Rectangle HorizontalAlignment="Left" Margin="4,18.5,0,0" VerticalAlignment="Top" Width="5" Height="5" Fill="#FF808080" Stroke="#FF000000"/>
+            <Path HorizontalAlignment="Left" Margin="20,19,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+            <Rectangle Margin="23,19.5,0,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Top" Height="3" HorizontalAlignment="Left" Width="3"/>
+            <Grid HorizontalAlignment="Left" Margin="10,7,0,0" VerticalAlignment="Top" Width="9" Height="18.5" x:Name="Search">
+                <Ellipse VerticalAlignment="Top" Height="9" Fill="#FFC8C8C8" Stroke="#FF000000"/>
+                <Rectangle RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Left" Margin="1,8.5,0,0" Width="3" Fill="#FF000000" Stroke="{x:Null}" StrokeThickness="1" RadiusX="0.513" RadiusY="0.513">
+                    <Rectangle.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            <SkewTransform AngleX="0" AngleY="2.408"/>
+                            <RotateTransform Angle="12.769"/>
+                            <TranslateTransform X="0.099" Y="-0.89"/>
+                        </TransformGroup>
+                    </Rectangle.RenderTransform>
+                </Rectangle>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_RandomNumber">
+        <Grid>
+            <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28" Fill="{StaticResource PrimitiveFill}" Stroke="{StaticResource PrimitiveStroke}"/>
+            <Canvas HorizontalAlignment="Left" Margin="3,3,0,0" VerticalAlignment="Top">
+                <Canvas.RenderTransform>
+                    <ScaleTransform ScaleX=".8" ScaleY=".8" />
+                </Canvas.RenderTransform>
+                <Path StrokeLineJoin="Round" Stroke="#FF000000" Data="M0.5,5.5 L0.5,20.5 15.5,20.5 15.5,5.5 z M15.5,20.5 L20.5,15.5 20.5,0.5 15.5,5.5 z M0.5,5.5 L15.5,5.5 20.5,0.5 5.5,0.5 z" Height="21" Canvas.Left="-0.5" Stretch="Fill" Canvas.Top="-0.5" Width="21">
+                    <Path.Fill>
+                        <LinearGradientBrush StartPoint="-0.0153879,0.5" EndPoint="1.01539,0.5">
+                            <GradientStop Color="#FFC6C6C6" Offset="0"/>
+                            <GradientStop Color="#FFFFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Path.Fill>
+                </Path>
+                <Path Data="M2.5,8.6 C2.5,9.1522847 2.0522847,9.6 1.5,9.6 C0.94771525,9.6 0.5,9.1522847 0.5,8.6 C0.5,8.0477152 0.94771525,7.6 1.5,7.6 C2.0522847,7.6 2.5,8.0477152 2.5,8.6 z M3.5,2.5 C3.5,2.7209139 3.0522847,2.9 2.5,2.9 C1.9477153,2.9 1.5,2.7209139 1.5,2.5 C1.5,2.2790861 1.9477153,2.1 2.5,2.1 C3.0522847,2.1 3.5,2.2790861 3.5,2.5 z M8,1.8 C8,2.0209139 7.5522847,2.2 7,2.2 C6.4477153,2.2 6,2.0209139 6,1.8 C6,1.5790861 6.4477153,1.4 7,1.4 C7.5522847,1.4 8,1.5790861 8,1.8 z M12.5,0.90000002 C12.5,1.1209139 12.052285,1.3 11.5,1.3 C10.947715,1.3 10.5,1.1209139 10.5,0.90000002 C10.5,0.6790861 10.947715,0.49999999 11.5,0.49999999 C12.052285,0.49999999 12.5,0.6790861 12.5,0.90000002 z" Fill="Black" Height="10.1" Canvas.Left="3" Stretch="Fill" Stroke="Black" Canvas.Top="0.9" Width="13"/>
+            </Canvas>
+            <Canvas HorizontalAlignment="Left" Margin="9,9,0,0" VerticalAlignment="Top">
+                <Canvas.RenderTransform>
+                    <ScaleTransform ScaleX=".8" ScaleY=".8" />
+                </Canvas.RenderTransform>
+                <Path StrokeLineJoin="Round" Stroke="#FF000000" Data="M0.5,5.5 L0.5,20.5 15.5,20.5 15.5,5.5 z M15.5,20.5 L20.5,15.5 20.5,0.5 15.5,5.5 z M0.5,5.5 L15.5,5.5 20.5,0.5 5.5,0.5 z" Height="21" Canvas.Left="-0.5" Stretch="Fill" Canvas.Top="-0.5" Width="21">
+                    <Path.Fill>
+                        <LinearGradientBrush StartPoint="-0.0153879,0.5" EndPoint="1.01539,0.5">
+                            <GradientStop Color="#FFC6C6C6" Offset="0"/>
+                            <GradientStop Color="#FFFFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Path.Fill>
+                </Path>
+                <Path Data="M2.5,8.6 C2.5,9.1522847 2.0522847,9.6 1.5,9.6 C0.94771525,9.6 0.5,9.1522847 0.5,8.6 C0.5,8.0477152 0.94771525,7.6 1.5,7.6 C2.0522847,7.6 2.5,8.0477152 2.5,8.6 z M8.5,14.6 C8.5,15.152285 8.0522847,15.6 7.5,15.6 C6.9477153,15.6 6.5,15.152285 6.5,14.6 C6.5,14.047715 6.9477153,13.6 7.5,13.6 C8.0522847,13.6 8.5,14.047715 8.5,14.6 z M15,9.6 C15,10.152285 14.820914,10.6 14.6,10.6 C14.379086,10.6 14.2,10.152285 14.2,9.6 C14.2,9.0477152 14.379086,8.6 14.6,8.6 C14.820914,8.6 15,9.0477152 15,9.6 z M3.5,2.5 C3.5,2.7209139 3.0522847,2.9 2.5,2.9 C1.9477153,2.9 1.5,2.7209139 1.5,2.5 C1.5,2.2790861 1.9477153,2.1 2.5,2.1 C3.0522847,2.1 3.5,2.2790861 3.5,2.5 z M8,1.8 C8,2.0209139 7.5522847,2.2 7,2.2 C6.4477153,2.2 6,2.0209139 6,1.8 C6,1.5790861 6.4477153,1.4 7,1.4 C7.5522847,1.4 8,1.5790861 8,1.8 z M12.5,0.90000002 C12.5,1.1209139 12.052285,1.3 11.5,1.3 C10.947715,1.3 10.5,1.1209139 10.5,0.90000002 C10.5,0.6790861 10.947715,0.49999999 11.5,0.49999999 C12.052285,0.49999999 12.5,0.6790861 12.5,0.90000002 z" Fill="Black" Height="16.1" Canvas.Left="3" Stretch="Fill" Stroke="Black" Canvas.Top="0.9" Width="15.5"/>
+            </Canvas>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Foreground_Implies">
+        <Grid Width="28" Height="28">
+            <Path HorizontalAlignment="Left" Margin="7,7,0,0" VerticalAlignment="Top" Width="14" Height="14" Fill="#FF000000" Stretch="Fill" Data="M5,0 L9,4 5,8 5,6.5 5.5,6 0,6 0,5 6.5,5 7.5,4 6.5,3 0,3 0,2 5.5,2 5,1.5 5,0 z"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_SpreadsheetStringToArray">
+        <Canvas Width="28" Height="56" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="56" Stroke="{StaticResource PrimitiveStroke}" />
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ArrayToSpreadsheetString">
+        <Canvas Width="28" Height="42" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="42" Stroke="{StaticResource PrimitiveStroke}" />
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Select">
+        <Grid Width="28" Height="42">
+            <Path Width="28" Height="42" Stretch="Fill" 
+              Fill="{StaticResource PrimitiveFill}"
+              Stroke="{StaticResource PrimitiveStroke}"
+              StrokeLineJoin="Round" 
+              Data="F1 M 27.4768,14.0417L 0.647202,0.622072L 0.647205,27.4614L 27.4768,14.0417 Z "/>
+            <Path Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000" Data="F1 M 21,22L 24,25L 21,28" Margin="4,0,0,0" HorizontalAlignment="Left" Width="8" VerticalAlignment="Center" Height="16"/>
+            <Path Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000" Data="F1 M 15,25L 24,25" Margin="11,0,0,0" HorizontalAlignment="Left" Height="1" VerticalAlignment="Center" Width="10"/>
+            <Path HorizontalAlignment="Left" Margin="12,0,0,14" VerticalAlignment="Bottom" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Data="M0,0 L3,0 3,1 1,1 1,2 3,2 3,3 1,3 1,5 0,5 z" x:Name="F"/>
+            <Path HorizontalAlignment="Left" Margin="12,14,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Data="M0,0 L3,0 3,1 2,1 2,5 1,5 1,1 0,1 z" x:Name="T"/>
+            <Path x:Name="QuestionMark" Stretch="Fill" Fill="#FF000000" Data="F1 M 20.56,6.54875C 20.52,6.78292 20.5231,7.02871 20.44,7.25125C 20.3667,7.44754 20.2428,7.62667 20.1,7.78C 19.9496,7.94141 19.7635,8.0687 19.5738,8.18125C 19.3544,8.31136 19.1112,8.39625 18.88,8.50375L 18.88,9.4L 17.52,9.4L 17.52,8.075C 17.6935,8.02438 17.8729,7.99048 18.0406,7.92313C 18.2107,7.85484 18.3795,7.77638 18.5287,7.67C 18.9106,7.39782 19.1591,6.56077 18.7794,6.28563C 18.177,5.84916 17.3039,6.52 16.56,6.52L 16.56,5.33375C 17.6592,5.02658 19.058,4.75964 19.9825,5.42875C 20.3228,5.67501 20.3675,6.17542 20.56,6.54875 Z M 19.04,11L 17.44,11L 17.44,9.96L 19.04,9.96L 19.04,11 Z " HorizontalAlignment="Left" Margin="3,0,0,0" Width="4" VerticalAlignment="Center" Height="7.5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_StringSubset">
+        <Canvas Width="28" Height="42" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="42" Stroke="{StaticResource PrimitiveStroke}" />
+            <Grid HorizontalAlignment="Left" Margin="4,32,0,0" VerticalAlignment="Top" Width="9" Height="7" x:Name="dimension">
+                <Path HorizontalAlignment="Left" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Margin="0,1.5,1,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+                <Path HorizontalAlignment="Left" Margin="1,1.5,0,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,1 L1,0 1,2 0,1z" x:Name="arrowhead_Copy1"/>
+                <Path Margin="2.5,3,2.5,3" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M5,21 L8,21"/>
+            </Grid>
+            <Rectangle Margin="5,21,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy2" HorizontalAlignment="Left" Margin="4.5,17.5,0,0" Width="4"/>
+            <Rectangle HorizontalAlignment="Left" Margin="20,5,0,0" VerticalAlignment="Top" Width="5" Height="5" Stroke="#FF000000" Fill="#FF808080"/>
+            <Rectangle HorizontalAlignment="Left" Margin="3,5,0,0" VerticalAlignment="Top" Width="12" Height="5" Fill="{x:Null}" Stroke="#FF000000"/>
+            <Rectangle Margin="8,6,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Path HorizontalAlignment="Left" Margin="17,5.5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ReplaceSubstring">
+        <Canvas Width="28" Height="56" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="56" Stroke="{StaticResource PrimitiveStroke}" />
+            <Grid HorizontalAlignment="Left" Margin="4,46,0,0" VerticalAlignment="Top" Width="9" Height="7" x:Name="dimension">
+                <Path HorizontalAlignment="Left" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+                <Path HorizontalAlignment="Right" Margin="0,1.5,1,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+                <Path HorizontalAlignment="Left" Margin="1,1.5,0,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,1 L1,0 1,2 0,1z" x:Name="arrowhead_Copy1"/>
+                <Path Margin="2.5,3,2.5,3" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M5,21 L8,21"/>
+            </Grid>
+            <Rectangle Margin="5,35,0,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Top" Height="3" HorizontalAlignment="Left" Width="3"/>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy2" HorizontalAlignment="Left" Margin="4.5,32,0,0" Width="4"/>
+            <Rectangle HorizontalAlignment="Left" Margin="20,19,0,0" VerticalAlignment="Top" Width="5" Height="5" Stroke="#FF000000" Fill="#FF808080"/>
+            <Rectangle HorizontalAlignment="Left" Margin="3,5,0,0" VerticalAlignment="Top" Width="10" Height="5" Fill="#FF000000" Stroke="#FF000000"/>
+            <Rectangle Margin="8,6,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Rectangle HorizontalAlignment="Left" Margin="15,5,0,0" VerticalAlignment="Top" Width="10" Height="5" Fill="#FF000000" Stroke="#FF000000"/>
+            <Rectangle Margin="20,6,0,0" Fill="#FFFFFFFF" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Rectangle HorizontalAlignment="Left" Margin="4,19,0,0" VerticalAlignment="Top" Width="5" Height="5" Stroke="#FF000000" Fill="#FFFFFFFF"/>
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_SearchAndReplaceString">
+        <Canvas Width="28" Height="112" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="112" Stroke="{StaticResource PrimitiveStroke}" />
+            <!-- First row, input and output strings-->
+            <Rectangle HorizontalAlignment="Left" Margin="3,5,0,0" VerticalAlignment="Top" Width="10" Height="5" Fill="#FF000000" Stroke="#FF000000"/>
+            <Rectangle Margin="8,6,0,0" Fill="#FF808080" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <Rectangle HorizontalAlignment="Left" Margin="15,5,0,0" VerticalAlignment="Top" Width="10" Height="5" Fill="#FF000000" Stroke="#FF000000"/>
+            <Rectangle Margin="20,6,0,0" Fill="#FFFFFFFF" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+            <!-- Second row, input and output errors-->
+            <Grid HorizontalAlignment="Left" Margin="6,17,0,0" VerticalAlignment="Top" Width="2" Height="8">
+                <Rectangle Margin="0,0,0,3" Fill="#FF000000" Stroke="{x:Null}"/>
+                <Rectangle VerticalAlignment="Bottom" Height="2" Fill="#FF000000" Stroke="{x:Null}"/>
+            </Grid>
+            <Grid HorizontalAlignment="Left" Margin="20,17,0,0" VerticalAlignment="Top" Width="2" Height="8">
+                <Rectangle Margin="0,0,0,3" Fill="#FF000000" Stroke="{x:Null}"/>
+                <Rectangle VerticalAlignment="Bottom" Height="2" Fill="#FF000000" Stroke="{x:Null}"/>
+            </Grid>
+            <!-- Third row, replace all? and number of replacements-->
+            <Grid HorizontalAlignment="Left" Margin="4,31.5,0,0" VerticalAlignment="Top" Width="4" Height="7.5" x:Name="question">
+                <Path Margin="0,0,0,2.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2.5,5 L1,5 1,4 C1,4 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.25,3.5 2.5,4 2.5,4" x:Name="___Path_"/>
+                <Path Margin="1,0,1.5,0" VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,0 2,2 0,2 z"/>
+            </Grid>
+            <Path HorizontalAlignment="Left" Margin="18,32,0,0" VerticalAlignment="Top" Width="7" Height="7" Fill="#FF000000" Stretch="Fill" Data="M3,3 L3,4 4,4 4,3 3,3 z M2,0 L3,0 3,2 4,2 4,0 5,0 5,2 7,2 7,3 5,3 5,4 7,4 7,5 5,5 5,7 4,7 4,5 3,5 3,7 2,7 2,5 0,5 0,4 2,4 2,3 0,3 0,2 2,2 2,0 z" x:Name="__"/>
+            <!-- Fourth row, lowercase? and offset past replacement-->
+            <Grid HorizontalAlignment="Left" Margin="4,45.5,0,0" VerticalAlignment="Top" Width="4" Height="7.5" x:Name="question_Copy">
+                <Path Margin="0,0,0,2.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2.5,5 L1,5 1,4 C1,4 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.25,3.5 2.5,4 2.5,4" x:Name="___Path_1"/>
+                <Path Margin="1,0,1.5,0" VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,0 2,2 0,2 z"/>
+            </Grid>
+            <Path HorizontalAlignment="Left" Margin="19,47.5,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+            <Rectangle Margin="22,48,0,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Top" Height="3" HorizontalAlignment="Left" Width="3"/>
+            <!-- Fifth row, multiline?-->
+            <Grid HorizontalAlignment="Left" Margin="4,59.5,0,0" VerticalAlignment="Top" Width="4" Height="7.5" x:Name="question_Copy1">
+                <Path Margin="0,0,0,2.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2.5,5 L1,5 1,4 C1,4 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.25,3.5 2.5,4 2.5,4" x:Name="___Path_2"/>
+                <Path Margin="1,0,1.5,0" VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,0 2,2 0,2 z"/>
+            </Grid>
+            <!-- Sixth row, search string-->
+            <Rectangle HorizontalAlignment="Left" Margin="4.5,75,0,0" VerticalAlignment="Top" Width="5" Height="5" Stroke="#FF000000" Fill="#FF808080"/>
+            <!-- Seventh row, replace string-->
+            <Rectangle HorizontalAlignment="Left" Margin="4.5,89,0,0" VerticalAlignment="Top" Width="5" Height="5" Stroke="#FF000000" Fill="#FFFFFFFF"/>
+            <!-- Eighth row, offset-->
+            <Path HorizontalAlignment="Left" Margin="4.5,101,0,0" Width="4" VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy2"/>
+            <Rectangle Margin="5,104,0,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Top" Height="3" HorizontalAlignment="Left" Width="3"/>
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_MatchPattern">
+        <Canvas Width="28" Height="56" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="56" Stroke="{StaticResource PrimitiveStroke}" />
+            <Rectangle HorizontalAlignment="Left" Margin="2,3,0,0" VerticalAlignment="Top" Width="19" Height="9" Fill="{x:Null}" Stroke="#FF000000"/>
+            <Path HorizontalAlignment="Left" Margin="4,5,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M.5,0 L2,0 C2.5,0 3,.5 3,1 L 3,5 2.5,5 2.5,4.5 C2.5,4.75 2.25,5 2,5 L1,5 C.5,5 0,4.5 0,4 L0,3 C0,2.5 .5,2 1,2 L2,2 2,1 .5,1 z M1,3 L2,3 2,4 1,4 z" x:Name="a"/>
+            <Path HorizontalAlignment="Left" Margin="8,5,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 1,2 C1,2 1.5,2 2,2 2.5,2 3,2.5 3,3 3,3.5 3,3.5 3,4 3,4.5 2.5,5 2,5 1.5,5 1,5 0,5 z M1,3 2,3 2,4 1,4 z"/>
+            <Path HorizontalAlignment="Left" Margin="12,5,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 1,2 C1,2 1.5,2 2,2 2.5,2 3,2.5 3,3 3,3.5 3,3.5 3,4 3,4.5 2.5,5 2,5 1.5,5 1,5 0,5 z M1,3 2,3 2,4 1,4 z"/>
+            <Path HorizontalAlignment="Left" Margin="16,6,0,0" x:Name="c" VerticalAlignment="Top" Width="3" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,0 C1.5,0 1.5,0 2,0 2.5,0 3,0.5 3,1 3,1.5 3,2.5 3,3 3,3.5 2.5,4 2,4 1.5,4 1.5,4 1,4 0.5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 0,0.5 0.5,0 1,0 z M1,1 L1,3 3,3 3,1 1,1 z"/>
+            <Path HorizontalAlignment="Left" Margin="4,18,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 1,2 C1,2 1.5,2 2,2 2.5,2 3,2.5 3,3 3,3.5 3,3.5 3,4 3,4.5 2.5,5 2,5 1.5,5 1,5 0,5 z M1,3 2,3 2,4 1,4 z"/>
+            <Rectangle Margin="5,35,0,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Top" Height="3" HorizontalAlignment="Left" Width="3"/>
+            <Path VerticalAlignment="Top" Height="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L4,2 0,2 2,0z" x:Name="arrowhead_Copy2" HorizontalAlignment="Left" Margin="4.5,32,0,0" Width="4"/>
+            <Path HorizontalAlignment="Left" Margin="23,5,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M.5,0 L2,0 C2.5,0 3,.5 3,1 L 3,5 2.5,5 2.5,4.5 C2.5,4.75 2.25,5 2,5 L1,5 C.5,5 0,4.5 0,4 L0,3 C0,2.5 .5,2 1,2 L2,2 2,1 .5,1 z M1,3 L2,3 2,4 1,4 z" x:Name="a_Copy"/>
+            <Path HorizontalAlignment="Left" Margin="19,18,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 1,2 C1,2 1.5,2 2,2 2.5,2 3,2.5 3,3 3,3.5 3,3.5 3,4 3,4.5 2.5,5 2,5 1.5,5 1,5 0,5 z M1,3 2,3 2,4 1,4 z"/>
+            <Path HorizontalAlignment="Left" Margin="23,18,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 1,2 C1,2 1.5,2 2,2 2.5,2 3,2.5 3,3 3,3.5 3,3.5 3,4 3,4.5 2.5,5 2,5 1.5,5 1,5 0,5 z M1,3 2,3 2,4 1,4 z"/>
+            <Path HorizontalAlignment="Left" Margin="23,33,0,0" x:Name="c_Copy" VerticalAlignment="Top" Width="3" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,0 C1.5,0 1.5,0 2,0 2.5,0 3,0.5 3,1 3,1.5 3,2.5 3,3 3,3.5 2.5,4 2,4 1.5,4 1.5,4 1,4 0.5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 0,0.5 0.5,0 1,0 z M1,1 L1,3 3,3 3,1 1,1 z"/>
+            <Path HorizontalAlignment="Left" Margin="20,47,0,0" VerticalAlignment="Top" Width="2" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+            <Rectangle Margin="23,47.5,0,0" Fill="#FF000000" Stroke="{x:Null}" VerticalAlignment="Top" Height="3" HorizontalAlignment="Left" Width="3"/>
+            <Rectangle HorizontalAlignment="Left" Margin="2,16,0,0" VerticalAlignment="Top" Width="13" Height="9" Fill="{x:Null}" Stroke="#FF000000"/>
+            <Path HorizontalAlignment="Left" Margin="8,18,0,0" VerticalAlignment="Top" Width="5" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,0 L2,0 3,1 4,0 5,0 5,1 4.5,1.5 6,1.5 6,2.5 4.5,2.5 5,3 5,4 4,4 3,3 2,4 1,4 1,3 1.5,2.5 0,2.5 0,1.5 1.5,1.5 1,1 z"/>
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_FormatValue">
+        <Canvas Width="28" Height="42" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="42" Stroke="{StaticResource PrimitiveStroke}" />
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_FormatDateTimeString">
+        <Canvas Width="28" Height="42" Background="{StaticResource PrimitiveFill}">
+            <Rectangle Width="28" Height="42" Stroke="{StaticResource PrimitiveStroke}" />
+        </Canvas>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseCosine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,10,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="7,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0,0L0,11"/>
+            <Path HorizontalAlignment="Left" Margin="20,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0,0L0,11"/>
+            <Path Margin="8,1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,0 C0,4 6,6 6,6 6,6 12,8 12,12" HorizontalAlignment="Left" VerticalAlignment="Top" Width="12" Height="10"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseCotangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,11,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,2,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0,0L24,0"/>
+            <Path Margin="5,3,0,0" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,0 C12,0 6,8 18,8" Width="18" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseCosecant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="9,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="18,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="3,6.5,0,0" VerticalAlignment="Top" Width="7" Height="6" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C4.5,0 9,3 9,6"/>
+            <Path HorizontalAlignment="Left" Margin="18,1.5,0,0" VerticalAlignment="Top" Width="7" Height="6" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,3 4.5,6 9,6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseSecant">
+        <Grid>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path HorizontalAlignment="Left" Margin="4,1,0,0" VerticalAlignment="Top" Width="6" Height="6" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,6 C3,6 9,3 9,0"/>
+            <Path HorizontalAlignment="Left" Margin="10,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="17,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="18,7,0,0" VerticalAlignment="Top" Width="6" Height="6" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,6 C0,3 6,0 9,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseSine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="8,1,0,0" VerticalAlignment="Top" Width="12" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,12 C0,9 3,6 6,6 9,6 12,3 12,0"/>
+            <Path HorizontalAlignment="Left" Margin="7,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="20,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseTangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="17" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="10,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,2,0,0" VerticalAlignment="Top" Width="17" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,10 C12,10 6,0 18,0"/>
+            <Path Margin="22,8.5,0,0" VerticalAlignment="Top" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 C3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.5,3.375 1.5,5 1.5,5 L4,5 4,6 0,6 0,5 C0,5 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 z" x:Name="_2_Copy1" HorizontalAlignment="Left" Width="3"/>
+            <Rectangle Margin="21,6.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="5" Height="1"/>
+            <Path VerticalAlignment="Top" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M52,48 L52,47 57,47 57,48 56,48 56,51 55,51 55,48 54,48 54,51 53,51 53,48 z" HorizontalAlignment="Left" Margin="21,1.5,0,0" Width="5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseTangent2">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,18,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="8,2,0,0" VerticalAlignment="Top" Width="1" Height="24" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="8.5,4.5,0,0" VerticalAlignment="Top" Width="10" Height="14" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,14 L10,0 10,14 z"/>
+            <Path HorizontalAlignment="Left" Margin="12,13,0,0" VerticalAlignment="Top" Width="2.5" Height="5.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M12,13 C13,14 13.5,15.5 13.5,17.5"/>
+            <Path HorizontalAlignment="Left" Margin="20,10,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2 3,0 4,0 4,1 2.5,3.25 2.5,6 1.5,6 1.5,3.25 0,1 z" x:Name="Y"/>
+            <Path HorizontalAlignment="Left" Margin="13,20,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2.25 3,0 4,0 4,1 2.75,3 4,5 4,6 3,6 2,3.75 1,6 0,6 0,5 1.25,3 0,1 z" x:Name="X1"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Cosine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="5,2,0,0" VerticalAlignment="Top" Width="18" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,10 C6,10 5,0 9,0 13,0 12,10 18,10"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Cotangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="15,1,0,0" VerticalAlignment="Top" Width="6" Height="6.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,5 6,4.5 6,6.5"/>
+            <Path HorizontalAlignment="Left" Margin="7,6.5,0,0" VerticalAlignment="Top" Width="6" Height="6.5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,2 6,2 6,6.5"/>
+            <Path HorizontalAlignment="Left" Margin="6,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="21,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Cosecant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="5.5,8,0,0" VerticalAlignment="Top" Width="8" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,5 C0,4 2,0 4,0 6,0 8,4 8,5"/>
+            <Path HorizontalAlignment="Left" Margin="14.5,1,0,0" VerticalAlignment="Top" Width="8" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,1 2,5 4,5 6,5 8,1 8,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Secant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="10,1,0,0" VerticalAlignment="Top" Width="8" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,1 2,5 4,5 6,5 8,1 8,0"/>
+            <Path HorizontalAlignment="Left" Margin="5.5,8,0,0" VerticalAlignment="Top" Width="4.5" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M4,0 C6,0 8,4 8,5"/>
+            <Path HorizontalAlignment="Left" Margin="18,8,0,0" VerticalAlignment="Top" Width="4.5" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,5 C0,4 2,0 4,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_SineAndCosine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,7.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,2,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,19.857,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,14.5,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="5,15.5,0,0" VerticalAlignment="Top" Width="18" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,10 C6,10 5,0 9,0 13,0 12,10 18,10"/>
+            <Path HorizontalAlignment="Left" Margin="6,3,0,0" VerticalAlignment="Top" Width="16" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,4 C0,4 2,8 4,8 7,8 9,0 12,0 14,0 16,4 16,4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Sine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="6,2,0,0" VerticalAlignment="Top" Width="16" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,4 C0,4 2,8 4,8 7,8 9,0 12,0 14,0 16,4 16,4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Sinc">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,8.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="5,2,0,0" VerticalAlignment="Top" Width="18" Height="9" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,8 C1,8 1,6 2,6 3,6 4,9 5,9 7,9 7,0 9,0 11,0 11,9 13,9 14,9 15,6 16,6 17,6 17,8 18,8"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Tangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="17" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="10,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="6,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="14,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="6.5,1,0,0" VerticalAlignment="Top" Width="8" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,12 C0,6 8,6 8,0"/>
+            <Path Margin="22,8.5,0,0" VerticalAlignment="Top" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 C3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.5,3.375 1.5,5 1.5,5 L4,5 4,6 0,6 0,5 C0,5 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 z" x:Name="_2_Copy1" HorizontalAlignment="Left" Width="3"/>
+            <Rectangle Margin="21,6.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="5" Height="1"/>
+            <Path VerticalAlignment="Top" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M52,48 L52,47 57,47 57,48 56,48 56,51 55,51 55,48 54,48 54,51 53,51 53,48 z" HorizontalAlignment="Left" Margin="21,1.5,0,0" Width="5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Exponential">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="15,3,0,0" HorizontalAlignment="Left" Width="4" VerticalAlignment="Top" Height="4" />
+            <Path Stretch="Fill" Fill="Black" Data="F1 M 19.8933,21.5858C 18.6664,21.9864 17.5415,22.1867 16.5187,22.1867C 14.8446,22.1867 13.5574,21.7526 12.6571,20.8844C 11.7568,20.0162 11.3067,18.7742 11.3067,17.1583C 11.3067,15.6319 11.7422,14.3773 12.6133,13.3944C 13.4844,12.4115 14.5918,11.92 15.9354,11.92C 17.2907,11.92 18.2892,12.3278 18.9308,13.1435C 19.5725,13.9592 19.8933,15.2275 19.8933,16.9483L 19.8933,17.52L 13.1733,17.52C 13.3056,19.76 14.4994,20.88 16.755,20.88C 17.7078,20.88 18.7539,20.6486 19.8933,20.1858L 19.8933,21.5858 Z M 13.2287,16.2133L 18.0267,16.2133L 18.0267,15.9538C 18.0267,14.1357 17.279,13.2267 15.7837,13.2267C 15.0624,13.2267 14.4776,13.4897 14.0294,14.0156C 13.5812,14.5416 13.3143,15.2742 13.2287,16.2133 Z " HorizontalAlignment="Left" Margin="9,5,0,0" Width="5" Height="6" VerticalAlignment="Top"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_Exponential2">
+        <Grid>
+            <Rectangle HorizontalAlignment="Left" Margin="15,8,0,0" VerticalAlignment="Top" Width="4" Height="1" Fill="#FF000000" Stroke="{x:Null}"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="11,3,0,0" HorizontalAlignment="Left" Width="4" VerticalAlignment="Top" Height="4"/>
+            <Path Stretch="Fill" Fill="Black" Data="F1 M 19.8933,21.5858C 18.6664,21.9864 17.5415,22.1867 16.5187,22.1867C 14.8446,22.1867 13.5574,21.7526 12.6571,20.8844C 11.7568,20.0162 11.3067,18.7742 11.3067,17.1583C 11.3067,15.6319 11.7422,14.3773 12.6133,13.3944C 13.4844,12.4115 14.5918,11.92 15.9354,11.92C 17.2907,11.92 18.2892,12.3278 18.9308,13.1435C 19.5725,13.9592 19.8933,15.2275 19.8933,16.9483L 19.8933,17.52L 13.1733,17.52C 13.3056,19.76 14.4994,20.88 16.755,20.88C 17.7078,20.88 18.7539,20.6486 19.8933,20.1858L 19.8933,21.5858 Z M 13.2287,16.2133L 18.0267,16.2133L 18.0267,15.9538C 18.0267,14.1357 17.279,13.2267 15.7837,13.2267C 15.0624,13.2267 14.4776,13.4897 14.0294,14.0156C 13.5812,14.5416 13.3143,15.2742 13.2287,16.2133 Z " HorizontalAlignment="Left" Margin="5,5,0,0" Width="5" Height="6" VerticalAlignment="Top"/>
+            <Path HorizontalAlignment="Left" Margin="21,5,0,0" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1.1180551,1.7638898 L0,1.7638898 L0,1 C0,1 1,1 1,0 L1,0 L1.8819449,0 L1.8819449,5.1180553 L3,5.1180553 L3,6 L0,6 L0,5.1180553 L1.1180551,5.1180553 z" x:Name="_1_Copy" VerticalAlignment="Top" Height="6" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_LogarithmBase10">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="5,4,0,0" VerticalAlignment="Top" Width="1" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15,4 L16,4 16,10 15,10 z" x:Name="l"/>
+            <Path HorizontalAlignment="Left" Margin="7,6,0,0" VerticalAlignment="Top" Width="3" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,1 C0,.5 .5,0 1,0 1.5,0 1.5,0 2,0 2.5,0 3,.5 3,1 3,1.5 3,2.5 3,3 3,3.5 2.5,4 2,4 1.5,4 1.5,4 1,4 .5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 z M1,1 2,1 2,3 1,3 z" x:Name="o"/>
+            <Path HorizontalAlignment="Left" Margin="11,6,0,0" x:Name="g" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,0 C1.5,0 1.5,0 2,0 2.5,0 3,0.5 3,1 3,1.5 3,2.5 3,3 3,3 3,4.5 3,5 3,5.5 2.5,6 2,6 1.5,6 0.5,6 0.5,6 L0.5,5 2,5 2,4 C1.5,4 1.5,4 1,4 0.5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 0,0.5 0.5,0 1,0 z M 1,1 L1,3 2,3 2,1 1,1 z "/>
+            <Path HorizontalAlignment="Left" Margin="15,4,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 C1,2 1,6 3,8 L2,8 C0,6 0,2 2,0 z" x:Name="left_parenthesis_Copy"/>
+            <Path HorizontalAlignment="Left" Margin="21,4,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 C3,2 3,6 1,8 L0,8 C2,6 2,2 0,0" x:Name="right_parenthesis_Copy"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="17,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="4" Height="4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_LogarithmBase2">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="3,3,0,0" VerticalAlignment="Top" Width="1" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15,4 L16,4 16,10 15,10 z" x:Name="l"/>
+            <Path HorizontalAlignment="Left" Margin="5,5,0,0" VerticalAlignment="Top" Width="3" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,1 C0,.5 .5,0 1,0 1.5,0 1.5,0 2,0 2.5,0 3,.5 3,1 3,1.5 3,2.5 3,3 3,3.5 2.5,4 2,4 1.5,4 1.5,4 1,4 .5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 z M1,1 2,1 2,3 1,3 z" x:Name="o"/>
+            <Path HorizontalAlignment="Left" Margin="9,5,0,0" x:Name="g" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,0 C1.5,0 1.5,0 2,0 2.5,0 3,0.5 3,1 3,1.5 3,2.5 3,3 3,3 3,4.5 3,5 3,5.5 2.5,6 2,6 1.5,6 0.5,6 0.5,6 L0.5,5 2,5 2,4 C1.5,4 1.5,4 1,4 0.5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 0,0.5 0.5,0 1,0 z M 1,1 L1,3 2,3 2,1 1,1 z "/>
+            <Path HorizontalAlignment="Left" Margin="17,3,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 C1,2 1,6 3,8 L2,8 C0,6 0,2 2,0 z" x:Name="left_parenthesis"/>
+            <Path HorizontalAlignment="Left" Margin="23,3,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 C3,2 3,6 1,8 L0,8 C2,6 2,2 0,0" x:Name="right_parenthesis"/>
+            <Path HorizontalAlignment="Left" Margin="13,7,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 C3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.5,3.375 1.5,5 1.5,5 L4,5 4,6 0,6 0,5 C0,5 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 z" x:Name="_2_Copy"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="19,5,0,0" HorizontalAlignment="Left" Width="4" VerticalAlignment="Top" Height="4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_LogarithmBaseX">
+        <Grid>
+            <Path HorizontalAlignment="Left" VerticalAlignment="Top" Width="1" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15,4 L16,4 16,10 15,10 z" x:Name="l" Margin="3,10,0,0"/>
+            <Path HorizontalAlignment="Left" Margin="5,12,0,0" VerticalAlignment="Top" Width="3" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,1 C0,.5 .5,0 1,0 1.5,0 1.5,0 2,0 2.5,0 3,.5 3,1 3,1.5 3,2.5 3,3 3,3.5 2.5,4 2,4 1.5,4 1.5,4 1,4 .5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 z M1,1 2,1 2,3 1,3 z" x:Name="o"/>
+            <Path HorizontalAlignment="Left" Margin="9,12,0,0" x:Name="g" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,0 C1.5,0 1.5,0 2,0 2.5,0 3,0.5 3,1 3,1.5 3,2.5 3,3 3,3 3,4.5 3,5 3,5.5 2.5,6 2,6 1.5,6 0.5,6 0.5,6 L0.5,5 2,5 2,4 C1.5,4 1.5,4 1,4 0.5,4 0,3.5 0,3 0,2.5 0,1.5 0,1 0,0.5 0.5,0 1,0 z M 1,1 L1,3 2,3 2,1 1,1 z "/>
+            <Path HorizontalAlignment="Left" Margin="18,10,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 C1,2 1,6 3,8 L2,8 C0,6 0,2 2,0 z" x:Name="left_parenthesis_Copy"/>
+            <Path HorizontalAlignment="Left" Margin="23,10,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 C3,2 3,6 1,8 L0,8 C2,6 2,2 0,0" x:Name="right_parenthesis_Copy"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="13,15,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="4" Height="4"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M14.6,9 L14.6,6.312 12.213281,2.28 13.855114,2.28 15.385,5.1456557 16.758165,2.28 18.4,2.28 16.023721,6.312 16.02524,9 14.624017,9 z" Margin="20,11,0,0" Width="3" HorizontalAlignment="Left" Height="5" VerticalAlignment="Top"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_MantissaAndExponent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,3,0,4" Width="24" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M12,2 C13,2 14,3 14,4 14,4.5 13.75,5 13.5,5.25 13.5,5.375 11.5,7 11.5,7 L14,7 14,8 10,8 10,7 C10,7 12.75,4.75 12.75,4.75 13,4.5 13,4.25 13,4 13,3.5 12.5,3 12,3 11.5,3 11,3.5 11,4 11,4 10,4 10,4 10,3 11,2 12,2 z M20,21 L20,16.092589 20.93023,16.092589 20.93023,17.004048 C21.15213,16.683839 21.41037,16.436438 21.704938,16.261865 21.999516,16.087292 22.305716,16 22.623547,16 23.031487,16 23.362883,16.131419 23.617734,16.394246 23.872574,16.657073 24,17.020933 24,17.485823 L24,21 23.06977,21 23.06977,17.756369 C23.06977,17.414931 23.040936,17.189722 22.983288,17.080734 22.92563,16.971736 22.84472,16.887827 22.740547,16.828998 22.636384,16.770159 22.525195,16.740744 22.406979,16.740744 22.196699,16.740744 21.969477,16.80874 21.72529,16.944732 21.481104,17.080734 21.216087,17.370565 20.93023,17.814236 L20.93023,21 20,21 z M4.9999997,8 L6.5829226,5.9976429 4.9999997,4.0000001 5.9999997,4 6.9975683,5.4681635 7.9999996,4 8.9231035,4.0000001 7.3785874,5.9540095 8.9999996,8 7.9999996,8 6.9639417,6.4834889 5.9999997,8 4.9999997,8 z M15,4 L15,0.074071429 15.697672,0.074071429 15.697672,0.8032381 C15.864098,0.54707143 16.057777,0.3491508 16.278704,0.20949207 16.499637,0.069833334 16.729287,8.8817843E-16 16.96766,8.8817843E-16 17.273615,8.8817843E-16 17.522162,0.10513492 17.7133,0.31539683 17.904431,0.52565873 18,0.81674604 18,1.1886587 L18,4 17.302327,4 17.302327,1.4050952 C17.302327,1.1319445 17.280702,0.95177778 17.237466,0.86458731 17.194223,0.77738889 17.13354,0.71026191 17.05541,0.66319842 16.977288,0.61612699 16.893896,0.59259524 16.805234,0.59259524 16.647524,0.59259524 16.477107,0.64699207 16.293968,0.75578572 16.110828,0.86458731 15.912065,1.0964524 15.697672,1.4513889 L15.697672,4 15,4 z M2.622346,7.27272 C2.3871301,7.51326 2.1551225,7.6946 1.9264149,7.81676 1.6977073,7.93892 1.4739497,8 1.2552337,8 0.94791304,8 0.66188646,7.88257 0.39713564,7.64772 0.13237565,7.41288 2.3918075E-07,7.07007 2.3918075E-07,6.61932 2.3918075E-07,6.125 0.18402965,5.71638 0.55207931,5.39346 0.92013813,5.07055 1.5082329,4.90909 2.3163637,4.90909 L2.4999714,4.90909 2.4999714,4.38778 C2.4999714,4.18134 2.4724715,4.03101 2.4172883,3.93679 2.3621968,3.84256 2.2764888,3.76894 2.1601642,3.71591 2.0438395,3.66288 1.8992817,3.63636 1.7265822,3.63636 1.3263668,3.63636 0.88975073,3.78788 0.41666057,4.09091 L0.41666057,3.36363 C0.94791304,3.12121 1.4487414,3 1.9192649,3 2.1753808,3 2.411055,3.04451 2.6262877,3.13352 2.841612,3.22254 3.0132114,3.36245 3.1412694,3.55326 3.2693273,3.74408 3.3333104,4.05066 3.3333104,4.47301 L3.3333104,6.625 C3.3333104,6.86363 3.353752,7.02462 3.3945435,7.10795 3.4353351,7.19129 3.4923516,7.25473 3.5657763,7.29829 3.6391094,7.34185 3.7243592,7.36363 3.8216172,7.36363 3.8624087,7.36363 3.9219002,7.35748 3.9999999,7.34517 L3.9999999,7.85085 C3.8098839,7.95028 3.6002429,8 3.371077,8 3.2174441,8 3.0698613,7.94791 2.92842,7.84375 2.7868872,7.73958 2.6848625,7.54924 2.622346,7.27272 z M2.4999714,6.72727 L2.4999714,5.55397 2.2422056,5.54545 C1.8194403,5.54545 1.4650581,5.63352 1.1790315,5.80966 0.89300488,5.98579 0.74999617,6.22538 0.74999617,6.52841 0.74999617,6.73674 0.82009345,6.91288 0.96027883,7.05682 1.1004734,7.20076 1.264767,7.27272 1.4531414,7.27272 1.6223575,7.27272 1.794232,7.2268 1.9687648,7.13494 2.1432059,7.04308 2.3203053,6.90719 2.4999714,6.72727 z M22.622346,5.27272 C22.38713,5.51326 22.155123,5.6946 21.926415,5.81676 21.697707,5.93892 21.47395,6 21.255234,6 20.947913,6 20.661886,5.88257 20.397136,5.64772 20.132376,5.41288 20,5.07007 20,4.61932 20,4.125 20.18403,3.71638 20.552079,3.39346 20.920138,3.07055 21.508233,2.90909 22.316364,2.90909 L22.499971,2.90909 22.499971,2.38778 C22.499971,2.18134 22.472471,2.03101 22.417288,1.93679 22.362197,1.84256 22.276489,1.76894 22.160164,1.71591 22.04384,1.66288 21.899282,1.63636 21.726582,1.63636 21.326367,1.63636 20.889751,1.78788 20.416661,2.09091 L20.416661,1.36363 C20.947913,1.12121 21.448741,0.99999999 21.919265,0.99999999 22.175381,0.99999999 22.411055,1.04451 22.626288,1.13352 22.841612,1.22254 23.013211,1.36245 23.141269,1.55326 23.269327,1.74408 23.33331,2.05066 23.33331,2.47301 L23.33331,4.625 C23.33331,4.86363 23.353752,5.02462 23.394544,5.10795 23.435335,5.19129 23.492352,5.25473 23.565776,5.29829 23.639109,5.34185 23.724359,5.36363 23.821617,5.36363 23.862409,5.36363 23.9219,5.35748 24,5.34517 L24,5.85085 C23.809884,5.95028 23.600243,6 23.371077,6 23.217444,6 23.069861,5.94791 22.92842,5.84375 22.786887,5.73958 22.684862,5.54924 22.622346,5.27272 z M22.499971,4.72727 L22.499971,3.55397 22.242206,3.54545 C21.81944,3.54545 21.465058,3.63352 21.179031,3.80966 20.893005,3.98579 20.749996,4.22538 20.749996,4.52841 20.749996,4.73674 20.820093,4.91288 20.960279,5.05682 21.100473,5.20076 21.264767,5.27272 21.453141,5.27272 21.622358,5.27272 21.794232,5.2268 21.968765,5.13494 22.143206,5.04308 22.320305,4.90719 22.499971,4.72727 z" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_NaturalLogarithm">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="7,4,0,0" Width="1" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15,4 L16,4 16,10 15,10 z" x:Name="l" Height="6" VerticalAlignment="Top"/>
+            <Path HorizontalAlignment="Left" Margin="13,4,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 C1,2 1,6 3,8 L2,8 C0,6 0,2 2,0 z" x:Name="left_parenthesis_Copy"/>
+            <Path HorizontalAlignment="Left" Margin="19,4,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 C3,2 3,6 1,8 L0,8 C2,6 2,2 0,0" x:Name="right_parenthesis_Copy"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="15,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="4" Height="4"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M 4.54667,11L 4.54667,6.05333L 5.48,6.05333L 5.48,6.97208C 5.70264,6.64931 5.96174,6.39993 6.25729,6.22396C 6.55285,6.04799 6.86007,5.96 7.17896,5.96C 7.58826,5.96 7.92076,6.09247 8.17646,6.3574C 8.43215,6.62233 8.56,6.9891 8.56,7.45771L 8.56,11L 7.62667,11L 7.62667,7.73042C 7.62667,7.38625 7.59774,7.15924 7.5399,7.04938C 7.48205,6.93951 7.40087,6.85493 7.29635,6.79563C 7.19184,6.73632 7.08028,6.70667 6.96167,6.70667C 6.75069,6.70667 6.52271,6.77521 6.27771,6.91229C 6.03271,7.04938 5.76681,7.34153 5.48,7.78875L 5.48,11L 4.54667,11 Z " HorizontalAlignment="Left" Margin="9,6,0,0" Width="3" Height="4" VerticalAlignment="Top"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_NaturalLogarithm2">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="3,0,0,0" VerticalAlignment="Center" Width="1" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15,4 L16,4 16,10 15,10 z" x:Name="l"/>
+            <Path HorizontalAlignment="Left" Margin="9,4,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 C1,2 1,6 3,8 L2,8 C0,6 0,2 2,0 z" x:Name="left_parenthesis"/>
+            <Path HorizontalAlignment="Left" Margin="24,4,0,0" VerticalAlignment="Top" Width="2" Height="7" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 C3,2 3,6 1,8 L0,8 C2,6 2,2 0,0" x:Name="right_parenthesis"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M 4.54667,11L 4.54667,6.05333L 5.48,6.05333L 5.48,6.97208C 5.70264,6.64931 5.96174,6.39993 6.25729,6.22396C 6.55285,6.04799 6.86007,5.96 7.17896,5.96C 7.58826,5.96 7.92076,6.09247 8.17646,6.3574C 8.43215,6.62233 8.56,6.9891 8.56,7.45771L 8.56,11L 7.62667,11L 7.62667,7.73042C 7.62667,7.38625 7.59774,7.15924 7.5399,7.04938C 7.48205,6.93951 7.40087,6.85493 7.29635,6.79563C 7.19184,6.73632 7.08028,6.70667 6.96167,6.70667C 6.75069,6.70667 6.52271,6.77521 6.27771,6.91229C 6.03271,7.04938 5.76681,7.34153 5.48,7.78875L 5.48,11L 4.54667,11 Z " HorizontalAlignment="Left" Margin="5,6,0,4" Width="3" Height="4"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="11,6,13,4" Height="4"/>
+            <Path HorizontalAlignment="Left" Margin="16,1,0,0" VerticalAlignment="Center" Width="4" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 L3,0 3,2 5,2 5,3 3,3 3,5 2,5 2,3 0,3 0,2 2,2 2,0 z" x:Name="plus"/>
+            <Path HorizontalAlignment="Left" Margin="21,4,0,0" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1.1180551,1.7638898 L0,1.7638898 L0,1 C0,1 1,1 1,0 L1,0 L1.8819449,0 L1.8819449,5.1180553 L3,5.1180553 L3,6 L0,6 L0,5.1180553 L1.1180551,5.1180553 z" x:Name="_1_Copy" VerticalAlignment="Top" Height="6" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_PowerOf10">
+        <Grid>
+            <Path HorizontalAlignment="Left" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,1 L2,1 2,5 1,5 z M1.5,0 C2.5,0 3,0.5 3,1 3,2 3,4 3,5 3,5.5 2.5,6 1.5,6 0.5,6 0,5.5 0,5 0,4 0,2 0,1 0,0.5 0.5,0 1.5,0 z" Margin="13,5,0,0" VerticalAlignment="Top" Height="6" x:Name="_0"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="17,3,0,0" Height="4" Width="3" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Path HorizontalAlignment="Left" Margin="9,5,0,0" Width="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,2 L0,2 0,1 C0,1 1,1 1,0 L1,0 2,0 2,5 3,5 3,6 0,6 0,5 1,5 z" x:Name="_1" VerticalAlignment="Top" Height="6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_PowerOf2">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top" Width="4" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 C3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.5,3.375 1.5,5 1.5,5 L4,5 4,6 0,6 0,5 C0,5 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 z" x:Name="_2_Copy"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="15,3,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="4"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_PowerOfX">
+        <Grid>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M14.6,9 L14.6,6.312 12.213281,2.28 13.855114,2.28 15.385,5.1456557 16.758165,2.28 18.4,2.28 16.023721,6.312 16.02524,9 14.624017,9 z" Margin="14,8,0,0" Width="4" HorizontalAlignment="Left" Height="5" VerticalAlignment="Top" />
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="9,12,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="5" Height="7" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_ScaleByPowerOf2">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="3,14,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2.25 3,0 4,0 4,1 2.75,3 4,5 4,6 3,6 2,3.75 1,6 0,6 0,5 1.25,3 0,1 z" x:Name="X"/>
+            <Path HorizontalAlignment="Left" Margin="8,12,0,0" VerticalAlignment="Top" Width="4" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2,0 C3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.5,3.375 1.5,5 1.5,5 L4,5 4,6 0,6 0,5 C0,5 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 z" x:Name="_2"/>
+            <Path HorizontalAlignment="Left" Margin="13,10,0,0" VerticalAlignment="Top" Width="3" Height="3" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 1,1 C1,0.5 1.5,0 2,0 2.5,0 3,0.5 3,1 L3,5 2,5 2,2 C2,1 1,1 1,2 L1,5 0,5 z" x:Name="n"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_YthRootOfX">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="5.5,9.5,0,0" VerticalAlignment="Top" Width="17" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M4.4615384,13.8 L7.6923077,13.8 10.923077,19.8 14.153846,8.9999997 21.692308,9"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M14.6,9 L14.6,6.312 12.213281,2.28 13.855114,2.28 15.385,5.1456557 16.758165,2.28 18.4,2.28 16.023721,6.312 16.02524,9 14.624017,9 z" Margin="7,7,0,0" Width="4" HorizontalAlignment="Left" Height="5" VerticalAlignment="Top"/>
+            <Path Stretch="Fill" Fill="#FF000000" Data="F1 M12.6667,11 L14.5873,8.52375 12.6667,6.05333 13.880025,6.0533299 15.0904,7.86896 16.306675,6.0533299 17.4267,6.05333 15.5527,8.46979 17.52,11 16.306675,11 15.0496,9.12458 13.880025,11 12.6667,11 z" Margin="16,13,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="5" Height="6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseHyperbolicCosine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="8,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="11,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0.0,-6.5 L0.0,3.5"/>
+            <Path HorizontalAlignment="Left" Margin="12,2,0,0" VerticalAlignment="Top" Width="10" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M10,0 C5,0 5,10 10,10"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseHyperbolicCotangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="10,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="17,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="18,1,0,0" VerticalAlignment="Top" Width="7" Height="6" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,3 4.5,6 9,6"/>
+            <Path HorizontalAlignment="Left" Margin="3,7,0,0" VerticalAlignment="Top" Width="7" Height="6" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C4.5,0 9,3 9,6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseHyperbolicCosecant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="14,0.5,0,0" VerticalAlignment="Top" Width="9" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,5 4.5,6 9,6"/>
+            <Path HorizontalAlignment="Left" Margin="5,8.5,0,0" VerticalAlignment="Top" Width="9" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C4.5,0 9,1 9,6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseHyperbolicSecant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="3,10,0,0" VerticalAlignment="Top" Width="22" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="6,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="7,1,0,0" VerticalAlignment="Top" Width="18" Height="9" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,9 9,9 18,9"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseHyperbolicSine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="4,2,0,0" VerticalAlignment="Top" Width="20" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,10 C12,10 6,0 18,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_InverseHyperbolicTangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="17" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="10,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="6,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="14,1.5,0,0" VerticalAlignment="Top" Width="1" Height="11" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M1.0,3.5 L1.0,-6.5"/>
+            <Path HorizontalAlignment="Left" Margin="6.5,1,0,0" VerticalAlignment="Top" Width="8" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,12 C0,6 8,6 8,0"/>
+            <Path HorizontalAlignment="Left" Margin="22,4,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,2 L0,2 0,1 1,1 1,0 2,0 2,5 3,5 3,6 0,6 0,5 1,5 z" x:Name="_1"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_HyperbolicCosine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,10.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,8,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0,0 L24,0"/>
+            <Path HorizontalAlignment="Left" Margin="8,1,0,0" VerticalAlignment="Top" Width="12" Height="7" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,1 2,5 4,5 6,5 8,1 8,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_HyperbolicCotangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,8,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0,0 L24,0"/>
+            <Path HorizontalAlignment="Left" Margin="2,5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" StrokeDashArray="2 2" Data="M0,0 L24,0"/>
+            <Path HorizontalAlignment="Left" Margin="15,0.5,0,0" VerticalAlignment="Top" Width="9" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,3 4.5,6 9,6"/>
+            <Path HorizontalAlignment="Left" Margin="4,8.5,0,0" VerticalAlignment="Top" Width="9" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C4.5,0 9,3 9,6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_HyperbolicCosecant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="15,0.5,0,0" VerticalAlignment="Top" Width="9" Height="7" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C0,3 4.5,6 9,6"/>
+            <Path HorizontalAlignment="Left" Margin="4,6.5,0,0" VerticalAlignment="Top" Width="9" Height="7" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 C4.5,0 9,3 9,6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_HyperbolicSecant">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,11,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="5,2,0,0" VerticalAlignment="Top" Width="18" Height="9" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,10 C6,10 5,0 9,0 13,0 12,10 18,10"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_HyperbolicSine">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="24" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="13.5,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="5,1,0,0" VerticalAlignment="Top" Width="18" Height="12" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,12 C0,3 8,9 8,0"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_HyperbolicTangent">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="2,6.5,0,0" VerticalAlignment="Top" Width="17" Height="1" Fill="{x:Null}" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L1,0"/>
+            <Path Fill="{x:Null}" HorizontalAlignment="Left" Margin="10,1,0,0" VerticalAlignment="Top" Width="1" Height="12" Stretch="Fill" Stroke="#FF808080" StrokeThickness="1" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Left" Margin="2,2,0,0" VerticalAlignment="Top" Width="17" Height="10" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" StrokeThickness="1" Data="M0,10 C12,10 6,0 18,0"/>
+            <Path HorizontalAlignment="Left" Margin="22,4,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M1,2 L0,2 0,1 1,1 1,0 2,0 2,5 3,5 3,6 0,6 0,5 1,5 z" x:Name="_1"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_TickCount">
+        <Grid>
+            <Path HorizontalAlignment="Left" Margin="15,2,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15.5,2.5 L16.5,1.5 17.5,2.5 16.5,3.5 z"/>
+            <Path HorizontalAlignment="Left" Margin="9,2,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M15.5,2.5 L16.5,1.5 17.5,2.5 16.5,3.5 z"/>
+            <Ellipse HorizontalAlignment="Left" Margin="9,2,0,0" VerticalAlignment="Top" Width="10" Height="10" Fill="#FFFFFFFF" Stroke="#FF000000"/>
+            <Path HorizontalAlignment="Left" Margin="13,4,0,0" VerticalAlignment="Top" Width="4" Height="5" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,4 4,6"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Foreground_IsNotANumberOrPathOrRefnum">
+        <Grid>
+            <Path HorizontalAlignment="Left" VerticalAlignment="Top" Width="28" Height="14" Fill="{StaticResource PrimitiveFill}" Stroke="{StaticResource PrimitiveStroke}" Data="M0,0 L21,0 28,7 21,14 0,14 0,0 z"/>
+            <Path x:Name="QuestionMark" HorizontalAlignment="Left" Margin="15,0,0,0" VerticalAlignment="Center" Width="4" Height="7.5" Stretch="Fill" Fill="#FF000000" Data="F1 M 20.56,6.54875C 20.52,6.78292 20.5231,7.02871 20.44,7.25125C 20.3667,7.44754 20.2428,7.62667 20.1,7.78C 19.9496,7.94141 19.7635,8.0687 19.5738,8.18125C 19.3544,8.31136 19.1112,8.39625 18.88,8.50375L 18.88,9.4L 17.52,9.4L 17.52,8.075C 17.6935,8.02438 17.8729,7.99048 18.0406,7.92313C 18.2107,7.85484 18.3795,7.77638 18.5287,7.67C 18.9106,7.39782 19.1591,6.56077 18.7794,6.28563C 18.177,5.84916 17.3039,6.52 16.56,6.52L 16.56,5.33375C 17.6592,5.02658 19.058,4.75964 19.9825,5.42875C 20.3228,5.67501 20.3675,6.17542 20.56,6.54875 Z M 19.04,11L 17.44,11L 17.44,9.96L 19.04,9.96L 19.04,11 Z "/>
+            <Path Margin="5,0,0,0" Height="8" Width="8" VerticalAlignment="Center" HorizontalAlignment="Left" Stretch="Fill" Fill="#FF000000" Data="F1 M12.2292,6.21458 C11.8681,5.89375 11.4521,5.73333 10.9812,5.73333 10.3451,5.73333 9.8236375,5.97986 9.4791975,6.47292 9.1347475,6.96597 8.9000826,7.66597 8.9000826,8.57292 8.9000826,9.02153 9.06875,9.45208 9.21875,9.86458 L9.27083,10.0146 12.2292,6.21458 z M7.66042,12.1333 L8.475,11.0792 C7.93194,10.3819 7.66042,9.50764 7.66042,8.45625 7.66042,7.32847 7.9566,6.43715 8.54896,5.78229 9.14132,5.12743 9.94514,4.8 10.9604,4.8 11.716,4.8 12.3625,4.97639 12.9,5.32917 L13.3167,4.8 14.3271,4.8 13.5062,5.86667 C14.0535,6.53472 14.3271,7.39167 14.3271,8.4375 14.3271,9.57917 14.033,10.4806 13.4448,11.1417 12.8566,11.8028 12.0569,12.1333 11.0458,12.1333 10.2597,12.1333 9.60208,11.959 9.07292,11.6104 L8.67083,12.1333 7.66042,12.1333 z M9.74792,10.725 C10.0743,11.0417 10.4937,11.2 11.0062,11.2 11.6451,11.2 12.167322,10.9524 12.510422,10.4573 12.853422,9.96215 13.087367,9.25417 13.087367,8.33334 13.087367,7.83334 12.8993,7.35764 12.7104,6.90625 L9.74792,10.725 z"/>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

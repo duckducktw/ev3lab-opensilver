@@ -1,0 +1,12 @@
+﻿<propEdit:PropertyValueEditor x:Class="NationalInstruments.PropertyEditing.Design.UInt16PropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:propEdit="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    >
+    <propEdit:PropertyValueEditor.InlineEditorTemplate>
+        <DataTemplate>
+          <shellControls:UInt16NullableNumericTextBox Value="{Binding Path=Value, Mode=TwoWay}" InteractionMode="ButtonClicks,ArrowKeys,TextInput"/>
+        </DataTemplate>
+    </propEdit:PropertyValueEditor.InlineEditorTemplate>
+</propEdit:PropertyValueEditor>

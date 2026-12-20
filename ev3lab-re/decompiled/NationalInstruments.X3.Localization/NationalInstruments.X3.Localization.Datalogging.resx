@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SectionAnalysisIntegralColumnHeader" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisStdDeviationColumnHeader" xml:space="preserve"><value /></data>
+  <data name="PointAnalysisValueColumnHeader" xml:space="preserve"><value /></data>
+  <data name="PointAnalysisTitleText" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisCurveFitColumnHeader" xml:space="preserve"><value /></data>
+  <data name="CommonLogFunctionText" xml:space="preserve"><value /></data>
+  <data name="PredictionPowerFormulaText" xml:space="preserve"><value /></data>
+  <data name="DerivativeFunctionText" xml:space="preserve"><value /></data>
+  <data name="CosineFunctionText" xml:space="preserve"><value /></data>
+  <data name="SineFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipDatasetName" xml:space="preserve"><value /></data>
+  <data name="CeilingFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipDatasetCalculation" xml:space="preserve"><value /></data>
+  <data name="SecondsText" xml:space="preserve"><value /></data>
+  <data name="DivideFunctionText" xml:space="preserve"><value /></data>
+  <data name="MaximumFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipHideDataset" xml:space="preserve"><value /></data>
+  <data name="RateLabel" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisMeanColumnHeader" xml:space="preserve"><value /></data>
+  <data name="TooltipCalculatedDatasetName" xml:space="preserve"><value /></data>
+  <data name="TooltipCalculatedDatasetUnit" xml:space="preserve"><value /></data>
+  <data name="AverageFunctionText" xml:space="preserve"><value /></data>
+  <data name="MultiplyFunctionText" xml:space="preserve"><value /></data>
+  <data name="AbsoluteValueFunctionText" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisNameColumnHeader" xml:space="preserve"><value /></data>
+  <data name="SecondsPerSampleText" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisStartLabel" xml:space="preserve"><value /></data>
+  <data name="PredictionFirstOrderFormulaText" xml:space="preserve"><value /></data>
+  <data name="TooltipHideZones" xml:space="preserve"><value /></data>
+  <data name="PredictionThirdOrderFormulaText" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisMinColumnHeader" xml:space="preserve"><value /></data>
+  <data name="TangentFunctionText" xml:space="preserve"><value /></data>
+  <data name="CurveFit1stOrderText" xml:space="preserve"><value /></data>
+  <data name="TooltipFunction" xml:space="preserve"><value /></data>
+  <data name="SubtractFunctionText" xml:space="preserve"><value /></data>
+  <data name="AddFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipShowDataset" xml:space="preserve"><value /></data>
+  <data name="TooltipFullScale" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisXAxisPositionLabel" xml:space="preserve"><value /></data>
+  <data name="PointAnalysisXAxisPositionLabel" xml:space="preserve"><value /></data>
+  <data name="TooltipCircleZone" xml:space="preserve"><value /></data>
+  <data name="CalculateButtonText" xml:space="preserve"><value /></data>
+  <data name="RoundFunctionText" xml:space="preserve"><value /></data>
+  <data name="PredictionNaturalLogFormulaText" xml:space="preserve"><value /></data>
+  <data name="TooltipSquareZone" xml:space="preserve"><value /></data>
+  <data name="PredictionTangentFormulaText" xml:space="preserve"><value /></data>
+  <data name="TooltipMoveDatasetToAxis" xml:space="preserve"><value /></data>
+  <data name="PredictionCancelButtonText" xml:space="preserve"><value /></data>
+  <data name="TooltipPencil" xml:space="preserve"><value /></data>
+  <data name="CalculatedDatasetBaseName" xml:space="preserve"><value /></data>
+  <data name="PredictionInverseTangentFormulaText" xml:space="preserve"><value /></data>
+  <data name="TooltipOpenGraphProgrammingPalette" xml:space="preserve"><value /></data>
+  <data name="NaturalLogFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipDatasetTable" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisEndLabel" xml:space="preserve"><value /></data>
+  <data name="PredictionInverseProportionalityFormulaText" xml:space="preserve"><value /></data>
+  <data name="TooltipSensor" xml:space="preserve"><value /></data>
+  <data name="MinimumFunctionText" xml:space="preserve"><value /></data>
+  <data name="PredictionNameLabel" xml:space="preserve"><value /></data>
+  <data name="PredictionTypeLabel" xml:space="preserve"><value /></data>
+  <data name="PredictionCosineFormulaText" xml:space="preserve"><value /></data>
+  <data name="PointAnalysisNameColumnHeader" xml:space="preserve"><value /></data>
+  <data name="TooltipSensorUnit" xml:space="preserve"><value /></data>
+  <data name="TooltipRemoveSensor" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisMaxColumnHeader" xml:space="preserve"><value /></data>
+  <data name="TooltipPort" xml:space="preserve"><value /></data>
+  <data name="TooltipMode" xml:space="preserve"><value /></data>
+  <data name="PredictionOKButtonText" xml:space="preserve"><value /></data>
+  <data name="InverseTangent2FunctionText" xml:space="preserve"><value /></data>
+  <data name="CalculatedDatasetUnitsDefaultText" xml:space="preserve"><value /></data>
+  <data name="PredictionApplyButtonText" xml:space="preserve"><value /></data>
+  <data name="PredictionExponentialFormulaText" xml:space="preserve"><value /></data>
+  <data name="PredictionSecondOrderFormulaText" xml:space="preserve"><value /></data>
+  <data name="SensorSetupHeader" xml:space="preserve"><value /></data>
+  <data name="PredictionCommonLogFormulaText" xml:space="preserve"><value /></data>
+  <data name="DatasetCalculationDatasetsHeader" xml:space="preserve"><value /></data>
+  <data name="TooltipMinimumValue" xml:space="preserve"><value /></data>
+  <data name="TooltipStarZone" xml:space="preserve"><value /></data>
+  <data name="TooltipColorAndPlotStyle" xml:space="preserve"><value /></data>
+  <data name="SquareRootFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipYUnit" xml:space="preserve"><value /></data>
+  <data name="ExperimentUnitsSetupHeader" xml:space="preserve"><value /></data>
+  <data name="TooltipXUnit" xml:space="preserve"><value /></data>
+  <data name="PredictionSineFormulaText" xml:space="preserve"><value /></data>
+  <data name="TooltipColor" xml:space="preserve"><value /></data>
+  <data name="CommentTitleText" xml:space="preserve"><value /></data>
+  <data name="TooltipShowZones" xml:space="preserve"><value /></data>
+  <data name="PredictionPencilLabel" xml:space="preserve"><value /></data>
+  <data name="CurveFitNoneText" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisTitleText" xml:space="preserve"><value /></data>
+  <data name="DurationLabel" xml:space="preserve"><value /></data>
+  <data name="TooltipThresholdLine" xml:space="preserve"><value /></data>
+  <data name="SamplesPerSecondText" xml:space="preserve"><value /></data>
+  <data name="FloorFunctionText" xml:space="preserve"><value /></data>
+  <data name="TooltipMaximumValue" xml:space="preserve"><value /></data>
+  <data name="MinutesText" xml:space="preserve"><value /></data>
+  <data name="CurveFit3rdOrderText" xml:space="preserve"><value /></data>
+  <data name="TooltipThresholdValue" xml:space="preserve"><value /></data>
+  <data name="PredictionSensorLabel" xml:space="preserve"><value /></data>
+  <data name="TooltipExperimentConfiguration" xml:space="preserve"><value /></data>
+  <data name="SectionAnalysisMedianColumnHeader" xml:space="preserve"><value /></data>
+  <data name="CurveFit2ndOrderText" xml:space="preserve"><value /></data>
+  <data name="GraphProgramSelectSensorHeader" xml:space="preserve"><value /></data>
+  <data name="TooltipRemoveDataset" xml:space="preserve"><value /></data>
+  <data name="TooltipGraphProgramming" xml:space="preserve"><value /></data>
+  <data name="TooltipAutoScale" xml:space="preserve"><value /></data>
+  </root>

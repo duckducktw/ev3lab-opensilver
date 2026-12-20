@@ -1,0 +1,26 @@
+﻿<UserControl x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.ArcSweepPropertyEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"
+             xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+             xmlns:prim="clr-namespace:System.Windows.Controls.Primitives;assembly=System.Windows.Controls"
+             xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             >
+
+    <Grid x:Name="LayoutRoot" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="Start Angle: "/>
+        <TextBlock Text="Sweep Angle: " Grid.Row="1"/>
+        <shellControls:DoubleNullableNumericTextBox x:Name="_angleStart" Value="{Binding StartAngle, Mode=TwoWay}" Grid.Column="1" Grid.Row="0" Range="0,360"/>
+        <shellControls:DoubleNullableNumericTextBox x:Name="_angleSweep" Value="{Binding SweepAngle, Mode=TwoWay}" Grid.Column="1" Grid.Row="1" Range="-360,360"/>
+    </Grid>
+</UserControl>

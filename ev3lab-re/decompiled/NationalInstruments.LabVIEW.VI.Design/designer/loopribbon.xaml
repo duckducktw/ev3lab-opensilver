@@ -1,0 +1,21 @@
+﻿<smRibbon:RibbonTab x:Class="NationalInstruments.LabVIEW.VI.Designer.LoopRibbon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Configuration">
+    <smRibbon:RibbonGroup Header="Create">
+        <smRibbon:RibbonButton x:Name="_addShift" Size="Large"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup x:Name="_replaceGroup" Header="Replace">
+        <smRibbon:RibbonButton x:Name="_replaceWithWhile" Size="Large"/>
+        <smRibbon:RibbonButton x:Name="_replaceWithFor" Size="Large"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup Header="Structure">
+        <smRibbon:RibbonToggleButton x:Name="_autoGrow" Size="Large"/>
+        <smRibbon:RibbonButton x:Name="_removeStructure" Size="Large"/>
+    </smRibbon:RibbonGroup>
+    <smRibbon:RibbonGroup x:Name="_conditionGroup" Header="Loop Condition">
+        <smRibbon:RibbonToggleButton x:Name="_stopIfTrue" Size="Medium"/>
+        <smRibbon:RibbonToggleButton x:Name="_continueIfTrue" Size="Medium"/>
+    </smRibbon:RibbonGroup>
+</smRibbon:RibbonTab>

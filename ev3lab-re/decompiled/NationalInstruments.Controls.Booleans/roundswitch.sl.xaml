@@ -1,0 +1,184 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niBooleans="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls;component/Themes/Brushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="niBooleans:RoundSwitch">
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="BorderBrush" Value="{StaticResource System-BorderBrush}" />
+        <Setter Property="Background" Value="#FF1F3B53" />
+        <Setter Property="FalseContent" Value="Off" />
+        <Setter Property="TrueContent" Value="On" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niBooleans:RoundSwitch">
+                    <niPrimitives:AspectRatioContainer AspectRatio="1">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="BoolStates">
+                                <VisualState x:Name="FalseState">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="PART_buttonTrue">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Collapsed</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="PART_buttonFalse">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Visible</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Control.FontWeight)" Storyboard.TargetName="PART_contentFalse">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <FontWeight>Bold</FontWeight>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="TrueState">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Control.FontWeight)" Storyboard.TargetName="PART_contentTrue">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <FontWeight>Bold</FontWeight>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="PART_buttonFalse">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Collapsed</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <!-- The LimitedInfinityPanel is necessary for the case when this control is placed in a Grid cell with size Auto for both row and column. Without
+                        this, the text ends up drawing on the switch instead of in the space above the switch. -->
+                        <niPrimitives:LimitedInfinityPanel PreferredWidth="100" PreferredHeight="100" BaseSize="11" ScaledSize="{TemplateBinding FontSize}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.022*" />
+                                    <ColumnDefinition Width="0.193*" />
+                                    <ColumnDefinition Width="0.568*" />
+                                    <ColumnDefinition Width="0.174*" />
+                                    <ColumnDefinition Width="0.043*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="0.076*" />
+                                    <RowDefinition Height="0.175*" />
+                                    <RowDefinition Height="0.749*" />
+                                </Grid.RowDefinitions>
+                                <Grid x:Name="PART_buttonTrue" Grid.ColumnSpan="5" Grid.RowSpan="3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.272*" />
+                                        <ColumnDefinition Width="0.609*" />
+                                        <ColumnDefinition Width="0.12*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="0.141*" />
+                                        <RowDefinition Height="0.816*" />
+                                        <RowDefinition Height="0.043*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Column="1" Margin="0" Grid.Row="1" RenderTransformOrigin="0.5,0.5" UseLayoutRounding="False">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="0.018*" />
+                                            <ColumnDefinition Width="0.018*" />
+                                            <ColumnDefinition Width="0.926*" />
+                                            <ColumnDefinition Width="0.02*" />
+                                            <ColumnDefinition Width="0.018*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="0.013*" />
+                                            <RowDefinition Height="0.013*" />
+                                            <RowDefinition Height="0.947*" />
+                                            <RowDefinition Height="0.013*" />
+                                            <RowDefinition Height="0.013*" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.RenderTransform>
+                                            <CompositeTransform Rotation="45" />
+                                        </Grid.RenderTransform>
+                                        <Path Grid.ColumnSpan="5" Data="F1 M 130,128C 130,143.464 117.464,156 102,156C 86.536,156 74,143.464 74,128C 74,112.54 85.3736,102.931 95.8999,100.666L 97.4792,82.9553C 97.4792,81.8754 98.3546,81 99.4345,81L 104.648,81C 105.728,81 106.648,81.8754 106.648,82.9553L 108.185,100.685C 118.405,102.743 130,112.54 130,128 Z " Grid.RowSpan="5" Stretch="Fill" UseLayoutRounding="False" Fill="{TemplateBinding BorderBrush}" />
+                                        <Path Grid.ColumnSpan="3" Grid.Column="1" Data="F1 M 128.999,128C 128.999,142.91 116.921,155 102,155C 87.0924,155 75.0003,142.91 75.0003,128C 75.0003,113.082 86.509,103.176 96.8423,101.504L 98.4465,82.9999C 98.4465,82.4514 98.8834,81.9937 99.4309,81.9937L 104.65,81.9999C 105.197,81.9999 105.637,82.4516 105.637,82.9999L 107.191,101.514C 117.592,103.217 128.999,113.082 128.999,128 Z " Fill="#FFFFFFFF" Margin="0" Grid.Row="1" Grid.RowSpan="3" Stretch="Fill" UseLayoutRounding="False" />
+                                        <Path Grid.Column="2" Data="F1 M 128,128C 128,142.361 116.368,154 102,154C 87.6406,154 76,142.368 76,128C 76,113.618 87.0403,103.926 97.8632,102.321L 99.4308,82.9999L 104.65,82.9999L 106.186,102.347C 116.848,103.827 128,113.639 128,128 Z " Fill="{TemplateBinding Background}" Margin="0" Grid.Row="2" Stretch="Fill" UseLayoutRounding="False" />
+                                        <Path Grid.Column="2" Data="F1 M 128,128C 128,142.361 116.368,154 102,154C 87.6406,154 76,142.368 76,128C 76,113.618 87.0403,103.926 97.8632,102.321L 99.4308,82.9999L 104.65,82.9999L 106.186,102.347C 116.848,103.827 128,113.639 128,128 Z " Margin="0" Grid.Row="2" Stretch="Fill" UseLayoutRounding="False">
+                                            <Path.Fill>
+                                                <LinearGradientBrush EndPoint="0.844,0.901" StartPoint="0.132,0.384">
+                                                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                                    <GradientStop Color="#FAFFFFFF" Offset="0.374257" />
+                                                    <GradientStop Color="#E5FFFFFF" Offset="0.625743" />
+                                                    <GradientStop Color="#C7FFFFFF" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Path.Fill>
+                                        </Path>
+                                    </Grid>
+                                </Grid>
+                                <Grid x:Name="PART_buttonFalse" Grid.ColumnSpan="5" Grid.RowSpan="3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.12*" />
+                                        <ColumnDefinition Width="0.61*" />
+                                        <ColumnDefinition Width="0.27*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="0.141*" />
+                                        <RowDefinition Height="0.816*" />
+                                        <RowDefinition Height="0.043*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Column="1" Margin="0" Grid.Row="1" RenderTransformOrigin="0.5,0.5" UseLayoutRounding="False">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="0.018*" />
+                                            <ColumnDefinition Width="0.018*" />
+                                            <ColumnDefinition Width="0.926*" />
+                                            <ColumnDefinition Width="0.02*" />
+                                            <ColumnDefinition Width="0.018*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="0.013*" />
+                                            <RowDefinition Height="0.013*" />
+                                            <RowDefinition Height="0.947*" />
+                                            <RowDefinition Height="0.013*" />
+                                            <RowDefinition Height="0.013*" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.RenderTransform>
+                                            <CompositeTransform Rotation="-45" />
+                                        </Grid.RenderTransform>
+                                        <Path Grid.ColumnSpan="5" Data="F1 M 130,128C 130,143.464 117.464,156 102,156C 86.536,156 74,143.464 74,128C 74,112.54 85.3736,102.931 95.8999,100.666L 97.4792,82.9553C 97.4792,81.8754 98.3546,81 99.4345,81L 104.648,81C 105.728,81 106.648,81.8754 106.648,82.9553L 108.185,100.685C 118.405,102.743 130,112.54 130,128 Z " Grid.RowSpan="5" Stretch="Fill" UseLayoutRounding="False" Fill="{TemplateBinding BorderBrush}" />
+                                        <Path Grid.ColumnSpan="3" Grid.Column="1" Data="F1 M 128.999,128C 128.999,142.91 116.921,155 102,155C 87.0924,155 75.0003,142.91 75.0003,128C 75.0003,113.082 86.509,103.176 96.8423,101.504L 98.4465,82.9999C 98.4465,82.4514 98.8834,81.9937 99.4309,81.9937L 104.65,81.9999C 105.197,81.9999 105.637,82.4516 105.637,82.9999L 107.191,101.514C 117.592,103.217 128.999,113.082 128.999,128 Z " Fill="#FFFFFFFF" Margin="0" Grid.Row="1" Grid.RowSpan="3" Stretch="Fill" UseLayoutRounding="False" />
+                                        <Path Grid.Column="2" Data="F1 M 128,128C 128,142.361 116.368,154 102,154C 87.6406,154 76,142.368 76,128C 76,113.618 87.0403,103.926 97.8632,102.321L 99.4308,82.9999L 104.65,82.9999L 106.186,102.347C 116.848,103.827 128,113.639 128,128 Z " Fill="{TemplateBinding Background}" Margin="0" Grid.Row="2" Stretch="Fill" UseLayoutRounding="False" />
+                                        <Path Grid.Column="2" Data="F1 M 128,128C 128,142.361 116.368,154 102,154C 87.6406,154 76,142.368 76,128C 76,113.618 87.0403,103.926 97.8632,102.321L 99.4308,82.9999L 104.65,82.9999L 106.186,102.347C 116.848,103.827 128,113.639 128,128 Z " Margin="0" Grid.Row="2" Stretch="Fill" UseLayoutRounding="False">
+                                            <Path.Fill>
+                                                <LinearGradientBrush EndPoint="0.149,0.892" StartPoint="0.853,0.376">
+                                                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                                    <GradientStop Color="#FAFFFFFF" Offset="0.374257" />
+                                                    <GradientStop Color="#E5FFFFFF" Offset="0.625743" />
+                                                    <GradientStop Color="#C7FFFFFF" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Path.Fill>
+                                        </Path>
+                                    </Grid>
+                                </Grid>
+                                <ContentControl x:Name="PART_contentFalse" Foreground="{TemplateBinding Foreground}" Grid.Column="1" HorizontalAlignment="Right" Grid.Row="1" RenderTransformOrigin="0.5,0.5" Visibility="{TemplateBinding ContentVisibility}">
+                                    <ContentPresenter Content="{TemplateBinding FalseContent}" />
+                                </ContentControl>
+                                <ContentControl x:Name="PART_contentTrue" Foreground="{TemplateBinding Foreground}" Grid.Column="3" HorizontalAlignment="Left" Grid.Row="1" RenderTransformOrigin="0.5,0.5" Visibility="{TemplateBinding ContentVisibility}">
+                                    <ContentPresenter Content="{TemplateBinding TrueContent}" />
+                                </ContentControl>
+                            </Grid>
+                        </niPrimitives:LimitedInfinityPanel>
+                    </niPrimitives:AspectRatioContainer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

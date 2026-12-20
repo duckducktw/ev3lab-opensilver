@@ -1,0 +1,175 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.DataLogExperiment.Views</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="dataloggingportal/annotationcontrol.xaml" />
+    <Resource Remove="dataloggingportal/axiseditorcontrol.xaml" />
+    <Resource Remove="dataloggingportal/axiseditorminiaxiscontrol.xaml" />
+    <Resource Remove="dataloggingportal/axiseditorpopupcontrol.xaml" />
+    <Resource Remove="dataloggingportal/colorpicker.xaml" />
+    <Resource Remove="dataloggingportal/curvefitcontrol.xaml" />
+    <Resource Remove="dataloggingportal/curvefitpopupcontrol.xaml" />
+    <Resource Remove="dataloggingportal/datalogdatatablecontrol.xaml" />
+    <Resource Remove="dataloggingportal/dataloggingportal.xaml" />
+    <Resource Remove="dataloggingportal/dataloghorizontalaxiscontrol.xaml" />
+    <Resource Remove="dataloggingportal/datalogstyles.xaml" />
+    <Resource Remove="dataloggingportal/datalogverticalaxiscontrol.xaml" />
+    <Resource Remove="dataloggingportal/datasetcalculatorcontrol.xaml" />
+    <Resource Remove="dataloggingportal/multiplotcursorwindowcontrol.xaml" />
+    <Resource Remove="dataloggingportal/paletteequivalent.xaml" />
+    <Resource Remove="dataloggingportal/plotstyleeditorcontrol.xaml" />
+    <Resource Remove="dataloggingportal/plotstyleeditorpopupcontrol.xaml" />
+    <Resource Remove="dataloggingportal/predictionchildwindow.xaml" />
+    <Resource Remove="dataloggingportal/rangecursorwindowcontrol.xaml" />
+    <Resource Remove="dataloggingportal/resources/axisswitcherplusicon.png" />
+    <Resource Remove="dataloggingportal/resources/calculatedaxisicon.png" />
+    <Resource Remove="dataloggingportal/resources/calculateddataseticon.png" />
+    <Resource Remove="dataloggingportal/resources/genericaxisicon.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-dataset-selected.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-dataset.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-datasetmanipulation-selected.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-datasetmanipulation.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-graphprog-selected.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-graphprog.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-setuptab-selected.png" />
+    <Resource Remove="dataloggingportal/resources/interface-datalogging-setuptab.png" />
+    <Resource Remove="dataloggingportal/resources/interface_pencilpredictions_type.png" />
+    <Resource Remove="dataloggingportal/resources/interface_pencilprediction_formula.png" />
+    <Resource Remove="dataloggingportal/resources/interface_pencilprediction_name.png" />
+    <Resource Remove="dataloggingportal/resources/interface_pencilprediction_pencil.png" />
+    <Resource Remove="dataloggingportal/resources/interface_pencilprediction_sensor.png" />
+    <Resource Remove="dataloggingportal/resources/pan_32x32.png" />
+    <Resource Remove="dataloggingportal/resources/pencilcursor_32x32.png" />
+    <Resource Remove="dataloggingportal/resources/pencilpredictionicon.png" />
+    <Resource Remove="dataloggingportal/resources/rate_too_high_icon.png" />
+    <Resource Remove="dataloggingportal/triggercontrol.xaml" />
+    <Resource Remove="dataloggingportal/zoneiconcontrol.xaml" />
+    <Resource Remove="design/datalogexperimentdocumenteditcontrol.xaml" />
+    <Resource Include="dataloggingportal/annotationcontrol.xaml" LogicalName="dataloggingportal/annotationcontrol.xaml" />
+    <Resource Include="dataloggingportal/axiseditorcontrol.xaml" LogicalName="dataloggingportal/axiseditorcontrol.xaml" />
+    <Resource Include="dataloggingportal/axiseditorminiaxiscontrol.xaml" LogicalName="dataloggingportal/axiseditorminiaxiscontrol.xaml" />
+    <Resource Include="dataloggingportal/axiseditorpopupcontrol.xaml" LogicalName="dataloggingportal/axiseditorpopupcontrol.xaml" />
+    <Resource Include="dataloggingportal/colorpicker.xaml" LogicalName="dataloggingportal/colorpicker.xaml" />
+    <Resource Include="dataloggingportal/curvefitcontrol.xaml" LogicalName="dataloggingportal/curvefitcontrol.xaml" />
+    <Resource Include="dataloggingportal/curvefitpopupcontrol.xaml" LogicalName="dataloggingportal/curvefitpopupcontrol.xaml" />
+    <Resource Include="dataloggingportal/datalogdatatablecontrol.xaml" LogicalName="dataloggingportal/datalogdatatablecontrol.xaml" />
+    <Resource Include="dataloggingportal/dataloggingportal.xaml" LogicalName="dataloggingportal/dataloggingportal.xaml" />
+    <Resource Include="dataloggingportal/dataloghorizontalaxiscontrol.xaml" LogicalName="dataloggingportal/dataloghorizontalaxiscontrol.xaml" />
+    <Resource Include="dataloggingportal/datalogstyles.xaml" LogicalName="dataloggingportal/datalogstyles.xaml" />
+    <Resource Include="dataloggingportal/datalogverticalaxiscontrol.xaml" LogicalName="dataloggingportal/datalogverticalaxiscontrol.xaml" />
+    <Resource Include="dataloggingportal/datasetcalculatorcontrol.xaml" LogicalName="dataloggingportal/datasetcalculatorcontrol.xaml" />
+    <Resource Include="dataloggingportal/multiplotcursorwindowcontrol.xaml" LogicalName="dataloggingportal/multiplotcursorwindowcontrol.xaml" />
+    <Resource Include="dataloggingportal/paletteequivalent.xaml" LogicalName="dataloggingportal/paletteequivalent.xaml" />
+    <Resource Include="dataloggingportal/plotstyleeditorcontrol.xaml" LogicalName="dataloggingportal/plotstyleeditorcontrol.xaml" />
+    <Resource Include="dataloggingportal/plotstyleeditorpopupcontrol.xaml" LogicalName="dataloggingportal/plotstyleeditorpopupcontrol.xaml" />
+    <Resource Include="dataloggingportal/predictionchildwindow.xaml" LogicalName="dataloggingportal/predictionchildwindow.xaml" />
+    <Resource Include="dataloggingportal/rangecursorwindowcontrol.xaml" LogicalName="dataloggingportal/rangecursorwindowcontrol.xaml" />
+    <Resource Include="dataloggingportal/resources/axisswitcherplusicon.png" LogicalName="dataloggingportal/resources/axisswitcherplusicon.png" />
+    <Resource Include="dataloggingportal/resources/calculatedaxisicon.png" LogicalName="dataloggingportal/resources/calculatedaxisicon.png" />
+    <Resource Include="dataloggingportal/resources/calculateddataseticon.png" LogicalName="dataloggingportal/resources/calculateddataseticon.png" />
+    <Resource Include="dataloggingportal/resources/genericaxisicon.png" LogicalName="dataloggingportal/resources/genericaxisicon.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-dataset-selected.png" LogicalName="dataloggingportal/resources/interface-datalogging-dataset-selected.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-dataset.png" LogicalName="dataloggingportal/resources/interface-datalogging-dataset.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-datasetmanipulation-selected.png" LogicalName="dataloggingportal/resources/interface-datalogging-datasetmanipulation-selected.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-datasetmanipulation.png" LogicalName="dataloggingportal/resources/interface-datalogging-datasetmanipulation.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-graphprog-selected.png" LogicalName="dataloggingportal/resources/interface-datalogging-graphprog-selected.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-graphprog.png" LogicalName="dataloggingportal/resources/interface-datalogging-graphprog.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-setuptab-selected.png" LogicalName="dataloggingportal/resources/interface-datalogging-setuptab-selected.png" />
+    <Resource Include="dataloggingportal/resources/interface-datalogging-setuptab.png" LogicalName="dataloggingportal/resources/interface-datalogging-setuptab.png" />
+    <Resource Include="dataloggingportal/resources/interface_pencilpredictions_type.png" LogicalName="dataloggingportal/resources/interface_pencilpredictions_type.png" />
+    <Resource Include="dataloggingportal/resources/interface_pencilprediction_formula.png" LogicalName="dataloggingportal/resources/interface_pencilprediction_formula.png" />
+    <Resource Include="dataloggingportal/resources/interface_pencilprediction_name.png" LogicalName="dataloggingportal/resources/interface_pencilprediction_name.png" />
+    <Resource Include="dataloggingportal/resources/interface_pencilprediction_pencil.png" LogicalName="dataloggingportal/resources/interface_pencilprediction_pencil.png" />
+    <Resource Include="dataloggingportal/resources/interface_pencilprediction_sensor.png" LogicalName="dataloggingportal/resources/interface_pencilprediction_sensor.png" />
+    <Resource Include="dataloggingportal/resources/pan_32x32.png" LogicalName="dataloggingportal/resources/pan_32x32.png" />
+    <Resource Include="dataloggingportal/resources/pencilcursor_32x32.png" LogicalName="dataloggingportal/resources/pencilcursor_32x32.png" />
+    <Resource Include="dataloggingportal/resources/pencilpredictionicon.png" LogicalName="dataloggingportal/resources/pencilpredictionicon.png" />
+    <Resource Include="dataloggingportal/resources/rate_too_high_icon.png" LogicalName="dataloggingportal/resources/rate_too_high_icon.png" />
+    <Resource Include="dataloggingportal/triggercontrol.xaml" LogicalName="dataloggingportal/triggercontrol.xaml" />
+    <Resource Include="dataloggingportal/zoneiconcontrol.xaml" LogicalName="dataloggingportal/zoneiconcontrol.xaml" />
+    <Resource Include="design/datalogexperimentdocumenteditcontrol.xaml" LogicalName="design/datalogexperimentdocumenteditcontrol.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Base">
+      <HintPath>xap/NationalInstruments.X3.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.DataLogExperiment.DataServices">
+      <HintPath>xap/NationalInstruments.X3.DataLogExperiment.DataServices.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Model">
+      <HintPath>xap/NationalInstruments.X3.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Graphs">
+      <HintPath>xap/NationalInstruments.Controls.Graphs.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.DataLogExperiment.ViewModels">
+      <HintPath>xap/NationalInstruments.X3.DataLogExperiment.ViewModels.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.ClientInterfaces">
+      <HintPath>xap/NationalInstruments.X3.ClientInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Shell">
+      <HintPath>xap/NationalInstruments.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.LabVIEW.VI.Design">
+      <HintPath>xap/NationalInstruments.LabVIEW.VI.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Localization">
+      <HintPath>xap/NationalInstruments.X3.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.ContextHelp.Associations">
+      <HintPath>xap/NationalInstruments.ContextHelp.Associations.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools.IO.Png">
+      <HintPath>xap/ImageTools.IO.Png.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools">
+      <HintPath>xap/ImageTools.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageTools.Utils">
+      <HintPath>xap/ImageTools.Utils.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.Shared">
+      <HintPath>xap/NationalInstruments.X3.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.App">
+      <HintPath>xap/NationalInstruments.X3.App.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

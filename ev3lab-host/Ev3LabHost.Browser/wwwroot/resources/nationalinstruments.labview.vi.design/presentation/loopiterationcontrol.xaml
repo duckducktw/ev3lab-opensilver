@@ -1,0 +1,13 @@
+﻿<UserControl
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	x:Class="NationalInstruments.LabVIEW.VI.Design.LoopIterationControl"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+	Width="14" 
+    Height="14"
+    >
+    <Grid x:Name="LayoutRoot">
+		<Rectangle Fill="#FFFFFFFF" Stroke="#FF0026FF"/>
+		<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Calibri" FontSize="11" FontWeight="Bold" Foreground="#FF0026FF" Text="i" TextWrapping="Wrap"/>
+	</Grid>
+</UserControl>

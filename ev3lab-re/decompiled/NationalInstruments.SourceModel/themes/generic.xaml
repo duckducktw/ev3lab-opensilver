@@ -1,0 +1,200 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"
+    xmlns:Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"               
+    xmlns:divelementsPrimitives="clr-namespace:Divelements.SandDock.Primitives;assembly=Divelements.SandDock"
+    xmlns:coreSilverlight="clr-namespace:System.Windows.Documents;assembly=NationalInstruments.Core"             
+    xmlns:SilverlightSupport="clr-namespace:NationalInstruments.SourceModel.SilverlightSupport"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesign="clr-namespace:NationalInstruments.SourceModel.Designer"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell"
+    xmlns:smProjects="clr-namespace:NationalInstruments.SourceModel.Envoys"
+    xmlns:Storage="clr-namespace:NationalInstruments.SourceModel.Storage"
+    >
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.SourceModel;component/Themes/common.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    
+    <smDesign:JointsToPathDataConverter x:Key="JointsToPathData"/>
+
+    <Style TargetType="smDesign:ManhattanWireSegmentHighlight">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="smDesign:ManhattanWireSegmentHighlight">
+                    <Rectangle x:Name="PART_wireSegmentHighlight" StrokeThickness="0.5" StrokeLineJoin="Miter"
+                                                Stroke="Transparent" Fill="Transparent"
+                                                StrokeDashArray="10,4"
+                                                HorizontalAlignment="Stretch"
+                                                VerticalAlignment="Stretch"
+                                                />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <Style TargetType="smDesign:WireControl">
+        <Setter Property="Height" Value="0" />
+        <Setter Property="Width" Value="0" />
+        <Setter Property="Canvas.ZIndex" Value="1" />
+        <Setter Property="smDesign:DesignerNodeProperties.ShowTerminals" Value="True" />
+        <Setter Property="smDesign:DesignerNodeProperties.Moveable" Value="True" />
+        <Setter Property="smDesign:DesignerNodeProperties.SnapTo" Value="False" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="smDesign:WireControl">
+                    <Canvas x:Name="PART_pathCanvas">
+                        <!--This path creates a visible separation between crossing wires-->
+                        <Path 
+                            StrokeLineJoin="Round" Stroke="White" IsHitTestVisible="True"
+                            StrokeThickness="{TemplateBinding OuterWireStrokeThickness}"
+                            Data="{Binding OuterPathData}">
+                        </Path>
+
+                        <Path x:Name="PART_innerWire"
+                            StrokeThickness="{TemplateBinding InnerWireStrokeThickness}"
+                            StrokeLineJoin="Round" IsHitTestVisible="True"
+                            StrokeDashArray="{TemplateBinding InnerWireStrokeDashArray}"
+                            Stroke="{TemplateBinding Stroke}"
+                            Data="{Binding InnerPathData}">
+                        </Path>
+
+                            <!--<ItemsControl x:Name="PART_endpoints" ItemsSource="{Binding Path=Terminals}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <ContentPresenter Content="{Binding Source={StaticResource self}, Path=Value.EndpointVisual}" 
+                                      smDesign:OffsetCanvas.Left="{Binding Path=Joint.X}"
+                                      smDesign:OffsetCanvas.Top="{Binding Path=Joint.Y}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <smDesign:OffsetCanvas AutoOffsetEnabled="false"></smDesign:OffsetCanvas>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>-->
+                    </Canvas>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="smDesign:DesignerEditControl" >
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="smDesign:DesignerEditControl">
+                    <Grid Background="#FFF2F2F2">
+                        <Grid Background="#FFF2F2F2">
+                            <Rectangle Margin="0,0,0,0">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="#FFF2F2F2" Offset="0"/>
+                                        <GradientStop Color="#FFF2F2F2" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                        </Grid>
+                        <ScrollViewer IsTabStop="False" x:Name="PART_editCanvasScrollViewer" BorderThickness="0"
+                            Padding="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                            >
+
+                            <coreSilverlight:AdornerDecorator x:Name="PART_designerDecorator">
+                                <divelementsPrimitives:LayoutTransformControl x:Name="PART_layoutTransformControl">
+                                    <Grid Background="{x:Null}">
+                                        <smDesign:GridCanvas Background="White" x:Name="PART_gridCanvas"></smDesign:GridCanvas>
+                                        <Grid x:Name="PART_toolContainer" Background="Transparent">
+                                            <Grid x:Name="PART_contentRoot" Background="Transparent">
+                                            </Grid>
+                                        </Grid>
+                                        <smDesign:DesigntimeCanvas x:Name="PART_designtimeCanvas"></smDesign:DesigntimeCanvas>
+                                    </Grid>
+                                </divelementsPrimitives:LayoutTransformControl>
+                            </coreSilverlight:AdornerDecorator>
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Storage:MyDocumentsFileControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Storage:MyDocumentsFileControl">
+                    <Grid Background="White">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding AliasFolderPath}" FontSize="12" FontWeight="Bold" Margin="4"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="4,4,10,4">
+                                <shellControls:PopupButton x:Name="Part_NavigateUpButton" Margin="0,0,4,0" VerticalAlignment="Center" ToolTipService.ToolTip="Navigate Up">
+                                    <Image Source="/NationalInstruments.SourceModel;component/Resources/UpFolder_16x16.png" />
+                                </shellControls:PopupButton>
+                                <shellControls:PopupButton x:Name="Part_NewFolderButton" VerticalAlignment="Center" ToolTipService.ToolTip="New Folder...">
+                                    <Image Source="/NationalInstruments.SourceModel;component/Resources/NewFolder_16x16.png" />
+                                </shellControls:PopupButton>
+                            </StackPanel>
+                        </Grid>
+                        <ListBox x:Name="Part_FileList" Margin="10,2,10,4" Grid.Row="1" ItemsSource="{Binding Path=MatchingFolderItems}" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Storage:FolderItem />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Grid Grid.Row="2" Margin="14,2,2,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                                
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Right" Text="Filename" Margin="10,0,4,0"/>
+                            <TextBox x:Name="Part_FileNameBox" Grid.Column="1" HorizontalAlignment="Stretch" Margin="6,0,10,0" />
+                            <ComboBox x:Name="Part_FilterCombo" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="6,2,10,0" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="smDesign:AdornerPopupPanel">
+        <Setter Property="Padding" Value="0,0,4,4"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="smDesign:AdornerPopupPanel">
+                    <Grid Background="White">
+                        <Grid.Effect>
+                            <DropShadowEffect Color="#CCCCCC" Direction="-45" Opacity=".5" ShadowDepth="4"/>
+                        </Grid.Effect>
+                        <StackPanel Orientation="Vertical" Background="White">
+                            <Grid Background="#e2e2e2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Stroke="#CCCCCC"/>
+                                <TextBlock FontFamily="Segoe UI" FontSize="12" Margin="10,2" UseLayoutRounding="True" Text="{TemplateBinding Title}"/>
+                                <!-- This was added for DSP. It should be evaluated with Web UIBuilder in mind at some point.-->
+                                <!--<Button x:Name="PART_closeButton" Grid.Column="1" Content="x" Padding="8,-2,7,2" Background="#e2e2e2" BorderBrush="#FFCCCCCC" UseLayoutRounding="True" Margin="0,1,1,0" HorizontalAlignment="Center"/>-->
+                            </Grid>
+                            <ContentPresenter Content="{TemplateBinding Content}"/>
+                        </StackPanel>
+                        <Rectangle Stroke="#CCCCCC"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

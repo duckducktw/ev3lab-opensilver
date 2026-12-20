@@ -1,0 +1,247 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niIndustry="clr-namespace:NationalInstruments.Controls"
+                    >
+    <Style TargetType="niIndustry:Flare">
+        <Setter Property="Background" Value="#FFE3C334" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niIndustry:Flare">
+                    <Grid x:Name="PART_FlameHost">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard x:Key="Yellow_Flame" AutoReverse="True" RepeatBehavior="Forever">
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path6"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.891" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.83" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.803" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.80299997329711914" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.724" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path6"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.983" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.967" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.957" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.9570000171661377" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.952" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path6"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="-0.298" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.521" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.119" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.11900000274181366" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="-1.057" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path6"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="-0.054" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="-0.134" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="-0.174" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="-0.17399999499320984" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="-0.216" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path4"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1.056" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1.047" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.0470000505447388" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="1.012" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.986" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path4"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1.052" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1.047" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.0470000505447388" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="1.047" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.026" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path4"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.31" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.504" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.50400000810623169" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.504" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="-0.409" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path4"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.23" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.21" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.20999999344348908" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.21" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.11" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path5"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[2].(RotateTransform.Angle)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.466" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.46599999070167542" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.927" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1.097" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1.097" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.848" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.807" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="-0.875" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="-0.875" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="1.375" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.75" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path4"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[2].(RotateTransform.Angle)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.76899999380111694" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.845" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.187" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="1.187000036239624" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.484" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path5"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0.9089999794960022" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.961" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.065" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="1.266" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.131" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path5"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1.0820000171661377" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1.089" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1.111" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="1.111" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="1.103" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path5"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="2.0699999332427979" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="2.861" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="4.437" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="4.437" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="2.378" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path5"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="2.0610001087188721" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="2.093" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="2.181" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="2.181" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="2.121" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.815" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.815" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.661" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.661" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path6"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[2].(RotateTransform.Angle)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="-0.48800000548362732" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0.19" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.957" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="path"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)">
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0.625" />
+                                            <EasingDoubleKeyFrame KeyTime="00:00:00.5000000" Value="-1.125" />
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="0" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Viewbox Grid.Row="1" Stretch="Fill" x:Name="Root" Margin="0,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid Width="50" Height="200" Background="Transparent">
+                                <Path x:Name="path4" Stretch="Fill" Margin="-5,11,0,0"
+                                    Data="M262,238.5 C262,238.5 292,225.5 295,215 298,204.5 290,199 283.5,189.5 277,180 270.49993,175.5 274.4999,169 278.49986,162.5 294.99972,169.5 279.49985,153.5 263.99998,137.5 267.49995,146.5 254.50006,132 241.50017,117.5 240.00018,115.5 245.00014,108.5 250.0001,101.5 256.49983,95 254.99984,86 253.49984,77 245.99987,61.5&#xA;240.99988,72 235.99989,82.5 235.99989,91.000035 232.4999,92.000034 228.99991,93.000034 242.6286,99.353266 232.12864,92.853268 221.62867,86.353269 232.18279,87.803764 226.68281,101.30376 221.18283,114.80376 208.29355,97.438996 218.29352,113.43898 228.29349,129.43896 218.00024,108.00016 212.50028,122.50014 207.00031,137.00012 196.50038,121.50014 206.50032,142.50012 216.50025,163.50009 205.00033,151.00011 218.50024,173.00008 232.00015,195.00005&#xA;236.50012,194.50005 236.50012,210.00003 236.50012,225.50002 225.50019,218.00003 237.00011,226.50001 248.50004,235 245.00006,234.00001 252.50001,235.5 259.99996,237 262,238.5 262,238.5 z"
+                                    StrokeThickness="0" VerticalAlignment="Top" Height="189.477" HorizontalAlignment="Left" Width="55.92"
+                                    RenderTransformOrigin="0.623,1.023" Opacity="0.315" UseLayoutRounding="False">
+                                    <Path.Fill>
+                                        <RadialGradientBrush RadiusX="0.434" RadiusY="0.354">
+                                            <RadialGradientBrush.RelativeTransform>
+                                                <TransformGroup>
+                                                    <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                                                    <SkewTransform CenterX="0.5" CenterY="0.5" />
+                                                    <RotateTransform Angle="-115.924" CenterX="0.5" CenterY="0.5" />
+                                                    <TranslateTransform />
+                                                </TransformGroup>
+                                            </RadialGradientBrush.RelativeTransform>
+                                            <GradientStop Color="{TemplateBinding Background}" Offset="0" />
+                                            <GradientStop Color="{TemplateBinding Background}" Offset="0.681" />
+                                            <GradientStop Color="#00FFD000" Offset="1" />
+                                        </RadialGradientBrush>
+                                    </Path.Fill>
+                                    <Path.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="0.866" ScaleY="1.052" />
+                                            <SkewTransform />
+                                            <RotateTransform Angle="0.76900000000000013" />
+                                            <TranslateTransform X="0.31" Y="0.23" />
+                                        </TransformGroup>
+                                    </Path.RenderTransform>
+                                </Path>
+                                <Path x:Name="path5" Stretch="Fill" StrokeThickness="0" Margin="13,48,0,0"
+                                    Data="M254.45265,237.25 C254.45265,237.25 243.49956,201.5 242.49946,199.5 241.49936,197.5 237.24895,186.75 236.7489,185.5 236.24886,184.25 233.99863,174.25 233.99863,172.75 233.99863,171.25 233.99863,164 233.99863,164 233.99863,164 233.7486,158 234.49868,157.25 235.24875,156.5 237.99902,151.75 237.99902,150.75 237.99902,149.75 237.99902,146.75 237.99902,146.75 237.99902,146.75 238.74909,142&#xA;237.99902,140.5 237.24894,139 234.7487,136 234.7487,135 234.7487,134 235.74879,132.75 235.74879,132.75 235.74879,132.75 240.24924,132.75 241.24934,134 242.24943,135.25 247.74998,142.25 247.74998,142.25 247.74998,142.25 252.00039,151.5 252.00039,152.5 252.00039,153.5 253.00049,162.75 253.00049,164.25 253.00049,165.75 252.75046,169.5 252.50044,170.25 252.25041,171&#xA;252.00039,177.5 252.50044,178.25 253.00049,179 258.75105,183.5 259.75115,184.5 260.75125,185.5 263.00148,187.5 264.2516,188.5 265.50173,189.5 267.75196,197.5 267.75196,197.5 L271.00227,210.25 267.75197,221.75 C267.75197,221.75 265.00169,226.5 264.50164,227.5 264.0016,228.5 262.75147,236.25 262.75147,236.25 262.75147,236.25 264.50164,237 264.50164,237.75 264.50164,238.5 263.50155,239.75 263.50155,239.75 263.50155,239.75 254.45265,237.25 254.45265,237.25 z"
+                                    VerticalAlignment="Top" Height="135.736" HorizontalAlignment="Left" Width="23.888"
+                                    RenderTransformOrigin="0.637,1.025" Opacity="0.44" Fill="{TemplateBinding Background}"
+                                    UseLayoutRounding="False">
+                                    <Path.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="0.909" ScaleY="1.082" />
+                                            <SkewTransform />
+                                            <RotateTransform Angle="0.938" />
+                                            <TranslateTransform X="2.07" Y="2.061" />
+                                        </TransformGroup>
+                                    </Path.RenderTransform>
+                                </Path>
+                                <Path x:Name="path6" Stretch="Fill" StrokeThickness="0" Margin="13,33,0,0" VerticalAlignment="Top"
+                                    Data="M265.5,235 C276.5,221.5 275,221.5 277,209 279,196.5 279,197 270.5,186.5 262,176 256.4999,177 254.49988,169 252.49986,161 263.99998,169 247.4998,153 230.99962,137 229.4996,143 229.4996,132.5 229.4996,122 233.99965,118.5 229.4996,113 224.99955,107.5 223.99954,102.5 218.99949,105.5 213.99943,108.5 212.49941,108.49985&#xA;217.99947,117.99986 223.49953,127.49987 226.49991,125.49987 223.99989,130.99988 221.49988,136.49988 221.99989,134.99988 220.49988,138.49989 218.99987,141.99989 210.99984,137.99989 218.99987,146.9999 226.99991,155.99991 228.49991,155.99991 236.49995,163.99992 244.49999,171.99993 250.50001,168.99992 243.99998,181.99994 237.49996,194.99995 232.99994,192.99995 236.99995,201.49996 240.99997,209.99997 241.49997,207.99997 241.99998,212.49997 242.49998,216.99998&#xA;241.99998,217.49998 243.49998,218.99998 244.99999,220.49998 243.02335,215.56434 242.72801,222.72482 242.25814,234.11693 234.99994,229.49999 235.99995,232 236.99995,234.5 235.49995,236.5 248.50001,237 261.50006,237.5 265.5,235 265.5,235 z"
+                                    Height="150.366" HorizontalAlignment="Left" Width="28.325" RenderTransformOrigin="0.526,1.029"
+                                    Fill="{TemplateBinding Background}" Opacity="0.44" UseLayoutRounding="False">
+                                    <Path.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="0.798" ScaleY="0.996" />
+                                            <SkewTransform />
+                                            <RotateTransform Angle="-0.48799999999999988" />
+                                            <TranslateTransform X="-0.298" Y="0.004" />
+                                        </TransformGroup>
+                                    </Path.RenderTransform>
+                                </Path>
+                                <Path x:Name="path" Fill="White" Stretch="Fill" StrokeThickness="0" HorizontalAlignment="Left"
+                                    Margin="27.125,163.871,0,0" VerticalAlignment="Top" Width="8.125" Height="18.129"
+                                    Data="M113.5,357.25 L119.25,357.25 116.875,352.25 C116.875,352.25 116.5,352.5 116.25,349.75 116,347 115.5,343.25 115.125,345.625 114.75,348 115.125,348.37491 114.625,349.99993 114.125,351.62495 114.5,351.24994 113.75,353.12496 113,354.99998 112.875,356.49999 112.875,356.49999 z"
+                                    RenderTransformOrigin="0.5,0.5" UseLayoutRounding="False">
+                                    <Path.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform />
+                                            <SkewTransform />
+                                            <RotateTransform />
+                                            <TranslateTransform />
+                                        </TransformGroup>
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Grid>
+                        </Viewbox>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

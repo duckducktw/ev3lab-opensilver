@@ -1,0 +1,14 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphCursorsDeleteRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"
+    Header="Delete">
+
+    <Grid x:Name="LayoutRoot">
+        <smRibbon:RibbonButton x:Name="_deleteButton" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/DeleteCursor_32x32.png" Text="Delete Cursor" ToolTipService.ToolTip="Delete" Size="Large" Command="{Binding DeleteCommand}"/>
+    </Grid>
+</smRibbon:RibbonGroup>

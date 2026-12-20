@@ -1,0 +1,24 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.HyperlinkRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"                    
+    Header="Configure">
+    <Grid Margin="6,8,6,0" VerticalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock FontSize="11" HorizontalAlignment="Right" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" Text="Content" Margin="0,0,2,0"/>
+        <smRibbon:RibbonTextBox Text="{Binding Path=Content, Mode=TwoWay}" Grid.Column="1" Grid.Row="0" Width="80" HorizontalAlignment="Left"/>
+        <TextBlock FontSize="11" HorizontalAlignment="Right" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Text="Target URL" Margin="0,0,2,0" />
+		<local:UriStringEditor UriString="{Binding Path=NavigateUri, Mode=TwoWay}" Grid.Column="1" Grid.Row="1" Width="200"/>
+    </Grid>
+</smRibbon:RibbonGroup>

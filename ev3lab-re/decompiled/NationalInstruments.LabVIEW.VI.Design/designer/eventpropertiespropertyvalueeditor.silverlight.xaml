@@ -1,0 +1,13 @@
+﻿<property:ExtendedPropertyValueEditor x:Class="NationalInstruments.LabVIEW.VI.Design.EventPropertiesPropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:uicorepropedit="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design"
+    xmlns:property="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design">
+
+    <property:ExtendedPropertyValueEditor.ExtendedEditorTemplate>
+        <DataTemplate>
+            <local:EventPropertiesPropertyEditorUI EventProperties="{Binding Path=Value, Mode=TwoWay}" IsMixed="{Binding IsMixed}" />
+        </DataTemplate>
+    </property:ExtendedPropertyValueEditor.ExtendedEditorTemplate>
+</property:ExtendedPropertyValueEditor>

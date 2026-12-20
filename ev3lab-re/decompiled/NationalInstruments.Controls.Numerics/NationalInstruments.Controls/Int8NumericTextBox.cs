@@ -1,0 +1,71 @@
+using System;
+using System.ComponentModel;
+using System.Windows.Controls;
+using NationalInstruments.Controls.Converters;
+
+namespace NationalInstruments.Controls;
+
+[CLSCompliant(false)]
+public class Int8NumericTextBox : NumericTextBox<sbyte>
+{
+	[TypeConverter(typeof(PrimitiveConverter<sbyte>))]
+	[Category("Value")]
+	public sealed override sbyte Value
+	{
+		get
+		{
+			return base.Value;
+		}
+		set
+		{
+			base.Value = value;
+		}
+	}
+
+	[Category("Behavior")]
+	[TypeConverter(typeof(PrimitiveConverter<sbyte>))]
+	public sealed override sbyte Interval
+	{
+		get
+		{
+			return base.Interval;
+		}
+		set
+		{
+			base.Interval = value;
+		}
+	}
+
+	[TypeConverter(typeof(PrimitiveConverter<sbyte>))]
+	[Category("Behavior")]
+	public sealed override sbyte Minimum
+	{
+		get
+		{
+			return base.Minimum;
+		}
+		set
+		{
+			base.Minimum = value;
+		}
+	}
+
+	[Category("Behavior")]
+	[TypeConverter(typeof(PrimitiveConverter<sbyte>))]
+	public sealed override sbyte Maximum
+	{
+		get
+		{
+			return base.Maximum;
+		}
+		set
+		{
+			base.Maximum = value;
+		}
+	}
+
+	public Int8NumericTextBox()
+	{
+		base.DefaultStyleKey = typeof(Int8NumericTextBox);
+	}
+}

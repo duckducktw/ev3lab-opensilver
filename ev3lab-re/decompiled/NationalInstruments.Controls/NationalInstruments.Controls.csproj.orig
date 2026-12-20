@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="bubbles.xaml" />
+    <Resource Remove="errorbubble.xaml" />
+    <Resource Remove="extendedtextbox.sl.xaml" />
+    <Resource Remove="mediaviewer.sl.xaml" />
+    <Resource Remove="primitives/arrayelement.sl.xaml" />
+    <Resource Remove="primitives/comboboxcontentdisplay.xaml" />
+    <Resource Remove="primitives/mediascrubber.sl.xaml" />
+    <Resource Remove="primitives/programmaticthumb.sl.xaml" />
+    <Resource Remove="resources/redyellowgreenarcgradient.png" />
+    <Resource Remove="resources/toggledown.png" />
+    <Resource Remove="resources/toggleup.png" />
+    <Resource Remove="ringpopupmenu.silverlight.xaml" />
+    <Resource Remove="themes/brushes.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Remove="warningarc.xaml" />
+    <Resource Include="bubbles.xaml" LogicalName="bubbles.xaml" />
+    <Resource Include="errorbubble.xaml" LogicalName="errorbubble.xaml" />
+    <Resource Include="extendedtextbox.sl.xaml" LogicalName="extendedtextbox.sl.xaml" />
+    <Resource Include="mediaviewer.sl.xaml" LogicalName="mediaviewer.sl.xaml" />
+    <Resource Include="primitives/arrayelement.sl.xaml" LogicalName="primitives/arrayelement.sl.xaml" />
+    <Resource Include="primitives/comboboxcontentdisplay.xaml" LogicalName="primitives/comboboxcontentdisplay.xaml" />
+    <Resource Include="primitives/mediascrubber.sl.xaml" LogicalName="primitives/mediascrubber.sl.xaml" />
+    <Resource Include="primitives/programmaticthumb.sl.xaml" LogicalName="primitives/programmaticthumb.sl.xaml" />
+    <Resource Include="resources/redyellowgreenarcgradient.png" LogicalName="resources/redyellowgreenarcgradient.png" />
+    <Resource Include="resources/toggledown.png" LogicalName="resources/toggledown.png" />
+    <Resource Include="resources/toggleup.png" LogicalName="resources/toggleup.png" />
+    <Resource Include="ringpopupmenu.silverlight.xaml" LogicalName="ringpopupmenu.silverlight.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="warningarc.xaml" LogicalName="warningarc.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

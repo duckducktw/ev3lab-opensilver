@@ -1,0 +1,1081 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PaletteControls PaletteBaseName="Panel" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:sdk="http://www.ni.com/SourceModel.xsd" 
+xmlns:vi="http://www.ni.com/VirtualInstrument.xsd" xmlns:sysctl="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+xmlns:nextgenvi="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.Design"
+xmlns:cld="clr-namespace:NationalInstruments.Controls.LabVIEW.Design;assembly=NationalInstruments.Controls.LabVIEW.Design"
+xmlns:adorners="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Adorners;assembly=NationalInstruments.Controls.LabVIEW.Design"
+xmlns:nidesigner="NationalInstruments.Designer">
+    <Category Display="Numerics" ToolTip="Numerics" UniqueId="Numeric" Weight="0.2">
+        <Leaf Display="Numeric Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/NumericControl.png" ToolTip="Numeric Control" UniqueId="NumericTextControl" Weight="0.2">
+            <sdk:MergeScript>
+                <controls:DoubleNumericTextBox Width="69" Height="22" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Numeric"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Numeric Indicator" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/NumericIndicator.png" ToolTip="Numeric Indicator" UniqueId="NumericTextIndicator" Weight="0.2">
+            <sdk:MergeScript>
+                <controls:DoubleNumericTextBox Width="54" Height="22" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Numeric" InteractionMode="ReadOnly" designer:DesignerNodeProperties.ParameterDirection="input"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Horizontal Slider" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/HorizontalSlider.png" ToolTip="Horizontal Slider" UniqueId="HorizontalSlider" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleSlider Orientation="Horizontal" Width="150" Height="50" MinWidth="60" MinHeight="50" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Slider">
+                    <controls:DoubleSlider.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Far" TickSize="1,6"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Far" TickVisibility="Collapsed" TickSize="1,3"/>
+                            </controls:NumericScale.MinorDivisions>
+                        </controls:NumericScale>
+                    </controls:DoubleSlider.Scale>
+                </controls:DoubleSlider>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Vertical Slider" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/VerticalSlider.png" ToolTip="Vertical Slider" UniqueId="VerticalSlider" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleSlider Orientation="Vertical" Width="65" Height="150" MinWidth="60" MinHeight="50" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Slider">
+                    <controls:DoubleSlider.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Far" TickSize="1,6"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Far" TickSize="1,3"/>
+                            </controls:NumericScale.MinorDivisions>
+                        </controls:NumericScale>
+                    </controls:DoubleSlider.Scale>
+                </controls:DoubleSlider>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Gauge" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Gauge.png" ToolTip="Gauge Indicator" UniqueId="Gauge" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleGauge Width="172" Height="172" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Gauge" InteractionMode="ReadOnly" 
+designer:DesignerNodeProperties.ParameterDirection="input" MinWidth="125" MinHeight="125">
+                    <controls:DoubleGauge.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Near" TickSize="1.25,12"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Near" TickSize="1.25,6"/>
+                            </controls:NumericScale.MinorDivisions>                        
+                    </controls:NumericScale>
+                    </controls:DoubleGauge.Scale>
+                </controls:DoubleGauge>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Quarter Gauge" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/QuarterDial.png" ToolTip="Quarter Gauge Indicator" UniqueId="QuarterGauge" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleQuarterGauge Width="140" Height="140" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Quarter Gauge" InteractionMode="ReadOnly" 
+designer:DesignerNodeProperties.ParameterDirection="input" MinWidth="75" MinHeight="75">
+                    <controls:DoubleQuarterGauge.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Near" TickSize="1.25,12"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Near" TickSize="1.25,6"/>
+                            </controls:NumericScale.MinorDivisions>
+                        </controls:NumericScale>
+                    </controls:DoubleQuarterGauge.Scale>
+                </controls:DoubleQuarterGauge>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Meter" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Meter.png" ToolTip="Meter Indicator" UniqueId="Meter" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleMeter Width="172" Height="100" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Meter" InteractionMode="ReadOnly" 
+designer:DesignerNodeProperties.ParameterDirection="input" MinWidth="125" MinHeight="75">
+                    <controls:DoubleMeter.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Near" TickSize="1.25,12"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Near" TickSize="1.25,6"/>
+                            </controls:NumericScale.MinorDivisions>
+                        </controls:NumericScale>
+                    </controls:DoubleMeter.Scale>
+                </controls:DoubleMeter>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Knob" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RoundKnob.png" ToolTip="Knob Control" UniqueId="Knob" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleKnob Width="100" Height="100" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Knob" MinWidth="90" MinHeight="90">
+                    <controls:DoubleKnob.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Far" TickSize="1.25,12"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Far" TickVisibility="Collapsed" TickSize="1.25,6"/>
+                            </controls:NumericScale.MinorDivisions>
+                        </controls:NumericScale>
+                    </controls:DoubleKnob.Scale>
+                </controls:DoubleKnob>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Progress Bar" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/ProgressBar.png" ToolTip="Progress Bar" UniqueId="ProgressBar" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVLinearProgressBar Width="140" Height="14" IsSegmented="False" Minimum="0" Maximum="100" xmlns:designer="clr-namespace:NationalInstruments.DiagramSdk.Designer;assembly=NationalInstruments.DiagramSdk" designer:DesignerNodeProperties.BaseName="Progress Bar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" designer:DesignerNodeProperties.ParameterDirection="input"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Radial Progress Bar" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RadialProgressBar_32x32.png" ToolTip="Radial Progress Bar" UniqueId="RadialProgressBar" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVRadialProgressBar Foreground="Black" Background="#FFD2D5D8" FillBrush="#FF027CB8" Minimum="0" 
+Maximum="100" Height="70" Width="70" xmlns:designer="clr-namespace:NationalInstruments.DiagramSdk.Designer;assembly=NationalInstruments.DiagramSdk" 
+designer:DesignerNodeProperties.BaseName="Progress Bar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+designer:DesignerNodeProperties.ParameterDirection="input"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Tank" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/tank.png" ToolTip="Tank" UniqueId="NewTank" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:DoubleTank Width="120" Height="180" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Tank" designer:DesignerNodeProperties.ParameterDirection="input" 
+InteractionMode="ReadOnly" Orientation="Vertical">
+                    <controls:DoubleTank.Scale>
+                        <controls:NumericScale>
+                            <controls:NumericScale.MajorDivisions>
+                                <controls:RangeLabeledDivisions BaselineAlignment="Far" TickSize="1,5"/>
+                            </controls:NumericScale.MajorDivisions>
+                            <controls:NumericScale.MinorDivisions>
+                                <controls:RangeDivisions BaselineAlignment="Far" TickSize="1,3"/>
+                            </controls:NumericScale.MinorDivisions>
+                        </controls:NumericScale>
+                    </controls:DoubleTank.Scale>
+                </controls:DoubleTank>
+            </sdk:MergeScript>
+        </Leaf>
+    </Category>
+    <Category Display="Booleans" ToolTip="Booleans" UniqueId="Boolean" Weight="0.3">
+        <Leaf Display="Button" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/OKButton.png" ToolTip="Button" UniqueId="OKButton" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Button"/>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Boolean" DefaultTerminalDirection="Output" IsLatched="True"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument/FrontPanel">
+                    <controls:NIButton nidesigner:Name="&lt;% name %&gt;" Width="75" Height="30" Content="Button" Style="{DynamicResource OKButtonStyle}" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Value="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}"/>
+                </sdk:MergeItem>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Round Button" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RoundButton.png" ToolTip="Round Button" UniqueId="RoundButton" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Round Button"/>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Boolean" DefaultTerminalDirection="Output" IsLatched="True"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument/FrontPanel">
+                    <controls:RoundButton nidesigner:Name="&lt;% name %&gt;" Width="58" Height="58" Content="Button" Style="{DynamicResource RoundButtonStyle}" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Value="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Arrow Button" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/ArrowButton_32x32.png" ToolTip="Arrow Button" UniqueId="ArrowButton" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeScript>
+                    <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Arrow Button"/>
+                    <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                        <vi:DataItem Name="&lt;% name %&gt;" DataType="Boolean" DefaultTerminalDirection="Output" IsLatched="True"/>
+                    </sdk:MergeItem>
+                    <sdk:MergeItem Path="./ancestor::VirtualInstrument/FrontPanel">
+                        <controls:ArrowButton nidesigner:Name="&lt;% name %&gt;" Width="58" Height="58" Content="Button" Style="{DynamicResource ArrowButtonStyle}" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Value="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Arrow Button"/>
+                    </sdk:MergeItem>
+                </sdk:MergeScript>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Checkbox" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/CheckButton.png" ToolTip="Checkbox Control" UniqueId="CheckBox" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVCheckBox Width="88" Height="17" Content="Off/On" Style="{DynamicResource LVCheckBoxStyle}" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Check Box" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" MinWidth="16" MinHeight="16"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Radio Button" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RadioButton.png" ToolTip="Radio Button Control" UniqueId="RadioButton" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVRadioButton Width="102" Height="17" Content="RadioButton" Style="{DynamicResource LVRadioButtonStyle}" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Radio Button" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" MinWidth="16" MinHeight="16"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Round LED" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RoundLED.png" ToolTip="Round LED Indicator" UniqueId="BoolCtrl" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:RoundLED Width="35" Height="35" TrueContent="ON" FalseContent="OFF" Style="{DynamicResource 
+LVButtonStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="LED" 
+IsReadOnly="true" MinWidth="30" MinHeight="30" ContentVisibility="Collapsed"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Square LED" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/SquareLED.png" ToolTip="Square LED Indicator" UniqueId="BoolCtrl2" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:SquareLED Width="38" Height="38" TrueContent="ON" FalseContent="OFF" Style="{DynamicResource 
+LVButton2Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="LED" 
+IsReadOnly="true" MinWidth="29" MinHeight="15" ContentVisibility="Collapsed"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Power Switch" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/PowerSwitch.png" ToolTip="Power Switch Control" UniqueId="BoolCtrl5" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Power Switch"/>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Boolean" DefaultTerminalDirection="Output" IsLatched="False"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument/FrontPanel">
+                    <controls:PowerSwitch nidesigner:Name="&lt;% name %&gt;" Width="58" Height="58" ClickMode="Press" Style="{DynamicResource 
+LVButton5Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+MinWidth="16" MinHeight="16" Value="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}" designer:DesignerNodeProperties.BaseName="Arrow 
+Button"/>
+                </sdk:MergeItem>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Round Switch" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RoundSwitch.png" ToolTip="Round Switch Control" UniqueId="BoolCtrl7" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:RoundSwitch Width="92" Height="92" Style="{DynamicResource LVButton7Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Round Switch"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Slider Switch" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/SliderSwitch.png" ToolTip="Slider Switch Control" UniqueId="BoolCtrl6" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:SliderSwitch Width="50" Height="40" Style="{DynamicResource LVButton6Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Slider Switch" MinWidth="12" MinHeight="24"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Horizontal Slider Switch" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/HorizontalSliderSwitch.png" ToolTip="Horizontal Slider Switch Control" UniqueId="BoolCtrl8" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:SliderSwitch Width="92" Height="20" Style="{DynamicResource LVButton7Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Horizontal Slider Switch" Direction="Horizontal"/>
+            </sdk:MergeScript>
+        </Leaf>
+    </Category>
+    <Category Display="Strings &amp; Text" ToolTip="String &amp; Text" UniqueId="StringPath" Weight="0.4">
+        <Leaf Display="String Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/StringControl.png" ToolTip="String Control" UniqueId="StringCtrl" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:StringControl Width="80" Height="22" AcceptsReturn="True" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" designer:DesignerNodeProperties.BaseName="String"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="String Indicator" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/StringIndicator.png" ToolTip="String Indicator" UniqueId="StringInd" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:StringControl Width="80" Height="22" AcceptsReturn="True" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="String" IsReadOnly="true"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Password Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/PasswordControl_32x32.png" ToolTip="Password Control" UniqueId="PasswordCtrl" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVPasswordBox Width="80" Height="22" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" designer:DesignerNodeProperties.BaseName="Password Box"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Hyperlink Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Hyperlink.png" ToolTip="Hyperlink Control" UniqueId="HyperlinkCtrl" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVHyperlinkControl Content="Hyperlink" designer:DesignerNodeProperties.BaseName="Hyperlink" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Text" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Text.png" ToolTip="Text" UniqueId="Text" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:TextBlock Text="Text" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:text="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.Design"/>
+            </sdk:MergeScript>
+        </Leaf>
+    </Category>
+    <Category Display="Graphs" ToolTip="Graphs" UniqueId="Graphs" Weight="0.5">
+        <Leaf Display="Graph" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GraphControl.PNG" ToolTip="Graph Indicator" UniqueId="Graph" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Graph"/>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Double[]" Usage="Binding" AdaptToDiagramType="true" DefaultTerminalDirection="Input"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem Path=".">
+                    <controls:Graph x:Name="&lt;% name %&gt;" Width="300" Height="200" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+DataSource="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}" RenderMode="Auto">
+                        <controls:Graph.Resources>
+                          <controls:DoubleAxis x:Key="xScale" Label="X" Range="0, 100" Orientation="Horizontal" MinorDivisions="{x:Null}">
+                            <controls:DoubleAxis.MajorDivisions>
+                              <controls:RangeLabeledDivisions/>
+                            </controls:DoubleAxis.MajorDivisions>
+                            <controls:DoubleAxis.MajorGridLines>
+                              <controls:GridLines/>
+                            </controls:DoubleAxis.MajorGridLines>
+                          </controls:DoubleAxis>
+                          <controls:DoubleAxis x:Key="yScale" Label="Y" Range="-10, 10" Orientation="Vertical" MinorDivisions="{x:Null}">
+                            <controls:DoubleAxis.MajorDivisions>
+                              <controls:RangeLabeledDivisions/>
+                            </controls:DoubleAxis.MajorDivisions>
+                            <controls:DoubleAxis.MajorGridLines>
+                              <controls:GridLines/>
+                            </controls:DoubleAxis.MajorGridLines>
+                          </controls:DoubleAxis>
+                        </controls:Graph.Resources>
+                      <controls:Graph.Axes>
+                        <StaticResource ResourceKey="xScale"/>
+                        <StaticResource ResourceKey="yScale"/>
+                      </controls:Graph.Axes>
+                      <controls:Graph.Plots>
+                            <controls:Plot Label="Plot 1" HorizontalScale="{StaticResource xScale}" VerticalScale="{StaticResource yScale}">
+                                <controls:Plot.Renderer>
+                                    <controls:PlotRendererGroup>
+                                        <controls:PlotRendererGroup.PlotRenderers>
+                                            <controls:AreaPlotRenderer Fill="{x:Null}"/>
+                                            <controls:BarPlotRenderer Stroke="{x:Null}" Fill="{x:Null}"/>
+                                            <controls:LinePlotRenderer Stroke="Blue" StrokeThickness="1"/>
+                                            <controls:PointPlotRenderer Stroke="{x:Null}" Fill="{x:Null}" Size="4,4"/>
+                                        </controls:PlotRendererGroup.PlotRenderers>
+                                    </controls:PlotRendererGroup>
+                                </controls:Plot.Renderer>
+                            </controls:Plot>
+                        </controls:Graph.Plots>
+                    </controls:Graph>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:Legend ItemsSource="{Binding ElementName=&lt;% name %&gt;, Path=Plots}" designer:DesignerNodeProperties.LeftPlacementOffset="300.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:CursorLegend CursorsSource="{Binding ElementName=&lt;% name %&gt;, Path=Children}" MinHeight="80" Width="125" Visibility="Collapsed" designer:DesignerNodeProperties.LeftPlacementOffset="175.0" designer:DesignerNodeProperties.TopPlacementOffset="200.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:GraphInteractionPalette Graph="{Binding ElementName=&lt;% name %&gt;}" Visibility="Collapsed" designer:DesignerNodeProperties.LeftPlacementOffset="0.0" designer:DesignerNodeProperties.TopPlacementOffset="204.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+            </sdk:MergeScript>
+        </Leaf>
+    <Leaf Display="Chart" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Chart.png" ToolTip="Chart Indicator" UniqueId="Chart" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Chart"/>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Double" BufferSize="1024" Usage="Binding" IsBuffered="true" AdaptToDiagramType="true" DefaultTerminalDirection="Input"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument/FrontPanel">
+                    <controls:Graph Width="300" x:Name="&lt;% name %&gt;" Height="200" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+DataSource="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}" RenderMode="Auto">
+                        <controls:Graph.Resources>
+                          <controls:DoubleAxis x:Key="xScale" Label="X" Range="0, 100" Orientation="Horizontal" MinorDivisions="{x:Null}" Adjuster="ContinuousChart">
+                            <controls:DoubleAxis.MajorDivisions>
+                              <controls:RangeLabeledDivisions/>
+                            </controls:DoubleAxis.MajorDivisions>
+                            <controls:DoubleAxis.MajorGridLines>
+                              <controls:GridLines/>
+                            </controls:DoubleAxis.MajorGridLines>
+                          </controls:DoubleAxis>
+                          <controls:DoubleAxis x:Key="yScale" Label="Y" Range="0, 10" Orientation="Vertical" MinorDivisions="{x:Null}">
+                            <controls:DoubleAxis.MajorDivisions>
+                              <controls:RangeLabeledDivisions/>
+                            </controls:DoubleAxis.MajorDivisions>
+                            <controls:DoubleAxis.MajorGridLines>
+                              <controls:GridLines/>
+                            </controls:DoubleAxis.MajorGridLines>
+                          </controls:DoubleAxis>
+                        </controls:Graph.Resources>
+                        <controls:Graph.Plots>
+                            <controls:Plot Label="Plot 1" HorizontalScale="{StaticResource xScale}" VerticalScale="{StaticResource yScale}">
+                                <controls:Plot.Renderer>
+                                    <controls:PlotRendererGroup>
+                                        <controls:PlotRendererGroup.PlotRenderers>
+                                            <controls:AreaPlotRenderer Fill="{x:Null}"/>
+                                            <controls:BarPlotRenderer Stroke="{x:Null}" Fill="{x:Null}"/>
+                                            <controls:LinePlotRenderer Stroke="Blue" StrokeThickness="1"/>
+                                            <controls:PointPlotRenderer Stroke="{x:Null}" Fill="{x:Null}" Size="4,4"/>
+                                        </controls:PlotRendererGroup.PlotRenderers>
+                                    </controls:PlotRendererGroup>
+                                </controls:Plot.Renderer>
+                            </controls:Plot>
+                        </controls:Graph.Plots>
+                        <controls:Graph.Axes>
+                          <StaticResource ResourceKey="xScale"/>
+                          <StaticResource ResourceKey="yScale"/>
+                        </controls:Graph.Axes>
+                    </controls:Graph>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:Legend ItemsSource="{Binding ElementName=&lt;% name %&gt;, Path=Plots}" designer:DesignerNodeProperties.LeftPlacementOffset="300.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:CursorLegend CursorsSource="{Binding ElementName=&lt;% name %&gt;, Path=Children}" Visibility="Collapsed" MinHeight="80" Width="125" designer:DesignerNodeProperties.LeftPlacementOffset="175.0" designer:DesignerNodeProperties.TopPlacementOffset="200.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:GraphInteractionPalette Graph="{Binding ElementName=&lt;% name %&gt;}" Visibility="Collapsed" designer:DesignerNodeProperties.LeftPlacementOffset="0.0" designer:DesignerNodeProperties.TopPlacementOffset="204.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Bar Graph" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/BarGraph.png" ToolTip="Bar Graph Indicator" UniqueId="BarGraph" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Bar Graph"/>
+        <sdk:MergeParameter Replace="xName" Data="Type=xName;BaseName=BarGraph"/>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Double[]" Usage="Binding" AdaptToDiagramType="true" DefaultTerminalDirection="Input"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem Path=".">
+                    <controls:Graph x:Name="&lt;% xName %&gt;" nidesigner:Name="&lt;% name %&gt;" Width="300" Height="200" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+DataSource="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}" RenderMode="Auto">
+                        <controls:Graph.Resources>
+                          <controls:DoubleAxis x:Key="xScale" Label="X" Range="0, 10" Orientation="Horizontal" MinorDivisions="{x:Null}">
+                            <controls:DoubleAxis.MajorDivisions>
+                              <controls:RangeLabeledDivisions/>
+                            </controls:DoubleAxis.MajorDivisions>
+                            <controls:DoubleAxis.MajorGridLines>
+                              <controls:GridLines/>
+                            </controls:DoubleAxis.MajorGridLines>
+                          </controls:DoubleAxis>
+                          <controls:DoubleAxis x:Key="yScale" Label="Y" Range="0, 10" Orientation="Vertical" MinorDivisions="{x:Null}">
+                            <controls:DoubleAxis.MajorDivisions>
+                              <controls:RangeLabeledDivisions/>
+                            </controls:DoubleAxis.MajorDivisions>
+                            <controls:DoubleAxis.MajorGridLines>
+                              <controls:GridLines/>
+                            </controls:DoubleAxis.MajorGridLines>
+                          </controls:DoubleAxis>
+                        </controls:Graph.Resources>
+                        <controls:Graph.Plots>
+                            <controls:Plot Label="Plot 1" HorizontalScale="{StaticResource xScale}" VerticalScale="{StaticResource yScale}">
+                                <controls:Plot.Renderer>
+                                    <controls:PlotRendererGroup>
+                                        <controls:PlotRendererGroup.PlotRenderers>
+                                            <controls:AreaPlotRenderer Fill="{x:Null}"/>
+                                            <controls:BarPlotRenderer Fill="Blue" Stroke="{x:Null}" StrokeThickness="1"/>
+                                            <controls:LinePlotRenderer Stroke="{x:Null}"/>
+                                            <controls:PointPlotRenderer Stroke="{x:Null}" Fill="{x:Null}" Size="4,4"/>
+                                        </controls:PlotRendererGroup.PlotRenderers>
+                                    </controls:PlotRendererGroup>
+                                </controls:Plot.Renderer>
+                            </controls:Plot>
+                        </controls:Graph.Plots>
+                        <controls:Graph.Axes>
+                          <StaticResource ResourceKey="xScale"/>
+                          <StaticResource ResourceKey="yScale"/>
+                        </controls:Graph.Axes>
+                    </controls:Graph>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:Legend ItemsSource="{Binding ElementName=&lt;% xName %&gt;, Path=Plots}" designer:DesignerNodeProperties.LeftPlacementOffset="300.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:CursorLegend CursorsSource="{Binding ElementName=&lt;% xName %&gt;, Path=Children}" Visibility="Collapsed" MinHeight="80" Width="125" designer:DesignerNodeProperties.LeftPlacementOffset="175.0" designer:DesignerNodeProperties.TopPlacementOffset="200.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+                <sdk:MergeItem>
+                    <controls:GraphInteractionPalette Graph="{Binding ElementName=&lt;% xName %&gt;}" Visibility="Collapsed" designer:DesignerNodeProperties.LeftPlacementOffset="0.0" designer:DesignerNodeProperties.TopPlacementOffset="204.0" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"/>
+                </sdk:MergeItem>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Intensity Graph" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/IntensityGraph.png" ToolTip="Intensity Graph Indicator" UniqueId="IntensityGraph" Weight="0.5">
+            <sdk:MergeScript>
+                <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Intensity Graph"/>
+                <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                    <vi:DataItem Name="&lt;% name %&gt;" DataType="Double[,]" Usage="Binding" AdaptToDiagramType="true" DefaultTerminalDirection="Input"/>
+                </sdk:MergeItem>
+                <controls:IntensityGraph Width="300" Height="200" nidesigner:Name="&lt;% name %&gt;" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" DataSource="{wpf:Binding Path=&lt;% name %&gt;, Mode=TwoWay}">
+                    <controls:IntensityGraph.HorizontalAxis>
+                      <controls:DoubleAxis Orientation="Horizontal" Adjuster="FitExactly" Range="0, 100" MinorDivisions="{x:Null}" Label="X">
+                        <controls:DoubleAxis.MajorDivisions>
+                          <controls:RangeLabeledDivisions/>
+                        </controls:DoubleAxis.MajorDivisions>
+                        <controls:DoubleAxis.MajorGridLines>
+                          <controls:GridLines/>
+                        </controls:DoubleAxis.MajorGridLines>
+                      </controls:DoubleAxis>
+                    </controls:IntensityGraph.HorizontalAxis>
+                    <controls:IntensityGraph.VerticalAxis>
+                      <controls:DoubleAxis Orientation="Vertical" Adjuster="FitExactly" Range="0, 50" MinorDivisions="{x:Null}" Label="Y">
+                        <controls:DoubleAxis.MajorDivisions>
+                          <controls:RangeLabeledDivisions/>
+                        </controls:DoubleAxis.MajorDivisions>
+                        <controls:DoubleAxis.MajorGridLines>
+                          <controls:GridLines/>
+                        </controls:DoubleAxis.MajorGridLines>
+                      </controls:DoubleAxis>
+                    </controls:IntensityGraph.VerticalAxis>
+                    <controls:IntensityGraph.ColorDataScale>
+                      <local:ColorDataScale Range="0, 100" Adjuster="None" Location="Far" MinorDivisions="{x:Null}" xmlns:local="http://schemas.ni.com/controls/2009/xaml/presentation">
+                        <local:ColorDataScale.Markers>
+                                <local:ColorScaleMarker Value="0" Color="#FF000000"/>
+                                <local:ColorScaleMarker Value="50" Color="#FF0000FF"/>
+                                <local:ColorScaleMarker Value="100" Color="#FFFFFFFF"/>
+                            </local:ColorDataScale.Markers>
+                        </local:ColorDataScale>
+                    </controls:IntensityGraph.ColorDataScale>
+                </controls:IntensityGraph>
+            </sdk:MergeScript>
+        </Leaf>
+    </Category>
+  <Category Display="Array" ToolTip="Array" UniqueId="Array" Weight="0.5">
+    <!-- Below commented out until Cluster is resubmitted -->
+    <!-- Leaf Display="Cluster" ImagePath="Resources/Numeric.png" ToolTip="Cluster" UniqueId="Cluster" Weight="0.5">        <Cluster Width="50" Height="50">        </Cluster>      </Leaf> -->
+    <Leaf Display="Array Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/array control.png" ToolTip="Array Control" UniqueId="ArrayControl" Weight="0.5">
+      <sdk:MergeScript>
+        <controls:ArrayViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" VisibleRows="1" VisibleColumns="1" designer:DesignerNodeProperties.BaseName="Array"/>
+      </sdk:MergeScript>
+    </Leaf>
+  </Category>
+  <Category Display="Listbox &amp; Rings" ToolTip="Listbox" UniqueId="ListTable" Weight="0.55">
+        <Leaf Display="Listbox" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/list box.png" ToolTip="Listbox Control" UniqueId="ListBoxText" Weight="0.5" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel">
+            <sdk:MergeScript>
+                <wpf:ListBox Width="200" Height="150" IsHitTestVisible="True" designer:DesignerNodeProperties.BaseName="Listbox"/>
+            </sdk:MergeScript>
+        </Leaf>
+    <Leaf Display="Drop-Down Ring" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/drop down ring.png" ToolTip="Drop-Down Ring Control" UniqueId="RingComboCtrl" Weight="0.5">
+      <sdk:MergeScript>
+        <controls:RingComboControl Width="100" Height="22" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Dropdown Ring" MinWidth="25" MinHeight="10"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Pop-Up Ring" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/pop up ring.png" ToolTip="Pop-Up Ring Control" UniqueId="RingMenuCtrl" Weight="0.5">
+      <sdk:MergeScript>
+        <controls:RingControl Width="100" Height="22" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Popup Ring" MinWidth="75" MinHeight="16"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <!--    <Leaf Display="Combo Box" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/ComboBox.png" ToolTip="Text Combo Box" UniqueId="ComboBoxText" Weight="0.5">      <sdk:MergeScript>        <wpf:ComboBox Width="120" Height="22" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="ComboBox"/>      </sdk:MergeScript>    </Leaf>    -->
+  </Category>
+  <Category Display="Containers" ToolTip="Containers" UniqueId="Containers" Weight="0.65">
+        <Leaf Display="Tab Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/tab control.png" ToolTip="Tab Control" UniqueId="TabControl" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVTabControl Width="200" Height="150" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" designer:DesignerNodeProperties.BaseName="Tab" SelectedIndex="0">
+                    <controls:LVTabItem Header="TabItem0">
+                        <wpf:Canvas primitives:RelativeRectangleClip.ToRect="0,0,1,1" Background="Transparent" xmlns:primitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"/>
+                    </controls:LVTabItem>
+                    <controls:LVTabItem Header="TabItem1">
+                        <wpf:Canvas primitives:RelativeRectangleClip.ToRect="0,0,1,1" Background="Transparent" xmlns:primitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"/>
+                    </controls:LVTabItem>
+                </controls:LVTabControl>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Canvas" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Canvas_32x32.png" ToolTip="Canvas" UniqueId="Canvas" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Canvas primitives:RelativeRectangleClip.ToRect="0,0,1,1" Width="200" Height="200" Background="#80808080" designer:DesignerNodeProperties.BaseName="Canvas" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:primitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <!--<Leaf Display="Grid" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Grid_32x32.png" 
+ToolTip="Grid" UniqueId="Grid" Weight="0.5">      <sdk:MergeScript>        <wpf:Grid xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Width="200" Height="200" Background="#80808080" designer:DesignerSurfaceProperties.SelectableChildren="true">          
+<wpf:Grid.RowDefinitions>            <wpf:RowDefinition Height="1*"/>            <wpf:RowDefinition Height="1*"/>          
+</wpf:Grid.RowDefinitions>          <wpf:Grid.ColumnDefinitions>            <wpf:ColumnDefinition Width="1*"/>            
+<wpf:ColumnDefinition Width="1*"/>          </wpf:Grid.ColumnDefinitions>        </wpf:Grid>      </sdk:MergeScript>    
+</Leaf>-->
+    </Category>
+    <Category Display="Image &amp; Media" ToolTip="Image &amp; Media" UniqueId="Media" Weight="0.7">
+        <Leaf Display="Image" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Image.png" ToolTip="Image Control" UniqueId="ImageControl" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVImage Source="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/missingImage.png" 
+Width="100" Height="100" designer:DesignerNodeProperties.BaseName="Image" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+Stretch="Uniform" designer:DesignerNodeProperties.ParameterDirection="input"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Media" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Media.png" ToolTip="Media Control" UniqueId="MediaViewer" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVMediaViewer Width="200" Height="200" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Media" designer:DesignerNodeProperties.ParameterDirection="input"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <!--        <Leaf Display="Geo Map" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GraphControl.png" ToolTip="GeoMap" UniqueId="GeoMap" Weight="0.5" CurrentContext="Silverlight">            <sdk:MergeScript>                <control:GeoMap xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:control="clr-namespace:NationalInstruments.LabVIEW.ExperimentalMap;assembly=NationalInstruments.LabVIEW.ExperimentalMap.Silverlight"/>            </sdk:MergeScript>        </Leaf>-->
+    </Category>
+    <Category Display="Shapes" ToolTip="Shapes" UniqueId="Shapes" Weight="0.8">
+        <Leaf Display="Arrow" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/arrow.png" ToolTip="Arrow" UniqueId="Arrow" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Top" Width="103.75" Height="94" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Arrow" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="0,23">
+                                <wpf:LineSegment Point="62,23"/>
+                                <wpf:LineSegment Point="62,0"/>
+                                <wpf:LineSegment Point="102,46"/>
+                                <wpf:LineSegment Point="62,93"/>
+                                <wpf:LineSegment Point="62,70"/>
+                                <wpf:LineSegment Point="0,70"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Callout" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Callout.png" ToolTip="Callout" UniqueId="Callout" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Height="100" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Callout" Width="100" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="76.442001,0.5">
+                                <wpf:BezierSegment Point1="112.34051,0.5" Point2="141.442,17.960896" Point3="141.442,39.5"/>
+                                <wpf:BezierSegment Point1="141.442,61.039104" Point2="112.34051,78.5" Point3="76.442001,78.5"/>
+                                <wpf:BezierSegment Point1="62.980057,78.5" Point2="50.473946,76.044563" Point3="40.09988,71.839417"/>
+                                <wpf:LineSegment Point="39.569572,71.618843"/>
+                                <wpf:LineSegment Point="39.567001,71.656242"/>
+                                <wpf:BezierSegment Point1="39.567001,71.656242" Point2="40.691326,72.499947" Point3="0.69200248,92.627586"/>
+                                <wpf:BezierSegment Point1="-0.22830677,93.090683" Point2="1.797047,91.238281" Point3="14.796742,52.166992"/>
+                                <wpf:LineSegment Point="14.840438,52.11718"/>
+                                <wpf:LineSegment Point="14.857228,52.008434"/>
+                                <wpf:BezierSegment Point1="12.642718,48.081997" Point2="11.441998,43.87513" Point3="11.441998,39.5"/>
+                                <wpf:BezierSegment Point1="11.441998,17.960896" Point2="40.543488,0.5" Point3="76.442001,0.5"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Circle" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/circle.png" ToolTip="Circle" UniqueId="Circle" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Ellipse Fill="#FFFFFFFF" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100" Height="100" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Circle" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Cross" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/cross.png" ToolTip="Cross" UniqueId="Cross" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Top" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Cross" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="0,33">
+                                <wpf:LineSegment Point="33,33"/>
+                                <wpf:LineSegment Point="33,0"/>
+                                <wpf:LineSegment Point="66,0"/>
+                                <wpf:LineSegment Point="66,33"/>
+                                <wpf:LineSegment Point="99,33"/>
+                                <wpf:LineSegment Point="99,66"/>
+                                <wpf:LineSegment Point="66,66"/>
+                                <wpf:LineSegment Point="66,99"/>
+                                <wpf:LineSegment Point="33,99"/>
+                                <wpf:LineSegment Point="33,66"/>
+                                <wpf:LineSegment Point="0,66"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Ellipse" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Ellipse.png" ToolTip="Ellipse" UniqueId="Ellipse" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Ellipse Width="100" Height="50" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" StrokeThickness="1">
+                    <wpf:Ellipse.Fill>
+                        <wpf:SolidColorBrush Color="White"/>
+                    </wpf:Ellipse.Fill>
+                </wpf:Ellipse>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Diamond" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/diamond.png" ToolTip="Diamond" UniqueId="Diamond" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Top" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Diamond" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="52.38,0">
+                                <wpf:LineSegment Point="105, 52.68"/>
+                                <wpf:LineSegment Point="52.38,104.75"/>
+                                <wpf:LineSegment Point="0,52.68"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Hexagon" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/hexagon.png" ToolTip="Hexagon" UniqueId="hexagon" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Bottom" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Hexagon" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="45,0">
+                                <wpf:LineSegment Point="92,25"/>
+                                <wpf:LineSegment Point="92,76"/>
+                                <wpf:LineSegment Point="45,100"/>
+                                <wpf:LineSegment Point="0,76"/>
+                                <wpf:LineSegment Point="0,25"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Moon" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/moon.png" ToolTip="Moon" UniqueId="Moon" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Moon" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure StartPoint="33,0.5" IsClosed="true">
+                                <wpf:BezierSegment Point1="37.5,0.5" Point2="42,1.5" Point3="45.5,3.0"/>
+                                <wpf:LineSegment Point="48.5,4.5"/>
+                                <wpf:LineSegment Point="46.0,6.0"/>
+                                <wpf:BezierSegment Point1="37.0,12.0" Point2="31.5,22.0" Point3="31.5,33"/>
+                                <wpf:BezierSegment Point1="31.5,44" Point2="37,54" Point3="46,60"/>
+                                <wpf:LineSegment Point="48.5,61.5"/>
+                                <wpf:LineSegment Point="45.5,63"/>
+                                <wpf:BezierSegment Point1="42,64.5" Point2="37.5,65.5" Point3="33,65.5"/>
+                                <wpf:BezierSegment Point1="15,65.5" Point2="0.5,51" Point3="0.5,33"/>
+                                <wpf:BezierSegment Point1="0.5,15" Point2="15,0.5" Point3="33,0.5"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Pentagon" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/pentagon.png" ToolTip="Pentagon" UniqueId="pentagon" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Bottom" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Pentagon" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="50,0">
+                                <wpf:LineSegment Point="100,37"/>
+                                <wpf:LineSegment Point="80,92"/>
+                                <wpf:LineSegment Point="20,92"/>
+                                <wpf:LineSegment Point="0,36"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Rectangle" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Rectangle.png" ToolTip="Rectangle" UniqueId="Rectangle" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Rectangle Width="100" Height="50" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" StrokeThickness="1">
+                    <wpf:Rectangle.Fill>
+                        <wpf:SolidColorBrush Color="White"/>
+                    </wpf:Rectangle.Fill>
+                </wpf:Rectangle>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Rounded Rectangle" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/RoundedRectangle.png" ToolTip="Rounded Rectangle" UniqueId="RoundedRectangle" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Rectangle Width="100" Height="50" RadiusX="16" RadiusY="16" Stroke="#FF000000" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" StrokeThickness="1">
+                    <wpf:Rectangle.Fill>
+                        <wpf:SolidColorBrush Color="White"/>
+                    </wpf:Rectangle.Fill>
+                </wpf:Rectangle>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Square" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/box.png" ToolTip="Square" UniqueId="Square" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Rectangle Fill="#FFFFFFFF" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100" Height="100" StrokeThickness="1" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Square"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Triangle" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/triangle.png" ToolTip="Triangle" UniqueId="Triangle" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Top" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Triangle" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure StartPoint="0,100" IsClosed="true">
+                                <wpf:LineSegment Point="50,0"/>
+                                <wpf:LineSegment Point="100,100"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="5 Pt Star" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/5 point star.png" ToolTip="5 Pt Star" UniqueId="fiveptstar" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="100" Height="100" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Five Pt Star" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="0,37">
+                                <wpf:LineSegment Point="36,31"/>
+                                <wpf:LineSegment Point="51,0"/>
+                                <wpf:LineSegment Point="68,32"/>
+                                <wpf:LineSegment Point="103,37"/>
+                                <wpf:LineSegment Point="76,63"/>
+                                <wpf:LineSegment Point="83,99"/>
+                                <wpf:LineSegment Point="51,80"/>
+                                <wpf:LineSegment Point="20,99"/>
+                                <wpf:LineSegment Point="26,62"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="6 Pt Star" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/6 point star.png" ToolTip="6 Pt Star" UniqueId="sixptstar" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path Width="100" Height="100" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Bottom" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" adorners:PolyLineAdorner.NoPointEdit="True" designer:DesignerNodeProperties.BaseName="Six Pt Star" StrokeThickness="1">
+                    <wpf:Path.Data>
+                        <wpf:PathGeometry>
+                            <wpf:PathFigure IsClosed="true" StartPoint="47,0">
+                                <wpf:LineSegment Point="62,31"/>
+                                <wpf:LineSegment Point="97,27"/>
+                                <wpf:LineSegment Point="74,55"/>
+                                <wpf:LineSegment Point="96,81"/>
+                                <wpf:LineSegment Point="61,78"/>
+                                <wpf:LineSegment Point="47,110"/>
+                                <wpf:LineSegment Point="33,78"/>
+                                <wpf:LineSegment Point="0,81"/>
+                                <wpf:LineSegment Point="20,54"/>
+                                <wpf:LineSegment Point="0,28"/>
+                                <wpf:LineSegment Point="34,31"/>
+                            </wpf:PathFigure>
+                        </wpf:PathGeometry>
+                    </wpf:Path.Data>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+    </Category>
+    <Category Display="Lines" ToolTip="Lines" UniqueId="Lines" Weight="0.85">
+        <Leaf Display="Arc" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Arc.png" ToolTip="Arc" UniqueId="Arc" Weight="0.5">
+            <sdk:MergeScript>
+                <controls:LVArc designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="Arc" 
+Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+designer:DesignerNodeProperties.BaseName="Arc" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Line" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Line.png" ToolTip="Line" UniqueId="Line" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="Line" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Line" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Pen" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Pen.png" ToolTip="Pen" UniqueId="Pen" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="Pen" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Pen" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="PolyBezier" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/PolyBezier.png" ToolTip="PolyBezier" UniqueId="Bezier" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="Bezier" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Polybezier" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Polycurve" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/PolyCurve.png" ToolTip="Polycurve" UniqueId="PolyCurve" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="PolyCurve" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Polycurve" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Polyline" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Polyline.png" ToolTip="Polyline" UniqueId="Polyline" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="Polyline" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Polyline" StrokeThickness="1"/>
+            </sdk:MergeScript>
+        </Leaf>
+        <Leaf Display="Polygon" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Polygon.png" ToolTip="Polygon" UniqueId="Polygon" Weight="0.5">
+            <sdk:MergeScript>
+                <wpf:Path designer:DesignerNodeProperties.PlacementHelper="ShapeBuilder" shapes:ShapeBuilderBase.ShapeType="Polygon" Stroke="#FF000000" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:shapes="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Polygon" StrokeThickness="1">
+                    <wpf:Path.Fill>
+                        <wpf:SolidColorBrush Color="White"/>
+                    </wpf:Path.Fill>
+                </wpf:Path>
+            </sdk:MergeScript>
+        </Leaf>
+    </Category>
+    <Category Display="Industry" ToolTip="Industry" UniqueId="Industry" Weight="0.9">
+        <Category Display="Automotive" ToolTip="Automotive" UniqueId="Automotive" Weight="0.8">
+            <Leaf Display="Fuel Gauge" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/FuelGauge.png" ToolTip="Fuel Gauge Indicator" UniqueId="FuelGauge" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:FuelGauge Width="150" Height="150" MaximumValue="20.0" Style="{DynamicResource FuelGaugeStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Fuel Gauge" designer:DesignerNodeProperties.ParameterDirection="input"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Odometer" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Odometer.png" ToolTip="Odometer Indicator" UniqueId="Odometer" Weight="0.5">
+                <sdk:MergeScript>
+                    <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Odometer"/>
+                    <sdk:MergeItem Path=".">
+                        <controls:Odometer nidesigner:Name="&lt;% name %&gt;" Width="92" Height="20" Style="{DynamicResource OdometerStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input"/>
+                    </sdk:MergeItem>
+                </sdk:MergeScript>
+            </Leaf>
+            <!-- TODO (jloveless) - need to fix the captions once the CaptionPresenter is ready <controls:NumericScale Caption="MPH" IsRangeEditable="False">-->                            
+            <Leaf Display="Speedometer" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Speedometer.png" ToolTip="Speedometer Indicator" UniqueId="Speedometer" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Speedometer Width="275" Height="275" ScaleType="Mph" WarningArcThreshold="90.0" MaximumValue="120.0"
+                                          MinWidth="165" MinHeight="165"
+                                          Style="{DynamicResource SpeedometerStyle}"
+                                          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                          xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation"
+                                          xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+                                          designer:DesignerNodeProperties.BaseName="Speedometer"
+                                          designer:DesignerNodeProperties.ParameterDirection="input">
+                        <controls:Speedometer.Scale>
+                            <controls:PrimaryNumericScale Label="MPH">
+                                <controls:PrimaryNumericScale.MajorDivisions>
+                                    <controls:RangeLabeledDivisions BaselineAlignment="Near" TickSize="2,11" />
+                                </controls:PrimaryNumericScale.MajorDivisions>
+                                <controls:PrimaryNumericScale.MinorDivisions>
+                                    <controls:RangeDivisions BaselineAlignment="Near" TickVisibility="Visible" TickSize="1,8" />
+                                </controls:PrimaryNumericScale.MinorDivisions>
+                                <controls:PrimaryNumericScale.DependentScale>
+                                    <controls:DependentNumericScale LabelBrush="#99FFFFFF" Label="KPH" Map="ConstantFactor:1.609344">
+                                        <controls:DependentNumericScale.MajorDivisions>
+                                            <controls:RangeLabeledDivisions BaselineAlignment="Near" LabelBrush="#99FFFFFF" TickSize="1,8" TickBrush="#99FFFFFF" />
+                                        </controls:DependentNumericScale.MajorDivisions>
+                                        <controls:DependentNumericScale.MinorDivisions>
+                                            <controls:RangeDivisions BaselineAlignment="Near" TickVisibility="Collapsed" />
+                                        </controls:DependentNumericScale.MinorDivisions>
+                                    </controls:DependentNumericScale>
+                                </controls:PrimaryNumericScale.DependentScale>
+                            </controls:PrimaryNumericScale>
+                        </controls:Speedometer.Scale>
+                    </controls:Speedometer>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Tachometer" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/Tachometer.png" ToolTip="Tachometer Indicator" UniqueId="Tachometer" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Tachometer Width="240" Height="240" WarningArcThreshold="6.0" MaximumValue="8.0" Style="{DynamicResource TachometerStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.BaseName="Tachometer" designer:DesignerNodeProperties.ParameterDirection="input"/>
+                </sdk:MergeScript>
+            </Leaf>
+        </Category>
+        <Category Display="Aviation &amp; Robotics" ToolTip="Aviation &amp; Robotics" UniqueId="Aviation" Weight="0.8">
+            <Leaf Display="Attitude" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/attitude.png" ToolTip="Attitude Indicator" UniqueId="Attitude" Weight="0.5">
+                <sdk:MergeScript>
+                    <sdk:MergeParameter Replace="name" Data="Type=Name;BaseName=Attitude"/>
+                    <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                        <vi:DataItem Name="&lt;% name %&gt;_Roll" DataType="Double" Usage="Binding" AdaptToDiagramType="true" DefaultTerminalDirection="Input"/>
+                    </sdk:MergeItem>
+                    <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+                        <vi:DataItem Name="&lt;% name %&gt;_Pitch" DataType="Double" Usage="Binding" AdaptToDiagramType="true" DefaultTerminalDirection="Input"/>
+                    </sdk:MergeItem>
+                    <sdk:MergeItem Path="./ancestor::VirtualInstrument/FrontPanel">
+                        <controls:AttitudeIndicator nidesigner:Name="&lt;% name %&gt;" Width="200" Height="200" Style="{DynamicResource 
+AttitudeIndicatorStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" 
+xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+designer:DesignerNodeProperties.BaseName="Attitude" Roll="{wpf:Binding Path=&lt;% name %&gt;_Roll, Mode=TwoWay}" 
+Pitch="{wpf:Binding Path=&lt;% name %&gt;_Pitch, Mode=TwoWay}" InteractionMode="ReadOnly"/>
+                    </sdk:MergeItem>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Bit Switch Numeric" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/BitSwitch.png" ToolTip="Bit Switch Numeric" UniqueId="BitSwitch" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:UInt32BitSwitchNumeric Width="160" Height="205" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Bit Switch"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Compass" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/CompassIndicator.png" ToolTip="Compass Indicator" UniqueId="Compass" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Compass Width="200" Height="200" Style="{DynamicResource CompassStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" MinWidth="85" MinHeight="85" InteractionMode="ReadOnly"/>
+                </sdk:MergeScript>
+            </Leaf>
+        </Category>
+        <Category Display="Chemistry" ToolTip="Chemistry" UniqueId="Chemistry" Weight="0.8">
+            <Leaf Display="Beaker Indicator" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/beaker.png" ToolTip="Beaker Indicator" UniqueId="Beaker" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Beaker Width="100" Height="130" Style="{DynamicResource Glassware1Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Beaker"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Bubbles Indicator" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/BubblesIndicator.png" ToolTip="Bubbles Indicator" UniqueId="Bubbles" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Bubbles Width="100" Height="100" BubbleCount="10" Style="{DynamicResource BubblesStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Bunsen Burner" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/bunsen burner.png" ToolTip="Bunsen Burner" UniqueId="Bunsen" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:BunsenBurner Width="80" Height="165" Style="{DynamicResource Glassware5Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Bunsen Burner"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Condenser" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/condenser.png" ToolTip="Condenser" UniqueId="Condenser" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Condenser Width="276" Height="323" Style="{DynamicResource Glassware3Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Condenser"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Flame" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/flame.png" ToolTip="Flame" UniqueId="Flame" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Flame Width="30" Height="120" Style="{DynamicResource Flame2Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Flame"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Flare" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/flare.png" ToolTip="Flare" UniqueId="Flare" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Flare Width="50" Height="200" Style="{DynamicResource FlameStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Flare"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Glass Pipe" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GlassPipe.png" ToolTip="Glass Pipe" UniqueId="GlassPipe" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:GlassPipe Width="14" Height="165" Style="{DynamicResource Glassware6Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Glass Pipe"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Glass Pipe Bend" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GlassPipeBend.png" ToolTip="Glass Pipe Bend" UniqueId="GlassPipeBend" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:GlassPipeBend Width="28" Height="28" Style="{DynamicResource PipeBendStyle}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Glass Pipe Bend"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Glass Tank" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GlassTank.png" ToolTip="Glass Tank" UniqueId="GlassTank" Weight="0.5">
+                <sdk:MergeScript>
+          <controls:DoubleGlassTank 
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+            xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation"
+            xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" 
+            Style="{DynamicResource NumericStyle}" designer:DesignerNodeProperties.BaseName="Glass Tank" designer:DesignerNodeProperties.ParameterDirection="input">
+            <controls:DoubleTank.Scale>
+              <controls:PrimaryNumericScale Visibility="Visible">
+                <controls:PrimaryNumericScale.MajorDivisions>
+                  <controls:RangeLabeledDivisions BaselineAlignment="Far" TickSize="1,5"/>
+                </controls:PrimaryNumericScale.MajorDivisions>
+                  <controls:PrimaryNumericScale.MinorDivisions>
+                  <controls:RangeDivisions BaselineAlignment="Far" TickSize="1,3"/>
+                </controls:PrimaryNumericScale.MinorDivisions>
+                <controls:PrimaryNumericScale.DependentScale>                    
+                    <controls:DependentNumericScale Map="ConstantFactor:1" Visibility="Collapsed">
+                        <controls:DependentNumericScale.MajorDivisions>
+                            <controls:RangeLabeledDivisions BaselineAlignment="Far" TickSize="1,5"/>
+                        </controls:DependentNumericScale.MajorDivisions>
+                        <controls:DependentNumericScale.MinorDivisions>
+                            <controls:RangeDivisions BaselineAlignment="Far" TickSize="1,3"/>
+                        </controls:DependentNumericScale.MinorDivisions>
+                    </controls:DependentNumericScale>                    
+                </controls:PrimaryNumericScale.DependentScale>
+              </controls:PrimaryNumericScale>                
+            </controls:DoubleTank.Scale>
+    </controls:DoubleGlassTank>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Retort Indicator" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/retort.png" ToolTip="Retort" UniqueId="Retort Indicator" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:Retort Width="275" Height="200" Style="{DynamicResource Glassware1Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Retort"/>
+                </sdk:MergeScript>
+            </Leaf>
+            <Leaf Display="Test Tube Indicator" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/test tube.png" ToolTip="Test Tube Indicator" UniqueId="TestTube" Weight="0.5">
+                <sdk:MergeScript>
+                    <controls:TestTube Width="27" Height="130" Style="{DynamicResource Glasswar41Style}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation" xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" designer:DesignerNodeProperties.ParameterDirection="input" designer:DesignerNodeProperties.BaseName="Test Tube"/>
+                </sdk:MergeScript>
+            </Leaf>
+        </Category>
+    </Category>
+    <!-->Category Display="Silverlight Toolkit" Weight="0.8">        <Leaf Display="Chart Sample">            
+<sdk:MergeScript>                                <charting:Chart xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"                                 
+xmlns:charting="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"                                 
+xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"                                 
+xmlns:sys="clr-namespace:System;assembly=mscorlib"                          Title="Column (Multiple)"                          
+LegendTitle="Legend">                    <charting:Chart.Series>                        <charting:ColumnSeries 
+Title="Series A">                            <charting:ColumnSeries.ItemsSource>                                
+<controls:ObjectCollection>                                    <sys:Int32>1</sys:Int32>                                    
+<sys:Int32>3</sys:Int32>                                    <sys:Int32>5</sys:Int32>                                    
+<sys:Int32>2</sys:Int32>                                </controls:ObjectCollection>                            
+</charting:ColumnSeries.ItemsSource>                        </charting:ColumnSeries>                        
+<charting:ColumnSeries Title="Series B">                            <charting:ColumnSeries.ItemsSource>                                
+<controls:ObjectCollection>                                    <sys:Int32>2</sys:Int32>                                    
+<sys:Int32>4</sys:Int32>                                    <sys:Int32>6</sys:Int32>                                    
+<sys:Int32>3</sys:Int32>                                </controls:ObjectCollection>                            
+</charting:ColumnSeries.ItemsSource>                        </charting:ColumnSeries>                        
+<charting:ColumnSeries Title="Series C">                            <charting:ColumnSeries.ItemsSource>                                
+<controls:ObjectCollection>                                    <sys:Int32>4</sys:Int32>                                    
+<sys:Int32>3</sys:Int32>                                    <sys:Int32>2</sys:Int32>                                    
+<sys:Int32>5</sys:Int32>                                </controls:ObjectCollection>                            
+</charting:ColumnSeries.ItemsSource>                        </charting:ColumnSeries>                    
+</charting:Chart.Series>                </charting:Chart>                            </sdk:MergeScript>          
+</Leaf>        <Leaf Display="Pie Sample">            <sdk:MergeScript>                <charting:Chart 
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"                                xmlns:charting="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"                                
+xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"                                
+xmlns:sys="clr-namespace:System;assembly=mscorlib"                          Title="Pie"                          
+LegendTitle="Legend">                    <charting:Chart.Series>                        <charting:PieSeries 
+Title="Series A">                            <charting:PieSeries.ItemsSource>                                
+<controls:ObjectCollection>                                    <sys:Int32>1</sys:Int32>                                    
+<sys:Int32>3</sys:Int32>                                    <sys:Int32>5</sys:Int32>                                    
+<sys:Int32>2</sys:Int32>                                </controls:ObjectCollection>                            
+</charting:PieSeries.ItemsSource>                        </charting:PieSeries>                    </charting:Chart.Series>                
+</charting:Chart>        </sdk:MergeScript>      </Leaf>          </Category-->
+    <!-->Category Display="Imports" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Structures.png" 
+ToolTip="Imports" UniqueId="Imports" Weight="0.9">          <Leaf Display="RacingGauge" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GraphControl.PNG" 
+ToolTip="Gauge" UniqueId="RacingGauge" Weight="0.5">              <sdk:MergeScript>                  
+<vantage:RacingGauge Width="300" Height="300" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+xmlns:vantage="clr-namespace:VantagePoint.Gauges;assembly=VantagePointLT" />              </sdk:MergeScript>          
+</Leaf>      </Category-->
+    <!-->Category Display="Special" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Structures.png" 
+ToolTip="Media" UniqueId="Imports" Weight="0.5">    <Leaf Display="Test User Control" ImagePath="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/FrontPanel/GraphControl.PNG" 
+ToolTip="Gauge" UniqueId="TestUC" Weight="0.5">      <sdk:MergeScript>        <controls:TestUC Width="200" 
+Height="200" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+xmlns:controls="http://schemas.ni.com/controls/2009/xaml/presentation"/>      
+</sdk:MergeScript>    </Leaf>  </Category-->
+</PaletteControls>

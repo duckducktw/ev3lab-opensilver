@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.ConfigurableWhileLoopControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:x3designer="clr-namespace:NationalInstruments.X3.X3VI.Design.Designer"
+    xmlns:sdkPresentation="clr-namespace:NationalInstruments.SourceModel.Presentation;assembly=NationalInstruments.SourceModel"
+    xmlns:core="clr-namespace:NationalInstruments.Core;assembly=NationalInstruments.Core"
+    xmlns:blockDesign="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block;assembly=NationalInstruments.X3.X3VI.Design"
+    Width="{Binding Path=Element.Width}" 
+    Height="{Binding Path=Element.Height}"
+    Canvas.ZIndex="2"             
+    designer:DesignerNodeProperties.SnapToGridOffset="-7,-7"
+    designer:DesignerNodeProperties.Scaleable="True"
+    Background="Transparent"
+    >
+    <Canvas>
+        <Grid x:Name="LayoutRoot"
+              Canvas.Left="{Binding CanvasOffsetLeft}" Canvas.Top="{Binding CanvasOffsetTop}"
+              Width="{Binding Path=Element.Width}" Height="{Binding Path=Element.Height}">
+            <Rectangle Fill="#A0FFFFFF" Stroke="{x:Null}" Margin="16,10,18,3"/>
+            <blockDesign:ConfigurableWhileLoopView x:Name="_configurableWhileLoopView"/>
+            <x3designer:X3DiagramCanvas DataContext="{Binding Path=Element.NestedDiagram}"  core:UIHelpers.ClipToBounds="False"
+                                      Margin="16,10,18,3" core:UIHelpers.ClipToBoundsRadiusX="15" core:UIHelpers.ClipToBoundsRadiusY="15" Background="Transparent" />
+            <x3designer:X3DiagramCanvas DataContext="{Binding Path=Element}" DiagramChildren="{Binding Path=BorderNodes}"
+                                      Background="{x:Null}" IsHitTestVisible="True" ParticipatesInReparenting="False"/>
+
+        </Grid>
+    </Canvas>
+</UserControl>

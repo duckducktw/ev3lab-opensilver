@@ -1,0 +1,12 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.SourceModel.Designer.WireContextualRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Wire Operations"                    
+    >
+    <smRibbon:RibbonButton x:Name="_wireCleanButton" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_deleteButton" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_selectBranchButton" Size="Medium"/>
+    <smRibbon:RibbonButton x:Name="_selectSegmentButton" Size="Medium"/>
+    <smRibbon:RibbonButton x:Name="_selectAllButton" Size="Medium"/>
+</smRibbon:RibbonGroup>

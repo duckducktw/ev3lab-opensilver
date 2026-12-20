@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.OverlayHelp.OverlayHelpControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    
+    <UserControl.Resources>
+        <Color x:Key="TextColor">#FFFFFFFF</Color>
+        <Color x:Key="SmokeGlassColor">#FF4c4c4c</Color>
+
+        <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+        <SolidColorBrush x:Key="SmokeGlassBrush" Color="{StaticResource SmokeGlassColor}"/>
+        
+        <Style x:Key="HelpTextStyle"  TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid x:Name="OverlayHelpRoot" Visibility="Collapsed" MouseLeftButtonDown="OverlayHelpRoot_OnMouseLeftButtonDown">
+        <Grid x:Name="OverlayHelpSheetOfSmokeGlass" Background="{StaticResource SmokeGlassBrush}" Opacity="0.75"
+            Margin="0,0,0,0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+        </Grid>
+        <Grid x:Name="StaticLobbyHelp" Visibility="Collapsed">
+            <Image x:Name="LobbyStartImage" Source="resources/lobby_start_here.png" Width="139" Height="79"
+                   VerticalAlignment="Top" HorizontalAlignment="Left"/>
+            <Image x:Name="LobbyArrowImage" Source="resources/lobby_blue_arrow.png" Width="250" Height="60"
+                   VerticalAlignment="Top" HorizontalAlignment="Left" Stretch="Fill"/>
+            <Image x:Name="LobbyContentPackImage" Source="resources/lobby_set.png" Width="220" Height="120"
+                   VerticalAlignment="Top" HorizontalAlignment="Left"/>
+            <Image x:Name="CurriculumPacksArrow" VerticalAlignment="Top"
+                   HorizontalAlignment="Left" Width="32" Height="54"
+                   Source="resources/DownArrowSmall.png"/>
+            <TextBlock x:Name="CurriculumPacksTextBlock" Width="140" Style="{StaticResource HelpTextStyle}"
+                       Text="{loc:X3Localizer Resource='OverlayHelp', Key='LobbyContentPacks'}"/>
+            <Image x:Name="OpenProjectArrow" VerticalAlignment="Top"
+                   HorizontalAlignment="Left" Width="32" Height="54"
+                   Source="resources/DownArrowSmall.png"/>
+            <TextBlock x:Name="OpenProjectTextBlock" Width="200" Style="{StaticResource HelpTextStyle}"
+                       Text="{loc:X3Localizer Resource='OverlayHelp', Key='LobbyOpenProject'}"/>
+        </Grid>
+        <Grid x:Name="StaticBlocksHelp" Visibility="Collapsed">
+            <Image x:Name="BlocksImage" VerticalAlignment="Top" HorizontalAlignment="Left" Stretch="None"/>
+            <Image x:Name="ModeArrow" VerticalAlignment="Top"
+                   HorizontalAlignment="Left" Width="32" Height="54"
+                   Source="resources/UpArrowSmall.png"/>
+            <TextBlock x:Name="ModeTextBlock" Width="95" Style="{StaticResource HelpTextStyle}"
+                       Text="{loc:X3Localizer Resource='OverlayHelp', Key='EditorMode'}"/>
+            <Image x:Name="ConfigurePortsArrow" VerticalAlignment="Top"
+                   HorizontalAlignment="Left" Width="32" Height="54"
+                   Source="resources/DownArrowSmall.png"/>
+            <TextBlock x:Name="ConfigurePortsTextBlock" Width="120" Style="{StaticResource HelpTextStyle}"
+                       Text="{loc:X3Localizer Resource='OverlayHelp', Key='EditorConfigurePorts'}"/>
+            <Image x:Name="ConfigureParametersArrow" VerticalAlignment="Top"
+                   HorizontalAlignment="Left" Width="54" Height="32"
+                   Source="resources/LeftArrowSmall.png"/>
+            <TextBlock x:Name="ConfigureParametersTextBlock" Width="300" Style="{StaticResource HelpTextStyle}"
+                       Text="{loc:X3Localizer Resource='OverlayHelp', Key='EditorConfigureParameters'}"/>
+        </Grid>
+        <Grid x:Name="HelpContent"/>
+        <TextBlock x:Name="LearnMoreLink" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                   Text="{loc:X3Localizer Resource='OverlayHelp', Key='LearnMore'}"
+                   Margin="10" Foreground="{StaticResource TextBrush}" FontSize="12" TextDecorations="Underline"
+                   MouseLeftButtonDown="OpenLearnMoreLink"/>
+    </Grid>
+</UserControl>

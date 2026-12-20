@@ -1,0 +1,96 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.PlatformFramework.Diagnostics</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Remove="debugging/debuggingmessageribbongroup.xaml" />
+    <Resource Remove="debugging/gc/gcinfo.xaml" />
+    <Resource Remove="debugging/gpu/gpuperformancecounters.silverlight.xaml" />
+    <Resource Remove="debugging/images/showdiagnosticswindow_32x32.png" />
+    <Resource Remove="debugging/toolwindow/debuggingmessagecontrol.xaml" />
+    <Resource Remove="debugging/toolwindow/generaloperationcontainer.xaml" />
+    <Resource Remove="images/down_arrow.png" />
+    <Resource Remove="images/refresh.png" />
+    <Resource Remove="images/spy.png" />
+    <Resource Remove="images/up_arrow.png" />
+    <Resource Remove="projectwindow/fallbackprojectribbongroup.silverlight.xaml" />
+    <Resource Remove="projectwindow/projectcontextualgroup.xaml" />
+    <Resource Remove="projectwindow/projectitemcontrol.xaml" />
+    <Resource Remove="projectwindow/projectwindowcontrol.silverlight.xaml" />
+    <Resource Remove="transactionloggerconfigurationcontrol.silverlight.xaml" />
+    <Resource Remove="treeinspectorwindow/treeinspectorwindowcontrol.xaml" />
+    <Resource Include="debugging/debuggingmessageribbongroup.xaml" LogicalName="debugging/debuggingmessageribbongroup.xaml" />
+    <Resource Include="debugging/gc/gcinfo.xaml" LogicalName="debugging/gc/gcinfo.xaml" />
+    <Resource Include="debugging/gpu/gpuperformancecounters.silverlight.xaml" LogicalName="debugging/gpu/gpuperformancecounters.silverlight.xaml" />
+    <Resource Include="debugging/images/showdiagnosticswindow_32x32.png" LogicalName="debugging/images/showdiagnosticswindow_32x32.png" />
+    <Resource Include="debugging/toolwindow/debuggingmessagecontrol.xaml" LogicalName="debugging/toolwindow/debuggingmessagecontrol.xaml" />
+    <Resource Include="debugging/toolwindow/generaloperationcontainer.xaml" LogicalName="debugging/toolwindow/generaloperationcontainer.xaml" />
+    <Resource Include="images/down_arrow.png" LogicalName="images/down_arrow.png" />
+    <Resource Include="images/refresh.png" LogicalName="images/refresh.png" />
+    <Resource Include="images/spy.png" LogicalName="images/spy.png" />
+    <Resource Include="images/up_arrow.png" LogicalName="images/up_arrow.png" />
+    <Resource Include="projectwindow/fallbackprojectribbongroup.silverlight.xaml" LogicalName="projectwindow/fallbackprojectribbongroup.silverlight.xaml" />
+    <Resource Include="projectwindow/projectcontextualgroup.xaml" LogicalName="projectwindow/projectcontextualgroup.xaml" />
+    <Resource Include="projectwindow/projectitemcontrol.xaml" LogicalName="projectwindow/projectitemcontrol.xaml" />
+    <Resource Include="projectwindow/projectwindowcontrol.silverlight.xaml" LogicalName="projectwindow/projectwindowcontrol.silverlight.xaml" />
+    <Resource Include="transactionloggerconfigurationcontrol.silverlight.xaml" LogicalName="transactionloggerconfigurationcontrol.silverlight.xaml" />
+    <Resource Include="treeinspectorwindow/treeinspectorwindowcontrol.xaml" LogicalName="treeinspectorwindow/treeinspectorwindowcontrol.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NationalInstruments.ShellControls">
+      <HintPath>xap/NationalInstruments.ShellControls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel">
+      <HintPath>xap/NationalInstruments.SourceModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>xap/System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.SourceModel.PropertyEditing">
+      <HintPath>xap/NationalInstruments.SourceModel.PropertyEditing.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls.Input.Toolkit">
+      <HintPath>xap/System.Windows.Controls.Input.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Booleans">
+      <HintPath>xap/NationalInstruments.Controls.Booleans.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Composition">
+      <HintPath>xap/NationalInstruments.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Divelements.SandRibbon">
+      <HintPath>xap/Divelements.SandRibbon.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Shell">
+      <HintPath>xap/NationalInstruments.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.PropertyEditing.Design">
+      <HintPath>xap/NationalInstruments.PropertyEditing.Design.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

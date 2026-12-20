@@ -1,0 +1,260 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smDesign="clr-namespace:NationalInstruments.SourceModel.Design;assembly=NationalInstruments.SourceModel"
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    >
+    <DataTemplate x:Key="LibraryCallFacade">
+        <smDesign:DiagramControl>
+            <smDesign:DiagramControl.Template>
+                <ControlTemplate>
+                    <Border
+                    Width="{Binding Path=Width}" 
+                    MinHeight="{Binding Path=Height}"
+                    BorderThickness="1" BorderBrush="Black">
+                        <Grid Width="Auto" Height="Auto">
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
+                                    <LinearGradientBrush.GradientStops>
+                                        <GradientStop Color="#FFFFCC40" Offset="0"/>
+                                        <GradientStop Color="#FFFAD87B" Offset="0.5"/>
+                                        <GradientStop Color="#FFF5E4B6" Offset="1"/>
+                                    </LinearGradientBrush.GradientStops>
+                                </LinearGradientBrush>
+                            </Grid.Background>
+                            <TextBlock FontSize="9" Text="{Binding Path=Element.Target.Leaf}" TextWrapping="Wrap" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" TextAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </smDesign:DiagramControl.Template>
+        </smDesign:DiagramControl>
+    </DataTemplate>
+    <DataTemplate x:Key="BundlePointFacade">
+        <smDesign:DiagramControl>
+            <smDesign:DiagramControl.Template>
+                <ControlTemplate>
+                    <Grid>
+                        <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28"
+                           Fill="{StaticResource PrimitiveFill}" Stroke="#FF000000" x:Name="background"/>
+                        <Path HorizontalAlignment="Left" Margin="9,2,0,0" VerticalAlignment="Top" Width="3" Height="24" Fill="{x:Null}"
+                      Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,24 0,24" x:Name="bracket"/>
+                        <Path HorizontalAlignment="Left" Margin="15,11,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy1" RenderTransformOrigin="1,0.5"/>
+                        <Ellipse HorizontalAlignment="Left" Margin="20,12,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000"
+                         Stroke="{x:Null}"/>
+                        <Path HorizontalAlignment="Left" Margin="4,18,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2 3,0 4,0 4,1 2.5,3.25 2.5,6 1.5,6 1.5,3.25 0,1 z" x:Name="Y"/>
+                        <Path HorizontalAlignment="Left" Margin="4,5,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2.25 3,0 4,0 4,1 2.75,3 4,5 4,6 3,6 2,3.75 1,6 0,6 0,5 1.25,3 0,1 z" x:Name="X1"/>
+                    </Grid>
+                </ControlTemplate>
+            </smDesign:DiagramControl.Template>
+        </smDesign:DiagramControl>
+    </DataTemplate>
+    <DataTemplate x:Key="UnbundlePointFacade">
+        <smDesign:DiagramControl>
+            <smDesign:DiagramControl.Template>
+                <ControlTemplate>
+                    <Grid>
+                        <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="28" Fill="{StaticResource PrimitiveFill}" Stroke="#FF000000" x:Name="background"/>
+                        <Path HorizontalAlignment="Left" Margin="17,2,0,0" VerticalAlignment="Top" Width="3" Height="24" Fill="{x:Null}" Stretch="Fill"
+                      Stroke="#FF000000" Data="M3,0 L0,0 0,24 3,24" x:Name="bracket"/>
+                        <Path HorizontalAlignment="Left" Margin="11,11,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy1" RenderTransformOrigin="1,0.5"/>
+                        <Ellipse HorizontalAlignment="Left" Margin="4,12,0,0" VerticalAlignment="Top" Width="4" Height="4" Fill="#FF000000"
+                         Stroke="{x:Null}"/>
+                        <Path HorizontalAlignment="Left" Margin="21,18,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2 3,0 4,0 4,1 2.5,3.25 2.5,6 1.5,6 1.5,3.25 0,1 z" x:Name="Y"/>
+                        <Path HorizontalAlignment="Left" Margin="21,5,0,0" VerticalAlignment="Top" Width="3" Height="5" Fill="#FF000000"
+                      Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L1,0 2,2.25 3,0 4,0 4,1 2.75,3 4,5 4,6 3,6 2,3.75 1,6 0,6 0,5 1.25,3 0,1 z" x:Name="X1"/>
+                    </Grid>
+                </ControlTemplate>
+            </smDesign:DiagramControl.Template>
+        </smDesign:DiagramControl>
+    </DataTemplate>
+    <DataTemplate x:Key="BundleErrorFacade">
+        <smDesign:DiagramControl>
+            <smDesign:DiagramControl.Template>
+                <ControlTemplate>
+                    <Grid Width="28" Height="42">
+                        <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="42" Fill="{StaticResource PrimitiveFill}" Stroke="#FF000000"/>
+                        <Path HorizontalAlignment="Left" Margin="14,18,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+                        <Rectangle Margin="4.5,5.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+                        <Rectangle Margin="4.5,19.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+                        <Rectangle Margin="4.5,33.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+                        <Grid HorizontalAlignment="Left" Margin="23,17,0,0" VerticalAlignment="Top" Width="1.5" Height="8" x:Name="exclamation">
+                            <Rectangle Margin="0,0,0,2.5" Fill="#FF000000" Stroke="{x:Null}"/>
+                            <Rectangle VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stroke="{x:Null}"/>
+                        </Grid>
+                        <Grid HorizontalAlignment="Left" Margin="18,17,0,0" VerticalAlignment="Top" Width="4" Height="8" x:Name="question">
+                            <Path Margin="0,0,0,2.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2.5,5 L1,5 1,4 C1,4 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.25,3.5 2.5,4 2.5,4" x:Name="___Path_"/>
+                            <Path Margin="1,0,1.5,0" VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,0 2,2 0,2 z"/>
+                        </Grid>
+                        <Path HorizontalAlignment="Left" Margin="8,2,0,0" VerticalAlignment="Top" Width="3" Height="38" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,24 0,24" x:Name="bracket_Copy"/>
+                    </Grid>
+                </ControlTemplate>
+            </smDesign:DiagramControl.Template>
+        </smDesign:DiagramControl>
+    </DataTemplate>
+    <DataTemplate x:Key="UnbundleErrorFacade">
+        <smDesign:DiagramControl>
+            <smDesign:DiagramControl.Template>
+                <ControlTemplate>
+                    <Grid Width="28" Height="42">
+                        <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="42" Fill="{StaticResource PrimitiveFill}" Stroke="#FF000000"/>
+                        <Path HorizontalAlignment="Left" Margin="13,18,0,0" VerticalAlignment="Top" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+                        <Rectangle Margin="21,5.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+                        <Rectangle Margin="21,19.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+                        <Rectangle Margin="21,33.5,0,0" Fill="#FF000000" Stroke="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="3" Height="3"/>
+                        <Grid HorizontalAlignment="Left" Margin="8,17,0,0" VerticalAlignment="Top" Width="1.5" Height="8" x:Name="exclamation">
+                            <Rectangle Margin="0,0,0,2.5" Fill="#FF000000" Stroke="{x:Null}"/>
+                            <Rectangle VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stroke="{x:Null}"/>
+                        </Grid>
+                        <Grid HorizontalAlignment="Left" Margin="3,17,0,0" VerticalAlignment="Top" Width="4" Height="8" x:Name="question">
+                            <Path Margin="0,0,0,2.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M2.5,5 L1,5 1,4 C1,4 2.75,2.75 2.75,2.75 3,2.5 3,2.25 3,2 3,1.5 2.5,1 2,1 1.5,1 1,1.5 1,2 1,2 0,2 0,2 0,1 1,0 2,0 3,0 4,1 4,2 4,2.5 3.75,3 3.5,3.25 3.25,3.5 2.5,4 2.5,4"/>
+                            <Path Margin="1,0,1.5,0" VerticalAlignment="Bottom" Height="1.5" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,0 2,2 0,2 z"/>
+                        </Grid>
+                        <Path HorizontalAlignment="Left" Margin="18,2,0,0" VerticalAlignment="Top" Width="3" Height="38" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M1,0 L0,0 0,24 1,24" x:Name="bracket"/>
+                    </Grid>
+                </ControlTemplate>
+            </smDesign:DiagramControl.Template>
+        </smDesign:DiagramControl>
+    </DataTemplate>
+    <DataTemplate x:Key="CreateColorFacade">
+        <Grid Width="28" Height="56">
+            <Rectangle HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Width="28" Height="56" Fill="{StaticResource PrimitiveFill}" Stroke="#FF000000"/>
+            <Path HorizontalAlignment="Right" Margin="0,0,11,0" VerticalAlignment="Center" Width="3" Height="6" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+            <Rectangle Margin="4,5,0,0" Fill="Red" Stroke="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Width="4" Height="4"/>
+            <Rectangle Margin="4,19,0,0" Fill="Lime" Stroke="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Width="4" Height="4"/>
+            <Rectangle Margin="4,0,0,19" Fill="Blue" Stroke="Black" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="4" Height="4"/>
+            <Path HorizontalAlignment="Left" Margin="8,0,0,0" Width="3" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L3,0 3,52 0,52" x:Name="bracket_Copy" Height="52" VerticalAlignment="Center"/>
+            <Rectangle Margin="4,0,0,5" Stroke="Black" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="4" Height="4"/>
+            <Rectangle Margin="0,0,3,0" HorizontalAlignment="Right" Width="6" VerticalAlignment="Center" Height="6" Stroke="Black">
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Red" Offset="0.1"/>
+                        <GradientStop Color="Lime" Offset="0.5"/>
+                        <GradientStop Color="Blue" Offset="0.9"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="ArrayConstantFacade">
+        <viDesign:ArrayConstantControl smDesigner:DesignerSurfaceProperties.SnapToGridSize="7, 14">
+            <viDesign:ArrayConstantControl.Template>
+                <ControlTemplate>
+                    <Grid x:Name="_root" Background="Transparent" Width="{Binding Path=Width}" Height="{Binding Path=Height}" MinWidth="21">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Width="2" Fill="{Binding Path=Model.DataType, Converter={StaticResource TypeToBrush}}"/>
+                        <Border Grid.Column="1" x:Name="_outerBorder" BorderThickness="0.1"
+                    BorderBrush="{Binding Path=Model.DataType, Converter={StaticResource TypeToBrush}}">
+                            <ItemsControl x:Name="_itemsControl" ItemsSource="{Binding Path=VisibleArrayElements}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                         BorderThickness="0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{Binding Path=BorderBrush, ElementName=_outerBorder}" Height="14"
+                                BorderThickness="1,0.6,1,0.6" HorizontalAlignment="Stretch"
+                                Background="{Binding Path=Background}">
+                                            <TextBlock Height="14" Margin="1.5,-1.5,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                                                       viDesign:BackgroundSetter.TransparentBackground="True" 
+                                                       Text="{Binding TextToDisplay}" TextAlignment="Left" MinWidth="14"
+                                                       FontFamily="{StaticResource VIDiagramFontFamily}" 
+                                                       FontSize="{StaticResource VIDiagramFontSize}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                        <Grid Grid.Column="2" Width="5" Height="14" VerticalAlignment="Top">
+                            <Path VerticalAlignment="Top" Fill="{Binding Path=Model.DataType, Converter={StaticResource TypeToBrush}}" 
+                  Stretch="Fill" Stroke="{StaticResource PrimitiveStroke}" StrokeThickness="0" Data="M0,0 L1,0 8,7 1,14 0,14 0,0 z" HorizontalAlignment="Left"/>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </viDesign:ArrayConstantControl.Template>
+        </viDesign:ArrayConstantControl>
+    </DataTemplate>
+    <DataTemplate x:Key="MachineEpsilonFacade">
+        <Grid>
+            <Rectangle Width="14" Height="14" Fill="White" Stroke="Orange"/>
+            <Path Stretch="Fill" Fill="Orange" HorizontalAlignment="Center" Margin="0" VerticalAlignment="Center" Width="7" Height="8"
+                  Data="F1 M 27.2,24.1333C 25.6361,25.5556 23.8292,26.2667 21.7792,26.2667C 20.3708,26.2667 19.2778,25.9639 18.5,25.3583C 17.7222,24.7528 17.3333,23.9056 17.3333,22.8167C 17.3333,22.0194 17.6208,21.3069 18.1958,20.6792C 18.7708,20.0514 19.5986,19.5875 20.6792,19.2875L 20.6792,19.1625C 18.8042,18.6681 17.8667,17.6764 17.8667,16.1875C 17.8667,15.3097 18.2986,14.5924 19.1625,14.0354C 20.0264,13.4785 21.2153,13.2 22.7292,13.2C 23.8153,13.2 25.1278,13.4375 26.6667,13.9125L 26.6667,16.1333L 25.3333,16.1333C 24.7972,14.8889 23.8653,14.2667 22.5375,14.2667C 21.8736,14.2667 21.3292,14.4458 20.9042,14.8042C 20.4792,15.1625 20.2667,15.6639 20.2667,16.3083C 20.2667,17.0861 20.5278,17.6514 21.05,18.0042C 21.5722,18.3569 22.4861,18.5333 23.7917,18.5333L 24.5333,18.5333L 24.5333,19.8667L 23.3208,19.8667C 22.1347,19.8667 21.2403,20.0729 20.6375,20.4854C 20.0347,20.8979 19.7333,21.5069 19.7333,22.3125C 19.7333,23.8819 20.675,24.6667 22.5583,24.6667C 23.9833,24.6667 25.3083,24.1333 26.5333,23.0667L 27.2,24.1333 Z "/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="NegativeInfinityFacade">
+        <Grid>
+            <Rectangle Width="28" Height="14" Fill="White" Stroke="Orange"/>
+            <Path HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0" Width="5" Height="2" Fill="Orange" Stretch="Fill"
+                  Data="M5,2 L5,3 0,3 0,2 z"/>
+            <Path Stretch="Fill" Fill="Orange" HorizontalAlignment="Left" Margin="13,0,0,0" VerticalAlignment="Center" Width="10" Height="6"
+                  Data="F1 M 27.97,29.285C 27.2918,30.3489 26.2037,31.6459 24.945,31.56C 24.4819,31.5284 24.006,31.4715 23.5788,31.29C 23.2105,31.1336 22.8806,30.8726 22.6175,30.5712C 22.3585,30.2746 22.173,29.9096 22.0475,29.5362C 21.9165,29.1466 21.8575,28.7285 21.86,28.3175C 21.8626,27.8925 21.9238,27.4605 22.0625,27.0587C 22.1881,26.6949 22.3831,26.3454 22.64,26.0587C 23.3367,25.2812 24.7001,24.9701 25.6838,25.32C 26.5757,25.6373 27.1755,26.5418 27.6725,27.3475C 28.3763,26.2631 29.586,25.0612 30.875,25.16C 31.2694,25.1902 31.6752,25.2456 32.035,25.41C 32.3738,25.5648 32.6771,25.8104 32.9188,26.0938C 33.168,26.3859 33.3542,26.7376 33.4775,27.1012C 33.6093,27.4901 33.6739,27.9069 33.6725,28.3175C 33.671,28.7524 33.6077,29.1941 33.4688,29.6062C 33.3428,29.9798 33.1485,30.3399 32.89,30.6375C 32.2065,31.4246 30.8204,31.7845 29.855,31.3913C 28.9824,31.0358 28.442,30.1004 27.97,29.285 Z M 28.32,28.6925C 28.3238,28.9903 28.5736,29.2334 28.735,29.4837C 29.2888,30.3429 30.6733,31.1055 31.5788,30.6313C 32.3481,30.2283 32.6711,29.1384 32.68,28.27C 32.6874,27.545 32.3259,26.6356 31.66,26.3487C 31.4027,26.2379 31.1152,26.1829 30.835,26.1875C 30.5676,26.1919 30.2954,26.2578 30.055,26.375C 29.8014,26.4986 29.5801,26.6888 29.3863,26.8938C 29.1629,27.1299 28.982,27.4054 28.8163,27.685C 28.6254,28.007 28.3153,28.3182 28.32,28.6925 Z M 27.335,27.9425C 27.294,27.3198 26.7264,26.8144 26.2388,26.425C 25.8579,26.1209 25.3343,26.0337 24.8525,25.96C 24.5996,25.9213 24.3349,26.0022 24.0975,26.0975C 23.3223,26.4087 22.8707,27.4373 22.8525,28.2725C 22.8457,28.583 22.8863,28.8983 22.9737,29.1962C 23.051,29.4596 23.1692,29.7189 23.34,29.9338C 23.502,30.1374 23.7119,30.3148 23.9488,30.4225C 24.2141,30.5432 24.5135,30.6002 24.805,30.6C 25.6232,30.5994 26.3038,29.7732 26.7263,29.0725C 26.9472,28.7061 27.3631,28.3694 27.335,27.9425 Z "/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="PositiveInfinityFacade">
+        <Grid>
+            <Rectangle Width="28" Height="14" Fill="White" Stroke="Orange"/>
+            <Path HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0" Width="5" Height="5" Fill="Orange" Stretch="Fill"
+                  Data="M2,0 L3,0 3,2 5,2 5,3 3,3 3,5 2,5 2,3 0,3 0,2 2,2 2,0z"/>
+            <Path Stretch="Fill" Fill="Orange" HorizontalAlignment="Left" Margin="13,0,0,0" VerticalAlignment="Center" Width="10" Height="6"
+                  Data="F1 M 27.97,29.285C 27.2918,30.3489 26.2037,31.6459 24.945,31.56C 24.4819,31.5284 24.006,31.4715 23.5788,31.29C 23.2105,31.1336 22.8806,30.8726 22.6175,30.5712C 22.3585,30.2746 22.173,29.9096 22.0475,29.5362C 21.9165,29.1466 21.8575,28.7285 21.86,28.3175C 21.8626,27.8925 21.9238,27.4605 22.0625,27.0587C 22.1881,26.6949 22.3831,26.3454 22.64,26.0587C 23.3367,25.2812 24.7001,24.9701 25.6838,25.32C 26.5757,25.6373 27.1755,26.5418 27.6725,27.3475C 28.3763,26.2631 29.586,25.0612 30.875,25.16C 31.2694,25.1902 31.6752,25.2456 32.035,25.41C 32.3738,25.5648 32.6771,25.8104 32.9188,26.0938C 33.168,26.3859 33.3542,26.7376 33.4775,27.1012C 33.6093,27.4901 33.6739,27.9069 33.6725,28.3175C 33.671,28.7524 33.6077,29.1941 33.4688,29.6062C 33.3428,29.9798 33.1485,30.3399 32.89,30.6375C 32.2065,31.4246 30.8204,31.7845 29.855,31.3913C 28.9824,31.0358 28.442,30.1004 27.97,29.285 Z M 28.32,28.6925C 28.3238,28.9903 28.5736,29.2334 28.735,29.4837C 29.2888,30.3429 30.6733,31.1055 31.5788,30.6313C 32.3481,30.2283 32.6711,29.1384 32.68,28.27C 32.6874,27.545 32.3259,26.6356 31.66,26.3487C 31.4027,26.2379 31.1152,26.1829 30.835,26.1875C 30.5676,26.1919 30.2954,26.2578 30.055,26.375C 29.8014,26.4986 29.5801,26.6888 29.3863,26.8938C 29.1629,27.1299 28.982,27.4054 28.8163,27.685C 28.6254,28.007 28.3153,28.3182 28.32,28.6925 Z M 27.335,27.9425C 27.294,27.3198 26.7264,26.8144 26.2388,26.425C 25.8579,26.1209 25.3343,26.0337 24.8525,25.96C 24.5996,25.9213 24.3349,26.0022 24.0975,26.0975C 23.3223,26.4087 22.8707,27.4373 22.8525,28.2725C 22.8457,28.583 22.8863,28.8983 22.9737,29.1962C 23.051,29.4596 23.1692,29.7189 23.34,29.9338C 23.502,30.1374 23.7119,30.3148 23.9488,30.4225C 24.2141,30.5432 24.5135,30.6002 24.805,30.6C 25.6232,30.5994 26.3038,29.7732 26.7263,29.0725C 26.9472,28.7061 27.3631,28.3694 27.335,27.9425 Z "/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="PiFacade">
+        <Grid>
+            <Rectangle Width="14" Height="14" Fill="White" Stroke="Orange"/>
+            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Width="8" Height="8" Fill="Orange" Stretch="Fill"
+                  Data="F1 M12.6133,21 L12.6133,12.7867 12.2458,12.7867 C11.7928,12.7867 10.904644,12.9996 10.233844,13.4254 L10.233844,11.5617 C10.844444,11.2583 11.7782,11.1067 12.3829,11.1067 L20.966178,11.1067 20.966178,12.7867 19.1467,12.7867 19.1467,18.3458 C19.1467,19.3589 19.381,20.2436 19.8496,21 L17.8721,21 C17.4774,20.125 17.28,19.216 17.28,18.2729 L17.28,12.7867 14.48,12.7867 14.48,21 12.6133,21 z"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="EFacade">
+        <Grid>
+            <Rectangle Width="14" Height="14" Fill="White" Stroke="Orange"/>
+            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Width="7" Height="8" Fill="Orange" Stretch="Fill"
+                  Data="F1 M 19.8933,21.5858C 18.6664,21.9864 17.5415,22.1867 16.5187,22.1867C 14.8446,22.1867 13.5574,21.7526 12.6571,20.8844C 11.7568,20.0162 11.3067,18.7742 11.3067,17.1583C 11.3067,15.6319 11.7422,14.3773 12.6133,13.3944C 13.4844,12.4115 14.5918,11.92 15.9354,11.92C 17.2907,11.92 18.2892,12.3278 18.9308,13.1435C 19.5725,13.9592 19.8933,15.2275 19.8933,16.9483L 19.8933,17.52L 13.1733,17.52C 13.3056,19.76 14.4994,20.88 16.755,20.88C 17.7078,20.88 18.7539,20.6486 19.8933,20.1858L 19.8933,21.5858 Z M 13.2287,16.2133L 18.0267,16.2133L 18.0267,15.9538C 18.0267,14.1357 17.279,13.2267 15.7837,13.2267C 15.0624,13.2267 14.4776,13.4897 14.0294,14.0156C 13.5812,14.5416 13.3143,15.2742 13.2287,16.2133 Z "/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="CarriageReturnFacade">
+        <Grid Width="28" Height="14">
+            <Rectangle HorizontalAlignment="Left" Width="28" Height="14" Fill="White" Stroke="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}"/>
+            <TextBlock HorizontalAlignment="Left" Width="28" Height="14" Margin="6,-1.5,6,1.5" Foreground="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}">CR</TextBlock>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="LineFeedFacade">
+        <Grid Width="28" Height="14">
+            <Rectangle HorizontalAlignment="Left" Width="28" Height="14" Fill="White" Stroke="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}"/>
+            <TextBlock HorizontalAlignment="Left" Width="28" Height="14" Margin="6,-1.5,6,1.5" Foreground="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}">LF</TextBlock>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="MissingIcon">
+        <Border BorderBrush="Red" BorderThickness="1">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFBDBABA" Offset="0"/>
+                    <GradientStop Color="#FF949393" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Viewbox Stretch="Fill" MaxWidth="28" MaxHeight="28" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid Width="28" Height="28">
+                    <TextBlock Margin="8,-5,0,0" FontSize="28" FontWeight="ExtraBold" Text="?" Foreground="Black" />
+                    <TextBlock Margin="9,-4,0,0" FontSize="24" FontWeight="ExtraBold" Text="?">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <GradientStop Color="#FFB41A1A" />
+                                <GradientStop Color="#FF641F0B" Offset="1" />
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                </Grid>
+            </Viewbox>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

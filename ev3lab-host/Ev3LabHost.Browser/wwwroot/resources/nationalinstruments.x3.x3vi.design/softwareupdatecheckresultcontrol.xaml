@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.SoftwareUpdateCheckResultControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="_messageTextBox" HorizontalAlignment="Left" TextWrapping="Wrap" Grid.Row="0"
+                                            Style="{StaticResource SelectableTextBlockTextBoxStyle}"/>
+        <HyperlinkButton Margin="0,4,0,4" x:Name="_softwareHyperlinkButton" Content="{loc:X3Localizer Resource='MLS', Key='SoftwareUpdateCheckUpdatesAvailableLinkText'}" TargetName="_blank" Grid.Row="1"
+                         HorizontalAlignment="Left" IsTabStop="False" Visibility="Collapsed"/>
+        <HyperlinkButton Margin="0,4,0,4" x:Name="_firmwareHyperlinkButton" Content="{loc:X3Localizer Resource='MLS', Key='FirmwareUpdateCheckUpdatesAvailableLinkText'}" TargetName="_blank" Grid.Row="2"
+                         HorizontalAlignment="Left" IsTabStop="False" Visibility="Collapsed"/>
+        <CheckBox x:Name="_autoCheckForUpdatesCheckBox" Content="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='UpdateCheckAutoCheckForUpdates'}"  Click="CheckBox_Click" Margin="0,4,0,0" Grid.Row="3"/>
+    </Grid>
+</UserControl>

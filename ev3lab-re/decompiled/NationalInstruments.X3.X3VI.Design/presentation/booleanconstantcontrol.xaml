@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.BooleanConstantControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    >
+    
+    <UserControl.Resources>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Grid MouseLeftButtonUp="Grid_MouseLeftButtonUp">
+        <Rectangle Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="{Binding Path=Width}" Height="{Binding Path=Height}"
+                   Fill="Green"/>
+        <Rectangle Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="{Binding Path=Width}" Height="{Binding Path=Height}"
+                   Fill="Red" Visibility="{Binding Path=Data, Converter={StaticResource InvertedBooleanToVisibilityConverter}}"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,303 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.ActivityEditor.Design</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\ImageTools\ImageTools.csproj" />
+    <ProjectReference Include="..\ImageTools.Filtering\ImageTools.Filtering.csproj" />
+    <ProjectReference Include="..\ImageTools.Utils\ImageTools.Utils.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ContextHelp\NationalInstruments.ContextHelp.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.GuidedHelpFramework.Design\NationalInstruments.GuidedHelpFramework.Design.csproj" />
+    <ProjectReference Include="..\NationalInstruments.GuidedHelpFramework.Interfaces\NationalInstruments.GuidedHelpFramework.Interfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.GuidedHelpFramework.Model\NationalInstruments.GuidedHelpFramework.Model.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Shell\NationalInstruments.Shell.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Base\NationalInstruments.X3.Base.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.ClientInterfaces\NationalInstruments.X3.ClientInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Localization\NationalInstruments.X3.Localization.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Model\NationalInstruments.X3.Model.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.PluginInterfaces\NationalInstruments.X3.PluginInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Shared\NationalInstruments.X3.Shared.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="view/activitycontrol.xaml" LogicalName="view/activitycontrol.xaml" />
+    <Resource Include="view/activitydocumenteditcontrol.xaml" LogicalName="view/activitydocumenteditcontrol.xaml" />
+    <Resource Include="view/activityeditoradddeletebar.xaml" LogicalName="view/activityeditoradddeletebar.xaml" />
+    <Resource Include="view/activityeditorcontainer.xaml" LogicalName="view/activityeditorcontainer.xaml" />
+    <Resource Include="view/activityeditorslidefilmstrip.xaml" LogicalName="view/activityeditorslidefilmstrip.xaml" />
+    <Resource Include="view/activityeditorslideview.xaml" LogicalName="view/activityeditorslideview.xaml" />
+    <Resource Include="view/activityeditorstudentslidefilmstrip.xaml" LogicalName="view/activityeditorstudentslidefilmstrip.xaml" />
+    <Resource Include="view/activityeditorteacherslidefilmstrip.xaml" LogicalName="view/activityeditorteacherslidefilmstrip.xaml" />
+    <Resource Include="view/activitytogglebutton.xaml" LogicalName="view/activitytogglebutton.xaml" />
+    <Resource Include="view/activityviewercontainer.xaml" LogicalName="view/activityviewercontainer.xaml" />
+    <Resource Include="view/activityviewerslideview.xaml" LogicalName="view/activityviewerslideview.xaml" />
+    <Resource Include="view/basetemplatelayout.xaml" LogicalName="view/basetemplatelayout.xaml" />
+    <Resource Include="view/customcontrols/clickmovesliderstyle.xaml" LogicalName="view/customcontrols/clickmovesliderstyle.xaml" />
+    <Resource Include="view/customcontrols/customcontrolsresourcedictionary.xaml" LogicalName="view/customcontrols/customcontrolsresourcedictionary.xaml" />
+    <Resource Include="view/newtemplatebutton.xaml" LogicalName="view/newtemplatebutton.xaml" />
+    <Resource Include="view/onslidechangedchildwindow.xaml" LogicalName="view/onslidechangedchildwindow.xaml" />
+    <Resource Include="view/resources/activitybutton.png" LogicalName="view/resources/activitybutton.png" />
+    <Resource Include="view/resources/activitybutton_mouseover.png" LogicalName="view/resources/activitybutton_mouseover.png" />
+    <Resource Include="view/resources/add-button-mouseover.png" LogicalName="view/resources/add-button-mouseover.png" />
+    <Resource Include="view/resources/add-button-pressed.png" LogicalName="view/resources/add-button-pressed.png" />
+    <Resource Include="view/resources/add-button.png" LogicalName="view/resources/add-button.png" />
+    <Resource Include="view/resources/check.png" LogicalName="view/resources/check.png" />
+    <Resource Include="view/resources/container-bigsmallrows.png" LogicalName="view/resources/container-bigsmallrows.png" />
+    <Resource Include="view/resources/container-bigsmallrows_mouseover.png" LogicalName="view/resources/container-bigsmallrows_mouseover.png" />
+    <Resource Include="view/resources/container-bigsmallrows_selected.png" LogicalName="view/resources/container-bigsmallrows_selected.png" />
+    <Resource Include="view/resources/container-complex1.png" LogicalName="view/resources/container-complex1.png" />
+    <Resource Include="view/resources/container-complex1_mouseover.png" LogicalName="view/resources/container-complex1_mouseover.png" />
+    <Resource Include="view/resources/container-complex1_selected.png" LogicalName="view/resources/container-complex1_selected.png" />
+    <Resource Include="view/resources/container-complex2.png" LogicalName="view/resources/container-complex2.png" />
+    <Resource Include="view/resources/container-complex2_mouseover.png" LogicalName="view/resources/container-complex2_mouseover.png" />
+    <Resource Include="view/resources/container-complex2_selected.png" LogicalName="view/resources/container-complex2_selected.png" />
+    <Resource Include="view/resources/container-complex3.png" LogicalName="view/resources/container-complex3.png" />
+    <Resource Include="view/resources/container-complex3_mouseover.png" LogicalName="view/resources/container-complex3_mouseover.png" />
+    <Resource Include="view/resources/container-complex3_selected.png" LogicalName="view/resources/container-complex3_selected.png" />
+    <Resource Include="view/resources/container-complex4.png" LogicalName="view/resources/container-complex4.png" />
+    <Resource Include="view/resources/container-complex4_mouseover.png" LogicalName="view/resources/container-complex4_mouseover.png" />
+    <Resource Include="view/resources/container-complex4_selected.png" LogicalName="view/resources/container-complex4_selected.png" />
+    <Resource Include="view/resources/container-full.png" LogicalName="view/resources/container-full.png" />
+    <Resource Include="view/resources/container-full_mouseover.png" LogicalName="view/resources/container-full_mouseover.png" />
+    <Resource Include="view/resources/container-full_selected.png" LogicalName="view/resources/container-full_selected.png" />
+    <Resource Include="view/resources/container-halfcolumns.png" LogicalName="view/resources/container-halfcolumns.png" />
+    <Resource Include="view/resources/container-halfcolumns_mouseover.png" LogicalName="view/resources/container-halfcolumns_mouseover.png" />
+    <Resource Include="view/resources/container-halfcolumns_selected.png" LogicalName="view/resources/container-halfcolumns_selected.png" />
+    <Resource Include="view/resources/container-halfrows.png" LogicalName="view/resources/container-halfrows.png" />
+    <Resource Include="view/resources/container-halfrows_mouseover.png" LogicalName="view/resources/container-halfrows_mouseover.png" />
+    <Resource Include="view/resources/container-halfrows_selected.png" LogicalName="view/resources/container-halfrows_selected.png" />
+    <Resource Include="view/resources/container-halfwithrightsplit.png" LogicalName="view/resources/container-halfwithrightsplit.png" />
+    <Resource Include="view/resources/container-halfwithrightsplit_mouseover.png" LogicalName="view/resources/container-halfwithrightsplit_mouseover.png" />
+    <Resource Include="view/resources/container-halfwithrightsplit_selected.png" LogicalName="view/resources/container-halfwithrightsplit_selected.png" />
+    <Resource Include="view/resources/container-onethirdtwothirdcolumns.png" LogicalName="view/resources/container-onethirdtwothirdcolumns.png" />
+    <Resource Include="view/resources/container-onethirdtwothirdcolumns_mouseover.png" LogicalName="view/resources/container-onethirdtwothirdcolumns_mouseover.png" />
+    <Resource Include="view/resources/container-onethirdtwothirdcolumns_selected.png" LogicalName="view/resources/container-onethirdtwothirdcolumns_selected.png" />
+    <Resource Include="view/resources/container-onethirdtwothirdwithrightsplit.png" LogicalName="view/resources/container-onethirdtwothirdwithrightsplit.png" />
+    <Resource Include="view/resources/container-onethirdtwothirdwithrightsplit_mouseover.png" LogicalName="view/resources/container-onethirdtwothirdwithrightsplit_mouseover.png" />
+    <Resource Include="view/resources/container-onethirdtwothirdwithrightsplit_selected.png" LogicalName="view/resources/container-onethirdtwothirdwithrightsplit_selected.png" />
+    <Resource Include="view/resources/container-smallbigrows.png" LogicalName="view/resources/container-smallbigrows.png" />
+    <Resource Include="view/resources/container-smallbigrows_mouseover.png" LogicalName="view/resources/container-smallbigrows_mouseover.png" />
+    <Resource Include="view/resources/container-smallbigrows_selected.png" LogicalName="view/resources/container-smallbigrows_selected.png" />
+    <Resource Include="view/resources/container-smallbigsmallrows.png" LogicalName="view/resources/container-smallbigsmallrows.png" />
+    <Resource Include="view/resources/container-smallbigsmallrowswithsplitmiddle.png" LogicalName="view/resources/container-smallbigsmallrowswithsplitmiddle.png" />
+    <Resource Include="view/resources/container-smallbigsmallrowswithsplitmiddle_mouseover.png" LogicalName="view/resources/container-smallbigsmallrowswithsplitmiddle_mouseover.png" />
+    <Resource Include="view/resources/container-smallbigsmallrowswithsplitmiddle_selected.png" LogicalName="view/resources/container-smallbigsmallrowswithsplitmiddle_selected.png" />
+    <Resource Include="view/resources/container-smallbigsmallrows_mouseover.png" LogicalName="view/resources/container-smallbigsmallrows_mouseover.png" />
+    <Resource Include="view/resources/container-smallbigsmallrows_selected.png" LogicalName="view/resources/container-smallbigsmallrows_selected.png" />
+    <Resource Include="view/resources/container-twothirdonethirdcolumns.png" LogicalName="view/resources/container-twothirdonethirdcolumns.png" />
+    <Resource Include="view/resources/container-twothirdonethirdcolumns_mouseover.png" LogicalName="view/resources/container-twothirdonethirdcolumns_mouseover.png" />
+    <Resource Include="view/resources/container-twothirdonethirdcolumns_selected.png" LogicalName="view/resources/container-twothirdonethirdcolumns_selected.png" />
+    <Resource Include="view/resources/container-twothirdonethirdwithrightsplit.png" LogicalName="view/resources/container-twothirdonethirdwithrightsplit.png" />
+    <Resource Include="view/resources/container-twothirdonethirdwithrightsplit_mouseover.png" LogicalName="view/resources/container-twothirdonethirdwithrightsplit_mouseover.png" />
+    <Resource Include="view/resources/container-twothirdonethirdwithrightsplit_selected.png" LogicalName="view/resources/container-twothirdonethirdwithrightsplit_selected.png" />
+    <Resource Include="view/resources/content-icon-mouseover.png" LogicalName="view/resources/content-icon-mouseover.png" />
+    <Resource Include="view/resources/content-icon-pressed.png" LogicalName="view/resources/content-icon-pressed.png" />
+    <Resource Include="view/resources/content-icon.png" LogicalName="view/resources/content-icon.png" />
+    <Resource Include="view/resources/content-size-fullscreen-mouseover.png" LogicalName="view/resources/content-size-fullscreen-mouseover.png" />
+    <Resource Include="view/resources/content-size-fullscreen.png" LogicalName="view/resources/content-size-fullscreen.png" />
+    <Resource Include="view/resources/content-size-icon.png" LogicalName="view/resources/content-size-icon.png" />
+    <Resource Include="view/resources/content-size-large-mouseover.png" LogicalName="view/resources/content-size-large-mouseover.png" />
+    <Resource Include="view/resources/content-size-large.png" LogicalName="view/resources/content-size-large.png" />
+    <Resource Include="view/resources/content-size-small-horizontal-mouseover.png" LogicalName="view/resources/content-size-small-horizontal-mouseover.png" />
+    <Resource Include="view/resources/content-size-small-horizontal.png" LogicalName="view/resources/content-size-small-horizontal.png" />
+    <Resource Include="view/resources/content-size-small-vertical-mouseover.png" LogicalName="view/resources/content-size-small-vertical-mouseover.png" />
+    <Resource Include="view/resources/content-size-small-vertical.png" LogicalName="view/resources/content-size-small-vertical.png" />
+    <Resource Include="view/resources/content-teacher-icon-mouseover.png" LogicalName="view/resources/content-teacher-icon-mouseover.png" />
+    <Resource Include="view/resources/content-teacher-icon-pressed.png" LogicalName="view/resources/content-teacher-icon-pressed.png" />
+    <Resource Include="view/resources/content-teacher-icon.png" LogicalName="view/resources/content-teacher-icon.png" />
+    <Resource Include="view/resources/delete-button-mouseover.png" LogicalName="view/resources/delete-button-mouseover.png" />
+    <Resource Include="view/resources/delete-button-pressed.png" LogicalName="view/resources/delete-button-pressed.png" />
+    <Resource Include="view/resources/delete-button.png" LogicalName="view/resources/delete-button.png" />
+    <Resource Include="view/resources/edit-icon-button-mouseover.png" LogicalName="view/resources/edit-icon-button-mouseover.png" />
+    <Resource Include="view/resources/edit-icon-button-pressed.png" LogicalName="view/resources/edit-icon-button-pressed.png" />
+    <Resource Include="view/resources/edit-icon-button-toggled.png" LogicalName="view/resources/edit-icon-button-toggled.png" />
+    <Resource Include="view/resources/edit-icon-button.png" LogicalName="view/resources/edit-icon-button.png" />
+    <Resource Include="view/resources/lego.png" LogicalName="view/resources/lego.png" />
+    <Resource Include="view/resources/move-slide-down-button-mouseover.png" LogicalName="view/resources/move-slide-down-button-mouseover.png" />
+    <Resource Include="view/resources/move-slide-down-button-pressed.png" LogicalName="view/resources/move-slide-down-button-pressed.png" />
+    <Resource Include="view/resources/move-slide-down-button.png" LogicalName="view/resources/move-slide-down-button.png" />
+    <Resource Include="view/resources/move-slide-up-button-mouseover.png" LogicalName="view/resources/move-slide-up-button-mouseover.png" />
+    <Resource Include="view/resources/move-slide-up-button-pressed.png" LogicalName="view/resources/move-slide-up-button-pressed.png" />
+    <Resource Include="view/resources/move-slide-up-button.png" LogicalName="view/resources/move-slide-up-button.png" />
+    <Resource Include="view/resources/navigator-center-background.png" LogicalName="view/resources/navigator-center-background.png" />
+    <Resource Include="view/resources/navigator-left-button-mouseover.png" LogicalName="view/resources/navigator-left-button-mouseover.png" />
+    <Resource Include="view/resources/navigator-left-button-pressed.png" LogicalName="view/resources/navigator-left-button-pressed.png" />
+    <Resource Include="view/resources/navigator-left-button.png" LogicalName="view/resources/navigator-left-button.png" />
+    <Resource Include="view/resources/navigator-left-no-button.png" LogicalName="view/resources/navigator-left-no-button.png" />
+    <Resource Include="view/resources/navigator-right-button-mouseover.png" LogicalName="view/resources/navigator-right-button-mouseover.png" />
+    <Resource Include="view/resources/navigator-right-button-pressed.png" LogicalName="view/resources/navigator-right-button-pressed.png" />
+    <Resource Include="view/resources/navigator-right-button.png" LogicalName="view/resources/navigator-right-button.png" />
+    <Resource Include="view/resources/navigator-right-no-button.png" LogicalName="view/resources/navigator-right-no-button.png" />
+    <Resource Include="view/resources/next-arrow-button.png" LogicalName="view/resources/next-arrow-button.png" />
+    <Resource Include="view/resources/previous-arrow-button.png" LogicalName="view/resources/previous-arrow-button.png" />
+    <Resource Include="view/resources/slide-action-button-mouseover.png" LogicalName="view/resources/slide-action-button-mouseover.png" />
+    <Resource Include="view/resources/slide-action-button-pressed.png" LogicalName="view/resources/slide-action-button-pressed.png" />
+    <Resource Include="view/resources/slide-action-button.png" LogicalName="view/resources/slide-action-button.png" />
+    <Resource Include="view/resources/student-button-mouseover.png" LogicalName="view/resources/student-button-mouseover.png" />
+    <Resource Include="view/resources/student-button-pressed.png" LogicalName="view/resources/student-button-pressed.png" />
+    <Resource Include="view/resources/student-button.png" LogicalName="view/resources/student-button.png" />
+    <Resource Include="view/resources/student-header.png" LogicalName="view/resources/student-header.png" />
+    <Resource Include="view/resources/teacher-button-disabled.png" LogicalName="view/resources/teacher-button-disabled.png" />
+    <Resource Include="view/resources/teacher-button-mouseover.png" LogicalName="view/resources/teacher-button-mouseover.png" />
+    <Resource Include="view/resources/teacher-button-pressed.png" LogicalName="view/resources/teacher-button-pressed.png" />
+    <Resource Include="view/resources/teacher-button.png" LogicalName="view/resources/teacher-button.png" />
+    <Resource Include="view/resources/teacher-header.png" LogicalName="view/resources/teacher-header.png" />
+    <Resource Include="view/sectioncontrols/plugincontrol.xaml" LogicalName="view/sectioncontrols/plugincontrol.xaml" />
+    <Resource Include="view/sectioncontrols/programmingcontrol.xaml" LogicalName="view/sectioncontrols/programmingcontrol.xaml" />
+    <Resource Include="view/simplecontrol.xaml" LogicalName="view/simplecontrol.xaml" />
+    <Resource Include="view/simplecontrols/adorner.xaml" LogicalName="view/simplecontrols/adorner.xaml" />
+    <Resource Include="view/simplecontrols/adornerparent.xaml" LogicalName="view/simplecontrols/adornerparent.xaml" />
+    <Resource Include="view/simplecontrols/datatablecelleditcontrol.xaml" LogicalName="view/simplecontrols/datatablecelleditcontrol.xaml" />
+    <Resource Include="view/simplecontrols/datatablecellviewcontrol.xaml" LogicalName="view/simplecontrols/datatablecellviewcontrol.xaml" />
+    <Resource Include="view/simplecontrols/diskfilechildwindow.xaml" LogicalName="view/simplecontrols/diskfilechildwindow.xaml" />
+    <Resource Include="view/simplecontrols/hyperlinkcontextmenu.xaml" LogicalName="view/simplecontrols/hyperlinkcontextmenu.xaml" />
+    <Resource Include="view/simplecontrols/resources/add-column-mouseover.png" LogicalName="view/simplecontrols/resources/add-column-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/add-column-pressed.png" LogicalName="view/simplecontrols/resources/add-column-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/add-column.png" LogicalName="view/simplecontrols/resources/add-column.png" />
+    <Resource Include="view/simplecontrols/resources/add-row-mouseover.png" LogicalName="view/simplecontrols/resources/add-row-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/add-row-pressed.png" LogicalName="view/simplecontrols/resources/add-row-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/add-row.png" LogicalName="view/simplecontrols/resources/add-row.png" />
+    <Resource Include="view/simplecontrols/resources/align-center-button-mouseover.png" LogicalName="view/simplecontrols/resources/align-center-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/align-center-button-pressed.png" LogicalName="view/simplecontrols/resources/align-center-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/align-center-button-toggled.png" LogicalName="view/simplecontrols/resources/align-center-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/align-center-button.png" LogicalName="view/simplecontrols/resources/align-center-button.png" />
+    <Resource Include="view/simplecontrols/resources/align-justified-button-mouseover.png" LogicalName="view/simplecontrols/resources/align-justified-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/align-justified-button-pressed.png" LogicalName="view/simplecontrols/resources/align-justified-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/align-justified-button-toggled.png" LogicalName="view/simplecontrols/resources/align-justified-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/align-justified-button.png" LogicalName="view/simplecontrols/resources/align-justified-button.png" />
+    <Resource Include="view/simplecontrols/resources/align-left-button-mouseover.png" LogicalName="view/simplecontrols/resources/align-left-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/align-left-button-pressed.png" LogicalName="view/simplecontrols/resources/align-left-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/align-left-button-toggled.png" LogicalName="view/simplecontrols/resources/align-left-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/align-left-button.png" LogicalName="view/simplecontrols/resources/align-left-button.png" />
+    <Resource Include="view/simplecontrols/resources/align-right-button-mouseover.png" LogicalName="view/simplecontrols/resources/align-right-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/align-right-button-pressed.png" LogicalName="view/simplecontrols/resources/align-right-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/align-right-button-toggled.png" LogicalName="view/simplecontrols/resources/align-right-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/align-right-button.png" LogicalName="view/simplecontrols/resources/align-right-button.png" />
+    <Resource Include="view/simplecontrols/resources/bold-button-mouseover.png" LogicalName="view/simplecontrols/resources/bold-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/bold-button-pressed.png" LogicalName="view/simplecontrols/resources/bold-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/bold-button-toggled.png" LogicalName="view/simplecontrols/resources/bold-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/bold-button.png" LogicalName="view/simplecontrols/resources/bold-button.png" />
+    <Resource Include="view/simplecontrols/resources/browse-disk-mouseover.png" LogicalName="view/simplecontrols/resources/browse-disk-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/browse-disk-pressed.png" LogicalName="view/simplecontrols/resources/browse-disk-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/browse-disk.png" LogicalName="view/simplecontrols/resources/browse-disk.png" />
+    <Resource Include="view/simplecontrols/resources/browse-mouseover.png" LogicalName="view/simplecontrols/resources/browse-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/browse-pressed.png" LogicalName="view/simplecontrols/resources/browse-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/browse.png" LogicalName="view/simplecontrols/resources/browse.png" />
+    <Resource Include="view/simplecontrols/resources/build-instructions-arrow-left.png" LogicalName="view/simplecontrols/resources/build-instructions-arrow-left.png" />
+    <Resource Include="view/simplecontrols/resources/build-instructions-arrow-right.png" LogicalName="view/simplecontrols/resources/build-instructions-arrow-right.png" />
+    <Resource Include="view/simplecontrols/resources/dot-dot-dot.png" LogicalName="view/simplecontrols/resources/dot-dot-dot.png" />
+    <Resource Include="view/simplecontrols/resources/editicon.png" LogicalName="view/simplecontrols/resources/editicon.png" />
+    <Resource Include="view/simplecontrols/resources/horizontal-lines.png" LogicalName="view/simplecontrols/resources/horizontal-lines.png" />
+    <Resource Include="view/simplecontrols/resources/image-button-mouseover.png" LogicalName="view/simplecontrols/resources/image-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/image-button-pressed.png" LogicalName="view/simplecontrols/resources/image-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/image-button.png" LogicalName="view/simplecontrols/resources/image-button.png" />
+    <Resource Include="view/simplecontrols/resources/imagenotfound.png" LogicalName="view/simplecontrols/resources/imagenotfound.png" />
+    <Resource Include="view/simplecontrols/resources/italic-button-mouseover.png" LogicalName="view/simplecontrols/resources/italic-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/italic-button-pressed.png" LogicalName="view/simplecontrols/resources/italic-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/italic-button-toggled.png" LogicalName="view/simplecontrols/resources/italic-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/italic-button.png" LogicalName="view/simplecontrols/resources/italic-button.png" />
+    <Resource Include="view/simplecontrols/resources/minus-button-mouseover.png" LogicalName="view/simplecontrols/resources/minus-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/minus-button-pressed.png" LogicalName="view/simplecontrols/resources/minus-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/minus-button.png" LogicalName="view/simplecontrols/resources/minus-button.png" />
+    <Resource Include="view/simplecontrols/resources/move-left-button-mouseover.png" LogicalName="view/simplecontrols/resources/move-left-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/move-left-button-pressed.png" LogicalName="view/simplecontrols/resources/move-left-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/move-left-button.png" LogicalName="view/simplecontrols/resources/move-left-button.png" />
+    <Resource Include="view/simplecontrols/resources/move-right-button-mouseover.png" LogicalName="view/simplecontrols/resources/move-right-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/move-right-button-pressed.png" LogicalName="view/simplecontrols/resources/move-right-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/move-right-button.png" LogicalName="view/simplecontrols/resources/move-right-button.png" />
+    <Resource Include="view/simplecontrols/resources/plus-button-mouseover.png" LogicalName="view/simplecontrols/resources/plus-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/plus-button-pressed.png" LogicalName="view/simplecontrols/resources/plus-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/plus-button.png" LogicalName="view/simplecontrols/resources/plus-button.png" />
+    <Resource Include="view/simplecontrols/resources/remove-column-mouseover.png" LogicalName="view/simplecontrols/resources/remove-column-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/remove-column-pressed.png" LogicalName="view/simplecontrols/resources/remove-column-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/remove-column.png" LogicalName="view/simplecontrols/resources/remove-column.png" />
+    <Resource Include="view/simplecontrols/resources/remove-row-mouseover.png" LogicalName="view/simplecontrols/resources/remove-row-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/remove-row-pressed.png" LogicalName="view/simplecontrols/resources/remove-row-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/remove-row.png" LogicalName="view/simplecontrols/resources/remove-row.png" />
+    <Resource Include="view/simplecontrols/resources/resize-image-adorner.png" LogicalName="view/simplecontrols/resources/resize-image-adorner.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-build-instructions-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-build-instructions-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-build-instructions-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-build-instructions-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-build-instructions.png" LogicalName="view/simplecontrols/resources/simple-control-build-instructions.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-data-table-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-data-table-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-data-table-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-data-table-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-data-table.png" LogicalName="view/simplecontrols/resources/simple-control-data-table.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-html-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-html-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-html-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-html-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-html.png" LogicalName="view/simplecontrols/resources/simple-control-html.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-image-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-image-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-image-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-image-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-image.png" LogicalName="view/simplecontrols/resources/simple-control-image.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-media-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-media-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-media-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-media-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-media.png" LogicalName="view/simplecontrols/resources/simple-control-media.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-sound-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-sound-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-sound-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-sound-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-sound.png" LogicalName="view/simplecontrols/resources/simple-control-sound.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-text-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-text-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-text-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-text-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-text.png" LogicalName="view/simplecontrols/resources/simple-control-text.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-video-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-video-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-video-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-video-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-video.png" LogicalName="view/simplecontrols/resources/simple-control-video.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-webcam-mouseover.png" LogicalName="view/simplecontrols/resources/simple-control-webcam-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-webcam-pressed.png" LogicalName="view/simplecontrols/resources/simple-control-webcam-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/simple-control-webcam.png" LogicalName="view/simplecontrols/resources/simple-control-webcam.png" />
+    <Resource Include="view/simplecontrols/resources/snapshot-mouseover.png" LogicalName="view/simplecontrols/resources/snapshot-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/snapshot-pressed.png" LogicalName="view/simplecontrols/resources/snapshot-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/snapshot.png" LogicalName="view/simplecontrols/resources/snapshot.png" />
+    <Resource Include="view/simplecontrols/resources/trash-button-mouseover.png" LogicalName="view/simplecontrols/resources/trash-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/trash-button-pressed.png" LogicalName="view/simplecontrols/resources/trash-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/trash-button.png" LogicalName="view/simplecontrols/resources/trash-button.png" />
+    <Resource Include="view/simplecontrols/resources/underline-button-mouseover.png" LogicalName="view/simplecontrols/resources/underline-button-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/underline-button-pressed.png" LogicalName="view/simplecontrols/resources/underline-button-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/underline-button-toggled.png" LogicalName="view/simplecontrols/resources/underline-button-toggled.png" />
+    <Resource Include="view/simplecontrols/resources/underline-button.png" LogicalName="view/simplecontrols/resources/underline-button.png" />
+    <Resource Include="view/simplecontrols/resources/user-editable.png" LogicalName="view/simplecontrols/resources/user-editable.png" />
+    <Resource Include="view/simplecontrols/resources/vertical-lines.png" LogicalName="view/simplecontrols/resources/vertical-lines.png" />
+    <Resource Include="view/simplecontrols/resources/video-thumbnail-icon.png" LogicalName="view/simplecontrols/resources/video-thumbnail-icon.png" />
+    <Resource Include="view/simplecontrols/resources/webcam-mouseover.png" LogicalName="view/simplecontrols/resources/webcam-mouseover.png" />
+    <Resource Include="view/simplecontrols/resources/webcam-pressed.png" LogicalName="view/simplecontrols/resources/webcam-pressed.png" />
+    <Resource Include="view/simplecontrols/resources/webcam.png" LogicalName="view/simplecontrols/resources/webcam.png" />
+    <Resource Include="view/simplecontrols/resources/wide-control.png" LogicalName="view/simplecontrols/resources/wide-control.png" />
+    <Resource Include="view/simplecontrols/reverttoemptyormediacontrolbutton.xaml" LogicalName="view/simplecontrols/reverttoemptyormediacontrolbutton.xaml" />
+    <Resource Include="view/simplecontrols/richtextboxbuttoncontextmenu.xaml" LogicalName="view/simplecontrols/richtextboxbuttoncontextmenu.xaml" />
+    <Resource Include="view/simplecontrols/richtextboximagecontextmenu.xaml" LogicalName="view/simplecontrols/richtextboximagecontextmenu.xaml" />
+    <Resource Include="view/simplecontrols/richtextboxtoolbarchildwindow.xaml" LogicalName="view/simplecontrols/richtextboxtoolbarchildwindow.xaml" />
+    <Resource Include="view/simplecontrols/richtextbuttonaddingcontrol.xaml" LogicalName="view/simplecontrols/richtextbuttonaddingcontrol.xaml" />
+    <Resource Include="view/simplecontrols/scrollovercontrol.xaml" LogicalName="view/simplecontrols/scrollovercontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplebuildinstructionscontrol.xaml" LogicalName="view/simplecontrols/simplebuildinstructionscontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplecontrolempty.xaml" LogicalName="view/simplecontrols/simplecontrolempty.xaml" />
+    <Resource Include="view/simplecontrols/simplecontroloptionsoverlay.xaml" LogicalName="view/simplecontrols/simplecontroloptionsoverlay.xaml" />
+    <Resource Include="view/simplecontrols/simplecontrolselector.xaml" LogicalName="view/simplecontrols/simplecontrolselector.xaml" />
+    <Resource Include="view/simplecontrols/simpledatatablecontrol.xaml" LogicalName="view/simplecontrols/simpledatatablecontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplehtmlcontrol.xaml" LogicalName="view/simplecontrols/simplehtmlcontrol.xaml" />
+    <Resource Include="view/simplecontrols/simpleimagecontrol.xaml" LogicalName="view/simplecontrols/simpleimagecontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplemediacontrol.xaml" LogicalName="view/simplecontrols/simplemediacontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplenocontrolfound.xaml" LogicalName="view/simplecontrols/simplenocontrolfound.xaml" />
+    <Resource Include="view/simplecontrols/simpleplaindatatablecontrol.xaml" LogicalName="view/simplecontrols/simpleplaindatatablecontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplerichtextcontrol.xaml" LogicalName="view/simplecontrols/simplerichtextcontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplerichtextcontrolwrapper.xaml" LogicalName="view/simplecontrols/simplerichtextcontrolwrapper.xaml" />
+    <Resource Include="view/simplecontrols/simplesoundcontrol.xaml" LogicalName="view/simplecontrols/simplesoundcontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplevideocontrol.xaml" LogicalName="view/simplecontrols/simplevideocontrol.xaml" />
+    <Resource Include="view/simplecontrols/simplewebcamcontrol.xaml" LogicalName="view/simplecontrols/simplewebcamcontrol.xaml" />
+    <Resource Include="view/simplecontrols/wallelego.jpg" LogicalName="view/simplecontrols/wallelego.jpg" />
+    <Resource Include="view/slidepropertiespane.xaml" LogicalName="view/slidepropertiespane.xaml" />
+    <Resource Include="view/slideviewnavigation.xaml" LogicalName="view/slideviewnavigation.xaml" />
+    <Resource Include="view/templatecontrol.xaml" LogicalName="view/templatecontrol.xaml" />
+    <Resource Include="view/templateselectiondropdown.xaml" LogicalName="view/templateselectiondropdown.xaml" />
+  </ItemGroup>
+</Project>

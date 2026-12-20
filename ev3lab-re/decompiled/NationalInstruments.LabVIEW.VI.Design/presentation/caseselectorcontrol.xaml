@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.CaseSelectorControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"                
+    Width="{Binding Path=Width}" Height="{Binding Path=Height}"
+    designer:DesignerNodeProperties.SnapToGridOffset="-7,-7">
+    <Grid>
+        <Rectangle Fill="#FFF8F8C8" Stroke="{Binding Path=PrimaryOuterTerminal.DataType, Converter={StaticResource TypeToBrush}}" StrokeThickness="1"/>
+        <TextBlock VerticalAlignment="Center" TextAlignment="Center" Foreground="{Binding Path=PrimaryOuterTerminal.DataType, Converter={StaticResource TypeToBrush}}">?</TextBlock>
+    </Grid>
+</UserControl>

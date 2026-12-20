@@ -1,0 +1,72 @@
+﻿<UserControl xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"  x:Class="NationalInstruments.PlatformFramework.Diagnostics.TransactionLoggerConfigurationControl"
+             xmlns:controls2="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"  
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid VerticalAlignment="Stretch" HorizontalAlignment="Left" >
+        <controls:TabControl VerticalAlignment="Stretch" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Stretch" >
+            <controls:TabItem Header="Logging" HorizontalAlignment="Center" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Stretch" >
+                <StackPanel Orientation="Vertical" Margin="5">
+                    <CheckBox Name="_cbEnableLogging" Checked="CheckBox_Checked" Unchecked="CheckBox_Checked">
+                        <TextBlock Text="Enable Logging" />
+                    </CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Logging output: " VerticalAlignment="Center" />
+                        <ComboBox FontWeight="Bold" SelectedIndex="0" SelectionChanged="ComboBox_SelectionChanged_1">
+                            <ComboBoxItem Content="Output Window"></ComboBoxItem>
+                            <ComboBoxItem Content="Debug Console"></ComboBoxItem>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </controls:TabItem>
+            <controls:TabItem Name="_conditionsTab"  Header="Conditions" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Center" HorizontalContentAlignment="Center" >
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Border Padding="3" Background="LightBlue" Grid.Row="0">
+                        <controls2:WrapPanel>
+                            <TextBlock Text="Log transactions that meet " VerticalAlignment="Center" />
+                            <ComboBox SelectedIndex="0" FontWeight="Bold" SelectionChanged="ComboBox_SelectionChanged" >
+                                <ComboBoxItem Content="all"></ComboBoxItem>
+                                <ComboBoxItem Content="any"></ComboBoxItem>
+                            </ComboBox>
+                            <TextBlock Text=" of the following conditions:" VerticalAlignment="Center" />
+                        </controls2:WrapPanel>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Path=Conditions}" Padding="3" Grid.Row="1" >
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+                                    <CheckBox Padding="2" IsChecked="{Binding Path=Enabled, Mode=TwoWay}" VerticalAlignment="Center" Width="160">
+                                        <TextBlock Text="{Binding Path=Name}" VerticalAlignment="Center" />
+                                    </CheckBox>
+                                    <ContentPresenter MinWidth="50" Content="{Binding Path=ConfigurationVisual, Mode=TwoWay}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        <ItemsControl.Template>
+                            <ControlTemplate>
+                                <Border>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                                        <ItemsPresenter></ItemsPresenter>
+                                    </ScrollViewer>
+                                </Border>
+                            </ControlTemplate>
+                        </ItemsControl.Template>
+                    </ItemsControl>
+                </Grid>
+            </controls:TabItem>
+            <controls:TabItem Name="_diagnosticsTab" Header="Diagnostics" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" >
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <Button Width="150" Margin="5" Click="ShowTimings_Click">
+                        <TextBlock Text="Show Rule Timing Data"></TextBlock>
+                    </Button>
+                    <Button Width="150" Margin="5" Click="ResetTimings_Click">
+                        <TextBlock Text="Reset Rule Timing Data"></TextBlock>
+                    </Button>
+                </StackPanel>
+            </controls:TabItem>
+        </controls:TabControl>
+    </Grid>
+</UserControl>

@@ -1,0 +1,42 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphPlotsSelectionRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="2"
+    Header="Select">
+    <smRibbon:RibbonGroup.Resources>
+        <DataTemplate x:Key="PlotsPropertyTemplate">
+            <TextBlock Text="{Binding Name}" Foreground="Black"/>
+        </DataTemplate>
+    </smRibbon:RibbonGroup.Resources>
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+		<Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+		
+		<Grid Margin="5">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
+		
+        <smRibbon:RibbonLabel Text="Select Plot" Grid.Row="0" Margin="0,2,0,3" VerticalAlignment="Top"/>
+        <smRibbon:RibbonComboBox Grid.Row="1" x:Name="_PlotsList" VerticalAlignment="Top" 
+                               ItemTemplate="{StaticResource PlotsPropertyTemplate}" 
+                               ItemsSource="{Binding Collection}" 
+                               SelectedItem="{Binding SelectedItem, Mode=TwoWay}"/>
+        </Grid>
+
+        <smRibbon:RibbonButton Grid.Column="1" LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/NewPlot_32x32.png" Text="New Plot" ToolTipService.ToolTip="New Plot" Size="Large" Command="{Binding AddPlotCommand}"/>
+    </Grid>
+	
+</smRibbon:RibbonGroup>

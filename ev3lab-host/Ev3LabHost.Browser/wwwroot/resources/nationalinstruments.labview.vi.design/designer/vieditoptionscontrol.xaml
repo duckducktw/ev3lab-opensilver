@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.VIEditOptionsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    MinWidth="300" MinHeight="300"
+    >
+    <StackPanel Margin="0,0,0,0">
+        <StackPanel Margin="0,0,0,0">
+            <Border Padding="6,0,0,0" Margin="0,0,0,4" Background="#F0F0F0" Grid.Row="2" Height="18">
+                <TextBlock Text="Start Editing VIs on" />
+            </Border>
+            <RadioButton Name="_startOnPanel" Margin="20,2,10,0" Content="Front Panel" />
+            <RadioButton Name="_startOnDiagram" Margin="20,2,10,0" Content="Block Diagram" />
+        </StackPanel>
+        <StackPanel Margin="0,10,0,0">
+            <Border Padding="6,0,0,0" Margin="0,0,0,4" Background="#F0F0F0" Grid.Row="2" Height="18">
+                <TextBlock Text="Front Panel Editing Defaults" />
+            </Border>
+            <CheckBox Name="_panelSnapToObjects" Margin="20,2,10,0" Content="Snap to Edges" />
+            <CheckBox Name="_panelShowSnaplines" Margin="40,2,10,0" Content="Show Snaplines" IsEnabled="{Binding ElementName=_panelSnapToObjects, Path=IsChecked}" />
+            <CheckBox Name="_panelShowAdorners" Margin="20,4,10,0" Content="Show Control Mini Toolbars" />
+        </StackPanel>
+        <StackPanel Margin="0,10,0,0">
+            <Border Padding="6,0,0,0" Margin="0,0,0,4" Background="#F0F0F0" Grid.Row="2" Height="18">
+                <TextBlock Text="Block Diagram Editing Defaults" />
+            </Border>
+            <CheckBox Name="_diagramSnapToGrid" Checked="HandleDiagramSnapToGridChecked" Margin="20,2,10,0" Content="Snap to Grid" />
+            <CheckBox Name="_diagramSnapToObjects" Checked="HandleDiagramSnapToObjectsChecked" Margin="20,2,10,0" Content="Snap to Edges" />
+            <CheckBox Name="_diagramShowSnaplines" Margin="40,2,10,0" Content="Show Snaplines" IsEnabled="{Binding ElementName=_diagramSnapToObjects, Path=IsChecked}" />
+            <CheckBox Name="_diagramShowGridlines" Margin="20,4,10,0" Content="Show Gridlines" />
+            <CheckBox Name="_diagramShowAdorners" Margin="20,2,10,0" Content="Show Control Mini Toolbars" />
+            <CheckBox Name="_diagramAutoRouting" Margin="20,2,10,0" Content="Enable Auto Routing" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

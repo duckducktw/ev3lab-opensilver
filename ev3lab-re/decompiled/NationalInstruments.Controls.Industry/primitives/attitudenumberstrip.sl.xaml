@@ -1,0 +1,145 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niPrimitivesIndustry="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niPrimitives="http://schemas.ni.com/controls/2009/xaml/presentation/primitives"
+                    xmlns:niRegions="clr-namespace:NationalInstruments.Controls.Primitives.Regions;assembly=NationalInstruments.Controls"
+                    >
+    <Style x:Key="TickLine" TargetType="Line">
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stretch" Value="Fill" />
+        <Setter Property="X2" Value="10" />
+    </Style>
+    <Style x:Key="TickLabel" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="-5,-10,-5,-8" />
+    </Style>
+    <Style x:Key="OddFullTick" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="0.6*" />
+                            <ColumnDefinition Width="0.8*" />
+                            <ColumnDefinition Width="0.6*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.4*" />
+                        </Grid.ColumnDefinitions>
+                        <Line Grid.Column="1" Style="{StaticResource TickLine}" Stroke="{TemplateBinding Foreground}" />
+                        <TextBlock Grid.Column="2" Style="{StaticResource TickLabel}" Text="{TemplateBinding Content}" />
+                        <Line Grid.Column="3" Style="{StaticResource TickLine}" Stroke="{TemplateBinding Foreground}" />
+                        <TextBlock Grid.Column="4" Style="{StaticResource TickLabel}" Text="0" />
+                        <Line Grid.Column="5" Style="{StaticResource TickLine}" Stroke="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="EvenFullTick" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*" />
+                            <ColumnDefinition Width="4*" />
+                            <ColumnDefinition Width="1.4*" />
+                        </Grid.ColumnDefinitions>
+                        <Line Grid.Column="1" Style="{StaticResource TickLine}" Stroke="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="HalfTick" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="0.8*" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+                        <Line Grid.Column="1" Style="{StaticResource TickLine}" Stroke="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="niPrimitivesIndustry:AttitudeNumberStrip">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niPrimitivesIndustry:AttitudeNumberStrip">
+                    <niRegions:RegionPanel>
+                        <niRegions:RegionPanel.Layout>
+                            <niRegions:CartesianLayout LayoutMode="Normal" />
+                        </niRegions:RegionPanel.Layout>
+
+                        <niRegions:RegionPanel.RegionChildren>
+                            <Grid Name="NumberStrip" niRegions:RegionPanel.RelativeHeight="4.51"
+                                                     niRegions:RegionPanel.RelativeWidth="1"
+                                                     niRegions:RegionPanel.RelativeVerticalPosition="{TemplateBinding CenterOffset}"
+                                                     niRegions:RegionPanel.RelativeVerticalAlignment="Center"
+                                                     >
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="1.1*" />
+                                    <RowDefinition Height="1.155*" />
+                                    <RowDefinition Height="1.155*" />
+                                    <RowDefinition Height="1.1*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle Name="TopBackground" Grid.Row="0" Grid.RowSpan="2" Fill="{TemplateBinding Background}" />
+                                <Rectangle Name="BottomBackground" Grid.Row="2" Grid.RowSpan="2" Fill="{TemplateBinding LowerBackground}" />
+                                <Line Name="TopVerticalCenterLine" Grid.Row="0" Grid.RowSpan="2" Stroke="{TemplateBinding Foreground}" Stretch="Fill" StrokeThickness="0.75" Y2="10" />
+                                <Line Name="BottomVerticalCenterLine" Grid.Row="2" Grid.RowSpan="2" Stroke="{TemplateBinding LowerForeground}" Stretch="Fill" StrokeThickness="0.75" Y2="10" />
+                                <Line Name="HorizontalCenterLine" Grid.RowSpan="4" Stretch="Fill" Stroke="{TemplateBinding LowerForeground}" StrokeThickness="2" X1="10" />
+                                <niPrimitivesIndustry:UniformGrid Columns="1" Grid.Row="1" Grid.RowSpan="2">
+                                    <ContentControl Content="9" Foreground="{TemplateBinding Foreground}" Style="{StaticResource OddFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="8" Foreground="{TemplateBinding Foreground}" Style="{StaticResource EvenFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="7" Foreground="{TemplateBinding Foreground}" Style="{StaticResource OddFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="6" Foreground="{TemplateBinding Foreground}" Style="{StaticResource EvenFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="5" Foreground="{TemplateBinding Foreground}" Style="{StaticResource OddFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="4" Foreground="{TemplateBinding Foreground}" Style="{StaticResource EvenFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding Foreground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="3" Foreground="{TemplateBinding Foreground}" Style="{StaticResource OddFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding Foreground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="2" Foreground="{TemplateBinding Foreground}" Style="{StaticResource EvenFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding Foreground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="1" Foreground="{TemplateBinding Foreground}" Style="{StaticResource OddFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding Foreground}" Style="{StaticResource HalfTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="1" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource OddFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="2" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource EvenFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="3" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource OddFullTick}" />
+                                    <ContentControl Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource HalfTick}" />
+                                    <ContentControl Content="4" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource EvenFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="5" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource OddFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="6" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource EvenFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="7" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource OddFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="8" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource EvenFullTick}" />
+                                    <Rectangle Stretch="Fill" Fill="{x:Null}" />
+                                    <ContentControl Content="9" Foreground="{TemplateBinding LowerForeground}" Style="{StaticResource OddFullTick}" />
+                                </niPrimitivesIndustry:UniformGrid>
+                            </Grid>
+                        </niRegions:RegionPanel.RegionChildren>
+                    </niRegions:RegionPanel>                    
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

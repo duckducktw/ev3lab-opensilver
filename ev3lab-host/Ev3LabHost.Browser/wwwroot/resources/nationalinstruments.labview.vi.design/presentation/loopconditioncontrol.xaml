@@ -1,0 +1,15 @@
+﻿<UserControl
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	x:Class="NationalInstruments.LabVIEW.VI.Design.LoopConditionControl"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+	Width="14" Height="14"
+    >
+    <UserControl.Resources>
+        <local:ContinueIfTrueColorConverter x:Key="ContinueIfTrueColorConverter"/>
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot">
+        <Path Fill="{Binding Path=ContinueIfTrue, Converter={StaticResource ContinueIfTrueColorConverter}}" Stroke="Black" Data="M0,0.25 h0.5 l0.25 0.25 v0.5 l-.25,.25 h-0.5 l-0.25,-0.25 v-0.5 z" Stretch="Fill"/>
+	</Grid>
+</UserControl>

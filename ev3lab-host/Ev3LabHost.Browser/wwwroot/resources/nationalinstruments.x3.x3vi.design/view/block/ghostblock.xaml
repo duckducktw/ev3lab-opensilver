@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.GhostBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <Grid MinHeight="86.5">
+        <Grid x:Name="_ghostGrid" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <!-- Left -->
+            <Path Grid.Column="0" HorizontalAlignment="Left" Width="54.5" Stretch="Fill" StrokeThickness="0.5"
+                  StrokeLineJoin="Round" Stroke="#FFDEDEDE" Fill="#FFDEDEDE"
+                  Data="F1 M 10.2477,0.249969C 3.4255,0.25058 3.24833,6.15073 3.24833,6.15073L 3.2498,33.2467C 1.25004,33.2467 0.250042,34.2467 0.25,36.2464L 0.250042,47.2251C 0.250042,49.2248 1.82312,50.2246 3.25004,50.2246L 3.25004,82.2399C 3.24996,84.3822 5.11251,86.2392 7.25004,86.2393L 7.48653,86.2501L 49.1699,86.2485C 51.6088,86.2484 53.2503,84.2474 53.25,81.2455L 54.25,81.2455L 54.25,0.250458L 10.2477,0.249969 Z " UseLayoutRounding="False"/>
+            <!-- Right -->
+            <Path Grid.Column="2" HorizontalAlignment="Left" Width="19.5" Stretch="Fill" StrokeThickness="0.5"
+                  StrokeLineJoin="Round" Stroke="#FFDEDEDE" Fill="#FFDEDEDE" Margin="0,0,-9,5"
+                  Data="F1 M 186.25,81.2455C 189.529,81.2455 191.25,78.2483 191.25,75.2463L 191.25,50.2456C 191.25,50.2456 194.243,50.2456 194.243,47.2835L 194.25,44.245L 202.25,43.8205C 202.833,43.7425 203.24,43.5863 203.25,42.8207L 203.25,41.68C 203.25,40.9505 202.927,40.758 202.25,40.6805L 194.25,40.2455L 194.25,36.2465C 194.25,33.2446 192.25,33.247 191.241,33.2736L 191.25,6.25089C 191.248,2.49747 188.378,0.251801 185.236,0.251801L 184.25,0.251801L 184.25,81.2455L 186.25,81.2455 Z " UseLayoutRounding="False"/>
+            <!-- Middle -->
+            <Border Grid.Column="1" Margin="-1,0,-1,5" 
+                    BorderBrush="#FFDEDEDE" BorderThickness="0,1,0,1" Background="#FFDEDEDE" UseLayoutRounding="False"/>
+        </Grid>
+        <Grid x:Name="_startGhostGrid" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Image Source="Resources/ghost-start.png" Stretch="None" Margin="0,0,0,0"/>
+        </Grid>
+        <Grid x:Name="_abortGhostGrid" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Image Source="Resources/ghost-abort.png" Stretch="None" Margin="0,0,0,0"/>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+<propEdit:PropertyValueEditor x:Class="NationalInstruments.PropertyEditing.Design.BooleanPropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:propEdit="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing">
+    <propEdit:PropertyValueEditor.InlineEditorTemplate>
+        <DataTemplate>
+            <CheckBox IsChecked="{Binding Path=Value, Mode=TwoWay}" />
+        </DataTemplate>
+    </propEdit:PropertyValueEditor.InlineEditorTemplate>
+</propEdit:PropertyValueEditor>

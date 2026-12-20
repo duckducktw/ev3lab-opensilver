@@ -1,0 +1,204 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Designer.PropertyEditorCommandPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ribbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    xmlns:niConverters="clr-namespace:NationalInstruments.Controls.Converters;assembly=NationalInstruments.Controls"
+    xmlns:shellconv="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design">
+    <Grid x:Name="_layoutRoot">
+        <Grid.Resources>
+            <shellconv:BooleanToVisibilityConverter x:Key="boolToVisibility" />
+            <niConverters:MatchedValueConverter x:Key="inputIconConverter" DefaultResult="Collapsed">
+                <niConverters:MatchPair Value="Input" Result="Visible" />
+            </niConverters:MatchedValueConverter>
+            <niConverters:MatchedValueConverter x:Key="outputIconConverter" DefaultResult="Collapsed">
+                <niConverters:MatchPair Value="Output" Result="Visible" />
+            </niConverters:MatchedValueConverter>
+            <niConverters:MatchedValueConverter x:Key="inputOutputIconConverter" DefaultResult="Collapsed">
+                <niConverters:MatchPair Value="InputOutput" Result="Visible" />
+            </niConverters:MatchedValueConverter>
+            <niConverters:MatchedValueConverter x:Key="boundIconConverter" DefaultResult="Collapsed">
+                <niConverters:MatchPair Value="Bound" Result="Visible" />
+            </niConverters:MatchedValueConverter>
+            <niConverters:MatchedValueConverter x:Key="unboundIconConverter" DefaultResult="Collapsed">
+                <niConverters:MatchPair Value="Unbound" Result="Visible" />
+            </niConverters:MatchedValueConverter>
+
+            <Style x:Key="ComboBoxStyle1" TargetType="ComboBox">
+                <Setter Property="Padding" Value="6,2,25,2"/>
+                <Setter Property="Background" Value="#FF1F3B53"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="TabNavigation" Value="Once"/>
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+                <Setter Property="BorderBrush">
+                    <Setter.Value>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                            <GradientStop Color="#FF8399A9" Offset="0.375"/>
+                            <GradientStop Color="#FF718597" Offset="0.375"/>
+                            <GradientStop Color="#FF617584" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <Grid.Resources>
+                                    <Style x:Name="comboToggleStyle" TargetType="ToggleButton">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate>
+                                                    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <VisualStateManager.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="InteractionState">
+                                                                <VisualState x:Name="Normal" />
+                                                                <VisualState x:Name="Pressed" />
+                                                                <VisualState x:Name="Disabled" />
+                                                                <VisualState x:Name="MouseOver">
+                                                                    <Storyboard>
+                                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="_border" Storyboard.TargetProperty="BorderBrush">
+                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="#FF78C8FF" />
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard>
+                                                                </VisualState>
+                                                            </VisualStateGroup>
+                                                        </VisualStateManager.VisualStateGroups>
+                                                        <Grid Width="20">
+                                                            <Border x:Name="_border" 
+                                                                BorderThickness="3" CornerRadius="3" BorderBrush="Transparent"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center" >
+                                                                <Grid>
+                                                                    <Image Source="Resources/FrontPanel/inputbinding.png" 
+                                                                       VerticalAlignment="Center"
+                                                                       HorizontalAlignment="Left"
+                                                                       Stretch="None"
+                                                                       Visibility="{Binding BindingState, Converter={StaticResource inputIconConverter}}"/>
+                                                                    <Image Source="Resources/FrontPanel/outputbinding.png" 
+                                                                       VerticalAlignment="Center"
+                                                                       HorizontalAlignment="Right"
+                                                                       Stretch="None"
+                                                                       Visibility="{Binding BindingState, Converter={StaticResource outputIconConverter}}"/>
+                                                                    <Image Source="Resources/FrontPanel/inputoutputbinding.png"
+                                                                       VerticalAlignment="Center"
+                                                                       HorizontalAlignment="Center"
+                                                                       Stretch="None"
+                                                                       Visibility="{Binding BindingState, Converter={StaticResource inputOutputIconConverter}}"/>
+                                                                    <Image Source="Resources/FrontPanel/diagrambinding.png" 
+                                                                       VerticalAlignment="Center"
+                                                                       HorizontalAlignment="Center"
+                                                                       Stretch="None"
+                                                                       Visibility="{Binding BindingState, Converter={StaticResource boundIconConverter}}"/>
+                                                                    <Rectangle Fill="#ffCCCCCC" Stroke="#FFC9C9C9" StrokeThickness="1" 
+                                                                       Width="5"
+                                                                       Height="5"
+                                                                       Visibility="{Binding BindingState, Converter={StaticResource unboundIconConverter}}"/>
+                                                                </Grid>
+                                                            </Border>
+                                                        </Grid>
+                                                    </Grid>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Grid.Resources>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="MouseOver"/>
+                                        <VisualState x:Name="Disabled">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DisabledVisualElement" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                    <SplineDoubleKeyFrame KeyTime="00:00:00" Value=".55"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="FocusStates">
+                                        <VisualState x:Name="Focused">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualElement" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                                    <SplineDoubleKeyFrame KeyTime="00:00:00" Value="1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused"/>
+                                        <VisualState x:Name="FocusedDropDown">
+                                            <Storyboard>
+                                                <ObjectAnimationUsingKeyFrames Duration="00:00:00" Storyboard.TargetName="PopupBorder" Storyboard.TargetProperty="(UIElement.Visibility)">
+                                                    <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                                                        <DiscreteObjectKeyFrame.Value>
+                                                            <Visibility>Visible</Visibility>
+                                                        </DiscreteObjectKeyFrame.Value>
+                                                    </DiscreteObjectKeyFrame>
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="ValidationStates">
+                                        <VisualState x:Name="Valid"/>
+                                        <VisualState x:Name="InvalidUnfocused" />
+                                        <VisualState x:Name="InvalidFocused"/>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="ContentPresenterBorder">
+                                    <Grid>
+                                        <ToggleButton x:Name="DropDownToggle" HorizontalAlignment="Stretch" Margin="0" Style="{StaticResource comboToggleStyle}" 
+									                    VerticalAlignment="Stretch" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" 
+									                    BorderThickness="{TemplateBinding BorderThickness}">
+                                            <Path x:Name="BtnArrow" Stretch="Uniform" Height="4" HorizontalAlignment="Right" Width="8" Data="F1 M 301.14,-189.041L 311.57,-189.041L 306.355,-182.942L 301.14,-189.041 Z ">
+                                                <Path.Fill>
+                                                    <SolidColorBrush x:Name="BtnArrowColor" Color="#FF333333"/>
+                                                </Path.Fill>
+                                            </Path>
+                                        </ToggleButton>
+                                    </Grid>
+                                </Border>
+                                <Rectangle x:Name="DisabledVisualElement" Fill="White" RadiusX="3" RadiusY="3" IsHitTestVisible="false" Opacity="0"/>
+                                <Rectangle x:Name="FocusVisualElement" Stroke="#FF6DBDD1" StrokeThickness="1" RadiusX="2" RadiusY="2" Margin="1" IsHitTestVisible="false" Opacity="0"/>
+                                <Popup x:Name="Popup">
+                                    <Border x:Name="PopupBorder" Height="Auto" HorizontalAlignment="Stretch" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3">
+                                        <Border.Background>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                                                <GradientStop Color="#FFFEFEFE" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <ScrollViewer x:Name="ScrollViewer" BorderThickness="0" Padding="1">
+                                            <ItemsPresenter/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Grid.Resources>
+
+        <ComboBox Style="{StaticResource ComboBoxStyle1}" DropDownOpened="ComboBox_DropDownOpened" SelectionChanged="ComboBox_SelectionChanged" >
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.Resources>
+                            
+                        </Grid.Resources>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Path Data="M 1,5 Q 2,6 3,9 Q 5,3 7,0" 
+                              Stroke="#283376" 
+                              HorizontalAlignment="Center" 
+                              VerticalAlignment="Center" StrokeThickness="1.2" Height="16" Width="16"
+                              Visibility="{Binding IsChecked, Converter={StaticResource boolToVisibility}}"/>
+                        
+                        <TextBlock Grid.Column="1" Text="{Binding MenuText}" />
+                    </Grid>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </Grid>
+</UserControl>

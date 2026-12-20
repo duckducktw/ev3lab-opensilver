@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.UnplacedTerminalDisplayToolItem"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:viDesign="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    xmlns:coreConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:vsm="clr-namespace:System.Windows;assembly=System.Windows"
+    xmlns:s="clr-namespace:System;assembly=mscorlib"
+    xmlns:sdkDesigner="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    Background="{x:Null}"
+    >
+    <UserControl.Resources>
+        <coreConverters:InvertedBooleanToVisibilityConverter x:Key="VisibilityConverter" />
+    </UserControl.Resources>
+    <Grid Visibility="{Binding Path=ForCall, Converter={StaticResource VisibilityConverter}}">
+      <sdkDesigner:SelectedItemControl x:Name="_button">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="5,3,3,3" >
+          <viDesign:DataAccessorControl DataContext="{Binding DefaultDataAccessor}" ShowText="False"/>
+          <TextBlock x:Name="_text" TextAlignment="Center" HorizontalAlignment="Left" Text="{Binding Path=Name, Converter={StaticResource QualifiedNameConverter}}"/>
+        </StackPanel>
+      </sdkDesigner:SelectedItemControl>
+    </Grid>
+</UserControl>

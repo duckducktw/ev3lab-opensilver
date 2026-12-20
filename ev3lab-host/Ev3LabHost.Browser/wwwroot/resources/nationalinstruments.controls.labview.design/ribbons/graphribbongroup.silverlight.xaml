@@ -1,0 +1,26 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"                    
+    Header="Chart"
+    >
+
+    <Grid Margin="0,3,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="18"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="18"/>
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="_historyText" Text="History Size" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" Margin="0,0,5,0"/>
+        <controls:Int32NumericTextBox x:Name="_historySize" Grid.Row="2" Grid.Column="1" Width="100" Height="18" VerticalAlignment="Center" Margin="0,-2"/>
+    </Grid>
+
+</smRibbon:RibbonGroup>

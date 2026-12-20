@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.ConfigurableFlatCaseStructureFrame"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:core="clr-namespace:NationalInstruments.Core;assembly=NationalInstruments.Core"
+    xmlns:x3designer="clr-namespace:NationalInstruments.X3.X3VI.Design.Designer"
+    xmlns:x3viDesign="clr-namespace:NationalInstruments.X3.X3VI.Design;assembly=NationalInstruments.X3.X3VI.Design"
+    xmlns:blockDesign="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block;assembly=NationalInstruments.X3.X3VI.Design"
+    Background="Transparent"
+    >
+    <Grid Background="Transparent" Margin="0,0,0,0">
+        <Rectangle Margin="10,4,10,4" Fill="#A0FFFFFF" RadiusX="15" RadiusY="15"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" x:Name="TopContainer"/>
+            <Grid Grid.Row="1" x:Name="BottomContainer"/>
+        </Grid>
+        <x3designer:X3DiagramCanvas DataContext="{Binding Path=Model}" Margin="10,4,10,4" core:UIHelpers.ClipToBounds="False" core:UIHelpers.ClipToBoundsRadiusX="15" core:UIHelpers.ClipToBoundsRadiusY="15"
+                            Background="Transparent"
+                            Height="{Binding Path=Height}" 
+                            Width="{Binding Path=Width}">
+        </x3designer:X3DiagramCanvas>
+        <blockDesign:FlatCaseTab Margin="0,3,-2,0" HorizontalAlignment="Center" VerticalAlignment="Top" IsHitTestVisible="True" />
+        <Grid x:Name="HitRectContainer"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,16 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Lobby"
+    xmlns:X3_Design_ViewModelBlend="clr-namespace:X3.Design.ViewModelBlend"
+    xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+    mc:Ignorable="d"
+    x:Class="NationalInstruments.X3.X3VI.Design.View.Lobby.Lobby"
+    d:DesignWidth="1024" d:DesignHeight="742">
+
+    <Grid x:Name="LayoutRoot" Margin="0,0,0,0">
+        <ContentPresenter x:Name="LobbyContent" Margin="0,0,0,0"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ProjSvc_CompilationError_Suggestions" xml:space="preserve"><value>Click the Run button in the editor to verify you can run the VI. If you can and this problem persists, submit feedback using the link in the top-right corner of the editor.</value></data>
+  <data name="ProjSvc_LocalStorageError_Suggestions" xml:space="preserve"><value>If you're performing a save operation, verify you have enough quota allocated. This can be increased from the Manage Projects dialog.</value></data>
+  <data name="ProjSvc_NoBetaAccess_Suggestions" xml:space="preserve"><value>Visit ni.com/beta to request access. If you are granted access, log in to your ni.com profile and load the Web LabVIEW UI Builder again. If you have obtained access already and still see this error, contact the beta program coordinator.</value></data>
+  <data name="ProjSvc_LocalStorageError_Info" xml:space="preserve"><value>The local project operation was unsuccessful.</value></data>
+  <data name="ProjSvc_NoBetaAccess_Info" xml:space="preserve"><value>You do not have access to the Web LabVIEW UI Builder Beta program.</value></data>
+  <data name="ProjSvc_DeployFailed_Info" xml:space="preserve"><value>The deploy operation was unsuccessful.</value></data>
+  <data name="ProjSvc_CompilationError_Info" xml:space="preserve"><value>The LabVIEW Web UI Builder server could not compile the VI.</value></data>
+  <data name="ProjSvc_InternalError_Suggestions" xml:space="preserve"><value>Refer to status.niwsc.com to see if any downtime is scheduled. If no downtime is scheduled, visit users.niwsc.com/help to get support from National Instruments.</value></data>
+  <data name="ProjSvc_DeployFailed_Suggestions" xml:space="preserve"><value>- Double-check the URL to the LabVIEW server. This should point to the upload web service.
+- The server may be missing the ClientAccessPolicy.xml file.
+- The server may need a configuration change for upload size limits.
+
+See the help for more information.
+</value></data>
+  <data name="ProjSvc_ConnectionError_Info" xml:space="preserve"><value>The LabVIEW Web UI Builder server is not responding.</value></data>
+  <data name="ProjSvc_InternalError_Info" xml:space="preserve"><value>The LabVIEW Web UI Builder server returned an internal error.</value></data>
+  <data name="ProjSvc_ConnectionError_Suggestions" xml:space="preserve"><value>Refer to status.niwsc.com to see if any downtime is scheduled. If no downtime is scheduled, get support from National Instruments by visiting users.niwsc.com/help.</value></data>
+  <data name="ProjSvc_NotAuthorized_Suggestions" xml:space="preserve"><value>You must log in to your NI Hosted Services profile to access this feature. You can login using the link in the top-right corner of the editor. If you are logged in and receive this error, visit users.niwsc.com/help to get support from National Instruments.</value></data>
+  <data name="ProjSvc_NotAuthorized_Info" xml:space="preserve"><value>You are not logged in to your NI Hosted Services profile.</value></data>
+  </root>

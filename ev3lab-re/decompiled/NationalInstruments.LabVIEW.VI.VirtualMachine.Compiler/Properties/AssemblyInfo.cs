@@ -1,0 +1,45 @@
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
+using System.Resources;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
+
+[assembly: SuppressMessage("NationalInstruments.MeasurementStudio.Libraries", "LRA008:AssembliesHaveDefaultAlias", Justification = "TODO")]
+[assembly: ComVisible(false)]
+[assembly: SuppressMessage("Microsoft.Design", "CA1014:MarkAssembliesWithClsCompliant", Justification = "This project will never be visible outside of National Instruments and will probably only be used in C# projects.")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1720:IdentifiersShouldNotContainTypeNames", MessageId = "int", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Emit.DataBuilder.#IntValue", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Globalization", "CA1307:SpecifyStringComparison", MessageId = "System.String.EndsWith(System.String)", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.SetNodeClumpStartVisitor.#VisitMethodCall(NationalInstruments.LabVIEW.DFIR.MethodCall)", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.PBrick", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.Rxe", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "Backend", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Labview", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Labview", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Labview", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.Emit", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Labview", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Labview", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.PBrick", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Labview", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.Rxe", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Lvm", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Rxe", Scope = "namespace", Target = "NationalInstruments.Labview.VI.VirtualMachine.Compiler.Rxe", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA2210:AssembliesShouldHaveValidStrongNames", Justification = "TODO")]
+[assembly: NeutralResourcesLanguage("en")]
+[assembly: SuppressMessage("NationalInstruments.MeasurementStudio.Libraries", "LRA009:AssembliesHaveDescription", Justification = "TODO")]
+[assembly: SuppressMessage("NationalInstruments.MeasurementStudio.Libraries", "LRA013:AssembliesHaveTitle", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.PBrick", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "Backend", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Lvm", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.LvmBackend", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Rxe", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Vivm", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Vivm", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1020:AvoidNamespacesWithFewTypes", Scope = "namespace", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Vivm", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Ln", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Emit.OpName.#Ln", Justification = "TODO")]
+[assembly: SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "RoundUp", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Emit.OpName.#RoundUp")]
+[assembly: SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.PBrick.PBrickStreamBuilder.#DoesInstructionUseHandleEncoding(NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Emit.Instruction)")]
+[assembly: SuppressMessage("Microsoft.Design", "CA1002:DoNotExposeGenericLists", Scope = "member", Target = "NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.PBrick.PBrickStreamBuilder.#.ctor(NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.Emit.ModuleBuilder,System.Collections.Generic.List`1<System.Tuple`2<System.String,NationalInstruments.SourceModel.DataTypes.IDataType>>)")]
+[assembly: AssemblyFileVersion("1.0.10317.5")]
+[assembly: AssemblyCopyright("Copyright (C) National Instruments 2020.  All Rights Reserved.")]
+[assembly: AssemblyCompany("National Instruments")]
+[assembly: AssemblyConfiguration("Release Build")]
+[assembly: AssemblyVersion("1.0.2.0")]

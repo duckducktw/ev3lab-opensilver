@@ -1,0 +1,458 @@
+<x3BaseView:X3ChildWindow x:Class="NationalInstruments.X3.DataLogExperiment.Views.DataLoggingPortal.PredictionChildWindow"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+           xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+           xmlns:controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+           xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"	
+           xmlns:local="clr-namespace:NationalInstruments.X3.DataLogExperiment.Views.DataLoggingPortal"
+           xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+           Title="PredictionChildWindow">
+
+    <x3BaseView:X3ChildWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DatalogStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        
+<local:EnumToIntConverter x:Key="EnumToIntConverter"/>
+
+        <Style x:Key="DatalogButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="textBlock"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)" Storyboard.TargetName="rectangle"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="textBlock"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle x:Name="rectangle" RadiusY="2" RadiusX="2" Fill="{TemplateBinding Background}" StrokeThickness="0.5" StrokeLineJoin="Round" Stroke="#FFA6A6A6"/>
+                            <TextBlock x:Name="textBlock" Margin="0" TextWrapping="Wrap" Text="{TemplateBinding Content}" Padding="0,3,0,0" TextAlignment="Center" FontSize="12"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PredictionRadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver"/>
+                                    <VisualState x:Name="Pressed"/>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Checked">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="FullBorderPath">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Collapsed</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="PartialBorderPath">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="CheckPath">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Unchecked"/>
+                                    <VisualState x:Name="Indeterminate"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Path x:Name="FullBorderPath" Width="12" Height="12" Canvas.Left="53.5006" Canvas.Top="1.50269" Stretch="Fill" StrokeMiterLimit="2.75" Stroke="#FF4C4C4C" Data="F1 M 56.0006,13.0027L 63.0006,13.0027C 64.1051,13.0027 65.0006,12.1072 65.0006,11.0027L 65.0006,4.00269C 65.0006,2.89819 64.1051,2.00269 63.0006,2.00269L 56.0006,2.00269C 54.8961,2.00269 54.0006,2.89819 54.0006,4.00269L 54.0006,11.0027C 54.0006,12.1072 54.8961,13.0027 56.0006,13.0027 Z " />
+                            <Path x:Name="PartialBorderPath" Width="12" Height="12.0001" Canvas.Left="1.5" Canvas.Top="1.5" Stretch="Fill" StrokeMiterLimit="2.75" Stroke="#FF4C4C4C" Data="F1 M 12.9996,6.0426L 13,11.0001C 13,12.1046 12.1045,13.0001 11,13.0001L 4,13.0001C 2.89551,13.0001 2,12.1046 2,11.0001L 2,4.00006C 2,2.89551 2.89551,2.00006 4,2.00006L 10.6097,2" Visibility="Collapsed" />
+                            <Path x:Name="CheckPath" Width="10.8257" Height="11.1112" Canvas.Left="3.5647" Canvas.Top="0.146118" Stretch="Fill" StrokeThickness="0.5" StrokeLineJoin="Round" Stroke="#FF0096FF" Fill="#FF0096FF" Data="F1 M 5.01453,4.8363L 3.8147,6.03619L 6.90015,11.0073L 8.78571,10.8359L 14.1404,1.59607L 13.4547,0.396118L 7.7572,7.75037L 5.01453,4.8363 Z " Margin="2.22,-1.487,-1.047,2.375" UseLayoutRounding="False" Visibility="Collapsed" />
+                            <Rectangle x:Name="ClickRect" Margin="0" RadiusY="2" RadiusX="2" StrokeThickness="0.5" StrokeLineJoin="Round" Width="12" Height="12" Fill="Transparent"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PredictionComboBoxItemContainerStyle" TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TabNavigation" Value="Local"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Grid Background="{TemplateBinding Background}" Height="16" Margin="0,0,0,1">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor"/>
+                                            <ColorAnimation Duration="0" To="#FF42B0FD" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="fillColor"/>
+                                            <ColorAnimation Duration="0" To="White" Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)" Storyboard.TargetName="TextBlockNormal"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To=".55" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="contentPresenter"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualState x:Name="Unselected"/>
+                                    <VisualState x:Name="Selected">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="fillColor2"/>
+                                            <ColorAnimation Duration="0" To="#FF0096FF" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)" Storyboard.TargetName="fillColor2"/>
+                                            <DoubleAnimation Duration="0" To="0" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="TextBlockNormal"/>
+                                            <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="TextBlockMouseOver"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Focused">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetProperty="Visibility" Storyboard.TargetName="FocusVisualElement">
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility>Visible</Visibility>
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Unfocused"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="BackgroundBorder" BorderThickness="1" Margin="0" CornerRadius="2"  Background="{Binding Converter={StaticResource AlternatingBackgroundBorderColorConverter}, RelativeSource={RelativeSource Self}}"/>
+                            <Rectangle x:Name="fillColor" Fill="#FFBADDE9" IsHitTestVisible="False" Opacity="0" RadiusY="2" RadiusX="2"/>
+                            <Rectangle x:Name="fillColor2" Fill="#FFBADDE9" IsHitTestVisible="False" Opacity="0" RadiusY="2" RadiusX="2"/>
+                            <TextBlock x:Name="TextBlockNormal" Text="{Binding Label}" HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"
+                                       Foreground="{Binding AutoIDStatus, Converter={StaticResource ConfigAutoIDStatusToColorConverter}}" FontSize="11"
+                                       />
+                            <TextBlock x:Name="TextBlockMouseOver" Text="{Binding Label}" HorizontalAlignment="{StaticResource ApplicationFlowAlignment}"
+                                       Foreground="White" FontSize="11" Opacity="0"/>
+                            <Rectangle x:Name="FocusVisualElement" RadiusY="1" RadiusX="1" Stroke="#FF6DBDD1" StrokeThickness="1" Visibility="Collapsed"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        </ResourceDictionary>
+</x3BaseView:X3ChildWindow.Resources>
+
+    <Grid x:Name="LayoutRoot" Height="241" Width="317" Margin="1" FlowDirection="{StaticResource ApplicationFlowDirection}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="34"/>
+            <RowDefinition Height="2"/>
+            <RowDefinition Height="34"/>
+            <RowDefinition Height="2"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="InvisibleFocusTextBox" Margin="0" TextWrapping="Wrap" Text="TextBox" Width="1" Height="1" Opacity="0"/>
+        <Rectangle x:Name="NameBackgroundRect" Grid.Row="0" RadiusY="2" RadiusX="2" Margin="0">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.475039,1.00136" EndPoint="0.475039,-0.0403049">
+                    <GradientStop Color="#FFE7E7E7" Offset="0.0047619"/>
+                    <GradientStop Color="#FFFAF9F9" Offset="0.670157"/>
+                </LinearGradientBrush>
+
+            </Rectangle.Fill>
+        </Rectangle>
+        <Image x:Name="NameIconImage" HorizontalAlignment="Left" Margin="11,7,0,7" Source="/NationalInstruments.X3.DataLogExperiment.Views;component/DataLoggingPortal/Resources/Interface_PencilPrediction_Name.png" Stretch="Fill" Width="20" VerticalAlignment="Top" Height="20"/>
+        <Grid x:Name="PredictionGrid" Margin="39,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="0.786*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" HorizontalAlignment="Left" TextWrapping="NoWrap" Text="{loc:X3Localizer Resource='Datalogging', Key='PredictionNameLabel'}" Padding="0,9,0,0" FontSize="12" Foreground="#FF141414"/>
+            <TextBox x:Name="PredictionNameTextBox" TextWrapping="NoWrap" Grid.Column="1" Margin="7,0,11,0" BorderBrush="#FFA6A6A6" 
+                            Height="17" Padding="5,-2,0,0" Style="{StaticResource CommonTextBoxStyle}" 
+                            VerticalAlignment="Center" Foreground="#FF141414" KeyUp="TextBox_KeyUp" LostFocus="PredictionNameTextBox_LostFocus"/>
+        </Grid>
+        <Rectangle x:Name="SensorBackgroundRect" Grid.Row="2" RadiusY="2" RadiusX="2" Margin="0">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.475039,1.00136" EndPoint="0.475039,-0.0403049">
+                    <GradientStop Color="#FFE7E7E7" Offset="0.0047619"/>
+                    <GradientStop Color="#FFFAF9F9" Offset="0.670157"/>
+                </LinearGradientBrush>
+
+            </Rectangle.Fill>
+        </Rectangle>
+        <Image x:Name="SensorIconImage" HorizontalAlignment="Left" Margin="11,7,0,7" Grid.Row="2" Source="/NationalInstruments.X3.DataLogExperiment.Views;component/DataLoggingPortal/Resources/Interface_PencilPrediction_Sensor.png" Stretch="Fill" Width="20" VerticalAlignment="Top" Height="20"/>
+        <Grid x:Name="SensorGrid" Margin="39,0,0,0" Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="0.786*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" HorizontalAlignment="Left" TextWrapping="NoWrap" Text="{loc:X3Localizer Resource='Datalogging', Key='PredictionSensorLabel'}" Padding="0,9,0,0" FontSize="12" Foreground="#FF141414"/>
+            <ComboBox x:Name="SensorComboBox" Grid.Column="1" Margin="0,0,11,0" VerticalAlignment="Center" Height="16" Width="210" 
+                      HorizontalAlignment="Right" BorderBrush="#FFA6A6A6" Foreground="#FF141414" 
+                      Style="{StaticResource DatalogPortSelectorComboBoxStyle}"
+                      ItemContainerStyle="{StaticResource PredictionComboBoxItemContainerStyle}"
+                      SelectionChanged="SensorComboBox_SelectionChanged"
+                      Padding="{StaticResource ApplicationComboBoxPadding}"
+                      FlowDirection="LeftToRight">
+                <ComboBox.Background>
+                    <LinearGradientBrush StartPoint="0.616599,9.76563e-005" EndPoint="0.616599,1.00009">
+                        <GradientStop Color="#FFFFFFFF" Offset="0.00961538"/>
+                        <GradientStop Color="#FFFBFBFB" Offset="0.496998"/>
+                        <GradientStop Color="#FFF8F8F8" Offset="0.497382"/>
+                        <GradientStop Color="#FFE4E4E4" Offset="0.513089"/>
+                        <GradientStop Color="#FFE4E4E4" Offset="0.513449"/>
+                        <GradientStop Color="#FFE5E5E5" Offset="1"/>
+                    </LinearGradientBrush>
+                </ComboBox.Background>
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Label}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+        <Rectangle x:Name="PredictionTypeBackgroundRect" Grid.Row="4" RadiusY="2" RadiusX="2" Margin="0">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.475039,1.00136" EndPoint="0.475039,-0.0403049">
+                    <GradientStop Color="#FFE7E7E7" Offset="0.0047619"/>
+                    <GradientStop Color="#FFFAF9F9" Offset="0.670157"/>
+                </LinearGradientBrush>
+
+            </Rectangle.Fill>
+        </Rectangle>
+        <Image x:Name="PredictionTypeIconImage" HorizontalAlignment="Left" Margin="11,4,0,0" Grid.Row="4" Source="/NationalInstruments.X3.DataLogExperiment.Views;component/DataLoggingPortal/Resources/Interface_PencilPredictions_Type.png" Stretch="Fill" Width="20" Height="20" VerticalAlignment="Top"/>
+        <TextBlock x:Name="PredictionTypeTextBlock" Height="28" Margin="39,0,0,0" Grid.Row="4" TextWrapping="NoWrap" 
+                        Text="{loc:X3Localizer Resource='Datalogging', Key='PredictionTypeLabel'}" VerticalAlignment="Top" FontSize="12" 
+                        Padding="0,6,0,0" Foreground="#FF141414"/>
+        <RadioButton x:Name="PencilRadioButton" Content="RadioButton" HorizontalAlignment="Left" Grid.Row="4" Style="{StaticResource DatalogRadioButtonStyle}" Margin="42,38,0,0" Width="12" Height="15" VerticalAlignment="Top" Click="PencilRadioButton_Click"/>
+        <Image x:Name="PencilIconImage" HorizontalAlignment="Left" Height="20" Margin="72,35,0,0" Grid.Row="4"
+                    Source="/NationalInstruments.X3.DataLogExperiment.Views;component/DataLoggingPortal/Resources/Interface_PencilPrediction_Pencil.png"
+                    Stretch="Fill" VerticalAlignment="Top" Width="20" ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipPencil'}"/>
+        <TextBlock x:Name="PencilTextBlock" HorizontalAlignment="Left" TextWrapping="Wrap" 
+                        Text="{loc:X3Localizer Resource='Datalogging', Key='PredictionPencilLabel'}" 
+                        VerticalAlignment="Top" Margin="102,38,0,0" Grid.Row="4" FontSize="12" Foreground="#FF141414"/>
+        <Rectangle x:Name="Divider" Fill="#FF707578" Height="1" Margin="11,62,11,0" RadiusY="2" Grid.Row="4" RadiusX="2" VerticalAlignment="Top"/>
+        <RadioButton x:Name="FormulaRadioButton" Content="RadioButton" HorizontalAlignment="Left" Grid.Row="4" Style="{StaticResource DatalogRadioButtonStyle}" Margin="42,73,0,81" Width="12" Click="FormulaRadioButton_Click"/>
+        <Image x:Name="FormulaIconImage" HorizontalAlignment="Left" Margin="72,70,0,77" Grid.Row="4"
+                    Source="/NationalInstruments.X3.DataLogExperiment.Views;component/DataLoggingPortal/Resources/Interface_PencilPrediction_Formula.png"
+                    Stretch="Fill" Width="20" VerticalAlignment="Top" ToolTipService.ToolTip="{loc:X3Localizer Resource='Datalogging', Key='TooltipFunction'}"/>
+        <ComboBox x:Name="FormulaComboBox" SelectedIndex="0" Margin="99,72,12,79" Grid.Row="4" Height="16" 
+                        Style="{StaticResource DatalogPortSelectorComboBoxStyle}" BorderBrush="#FFA6A6A6" Foreground="#FF141414" 
+                        SelectionChanged="FormulaComboBox_SelectionChanged"
+                        Padding="{StaticResource ApplicationComboBoxPadding}">
+            <ComboBox.Background>
+                <LinearGradientBrush StartPoint="0.616599,9.76563e-005" EndPoint="0.616599,1.00009">
+                    <GradientStop Color="#FFFFFFFF" Offset="0.00961538"/>
+                    <GradientStop Color="#FFFBFBFB" Offset="0.496998"/>
+                    <GradientStop Color="#FFF8F8F8" Offset="0.497382"/>
+                    <GradientStop Color="#FFE4E4E4" Offset="0.513089"/>
+                    <GradientStop Color="#FFE4E4E4" Offset="0.513449"/>
+                    <GradientStop Color="#FFE5E5E5" Offset="1"/>
+                </LinearGradientBrush>
+            </ComboBox.Background>
+            <ComboBoxItem x:Name="Linear" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionFirstOrderFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Quadratic" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionSecondOrderFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Cubic" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionThirdOrderFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Inverse" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionInverseProportionalityFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Power" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionPowerFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Exponential" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionExponentialFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Sine" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionSineFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Cosine" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionCosineFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="Tangent" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionTangentFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="InverseTangent" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionInverseTangentFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="NaturalLog" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionNaturalLogFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+            <ComboBoxItem x:Name="CommonLog" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionCommonLogFormulaText'}" Style="{StaticResource ComboBoxItemContainerStyle}"/>
+        </ComboBox>
+        <Grid x:Name="FormulaGrid" Height="49" Margin="0,0,0,28" Grid.Row="4" VerticalAlignment="Bottom">
+            <Grid x:Name="LinearFormulaGrid" Margin="74,15,73,19" Visibility="Collapsed">
+                <TextBlock x:Name="LinearFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LinearFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    Foreground="#FF141414" Margin="25,0,0,0" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" HorizontalAlignment="Left" Width="56"/>
+                <TextBlock x:Name="LinearFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,65,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LinearFormulaArg1TextBox" TextWrapping="NoWrap" HorizontalAlignment="Right" Width="56" Style="{StaticResource CommonTextBoxStyle}"
+                                    BorderBrush="#FFA6A6A6" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" FontSize="11" Margin="0,0,8,0"/>
+            </Grid>
+            <Grid x:Name="InverseFormulaGrid" Margin="74,15,73,19" Visibility="Collapsed">
+                <TextBlock x:Name="InverseFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="InverseFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    Foreground="#FF141414" Margin="25,0,0,0" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" HorizontalAlignment="Left" Width="56"/>
+                <TextBlock x:Name="InverseFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="/x+" Margin="0,0,60,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="InverseFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    Foreground="#FF141414" Margin="0,0,2,0" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" HorizontalAlignment="Right" Width="56"/>
+            </Grid>
+            <Grid x:Name="PowerFormulaGrid" Margin="103,15,44,0" Visibility="Collapsed">
+                <TextBlock x:Name="PowerFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414" VerticalAlignment="Top"/>
+                <TextBox x:Name="PowerFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}" Height="15" VerticalAlignment="Top"
+                                    Foreground="#FF141414" Margin="25,0,0,0" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" HorizontalAlignment="Left" Width="56"/>
+                <TextBlock x:Name="PowerFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x" Margin="0,0,76,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" VerticalAlignment="Top"/>
+                <TextBox x:Name="PowerFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}" Height="15" VerticalAlignment="Top"
+                                    Foreground="#FF141414" Margin="0,-8,48,0" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" HorizontalAlignment="Right" Width="27"/>
+            </Grid>
+            <Grid x:Name="ExponentialFormulaGrid" Margin="101,15,46,19" Visibility="Collapsed">
+                <TextBlock x:Name="ExponentialFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="ExponentialFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}" Height="15"
+                                    Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" HorizontalAlignment="Left" Margin="25,0,0,0" Width="40"/>
+                <TextBox x:Name="ExponentialFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Margin="69,0,59,0" Width="40"/>
+                <TextBlock x:Name="ExponentialFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x" Margin="0,-10,47,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" VerticalAlignment="Top"/>
+            </Grid>
+            <Grid x:Name="LogFormulaGrid" Margin="74,15,73,19" Visibility="Collapsed">
+                <TextBlock x:Name="LogFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LogFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Left" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Margin="25,0,0,0" Width="30"/>
+                <TextBlock x:Name="LogFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="log(" Margin="0,0,84,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LogFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Right" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,54,0"/>
+                <TextBlock x:Name="LogFormulaTextBlock2" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,33,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LogFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Right" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,2,0"/>
+                <TextBlock x:Name="LogFormulaTextBlock3" HorizontalAlignment="Right" TextWrapping="Wrap" Text=")" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="0,0,-6,0"/>
+            </Grid>
+            <Grid x:Name="SineFormulaGrid" Margin="54,15,93,19" Visibility="Collapsed">
+                <TextBlock x:Name="SineFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="SineFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Left" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="25,0,0,0"/>
+                <TextBlock x:Name="SineFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="sin(" Margin="0,0,84,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="SineFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Right" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,54,0"/>
+
+                <TextBlock x:Name="SineFormulaTextBlock2" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,33,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="SineFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Right" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,2,0"/>
+                <TextBlock x:Name="SineFormulaTextBlock3" HorizontalAlignment="Right" TextWrapping="Wrap" Text=")+" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="0,0,-16,0"/>
+                <TextBox x:Name="SineFormulaArg3TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Right" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,-47,0"/>
+            </Grid>
+            <Grid x:Name="QuadraticFormulaGrid" Margin="49,15,60,19" Visibility="Collapsed">
+                <TextBlock x:Name="QuadraticFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="17,0,0,0"/>
+                <TextBox x:Name="QuadraticFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    HorizontalAlignment="Left" Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40"  Margin="37,0,0,0"/>
+                <TextBlock x:Name="QuadraticFormulaTextBlock1" TextWrapping="Wrap" Text="x +" Margin="79,0,0,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="QuadraticFormulaTextBlock2" TextWrapping="Wrap" Text="2" Margin="86,-1,0,1" FontSize="8" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Left"/>
+                <TextBox x:Name="QuadraticFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                    Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40"  Margin="102,0,64,0"/>
+                <TextBlock x:Name="QuadraticFormulaTextBlock3" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,43,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="QuadraticFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                HorizontalAlignment="Right"  Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="0,0,2,0"/>
+            </Grid>
+            <Grid x:Name="CubicFormulaGrid" Margin="19,15,31,19" Visibility="Collapsed">
+                <TextBlock x:Name="CubicFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="14,0,0,0"/>
+                <TextBox x:Name="CubicFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                HorizontalAlignment="Left"  Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="33,0,0,0"/>
+                <TextBlock x:Name="CubicFormulaTextBlock1" TextWrapping="Wrap" Text="x +" Margin="74,0,0,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="CubicFormulaTextBlock2" TextWrapping="Wrap" Text="3" Margin="81,-1,0,1" FontSize="8" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Left"/>
+                <TextBox x:Name="CubicFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="97,0,128,0"/>
+                <TextBlock x:Name="CubicFormulaTextBlock3" TextWrapping="Wrap" Text="x +" Margin="0,0,103,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="CubicFormulaTextBlock4" TextWrapping="Wrap" Text="2" Margin="0,-1,113,1" FontSize="8" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Right"/>
+                <TextBox x:Name="CubicFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="0,0,63,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="CubicFormulaTextBlock5" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,42,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="CubicFormulaArg3TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="0,0,2,0" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid x:Name="CosineFormulaGrid" Margin="54,15,93,19" Visibility="Collapsed">
+                <TextBlock x:Name="CosineFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="CosineFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="25,0,0,0" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="CosineFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="cos(" Margin="0,0,84,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="CosineFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,54,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="CosineFormulaTextBlock2" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,33,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="CosineFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,2,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="CosineFormulaTextBlock3" HorizontalAlignment="Right" TextWrapping="Wrap" Text=")+" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="0,0,-16,0"/>
+                <TextBox x:Name="CosineFormulaArg3TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,-47,0" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid x:Name="TangentFormulaGrid" Margin="54,15,93,19" Visibility="Collapsed">
+                <TextBlock x:Name="TangentFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="TangentFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="25,0,0,0" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="TangentFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="tan(" Margin="0,0,84,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="TangentFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,54,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="TangentFormulaTextBlock2" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,33,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="TangentFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,2,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="TangentFormulaTextBlock3" HorizontalAlignment="Right" TextWrapping="Wrap" Text=")+" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="0,0,-16,0"/>
+                <TextBox x:Name="TangentFormulaArg3TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,-47,0" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid x:Name="AtanFormulaGrid" Margin="42,15,40,19" Visibility="Collapsed">
+                <TextBlock x:Name="AtanFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y= arctan(" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="AtanFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="72,0,0,0" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="AtanFormulaTextBlock1" TextWrapping="Wrap" Text="x+" Margin="113,0,0,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Left"/>
+                <TextBox x:Name="AtanFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="131,0,0,0" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="AtanFormulaTextBlock2" TextWrapping="Wrap" Text=")+" Margin="172,0,0,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414" HorizontalAlignment="Left"/>
+                <TextBox x:Name="AtanFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="40" Margin="190,0,0,0" HorizontalAlignment="Left"/>
+            </Grid>
+            <Grid x:Name="LnFormulaGrid" Margin="68,15,79,19" Visibility="Collapsed">
+                <TextBlock x:Name="LnFormulaTextBlock0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="y=" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="12,0,0,0"/>
+                <TextBox x:Name="LnFormulaArg0TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="32,0,0,0" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="LnFormulaTextBlock1" HorizontalAlignment="Right" TextWrapping="Wrap" Text="ln(" Margin="0,0,84,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LnFormulaArg1TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,54,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="LnFormulaTextBlock2" HorizontalAlignment="Right" TextWrapping="Wrap" Text="x+" Margin="0,0,33,0" FontSize="12" FontWeight="Bold" Foreground="#FF141414"/>
+                <TextBox x:Name="LnFormulaArg2TextBox" TextWrapping="NoWrap" BorderBrush="#FFA6A6A6" Style="{StaticResource CommonTextBoxStyle}"
+                                Foreground="#FF141414" Padding="1,-2,0,0" KeyUp="FormulaTextBox_KeyUp" LostFocus="FormulaTextBox_LostFocus" FontSize="11" Width="30" Margin="0,0,2,0" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="LnFormulaTextBlock3" HorizontalAlignment="Right" TextWrapping="Wrap" Text=")" FontSize="12" FontWeight="Bold" Foreground="#FF141414" Margin="0,0,-6,0"/>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="4" Height="32" VerticalAlignment="Bottom">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="ApplyButton" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionApplyButtonText'}"
+                    HorizontalAlignment="Right" Height="20" Margin="0,0,4,8" Grid.Column="1" Style="{StaticResource CommonTextButtonStyle}"
+                    VerticalAlignment="Bottom" MinWidth="61"
+                    Click="ApplyButton_Click"/>
+            <Button x:Name="OKButton" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionOKButtonText'}"
+                    HorizontalAlignment="Right" Height="20" Margin="0,0,4,8" Grid.Column="2" Style="{StaticResource CommonTextButtonStyle}"
+                    VerticalAlignment="Bottom" MinWidth="61"
+                    Click="OKButton_Click"/>
+            <Button x:Name="CancelButton" Content="{loc:X3Localizer Resource='Datalogging', Key='PredictionCancelButtonText'}"
+                    HorizontalAlignment="Right" Height="20" Margin="0,0,8,8" Grid.Column="3" Style="{StaticResource CommonTextButtonStyle}"
+                    VerticalAlignment="Bottom" MinWidth="61"
+                    Click="CancelButton_Click"/>
+        </Grid>
+
+        <Rectangle x:Name="PencilSelectionRect" Fill="Transparent" Height="35" Margin="54,28,11,0" Grid.Row="4" VerticalAlignment="Top" MouseLeftButtonUp="PencilSelectionRect_MouseLeftButtonUp"/>
+        <Rectangle x:Name="FormulaSelectionRect" Fill="Transparent" Margin="54,63,11,32" Grid.Row="4" MouseLeftButtonUp="FormulaSelectionRect_MouseLeftButtonUp"/>
+    </Grid>
+</x3BaseView:X3ChildWindow>
+

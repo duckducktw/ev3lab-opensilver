@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ProjectExport" xml:space="preserve"><value>Export Project</value></data>
+  <data name="ZoomToFit_Help" xml:space="preserve"><value>Resizes the front panel, block diagram, or VI icon to fit in the working area (F8)</value></data>
+  <data name="ZoomOut" xml:space="preserve"><value>Zoom Out</value></data>
+  <data name="SaveAll" xml:space="preserve"><value>Save All</value></data>
+  <data name="BuildAndDeploy" xml:space="preserve"><value>Build and Deploy</value></data>
+  <data name="SwitchTo" xml:space="preserve"><value>Switch To</value></data>
+  <data name="ProjectShare" xml:space="preserve"><value>Share Project</value></data>
+  <data name="ProjectClose" xml:space="preserve"><value>Close Project</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>Full Screen</value></data>
+  <data name="ZoomIn" xml:space="preserve"><value>Zoom In</value></data>
+  <data name="ProjectSave" xml:space="preserve"><value>Save Project</value></data>
+  <data name="ProjectOpen" xml:space="preserve"><value>Open Project</value></data>
+  <data name="DocumentOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="DocumentSave" xml:space="preserve"><value>Save</value></data>
+  <data name="ZoomToFit" xml:space="preserve"><value>Zoom To Fit</value></data>
+  <data name="ProjectNew" xml:space="preserve"><value>New Project</value></data>
+  <data name="ImportDocument" xml:space="preserve"><value>Import Document</value></data>
+  <data name="ProjectSaveItems" xml:space="preserve"><value>Save Items In Project</value></data>
+  <data name="New" xml:space="preserve"><value>New</value></data>
+  <data name="Float" xml:space="preserve"><value>Float</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Split" xml:space="preserve"><value>Split</value></data>
+  <data name="ProjectsManage" xml:space="preserve"><value>Manage Projects...</value></data>
+  <data name="ResetWorkspace" xml:space="preserve"><value>Reset Workspace</value></data>
+  <data name="AddProjectReference" xml:space="preserve"><value>Add Project Reference</value></data>
+  <data name="CloseAll" xml:space="preserve"><value>Close All</value></data>
+  <data name="Options" xml:space="preserve"><value>Preferences...</value></data>
+  <data name="EditUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="EditRedo" xml:space="preserve"><value>Redo</value></data>
+  <data name="CloseAllButCurrent" xml:space="preserve"><value>Close All But Current</value></data>
+  <data name="ProjectImportFromZip" xml:space="preserve"><value>Import Project From Zip...</value></data>
+  <data name="ViewReleases" xml:space="preserve"><value>View Releases</value></data>
+  <data name="ProjectSaveAs" xml:space="preserve"><value>Save Project As...</value></data>
+  <data name="DocumentRun" xml:space="preserve"><value>Run</value></data>
+  <data name="Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Open" xml:space="preserve"><value>Open...</value></data>
+  <data name="Help" xml:space="preserve"><value>Help</value></data>
+  </root>

@@ -1,0 +1,13 @@
+﻿<ribbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.GraphAxesDeleteRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:ribbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="GraphSelectionContext"
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"
+    Header="Delete"
+    >
+    <Grid x:Name="LayoutRoot">
+        <ribbon:RibbonButton LargeImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/DeleteAxis_32x32.png" Text="Delete Axis" ToolTipService.ToolTip="Delete Axis" Size="Large" Command="{Binding DeleteCommand}"/>
+    </Grid>
+</ribbon:RibbonGroup>

@@ -1,0 +1,27 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.LVProgressBarConfigureRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    smShell:RibbonPlacementProperties.ContextualTabName="FrontPanelEditingContext"                      
+    smShell:RibbonPlacementProperties.ContextualTabIndex="0"                    
+    Header="Configure"
+    Loaded="OnLoaded"
+    >
+
+  <Grid Margin="0,3,0,0">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition/>
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="18"/>
+      <RowDefinition Height="5"/>
+      <RowDefinition Height="18"/>
+    </Grid.RowDefinitions>
+    <smRibbon:RibbonCheckBox Grid.ColumnSpan="2" Content="Indeterminate Progress" x:Name="_isIndeterminate" IsChecked="{Binding Path=IsIndeterminate, Mode=TwoWay}" VerticalAlignment="Center"/>
+    <TextBlock VerticalAlignment="Center" Text="Value" Grid.Row="2" Margin="0,0,5,0"/>
+    <shellControls:DoubleNullableRibbonNumericTextBox Grid.Row="2" Grid.Column="1" x:Name="_valueBox" Value="{Binding Value, Mode=TwoWay}" Width="100" Height="22" Margin="0,-2"  VerticalAlignment="Center"/>
+    </Grid>
+</smRibbon:RibbonGroup>

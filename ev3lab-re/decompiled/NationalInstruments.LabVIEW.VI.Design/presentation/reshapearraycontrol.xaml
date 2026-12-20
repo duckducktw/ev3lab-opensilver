@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.ReshapeArrayControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    >
+    <Canvas Background="{StaticResource PrimitiveFill}" Width="28" Height="{Binding Path=Height}">
+        <Border BorderThickness="1" BorderBrush="{StaticResource PrimitiveStroke}" Width="28" Height="{Binding Path=Height}"/>
+        <Path HorizontalAlignment="Left" Margin="2,2,0,0" x:Name="_2d_Copy" VerticalAlignment="Top" Width="10" Height="10" 
+              Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" 
+              Data="M5,5 L5,8 8,8 8,5 5,5 z M1,5 L1,8 4,8 4,5 1,5 z M5,1 L5,4 8,4 8,1 5,1 z M1,1 L1,4 4,4 4,1 1,1 z M0,0 L9,0 9,1 10,1 10,10 1,10 1,9 0,9 0,5 0,4 0,0 z"
+              />
+        <Path HorizontalAlignment="Left" Margin="15,5.5,0,0" VerticalAlignment="Top" Width="2" Height="4" 
+              Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead"/>
+        <Grid HorizontalAlignment="Left" Margin="2,17.5,0,0" VerticalAlignment="Top" Width="9" Height="7" x:Name="dimension">
+            <Path HorizontalAlignment="Left" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Right" Width="1" Fill="#FFFFFFFF" Stretch="Fill" Stroke="#FF000000" Data="M0,0 L0,1"/>
+            <Path HorizontalAlignment="Right" Margin="0,1.5,1,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" 
+                  Data="M0,0 L2,1 0,2 0,0z" x:Name="arrowhead_Copy"/>
+            <Path HorizontalAlignment="Left" Margin="1,1.5,0,1.5" Width="2" Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" 
+                  Data="M0,1 L1,0 1,2 0,1z" x:Name="arrowhead_Copy1"/>
+            <Path Margin="2.5,3,2.5,3" Fill="{x:Null}" Stretch="Fill" Stroke="#FF000000" Data="M5,21 L8,21"/>
+        </Grid>
+        <Path HorizontalAlignment="Left" Margin="19,3,0,0" x:Name="_1d_array" VerticalAlignment="Top" Width="5" Height="21" 
+              Fill="#FF000000" Stretch="Fill" Stroke="{x:Null}" 
+              Data="M1,17 L1,20 4,20 4,17 1,17 z M1,13 L1,16 4,16 4,13 1,13 z M1,9 L1,12 4,12 4,9 1,9 z M1,5 L1,8 4,8 4,5 1,5 z M1,1 L1,4 4,4 4,1 1,1 z M0,0 L5,0 5,4 5,5 5,8 5,9 5,12 5,13 5,16 5,17 5,21 0,21 0,17 0,16 0,13 0,12 0,9 0,8 0,5 0,4 0,0 z"
+              />
+    </Canvas>
+</UserControl>

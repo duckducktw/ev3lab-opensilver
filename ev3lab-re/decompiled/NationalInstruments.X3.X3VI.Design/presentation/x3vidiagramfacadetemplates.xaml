@@ -1,0 +1,54 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <DataTemplate x:Key="NXTSetInputTypeFacade">
+        <Grid>
+            <Rectangle Stroke="Black" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="Top" Width="56" Height="84" RadiusY="5" RadiusX="5">
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="White" Offset="0"/>
+                        <GradientStop Color="#FFFC6500" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <StackPanel>
+                <TextBox Text="Set" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+                <TextBox Text="Input" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+                <TextBox Text="Type" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="NXTReadInputFacade">
+        <Grid>
+            <Rectangle Stroke="Black" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="Top" Width="56" Height="56" RadiusY="5" RadiusX="5">
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="White" Offset="0"/>
+                        <GradientStop Color="#FFFC6500" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <StackPanel>
+                <TextBox Text="Read" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+                <TextBox Text="Input" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="NXTMotorUnlimitedFacade">
+        <Grid>
+            <Rectangle Stroke="Black" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="Top" Width="56" Height="126" RadiusY="5" RadiusX="5">
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="White" Offset="0"/>
+                        <GradientStop Color="#FFFC6500" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <StackPanel>
+                <TextBox Text="Motor" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+                <TextBox Text="Unlimited" Margin="2,0,2,0" FontSize="8" Background="Transparent" BorderBrush="Transparent"/>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

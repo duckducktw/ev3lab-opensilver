@@ -1,0 +1,3 @@
+namespace NationalInstruments.LabVIEW.ExecutionFramework.Interfaces;
+
+public delegate IBuiltPackage GetBuiltPackage(IBuiltPackageIdentity builtPackageIdentity);

@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TooltipRTBAlignJustify" xml:space="preserve"><value /></data>
+  <data name="UserEditable" xml:space="preserve"><value /></data>
+  <data name="SlideSizeSmallVertical" xml:space="preserve"><value /></data>
+  <data name="TooltipTemplate" xml:space="preserve"><value /></data>
+  <data name="TooltipFontColor" xml:space="preserve"><value /></data>
+  <data name="ControlSelectorRichTextToolTip" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameDataTable" xml:space="preserve"><value /></data>
+  <data name="ActionEmpty" xml:space="preserve"><value /></data>
+  <data name="ActionGoToNamedPageButtonText" xml:space="preserve"><value /></data>
+  <data name="ActionGoToNamedPage" xml:space="preserve"><value /></data>
+  <data name="TeacherHeader" xml:space="preserve"><value /></data>
+  <data name="SlidePropertiesNextButton" xml:space="preserve"><value /></data>
+  <data name="TooltipRTBAlignCenter" xml:space="preserve"><value /></data>
+  <data name="ActionOpenMultipleProgramsWatermark" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameBuildInstructions" xml:space="preserve"><value /></data>
+  <data name="TooltipNextPage" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameWebcam" xml:space="preserve"><value /></data>
+  <data name="ActionGoToPreviousPage" xml:space="preserve"><value /></data>
+  <data name="ActionOptionTextButton" xml:space="preserve"><value /></data>
+  <data name="TooltipStudentPage" xml:space="preserve"><value /></data>
+  <data name="TooltipStudentMode" xml:space="preserve"><value /></data>
+  <data name="NoSlide" xml:space="preserve"><value /></data>
+  <data name="ActionDialogFontSizeLabel" xml:space="preserve"><value /></data>
+  <data name="TooltipOpenContent" xml:space="preserve"><value /></data>
+  <data name="ActionGoToPreviousPageButtonText" xml:space="preserve"><value /></data>
+  <data name="ActionGoToNextPage" xml:space="preserve"><value /></data>
+  <data name="SlidePropertiesNameLabel" xml:space="preserve"><value /></data>
+  <data name="DataTableAddRow" xml:space="preserve"><value /></data>
+  <data name="TooltipRTBAlignRight" xml:space="preserve"><value /></data>
+  <data name="TooltipPageNumber" xml:space="preserve"><value /></data>
+  <data name="OpenWebcam" xml:space="preserve"><value /></data>
+  <data name="SlidePropertiesPreviousButton" xml:space="preserve"><value /></data>
+  <data name="ActionOptionImageButton" xml:space="preserve"><value /></data>
+  <data name="SelectImage" xml:space="preserve"><value /></data>
+  <data name="ActionOpenProjectTemplate" xml:space="preserve"><value /></data>
+  <data name="SelectVideo" xml:space="preserve"><value /></data>
+  <data name="SelectSound" xml:space="preserve"><value /></data>
+  <data name="TooltipAddPage" xml:space="preserve"><value /></data>
+  <data name="TakeSnapshot" xml:space="preserve"><value /></data>
+  <data name="DataTableDeleteRow" xml:space="preserve"><value /></data>
+  <data name="StudentHeader" xml:space="preserve"><value /></data>
+  <data name="SlideActionChildWindowTitle" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameImage" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameMedia" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameSound" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameVideo" xml:space="preserve"><value /></data>
+  <data name="TooltipPageName" xml:space="preserve"><value /></data>
+  <data name="TooltipCloseContent" xml:space="preserve"><value /></data>
+  <data name="ControlSelectorSoundToolTip" xml:space="preserve"><value /></data>
+  <data name="WideControl" xml:space="preserve"><value /></data>
+  <data name="HideVertical" xml:space="preserve"><value /></data>
+  <data name="RTBBullets" xml:space="preserve"><value /></data>
+  <data name="TooltipContentSize" xml:space="preserve"><value /></data>
+  <data name="ActionDialogSelectImage" xml:space="preserve"><value /></data>
+  <data name="SlideSizeSmallHorizontal" xml:space="preserve"><value /></data>
+  <data name="DataTableAddColumn" xml:space="preserve"><value /></data>
+  <data name="TooltipTextToolbar" xml:space="preserve"><value /></data>
+  <data name="SimpleControlNameRichText" xml:space="preserve"><value /></data>
+  <data name="TooltipTeacherNotes" xml:space="preserve"><value /></data>
+  <data name="ResizeImage" xml:space="preserve"><value /></data>
+  <data name="ActionOptionText" xml:space="preserve"><value /></data>
+  <data name="SlideSizeLarge" xml:space="preserve"><value /></data>
+  <data name="DataTableDeleteColumn" xml:space="preserve"><value /></data>
+  <data name="TooltipEditMode" xml:space="preserve"><value /></data>
+  <data name="ActionGoToNamedPageArgument1" xml:space="preserve"><value /></data>
+  <data name="ActionOpenProjectTemplateArgument1" xml:space="preserve"><value /></data>
+  <data name="TooltipRTBBold" xml:space="preserve"><value /></data>
+  <data name="EditAction" xml:space="preserve"><value /></data>
+  <data name="HideHorizontal" xml:space="preserve"><value /></data>
+  <data name="SelectImageOverlay" xml:space="preserve"><value /></data>
+  <data name="TooltipRTBUnderline" xml:space="preserve"><value /></data>
+  <data name="EditButton" xml:space="preserve"><value /></data>
+  <data name="ActionOpenProjectTemplateWatermark" xml:space="preserve"><value /></data>
+  <data name="RTBToolbarTitle" xml:space="preserve"><value /></data>
+  <data name="TooltipViewMode" xml:space="preserve"><value /></data>
+  <data name="SlideSizeFull" xml:space="preserve"><value /></data>
+  <data name="ActionOpenProjectTemplateButtonText" xml:space="preserve"><value /></data>
+  <data name="TooltipTeacherMode" xml:space="preserve"><value /></data>
+  <data name="TooltipRTBItalic" xml:space="preserve"><value /></data>
+  <data name="TooltipRTBAlignLeft" xml:space="preserve"><value /></data>
+  <data name="ControlSelectorImageToolTip" xml:space="preserve"><value /></data>
+  <data name="CopyrightLegoGroup" xml:space="preserve"><value /></data>
+  <data name="ActionDialogButtonTextLabel" xml:space="preserve"><value /></data>
+  <data name="TooltipDeletePage" xml:space="preserve"><value /></data>
+  <data name="ControlSelectorWebcamToolTip" xml:space="preserve"><value /></data>
+  <data name="RTBNumbering" xml:space="preserve"><value /></data>
+  <data name="SlidePropertiesSlideAction" xml:space="preserve"><value /></data>
+  <data name="ResizeButton" xml:space="preserve"><value /></data>
+  <data name="ActionDialogSelectImageScrollOver" xml:space="preserve"><value /></data>
+  <data name="RTBAddAction" xml:space="preserve"><value /></data>
+  <data name="ControlSelectorVideoToolTip" xml:space="preserve"><value /></data>
+  <data name="RTBAddImage" xml:space="preserve"><value /></data>
+  <data name="TooltipFontSize" xml:space="preserve"><value /></data>
+  <data name="TooltipFontType" xml:space="preserve"><value /></data>
+  <data name="ActionGoToNextPageButtonText" xml:space="preserve"><value /></data>
+  <data name="TooltipPreviousPage" xml:space="preserve"><value /></data>
+  </root>

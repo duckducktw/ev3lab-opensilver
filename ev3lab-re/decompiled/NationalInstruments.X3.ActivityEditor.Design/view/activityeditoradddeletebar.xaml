@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.ActivityEditorAddDeleteBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:x3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+
+    <Grid x:Name="LayoutRoot" Height="27">
+        <Border CornerRadius="0,0,0,3" BorderBrush="{StaticResource ActivityEditorBorderBrush}" BorderThickness="1">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.GradientStops>
+                        <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                        <GradientStop Color="#FFF1F1F1" Offset="0.483"/>
+                        <GradientStop Color="#FFE4E4E4" Offset="0.484"/>
+                        <GradientStop Color="#FFE4E4E4" Offset="0.75"/>
+                        <GradientStop Color="#FFE5E5E5" Offset="1"/>
+                    </LinearGradientBrush.GradientStops>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel Orientation="Horizontal" Margin="2,1,0,1" HorizontalAlignment="Left">
+                <local:NewTemplateButton Margin="0,0,0,0" Canvas.ZIndex="10"/>
+                <x3BaseView:ImageButton Margin="-1,0,0,0" Click="_deleteButton_Click"
+                                        ImageSource="Resources/delete-button.png"
+                                        ImageSourceMouseOver="Resources/delete-button-mouseover.png"
+                                        ImageSourcePressed="Resources/delete-button-pressed.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='ActivityEditor', Key='TooltipDeletePage'}"/>
+                <x3BaseView:ImageButton Margin="10,0,0,0" Click="_moveUpButton_Click"
+                                        ImageSource="Resources/move-slide-up-button.png"
+                                        ImageSourceMouseOver="Resources/move-slide-up-button-mouseover.png"
+                                        ImageSourcePressed="Resources/move-slide-up-button-pressed.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='OnePointOneDictionary', Key='TooltipMoveSlideUp'}"/>
+                <x3BaseView:ImageButton Margin="-1,0,0,0" Click="_moveDownButton_Click"
+                                        ImageSource="Resources/move-slide-down-button.png"
+                                        ImageSourceMouseOver="Resources/move-slide-down-button-mouseover.png"
+                                        ImageSourcePressed="Resources/move-slide-down-button-pressed.png"
+                                        ToolTipService.ToolTip="{loc:X3Localizer Resource='OnePointOneDictionary', Key='TooltipMoveSlideDown'}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

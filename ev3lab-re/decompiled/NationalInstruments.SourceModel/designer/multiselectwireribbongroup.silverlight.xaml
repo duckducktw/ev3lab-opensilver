@@ -1,0 +1,11 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.SourceModel.Designer.MultiSelectWireRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Wire Operations"                    
+    >
+    <smRibbon:RibbonButton x:Name="_autoCreateWires" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_removeBrokenWires" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_removeAllWires" Size="Large"/>
+    <smRibbon:RibbonButton x:Name="_disconnectSelection" Size="Large"/>
+</smRibbon:RibbonGroup>

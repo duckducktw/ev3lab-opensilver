@@ -1,0 +1,84 @@
+﻿<UserControl x:Class="NationalInstruments.X3.ActivityEditor.Design.View.ActivityControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.ActivityEditor.Design.View"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+        <sdkConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:ActivitySizingHelper x:Key="ActivitySizingHelper"/>
+        <local:IsFullSizeConverter x:Key="IsFullSizeConverter"/>
+    </UserControl.Resources>
+
+    <!-- Forcing on LayoutRounding for the tree, because it often gets turned off randomly in the tree and I'd like mine to be consistent -->
+    <Grid x:Name="LayoutRoot" UseLayoutRounding="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- _activityGrid -->
+            <Grid Margin="0,0,0,0" Grid.Row="1"
+                  Visibility="{Binding Minimized, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                <local:GridStretchUniform x:Name="_gridStrechUniform"
+                                          UniformMode="{Binding CurrentSlide.SlideProperties.GuidedHelpSize, Converter={StaticResource IsFullSizeConverter}}"
+                                          EditMode="{Binding EditMode}"
+                                          RatioWidth="{Binding LargeTotalWidth, Source={StaticResource ActivitySizingHelper}}"
+                                          RatioHeight="{Binding LargeTotalHeight, Source={StaticResource ActivitySizingHelper}}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Top"
+                                          MinRatioWidth="{Binding LargeTotalWidth, Source={StaticResource ActivitySizingHelper}}"
+                                          MinRatioHeight="{Binding LargeTotalHeight, Source={StaticResource ActivitySizingHelper}}">
+                    <!-- DropShadowGrid (The clipping of this is fixed in the code behind) -->
+                    <Border x:Name="_dropShadow" Background="#FF707578" CornerRadius="4" BorderBrush="Black" BorderThickness="1" IsHitTestVisible="False" Margin="0,-39,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="2" Color="#000000" Direction="315" Opacity="0.2" ShadowDepth="3"/>
+                        </Border.Effect>
+                    </Border>
+                    <!-- This is the main grid where we add both of our Containers (edit or view) -->
+                </local:GridStretchUniform>
+                <Grid Visibility="{Binding Loading, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Rectangle Fill="White" Opacity="0.5"/>
+                    <X3BaseView:ProgressDialog HorizontalAlignment="Center" VerticalAlignment="Center" Text="{loc:X3Localizer Resource='MessagesWarningsErrors', Key='ProjectLoading'}"/>
+                </Grid>
+            </Grid>
+
+            <!-- Undo / Redo buttons that cover up the toolbar ones so that you don't lose focus when you click them -->
+            <Canvas x:Name="_undoRedoButtonsCanvas" Grid.Row="0" Visibility="Collapsed"
+                    VerticalAlignment="Top" HorizontalAlignment="Right">
+                <StackPanel Canvas.Left="-192" Canvas.Top="7" Orientation="Horizontal"> <!--  Width="48" Background="Orange" -->
+                    <!-- UndoButton -->
+                    <X3BaseView:ImageButton x:Name="UndoButton" Click="UndoButton_Click" Height="22" Width="22" Margin="0,0,0,0"
+                                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                ImageSource="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-undo-button.png"
+                                                ImageSourcePressed="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-undo-button-pressed.png"
+                                                ImageSourceMouseOver="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-undo-button-mouseover.png"
+                                                ImageSourceDisabled="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-undo-button.png"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipUndo'}"
+                                                IsTabStop="True"/>
+                    <!-- RedoButton -->
+                    <X3BaseView:ImageButton x:Name="RedoButton" Click="RedoButton_Click" Height="22" Width="22" Margin="-1,0,0,0"
+                                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                ImageSource="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-redo-button.png"
+                                                ImageSourcePressed="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-redo-button-pressed.png"
+                                                ImageSourceMouseOver="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-redo-button-mouseover.png"
+                                                ImageSourceDisabled="/NationalInstruments.X3.X3VI.Design;component/View/ToolBar/resources/toolbar-redo-button.png"
+                                                ToolTipService.ToolTip="{loc:X3Localizer Resource='Toolbar', Key='TooltipRedo'}"
+                                                IsTabStop="True"/>
+                </StackPanel>
+            </Canvas>
+            
+            <local:ActivityToggleButton x:Name="_activityToggleButton" Grid.Row="0" HorizontalAlignment="Right" Margin="0,3,0,0"/>
+
+            <!-- This is used to get focus when we click on certain things and want to lose focus -->
+            <Button x:Name="_magicFocusButton" Opacity="0" Width="0" Height="0"/>
+        </Grid>
+        <Grid x:Name="TrashGrid" Opacity="1"/>
+    </Grid>
+</UserControl>

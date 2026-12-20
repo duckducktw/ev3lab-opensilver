@@ -1,0 +1,15 @@
+<propEdit:PropertyValueEditor x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.ColorDataScalePropertyValueEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.PropertyEditing"
+    xmlns:propEdit="clr-namespace:NationalInstruments.SourceModel.PropertyEditing;assembly=NationalInstruments.SourceModel.PropertyEditing">
+
+    <propEdit:PropertyValueEditor.InlineEditorTemplate>
+        <DataTemplate>
+            <local:ColorScalePropertyEditor ColorScale="{Binding Path=Value, Mode=TwoWay}"/>
+        </DataTemplate>
+    </propEdit:PropertyValueEditor.InlineEditorTemplate>
+    
+</propEdit:PropertyValueEditor>
+    
+   

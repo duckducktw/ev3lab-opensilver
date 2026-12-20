@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="WirelessConnectingToMesage" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidNumericRangeValidationWarning" xml:space="preserve"><value /></data>
+  <data name="BlockImportRemoveSuccessful" xml:space="preserve"><value /></data>
+  <data name="StringValidationVariableName" xml:space="preserve"><value /></data>
+  <data name="MyBlockMissingError" xml:space="preserve"><value /></data>
+  <data name="WirelessEnterNetworkPinMessage" xml:space="preserve"><value /></data>
+  <data name="UpdateCheckUpdatesAvailable" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidMinValidationWarning" xml:space="preserve"><value /></data>
+  <data name="FirmwareNoUSBError" xml:space="preserve"><value /></data>
+  <data name="DatalogBlockInMyBlock" xml:space="preserve"><value /></data>
+  <data name="MyBlockNotOnDiagramError" xml:space="preserve"><value /></data>
+  <data name="ActivityNoWebcamDetected" xml:space="preserve"><value /></data>
+  <data name="MyBlockEmptySelectionError" xml:space="preserve"><value /></data>
+  <data name="DatalogPlotStyleEditorPlotStylesLabel" xml:space="preserve"><value /></data>
+  <data name="AboutVersionText" xml:space="preserve"><value /></data>
+  <data name="UnavailableNXT" xml:space="preserve"><value /></data>
+  <data name="CaseHasInvalidValueError" xml:space="preserve"><value /></data>
+  <data name="WirelessNoBrickDetected" xml:space="preserve"><value /></data>
+  <data name="DeploymentDuplicateNameError1" xml:space="preserve"><value /></data>
+  <data name="DeploymentDuplicateNameError2" xml:space="preserve"><value /></data>
+  <data name="MenuStrings_ApplicationHideSelf" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserImportingFile" xml:space="preserve"><value /></data>
+  <data name="NoLanguagesInstalled" xml:space="preserve"><value>Language support for MINDSTORMS EV3 is not installed for any language. Please reinstall MINDSTORMS EV3 for your desired language. MINDSTORMS EV3 will now quit.</value></data>
+  <data name="Blocks_BlockMissingContextHelp" xml:space="preserve"><value /></data>
+  <data name="DatalogPlotStyleEditorColorsLabel" xml:space="preserve"><value /></data>
+  <data name="DataLogLargeAmountOfDataMessage" xml:space="preserve"><value /></data>
+  <data name="AboutLEGOTextRetail" xml:space="preserve"><value /></data>
+  <data name="DataSetExportNoDataSetsError" xml:space="preserve"><value /></data>
+  <data name="BluetoothSearchingMessage" xml:space="preserve"><value /></data>
+  <data name="GraphProgrammingDocumentEditError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserDeleteFileFailed" xml:space="preserve"><value /></data>
+  <data name="OnBrickInvalidFile" xml:space="preserve"><value /></data>
+  <data name="MyBlockTerminalValidationErrorTooltip" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserPastingFile" xml:space="preserve"><value /></data>
+  <data name="DeviceManagerBrickConnFailedError" xml:space="preserve"><value /></data>
+  <data name="DataTableLoadingMessage" xml:space="preserve"><value /></data>
+  <data name="SaveProjectAsButton" xml:space="preserve"><value /></data>
+  <data name="BadImageFileError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserDownloadFileReadFromDiskFailed" xml:space="preserve"><value /></data>
+  <data name="WirelessCantReachBrick" xml:space="preserve"><value /></data>
+  <data name="AppDownloadAppNamePrompt" xml:space="preserve"><value /></data>
+  <data name="ProjectNotSavedDeployNameError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserUploadingFile" xml:space="preserve"><value /></data>
+  <data name="DatalogImportLargeFileWarning" xml:space="preserve"><value /></data>
+  <data name="BlockImportWarnOverwrite" xml:space="preserve"><value /></data>
+  <data name="WirelessErrorTurningWifiOn" xml:space="preserve"><value /></data>
+  <data name="AboutLEGOTextEdu" xml:space="preserve"><value /></data>
+  <data name="ToolNotSupportedOnNXT" xml:space="preserve"><value /></data>
+  <data name="AppCrashedShutdownMessage" xml:space="preserve"><value /></data>
+  <data name="NXTDataloggingMaxSamplesMessage" xml:space="preserve"><value /></data>
+  <data name="GeneralDialogs_EditPrediction" xml:space="preserve"><value /></data>
+  <data name="DataLogImportGraphError" xml:space="preserve"><value /></data>
+  <data name="ActivityNoControlFound" xml:space="preserve"><value /></data>
+  <data name="PaletteNameMyBlocks" xml:space="preserve"><value /></data>
+  <data name="CultureNotSupportedByOperatingSystemFallbackNotFound" xml:space="preserve"><value>Your MINDSTORMS EV3 software is configured to run in a language that your computer does not currently support. Please install appropriate operating system support for culture code "{0}". MINDSTORMS EV3 will now quit.</value></data>
+  <data name="WirelessDisconnectingMesage" xml:space="preserve"><value /></data>
+  <data name="StringValidationExperimentName" xml:space="preserve"><value /></data>
+  <data name="DeviceManagerBrickProtocolError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserDownloadingFile" xml:space="preserve"><value /></data>
+  <data name="MyBlockNameEmptyWarning" xml:space="preserve"><value /></data>
+  <data name="ActivityActionPopupOpenError" xml:space="preserve"><value /></data>
+  <data name="DatalogVMLogNameError" xml:space="preserve"><value /></data>
+  <data name="DatalogDataTableStartTimeLabel" xml:space="preserve"><value /></data>
+  <data name="ErrorCodeLabel" xml:space="preserve"><value /></data>
+  <data name="FirmwareRestartingBrickMessage" xml:space="preserve"><value /></data>
+  <data name="ProjectSizeError" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidBooleanArrayValidationWarning" xml:space="preserve"><value /></data>
+  <data name="ImportBrickProgramSelectLabel" xml:space="preserve"><value /></data>
+  <data name="BadVideoFileError" xml:space="preserve"><value /></data>
+  <data name="WebcamStartingUpMessage" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidNumericArrayValidationWarning" xml:space="preserve"><value /></data>
+  <data name="WirelessRefreshingAccessPointList" xml:space="preserve"><value /></data>
+  <data name="GeneralEditor_PNGFilesFilter" xml:space="preserve"><value /></data>
+  <data name="WebcamInUseError" xml:space="preserve"><value /></data>
+  <data name="BlockMissingError" xml:space="preserve"><value /></data>
+  <data name="TooltipDeviceManagerEV3Brick" xml:space="preserve"><value /></data>
+  <data name="PaletteNameFlow" xml:space="preserve"><value /></data>
+  <data name="PaletteNameData" xml:space="preserve"><value /></data>
+  <data name="AppDownloadAppNameTitle" xml:space="preserve"><value /></data>
+  <data name="CrashLogMessage" xml:space="preserve"><value>Your application appears to have previously crashed. A log file of the crash can be found here:</value></data>
+  <data name="StringValidationSoundName" xml:space="preserve"><value /></data>
+  <data name="StringValidationProgramName" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserDeletingAll" xml:space="preserve"><value /></data>
+  <data name="CultureNotSupportedByOperatingSystemFallbackFound" xml:space="preserve"><value /></data>
+  <data name="AppDownloadSuccessfulMessage" xml:space="preserve"><value /></data>
+  <data name="PaletteNameSensor" xml:space="preserve"><value /></data>
+  <data name="DatalogExperimentRunningTooltip" xml:space="preserve"><value /></data>
+  <data name="OpenProjectWithDialogOpenError" xml:space="preserve"><value /></data>
+  <data name="DeploymentRecursiveMyBlock" xml:space="preserve"><value /></data>
+  <data name="USBHighSpeedError" xml:space="preserve"><value /></data>
+  <data name="PatentText" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserImportingFileFailed" xml:space="preserve"><value /></data>
+  <data name="ProjectNameWatermark" xml:space="preserve"><value /></data>
+  <data name="ProjectSavedDeployNameError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserImportingFileSoftwareFailed" xml:space="preserve"><value /></data>
+  <data name="GeneralDialogs_ChooseOnDiskFile" xml:space="preserve"><value /></data>
+  <data name="RemoveValuesFromDatasetTitle" xml:space="preserve"><value /></data>
+  <data name="FirmwareUpdateSuccessMessage" xml:space="preserve"><value /></data>
+  <data name="UnexpectedSaveError" xml:space="preserve"><value /></data>
+  <data name="BluetoothConnectingMessage" xml:space="preserve"><value /></data>
+  <data name="NXTDataloggingMaxSamplesError" xml:space="preserve"><value /></data>
+  <data name="MenuStrings_ApplicationHideOthers" xml:space="preserve"><value /></data>
+  <data name="ProjectLoading" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserRefreshingMessage" xml:space="preserve"><value /></data>
+  <data name="BlockImportErrorOverwrite2" xml:space="preserve"><value /></data>
+  <data name="BlockImportWarnDelete" xml:space="preserve"><value /></data>
+  <data name="AboutNIText" xml:space="preserve"><value /></data>
+  <data name="DataLogHighRateMessage" xml:space="preserve"><value /></data>
+  <data name="CannotRunDueToChangesMadeDuringDeployment" xml:space="preserve"><value /></data>
+  <data name="AppDownloadNameConflictError" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidMaxValidationWarning" xml:space="preserve"><value /></data>
+  <data name="InvalidSlideNumberValidationError" xml:space="preserve"><value /></data>
+  <data name="NXTMaxRateError" xml:space="preserve"><value /></data>
+  <data name="PatentTitle" xml:space="preserve"><value /></data>
+  <data name="MenuStrings_ApplicationShowAll" xml:space="preserve"><value /></data>
+  <data name="UpdateCheckError" xml:space="preserve"><value /></data>
+  <data name="WirelessSearchFailed" xml:space="preserve"><value /></data>
+  <data name="PaletteNameAction" xml:space="preserve"><value /></data>
+  <data name="ActivityImageNotFoundInProjectError" xml:space="preserve"><value /></data>
+  <data name="ProjectRenameButton" xml:space="preserve"><value /></data>
+  <data name="FirmwareUpdateFailed" xml:space="preserve"><value /></data>
+  <data name="BrickOutOfMemoryError" xml:space="preserve"><value /></data>
+  <data name="RunSelectedInvalidSelectionError1" xml:space="preserve"><value /></data>
+  <data name="ErrorSavingFileFailed" xml:space="preserve"><value /></data>
+  <data name="DataLogImportGraphLoadFailedError" xml:space="preserve"><value /></data>
+  <data name="WirelessNoWifiAdapterDetected" xml:space="preserve"><value /></data>
+  <data name="UnexpectedLoadError" xml:space="preserve"><value /></data>
+  <data name="UpdateCheckAutoCheckForUpdates" xml:space="preserve"><value /></data>
+  <data name="SemanticAnalysisError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserPasteFailed" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserDownloadFileFailed" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserDeleting" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserPastingFolder" xml:space="preserve"><value /></data>
+  <data name="UnsavedChangesPrompt" xml:space="preserve"><value /></data>
+  <data name="DeploymentUnableToLoadDocumentError" xml:space="preserve"><value /></data>
+  <data name="DownloadAppBrickCommunicationsError" xml:space="preserve"><value /></data>
+  <data name="DocumentLoadError" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserFileExistsOnBrickOverwrite" xml:space="preserve"><value /></data>
+  <data name="AppDownloadFailedError" xml:space="preserve"><value /></data>
+  <data name="StringValidationProjectName" xml:space="preserve"><value /></data>
+  <data name="BlockImportFailedError" xml:space="preserve"><value /></data>
+  <data name="BlockImportWarnOverwrite1" xml:space="preserve"><value /></data>
+  <data name="FirmwarePleaseUpdateMessage" xml:space="preserve"><value /></data>
+  <data name="ProgramNameWarning" xml:space="preserve"><value /></data>
+  <data name="IncorrectProjectLocationToCreateLinks" xml:space="preserve"><value /></data>
+  <data name="CaseTypeSwitchWillDeleteTunnelsWarning" xml:space="preserve"><value /></data>
+  <data name="DatalogPlotStyleEditorPreviewPlotStyleLabel" xml:space="preserve"><value /></data>
+  <data name="TargetTypeWarning" xml:space="preserve"><value /></data>
+  <data name="BluetoothIncorrectPasskey" xml:space="preserve"><value /></data>
+  <data name="NoSoundError" xml:space="preserve"><value /></data>
+  <data name="AppDownloadNameConflictWarning" xml:space="preserve"><value /></data>
+  <data name="SilverlightNotInstalledError" xml:space="preserve"><value /></data>
+  <data name="PatentButton" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidSelectionError1" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidSelectionError3" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidSelectionError4" xml:space="preserve"><value /></data>
+  <data name="BadSoundFileError" xml:space="preserve"><value /></data>
+  <data name="NoBrickDetected" xml:space="preserve"><value /></data>
+  <data name="BlockImportRemoveCompletedWithErrors" xml:space="preserve"><value /></data>
+  <data name="ImportBrickProgramTitle" xml:space="preserve"><value /></data>
+  <data name="StringValidationAppName" xml:space="preserve"><value /></data>
+  <data name="ActivityEditorCloseMediaTooltip" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserFailedToRefresh" xml:space="preserve"><value /></data>
+  <data name="UpdateCheckUpdatesAvailableLinkText" xml:space="preserve"><value /></data>
+  <data name="ProgramNameWarning2" xml:space="preserve"><value /></data>
+  <data name="MyBlockNameConflictWarning" xml:space="preserve"><value /></data>
+  <data name="StringValidationBrickName" xml:space="preserve"><value /></data>
+  <data name="RichTextInvalidInsertionError" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidSelectionErrorMyBlockTerminalBlock" xml:space="preserve"><value /></data>
+  <data name="DuplicateCaseError" xml:space="preserve"><value /></data>
+  <data name="LanguageNotInstalledFallbackFound" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserUploadBrickFailed" xml:space="preserve"><value /></data>
+  <data name="WirelessErrorConnectingToNetwork" xml:space="preserve"><value /></data>
+  <data name="RenameAppButton" xml:space="preserve"><value /></data>
+  <data name="ImageEditorWarningOpeningClears" xml:space="preserve"><value /></data>
+  <data name="TooltipDeviceManagerNXTBrick" xml:space="preserve"><value /></data>
+  <data name="MyBlockInvalidNumericValidationWarning" xml:space="preserve"><value /></data>
+  <data name="StringValidationImageName" xml:space="preserve"><value /></data>
+  <data name="CaseStructureDeleteWarning" xml:space="preserve"><value /></data>
+  <data name="GeneralDialogs_NewPrediction" xml:space="preserve"><value /></data>
+  <data name="MemoryBrowserUploadFileIOFailed" xml:space="preserve"><value /></data>
+  <data name="MyBlockBuilderTitle" xml:space="preserve"><value /></data>
+  <data name="DeploymentUnableToCompileError" xml:space="preserve"><value /></data>
+  <data name="UpdateCheckNoUpdatesAvailable" xml:space="preserve"><value /></data>
+  <data name="LanguageNotInstalledFallbackNotFound" xml:space="preserve"><value>Your MINDSTORMS EV3 software is configured to run in a language which is no longer installed. Please reinstall MINDSTORMS EV3 {0} if you wish to use that language. MINDSTORMS EV3 will now quit.</value></data>
+  <data name="GenericError" xml:space="preserve"><value /></data>
+  <data name="VariableNameInUseError" xml:space="preserve"><value /></data>
+  <data name="DeployFileError" xml:space="preserve"><value /></data>
+  <data name="RunSelectedNotOnDiagramError" xml:space="preserve"><value /></data>
+  <data name="InstalledProjectTemplatesCannotBeOpenedDirectly" xml:space="preserve"><value /></data>
+  <data name="TooltipDeviceManagerNoBrick" xml:space="preserve"><value /></data>
+  <data name="FirmwareRestartErrorPhase1" xml:space="preserve"><value /></data>
+  <data name="FirmwareRestartErrorPhase2" xml:space="preserve"><value /></data>
+  <data name="FirmwareRestartErrorPhase3" xml:space="preserve"><value /></data>
+  <data name="ImportBrickProgramProgramNameLabel" xml:space="preserve"><value /></data>
+  <data name="NoVideoError" xml:space="preserve"><value /></data>
+  <data name="DataLogImportGraphLoadingMessage" xml:space="preserve"><value /></data>
+  <data name="Blocks_BlockMissingTooltipAndContextHelpTitle" xml:space="preserve"><value /></data>
+  <data name="PaletteNameAdvanced" xml:space="preserve"><value /></data>
+  <data name="StringValidationMyBlockName" xml:space="preserve"><value /></data>
+  </root>

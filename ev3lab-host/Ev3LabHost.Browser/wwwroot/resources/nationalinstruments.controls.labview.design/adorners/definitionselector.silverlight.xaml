@@ -1,0 +1,146 @@
+﻿<UserControl x:Class="NationalInstruments.Controls.LabVIEW.Design.Adorners.DefinitionSelector"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cldadorners="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Adorners"
+    xmlns:cld="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+    xmlns:clda="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Adorners"         >
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="ItemBackground" Color="Green" />
+        <clda:GridLengthToUIStringConverter x:Key="LengthConverter" />
+        
+        <DataTemplate x:Key="RowItemTemplate">
+            <Grid x:Name="rowRoot">
+                <Grid.Resources>
+                    <clda:ActualSizeProxy x:Key="contentSize" SizeSource="{Binding ElementName=content}" />
+                    <clda:ActualSizeProxy x:Key="rowSize" SizeSource="{Binding ElementName=rowRoot}" />
+                </Grid.Resources>
+                <Rectangle 
+                       Fill="{StaticResource ItemBackground}" />
+                <Canvas Height="{Binding Source={StaticResource contentSize}, Path=ActualHeightValue}"
+                        Width="{Binding Source={StaticResource contentSize}, Path=ActualWidthValue}"
+                        VerticalAlignment="Center" 
+                        HorizontalAlignment="Center" >
+                    <ContentControl x:Name="content" Content="{Binding Height}" RenderTransformOrigin=".5,.5" 
+                                    MaxWidth="{Binding Source={StaticResource rowSize}, Path=ActualHeightValue}">
+                        <ContentControl.RenderTransform>
+                            <RotateTransform Angle="-90" />
+                        </ContentControl.RenderTransform>
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate>
+                                <TextBlock Foreground="White"
+                                           Text="{Binding Converter={StaticResource LengthConverter}}" />
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>                     
+                    </ContentControl>
+                </Canvas>
+                <Border BorderBrush="Black" BorderThickness="1" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ColumnItemTemplate">
+            <Grid>
+                <Rectangle  
+                       Fill="{StaticResource ItemBackground}" />
+                <TextBlock Text="{Binding Width, Converter={StaticResource LengthConverter}}" Margin="1"
+                           VerticalAlignment="Center" 
+                           HorizontalAlignment="Center"
+                           Foreground="White"/>
+                <Border BorderBrush="Black" BorderThickness="1" />
+            </Grid>
+
+        </DataTemplate>
+        
+        <ControlTemplate x:Key="SelectorItemTemplate" TargetType="ListBoxItem" >
+            <Grid>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="SelectionStates">
+                        <VisualState x:Name="Selected">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="selectedborder" Storyboard.TargetProperty="Visibility">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Unselected" />
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                <Border x:Name="selectedborder" BorderThickness="1" BorderBrush="Yellow" Visibility="Collapsed" />
+            </Grid>
+        </ControlTemplate>
+
+        <Style x:Key="ColumnStyle" TargetType="ListBoxItem">
+            <Style.Setters>
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />                
+                <Setter Property="Template" Value="{StaticResource SelectorItemTemplate}" />
+            </Style.Setters>
+        </Style>
+        
+        <Style x:Key="RowStyle" TargetType="ListBoxItem">
+            <Style.Setters>
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template" Value="{StaticResource SelectorItemTemplate}" />
+            </Style.Setters>
+        </Style>
+        
+        <Style x:Key="CommonSelectorStyle" TargetType="ListBox">
+            <Style.Setters>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBox">
+                            <Grid>
+                                <ItemsPresenter />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style.Setters>
+        </Style>
+        
+        <Style x:Key="RowSelectorStyle" BasedOn="{StaticResource CommonSelectorStyle}" TargetType="ListBox">
+            <Style.Setters>
+                <Setter Property="ItemTemplate" Value="{StaticResource RowItemTemplate}" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource RowStyle}" />
+            </Style.Setters>
+        </Style>
+
+        <Style x:Key="ColumnSelectorStyle" BasedOn="{StaticResource CommonSelectorStyle}" TargetType="ListBox">
+            <Style.Setters>
+                <Setter Property="ItemTemplate" Value="{StaticResource ColumnItemTemplate}" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource ColumnStyle}" />
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>                  
+                    </Setter.Value>
+                </Setter>
+            </Style.Setters>
+        </Style>
+
+        <clda:DefinitionSelectorConverter x:Key="ColumnRowSelector" 
+                                           RowStyle="{StaticResource RowSelectorStyle}"
+                                           ColumnStyle="{StaticResource ColumnSelectorStyle}" />
+    </UserControl.Resources>
+
+    <Grid>
+        <!--
+        <StackPanel x:Name="_stackPanel" Background="Gray" />
+        -->
+        <cldadorners:DefinitionSelectorListbox x:Name="_selector" 
+                 ItemsSource="{Binding Collection}" 
+                 SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                 Style="{Binding Converter={StaticResource ColumnRowSelector}}">
+        </cldadorners:DefinitionSelectorListbox>
+    </Grid>
+</UserControl>

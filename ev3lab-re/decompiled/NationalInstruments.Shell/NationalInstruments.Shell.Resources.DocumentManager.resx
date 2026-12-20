@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="DeletePromptMultipleFormat" xml:space="preserve"><value>Are you sure you want to permanently delete "{0}"?
+Child items will also be deleted.</value></data>
+  <data name="Error_NoDocumentMatchesName" xml:space="preserve"><value>No document matches specified name.</value></data>
+  <data name="Error_FileAlreadyInProject" xml:space="preserve"><value>A file with the same name already exists in the project.</value></data>
+  <data name="DeletePromptTitle" xml:space="preserve"><value>Delete Document</value></data>
+  <data name="Error_UnsupportedFileType" xml:space="preserve"><value>Trying to load a file that isn't supported.</value></data>
+  <data name="Error_SaveErrorTitle" xml:space="preserve"><value>Save Error</value></data>
+  <data name="Error_InvalidProjectZIP" xml:space="preserve"><value>Invalid project ZIP - multiple project files present.</value></data>
+  <data name="OpenPrompt" xml:space="preserve"><value>Open...</value></data>
+  <data name="NewDocumentFormat" xml:space="preserve"><value>New {0}</value></data>
+  <data name="Error_UnknownProblem" xml:space="preserve"><value>An unknown problem occurred while loading.</value></data>
+  <data name="Error_InvalidZIP" xml:space="preserve"><value>Invalid ZIP file or file is not a ZIP.</value></data>
+  <data name="Error_DeleteFailedMessage" xml:space="preserve"><value>Delete failed. Remove item from project?</value></data>
+  <data name="Error_LoadErrorTitle" xml:space="preserve"><value>Load Error</value></data>
+  <data name="Error_OpenFailedTitle" xml:space="preserve"><value>Open Error</value></data>
+  <data name="Error_DeleteFailedTitle" xml:space="preserve"><value>Remove From Project</value></data>
+  <data name="Error_UnknownProblemLoadingFormat" xml:space="preserve"><value>An unknown problem occurred while loading "{0}".</value></data>
+  <data name="SavePrompMessagetFormat" xml:space="preserve"><value>Do you want to save {0} before closing?</value></data>
+  <data name="ProjectOpenPrompt" xml:space="preserve"><value>Open Project...</value></data>
+  <data name="Error_NoProjectStorageTypes" xml:space="preserve"><value>No project storage types available.</value></data>
+  <data name="Error_ImportProjectFailedTitle" xml:space="preserve"><value>Import Project Failed</value></data>
+  <data name="Error_CannotLoadFromZIP" xml:space="preserve"><value>Could not load project file from ZIP.</value></data>
+  <data name="DeletePromptOneFormat" xml:space="preserve"><value>Are you sure you want to permanently delete "{0}"?</value></data>
+  </root>

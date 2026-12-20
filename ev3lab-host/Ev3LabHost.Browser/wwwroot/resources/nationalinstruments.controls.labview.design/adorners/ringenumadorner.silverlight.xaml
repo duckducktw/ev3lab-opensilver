@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="NationalInstruments.Controls.LabVIEW.Design.Adorners.RingEnumAdorner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sr="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"
+    >
+    <Grid>
+        <sr:Button Content="..." Activate="Button_Click"/>
+    </Grid>
+</UserControl>

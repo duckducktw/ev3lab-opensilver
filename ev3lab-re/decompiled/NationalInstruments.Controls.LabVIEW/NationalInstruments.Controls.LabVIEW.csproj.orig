@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.LabVIEW</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="enumcombocontrol.xaml" />
+    <Resource Remove="enumcontrol.sl.xaml" />
+    <Resource Remove="lvcheckbox.sl.xaml" />
+    <Resource Remove="lvhyperlinkcontrol.xaml" />
+    <Resource Remove="lvimage.xaml" />
+    <Resource Remove="lvlinearprogressbar.sl.xaml" />
+    <Resource Remove="lvmediaviewer.xaml" />
+    <Resource Remove="lvpasswordbox.xaml" />
+    <Resource Remove="lvradialprogressbar.sl.xaml" />
+    <Resource Remove="lvradiobutton.sl.xaml" />
+    <Resource Remove="lvtabcontrol.sl.xaml" />
+    <Resource Remove="lvtabitem.sl.xaml" />
+    <Resource Remove="nihyperlink.sl.xaml" />
+    <Resource Remove="ringcombocontrol.xaml" />
+    <Resource Remove="ringcontrol.sl.xaml" />
+    <Resource Remove="stringcontrol.sl.xaml" />
+    <Resource Remove="themes/brushes.xaml" />
+    <Resource Remove="themes/controlstyles.sl.xaml" />
+    <Resource Remove="themes/converters.xaml" />
+    <Resource Remove="themes/generic.xaml" />
+    <Resource Remove="timelineviewer.xaml" />
+    <Resource Remove="timelinevieweritem.xaml" />
+    <Resource Remove="timelineviewerrangeselectorline.silverlight.xaml" />
+    <Resource Remove="timelineviewerrangeselectorthumb.xaml" />
+    <Resource Include="enumcombocontrol.xaml" LogicalName="enumcombocontrol.xaml" />
+    <Resource Include="enumcontrol.sl.xaml" LogicalName="enumcontrol.sl.xaml" />
+    <Resource Include="lvcheckbox.sl.xaml" LogicalName="lvcheckbox.sl.xaml" />
+    <Resource Include="lvhyperlinkcontrol.xaml" LogicalName="lvhyperlinkcontrol.xaml" />
+    <Resource Include="lvimage.xaml" LogicalName="lvimage.xaml" />
+    <Resource Include="lvlinearprogressbar.sl.xaml" LogicalName="lvlinearprogressbar.sl.xaml" />
+    <Resource Include="lvmediaviewer.xaml" LogicalName="lvmediaviewer.xaml" />
+    <Resource Include="lvpasswordbox.xaml" LogicalName="lvpasswordbox.xaml" />
+    <Resource Include="lvradialprogressbar.sl.xaml" LogicalName="lvradialprogressbar.sl.xaml" />
+    <Resource Include="lvradiobutton.sl.xaml" LogicalName="lvradiobutton.sl.xaml" />
+    <Resource Include="lvtabcontrol.sl.xaml" LogicalName="lvtabcontrol.sl.xaml" />
+    <Resource Include="lvtabitem.sl.xaml" LogicalName="lvtabitem.sl.xaml" />
+    <Resource Include="nihyperlink.sl.xaml" LogicalName="nihyperlink.sl.xaml" />
+    <Resource Include="ringcombocontrol.xaml" LogicalName="ringcombocontrol.xaml" />
+    <Resource Include="ringcontrol.sl.xaml" LogicalName="ringcontrol.sl.xaml" />
+    <Resource Include="stringcontrol.sl.xaml" LogicalName="stringcontrol.sl.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/controlstyles.sl.xaml" LogicalName="themes/controlstyles.sl.xaml" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="timelineviewer.xaml" LogicalName="timelineviewer.xaml" />
+    <Resource Include="timelinevieweritem.xaml" LogicalName="timelinevieweritem.xaml" />
+    <Resource Include="timelineviewerrangeselectorline.silverlight.xaml" LogicalName="timelineviewerrangeselectorline.silverlight.xaml" />
+    <Resource Include="timelineviewerrangeselectorthumb.xaml" LogicalName="timelineviewerrangeselectorthumb.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls.Graphs">
+      <HintPath>xap/NationalInstruments.Controls.Graphs.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Controls">
+      <HintPath>xap/NationalInstruments.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Controls">
+      <HintPath>xap/System.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Core">
+      <HintPath>xap/NationalInstruments.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../../../.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common">
+      <HintPath>xap/NationalInstruments.Common.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

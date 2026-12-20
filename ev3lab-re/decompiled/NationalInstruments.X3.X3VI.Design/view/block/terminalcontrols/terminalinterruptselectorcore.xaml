@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls.TerminalInterruptSelectorCore"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Block.TerminalControls"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400"
+    xmlns:X3BaseView="clr-namespace:NationalInstruments.X3.Base.View;assembly=NationalInstruments.X3.Base">
+    <Grid x:Name="LayoutRoot" Background="White" Width="150">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <local:TerminalTextBoxCore x:Name="TextBox"/>
+        <!-- Body -->
+        <ListBox Grid.Row="1" IsTabStop="False" ItemsSource="{Binding}" Style="{StaticResource CustomScrollBarListBoxStyle}"
+                 ItemContainerStyle="{StaticResource ListBoxItemTextStyle}" BorderThickness="0"
+                 SelectionChanged="ListBox_SelectionChanged" MaxHeight="120"/>
+    </Grid>
+</UserControl>

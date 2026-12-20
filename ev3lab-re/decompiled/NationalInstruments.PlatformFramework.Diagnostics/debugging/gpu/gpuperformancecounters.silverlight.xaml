@@ -1,0 +1,67 @@
+﻿<UserControl x:Class="NationalInstruments.PlatformFramework.Diagnostics.GPUPerformanceCounter"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+    xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
+    xmlns:booleanControl="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Booleans">
+
+    <StackPanel x:Name="LayoutRoot">
+        <TextBlock FontWeight="Black">
+            GPU Performance Monitor
+        </TextBlock>
+        <Grid ToolTipService.ToolTip="Set the maximum of Silverlight frame rate">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Max Frame Rate:" HorizontalAlignment="Left" Name="_label1" VerticalAlignment="Center" />
+                <toolkit:NumericUpDown Grid.Column="1"  Width="60" HorizontalAlignment="Left"  Name="_maxFramText" VerticalAlignment="Center"  ValueChanged="MaxFrameRate_ValueChange"/>
+            </Grid>
+            <Grid ToolTipService.ToolTip="Current Silverlight frame rate">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock  Grid.Column="0" Text="Current Frame Rate:"  HorizontalAlignment="Left"  Name="_label2" VerticalAlignment="Center" />
+            <TextBlock Text="60"  Grid.Column="1" HorizontalAlignment="Left"  Name="_currentFrameText" VerticalAlignment="Center" Width="60" TextAlignment="Center" />
+            </Grid>
+            <CheckBox ToolTipService.ToolTip="Show the areas that are being redrawn with each frame"
+                Content="Display Redraw Regions" 
+                HorizontalAlignment="Left" 
+                Name="_enableRedrawRegionsControl"
+                VerticalAlignment="Center"
+                IsChecked="{Binding Path=GPUSettings.EnableRedrawRegions, Mode=TwoWay}"/>
+
+            <StackPanel Orientation="Horizontal"
+                            ToolTipService.ToolTip="This value can only be set from Silverlight control part in HTML file">
+                    <booleanControl:SquareLED Name="_enableGPUAccelerationControl" IsReadOnly="True"/>
+                    <Grid Width="2" />
+                    <TextBlock>Is GPU Acceleration Enabled?</TextBlock>
+            </StackPanel>
+            <CheckBox
+                      IsEnabled="{Binding ElementName=_enableGPUAccelerationControl, Path=IsChecked}"
+                      ToolTipService.ToolTip="Shows areas of a page that are not being GPU accelerated with a colored overlay"
+                      Content="Cache Visualization" 
+                      HorizontalAlignment="Left"
+                      Name="_enableCacheVisualizationControl"
+                      VerticalAlignment="Center"
+                      IsChecked="{Binding Path=GPUSettings.EnableCacheVisualization, Mode=TwoWay}"/>
+            <CheckBox
+                      IsEnabled="{Binding ElementName=_enableGPUAccelerationControl, Path=IsChecked}"
+                      ToolTipService.ToolTip="Display the GPU using information on top left of the UI&#13;frameRate videoMemoryUsed(KB) GPUEnabledSurfaces intermediateSurfaces"
+                      Content="Display GPU Usage" 
+                      HorizontalAlignment="Left"
+                      Name="_enableFrameRateCounterControl"
+                      VerticalAlignment="Center" 
+                      IsChecked="{Binding Path=GPUSettings.EnableFrameRateCounter, Mode=TwoWay}" />
+        <StackPanel Name="_toolTipsForGPUSetting">
+            <TextBlock>
+                Tips: Add following string into parameter part of HTML to enable GPU Acceleration
+            </TextBlock>
+            <TextBox Text="&lt;param name=&quot;EnableGPUAcceleration&quot; value=&quot;true&quot; /&gt;" IsReadOnly="True" />
+        </StackPanel>
+        <Grid Height="4" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="NationalInstruments.X3.TestApp.Page"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+    xmlns:System_Windows_Controls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+    xmlns:x3viewApp="clr-namespace:NationalInstruments.X3.X3VI.Design.View.App;assembly=NationalInstruments.X3.X3VI.Design"
+    xmlns:coreSilverlight="clr-namespace:System.Windows.Documents;assembly=NationalInstruments.Core"             
+    Width="Auto" Height="Auto"
+    Style="{StaticResource BaseStyle}">
+    <UserControl.Resources>
+        
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot" Background="Transparent">
+        <Image x:Name="_imageLoader" IsHitTestVisible="False" Opacity="0"/>
+        <x3viewApp:RootView x:Name="_rootView"/>
+        <Grid Name="_fullScreenVideoGrid" Background="Black" Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

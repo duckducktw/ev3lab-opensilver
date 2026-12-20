@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.Controls.Numerics</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Controls\NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="arrayviewer.xaml" LogicalName="arrayviewer.xaml" />
+    <Resource Include="gauge_tdata.xaml" LogicalName="gauge_tdata.xaml" />
+    <Resource Include="knob_tdata.xaml" LogicalName="knob_tdata.xaml" />
+    <Resource Include="meter_tdata.xaml" LogicalName="meter_tdata.xaml" />
+    <Resource Include="numerictextbox_tdata.sl.xaml" LogicalName="numerictextbox_tdata.sl.xaml" />
+    <Resource Include="quartergauge_tdata.xaml" LogicalName="quartergauge_tdata.xaml" />
+    <Resource Include="radixnumerictextbox_tdata.sl.xaml" LogicalName="radixnumerictextbox_tdata.sl.xaml" />
+    <Resource Include="slider_tdata.xaml" LogicalName="slider_tdata.xaml" />
+    <Resource Include="tank_tdata.xaml" LogicalName="tank_tdata.xaml" />
+    <Resource Include="themes/brushes.xaml" LogicalName="themes/brushes.xaml" />
+    <Resource Include="themes/controlstyles.sl.xaml" LogicalName="themes/controlstyles.sl.xaml" />
+    <Resource Include="themes/converters.xaml" LogicalName="themes/converters.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+</Project>

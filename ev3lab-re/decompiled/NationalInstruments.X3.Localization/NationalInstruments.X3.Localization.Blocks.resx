@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TerminalMathFunctionCeil" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionASin" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionATan" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionACos" xml:space="preserve"><value /></data>
+  <data name="BooleanTrue" xml:space="preserve"><value /></data>
+  <data name="UpdateCategory" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionDivide" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionNegate" xml:space="preserve"><value /></data>
+  <data name="TooltipDisplayPreview" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionAbsolute" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionModulo" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionRound" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionSin" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionTan" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionCos" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionAdd" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionLog" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionFloor" xml:space="preserve"><value /></data>
+  <data name="BooleanFalse" xml:space="preserve"><value /></data>
+  <data name="TooltipCaseStructureAddCase" xml:space="preserve"><value /></data>
+  <data name="CalibrateCategory" xml:space="preserve"><value /></data>
+  <data name="TooltipCaseStructureFlatView" xml:space="preserve"><value /></data>
+  <data name="TooltipCaseStructureRemoveCase" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionSquareRoot" xml:space="preserve"><value /></data>
+  <data name="TooltipCaseStructureDefaultCase" xml:space="preserve"><value /></data>
+  <data name="TooltipCaseStructureTabbedView" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionExponent" xml:space="preserve"><value /></data>
+  <data name="ChangeCategory" xml:space="preserve"><value /></data>
+  <data name="TooltipNumericArrayDelete" xml:space="preserve"><value /></data>
+  <data name="TooltipDataLogBlockRemoveSensor" xml:space="preserve"><value /></data>
+  <data name="LEGOImagesFolderName" xml:space="preserve"><value /></data>
+  <data name="MeasureCategory" xml:space="preserve"><value /></data>
+  <data name="TooltipNumericArrayAdd" xml:space="preserve"><value /></data>
+  <data name="TooltipDaisyChainBrick" xml:space="preserve"><value /></data>
+  <data name="ProjectSoundsFolderName" xml:space="preserve"><value /></data>
+  <data name="ProjectImagesFolderName" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionSubtract" xml:space="preserve"><value /></data>
+  <data name="WiredText" xml:space="preserve"><value /></data>
+  <data name="TerminalVariableSelectorTitle" xml:space="preserve"><value /></data>
+  <data name="BlockLongDisplayNameSeparator" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionLn" xml:space="preserve"><value /></data>
+  <data name="TerminalMathFunctionMultiply" xml:space="preserve"><value /></data>
+  <data name="CompareCategory" xml:space="preserve"><value /></data>
+  <data name="LEGOSoundsFolderName" xml:space="preserve"><value /></data>
+  <data name="TooltipDataLogBlockAddSensor" xml:space="preserve"><value /></data>
+  </root>

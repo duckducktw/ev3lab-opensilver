@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.FlatSequenceFrame"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:designer="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel"
+    xmlns:core="clr-namespace:NationalInstruments.Core;assembly=NationalInstruments.Core"
+    Background="Transparent"
+    >
+    <Grid Background="Transparent" Margin="-7,0,0,0">
+        <Rectangle x:Name="_frame" Tag="frame" Margin="7,0,7,0" Height="7" VerticalAlignment="Top" IsHitTestVisible="True"/>
+        <Rectangle x:Name="_frame2" Tag="frame" Margin="7,0,7,0" Height="7" VerticalAlignment="Bottom" IsHitTestVisible="True"/>
+        <Rectangle x:Name="_between"  Tag="between" Margin="0,7,0,7" Width="7" HorizontalAlignment="Left" IsHitTestVisible="True" Fill="#FF999999"/>
+        <Rectangle x:Name="_after" Tag="after" Margin="0,7,0,7" Width="7" HorizontalAlignment="Right" IsHitTestVisible="True" Fill="#FF999999"/>
+        <designer:DiagramCanvas core:UIHelpers.ClipToBounds="True" 
+                                Background="#A0FFFFFF" x:Name="_Diagram" Margin="7,7,7,7"
+                                Height="{Binding Path=Height}" 
+                                Width="{Binding Path=Width}">
+        </designer:DiagramCanvas>
+    </Grid>
+</UserControl>

@@ -1,0 +1,3 @@
+namespace NationalInstruments.SourceModel.SilverlightSupport;
+
+public delegate HitTestResultBehavior HitTestResultCallback(HitTestResult result);

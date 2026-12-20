@@ -1,0 +1,652 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:niBooleans="clr-namespace:NationalInstruments.Controls"
+                    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NationalInstruments.Controls;component/Themes/Brushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+  <Style TargetType="niBooleans:ArrowButton">
+    <Setter Property="Background" Value="#FF1F3B53" />
+    <Setter Property="Foreground" Value="Black" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{StaticResource System-BorderBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="niBooleans:ArrowButton">
+          <Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="BoolStates">
+                <VisualState x:Name="FalseState" />
+                <VisualState x:Name="TrueState">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownBackgroundAnimation_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownBackgroundGradient_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownPressedVisualElement_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpBackgroundAnimation_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpBackgroundGradient_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpPressedVisualElement_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightBackgroundAnimation_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightBackgroundGradient_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightPressedVisualElement_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftBackgroundAnimation_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftBackgroundGradient_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftPressedVisualElement_True">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="MouseOver">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RightBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Mouseover}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="LeftBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Mouseover}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="UpBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Mouseover}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DownBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Mouseover}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftDisabledVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightDisabledVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpDisabledVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownDisabledVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightPressedVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RightBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Pressed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftPressedVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="LeftBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Pressed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpPressedVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="UpBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Pressed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownBackgroundAnimation">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownPressedVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DownBackgroundGradient"
+                                                                       Storyboard.TargetProperty="Fill">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{StaticResource System-BackgroundGradient_Pressed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DirectionStates">
+                <VisualState x:Name="Up">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonRight">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Collapsed</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonUp">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Down">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonDown">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonRight">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Collapsed</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Left">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonRight">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Collapsed</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames BeginTime="00:00:00" Duration="00:00:00.0010000" Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonLeft">
+                      <DiscreteObjectKeyFrame KeyTime="00:00:00">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Right" />
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="FocusStates">
+                <VisualState x:Name="Unfocused" />
+                <VisualState x:Name="Focused">
+                  <Storyboard>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="RightFocusVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="LeftFocusVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="UpFocusVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DownFocusVisualElement">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="ButtonDown" UseLayoutRounding="False" Visibility="Collapsed">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.02*" />
+                <ColumnDefinition Width="0.04*" />
+                <ColumnDefinition Width="0.796*" />
+                <ColumnDefinition Width="0.039*" />
+                <ColumnDefinition Width="0.02*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.02*" />
+                <RowDefinition Height="0.297*" />
+                <RowDefinition Height="0.558*" />
+                <RowDefinition Height="0.02*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.042*" />
+              </Grid.RowDefinitions>
+              <Path x:Name="DownBorder" Grid.ColumnSpan="7" Grid.Column="1" Data="F1 M 29.1183,41.4929L 46.5454,8.48244C 46.5454,8.48244 48.0975,5.49807 46.6288,3.07618C 45.16,0.654297 42.5871,0.862164 42.5871,0.862164L 5.53501,0.862164C 5.53501,0.862164 2.61313,0.836609 1.34747,3.22723C 0.0818189,5.61785 1.59229,8.47725 1.59229,8.47725L 19.035,41.472C 19.035,41.472 20.8058,45.8574 24.0454,45.8574C 27.285,45.8574 29.1183,41.4929 29.1183,41.4929 Z " Fill="{TemplateBinding BorderBrush}" Margin="0" Grid.Row="1" Grid.RowSpan="6" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="DownBorderFill" Grid.ColumnSpan="5" Grid.Column="2" Data="F1 M 28.0038,41.4772L 45.6704,8.00328C 45.6704,8.00328 46.759,5.25325 45.7433,3.53451C 44.7277,1.81578 42.5715,1.86216 42.5715,1.86216L 5.52979,1.86266C 5.52979,1.86266 3.3475,1.71682 2.24335,3.69598C 1.1392,5.67514 2.4673,7.97722 2.4673,7.97722L 20.1756,41.4772C 20.1756,41.4772 21.6496,44.8622 24.0558,44.8622C 26.4621,44.8622 28.0038,41.4772 28.0038,41.4772 Z " Fill="White" Margin="0" Grid.Row="2" Grid.RowSpan="4" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="DownBackground" Grid.ColumnSpan="3" Grid.Column="3" Data="F1 M21.257544,5.9399819 L4.3613453,37.896694 C3.062165,40.507851 3.8264813,42.904976 6.3928699,42.857399 C7.3677225,42.839329 39.418701,42.857399 41.720798,42.857399 C44.0229,42.857399 45.055233,40.558434 43.740307,38.133614 C37.675304,26.635912 27.078695,6.7414374 26.719296,6.0537372 C25.476675,3.6010463 23.02033,2.7591727 21.257544,5.9399819 z" Fill="{TemplateBinding Background}" Margin="0" Grid.Row="3" Grid.RowSpan="2" RenderTransformOrigin="0.5,0.5" Stretch="Fill">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleY="-1" TranslateY="0.032745361328125" />
+                </Path.RenderTransform>
+              </Path>
+              <Path x:Name="DownBackgroundAnimation" Grid.ColumnSpan="3" Grid.Column="3" Data="F1 M21.257544,5.9399819 L4.3613453,37.896694 C3.062165,40.507851 3.8264813,42.904976 6.3928699,42.857399 C7.3677225,42.839329 39.418701,42.857399 41.720798,42.857399 C44.0229,42.857399 45.055233,40.558434 43.740307,38.133614 C37.675304,26.635912 27.078695,6.7414374 26.719296,6.0537372 C25.476675,3.6010463 23.02033,2.7591727 21.257544,5.9399819 z" Fill="#FF448DCA" Margin="0" Grid.Row="3" Grid.RowSpan="2" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleY="-1" TranslateY="0.032745361328125" />
+                </Path.RenderTransform>
+              </Path>
+                            <Path x:Name="DownBackgroundGradient"
+                                  Grid.ColumnSpan="5"
+                                  Grid.Column="2"
+                                  Data="F1 M 28.0038,41.4772L 45.6704,8.00328C 45.6704,8.00328 46.759,5.25325 45.7433,3.53451C 44.7277,1.81578 42.5715,1.86216 42.5715,1.86216L 5.52979,1.86266C 5.52979,1.86266 3.3475,1.71682 2.24335,3.69598C 1.1392,5.67514 2.4673,7.97722 2.4673,7.97722L 20.1756,41.4772C 20.1756,41.4772 21.6496,44.8622 24.0558,44.8622C 26.4621,44.8622 28.0038,41.4772 28.0038,41.4772 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="4"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Fill="{StaticResource System-BackgroundGradient}" />
+                            <Path x:Name="DownPressedVisualElement" Grid.ColumnSpan="5" Grid.Column="2" Data="F1 M20.303598,5.3375316 L2.6138983,38.848248 C2.6138983,38.848248 1.2931327,41.649982 2.3087525,43.368782 C3.3243825,45.087482 5.5616698,44.857399 5.5616698,44.857399 L42.603298,44.856899 C42.603298,44.856899 44.992554,45.185165 46.031723,43.387348 C47.097397,41.543678 45.804707,39.037323 45.804707,39.037323 L27.945482,5.29632 C27.945482,5.29632 26.517365,1.8667291 24.111063,1.8667489 C21.704763,1.8667589 20.303598,5.3375316 20.303598,5.3375316 z" Margin="0" Grid.Row="2" Grid.RowSpan="4" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleY="-1" TranslateY="0.004999999888241291" />
+                </Path.RenderTransform>
+              </Path>
+              <Path x:Name="DownBackgroundAnimation_True" Grid.Column="3" Data="F1 M21.257544,5.9399819 L4.3613453,37.896694 C3.062165,40.507851 3.8264813,42.904976 6.3928699,42.857399 C7.3677225,42.839329 39.418701,42.857399 41.720798,42.857399 C44.0229,42.857399 45.055233,40.558434 43.740307,38.133614 C37.675304,26.635912 27.078695,6.7414374 26.719296,6.0537372 C25.476675,3.6010463 23.02033,2.7591727 21.257544,5.9399819 z" Fill="#FF448DCA" Margin="0" Grid.RowSpan="2" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Grid.Row="3" Grid.ColumnSpan="3" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleY="-1" TranslateY="0.032745361328125" />
+                </Path.RenderTransform>
+              </Path>
+                            <Path x:Name="DownBackgroundGradient_True"
+                                  Grid.ColumnSpan="5"
+                                  Grid.Column="2"
+                                  Data="F1 M 28.0038,41.4772L 45.6704,8.00328C 45.6704,8.00328 46.759,5.25325 45.7433,3.53451C 44.7277,1.81578 42.5715,1.86216 42.5715,1.86216L 5.52979,1.86266C 5.52979,1.86266 3.3475,1.71682 2.24335,3.69598C 1.1392,5.67514 2.4673,7.97722 2.4673,7.97722L 20.1756,41.4772C 20.1756,41.4772 21.6496,44.8622 24.0558,44.8622C 26.4621,44.8622 28.0038,41.4772 28.0038,41.4772 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="4"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Visibility="Collapsed"
+                                  Fill="{StaticResource System-BackgroundGradient_Pressed}" />
+                            <Path x:Name="DownPressedVisualElement_True" Grid.Column="2" Data="F1 M20.303598,5.3375316 L2.6138983,38.848248 C2.6138983,38.848248 1.2931327,41.649982 2.3087525,43.368782 C3.3243825,45.087482 5.5616698,44.857399 5.5616698,44.857399 L42.603298,44.856899 C42.603298,44.856899 44.992554,45.185165 46.031723,43.387348 C47.097397,41.543678 45.804707,39.037323 45.804707,39.037323 L27.945482,5.29632 C27.945482,5.29632 26.517365,1.8667291 24.111063,1.8667489 C21.704763,1.8667589 20.303598,5.3375316 20.303598,5.3375316 z" Margin="0" Grid.Row="2" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Grid.RowSpan="4" Grid.ColumnSpan="5" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleY="-1" TranslateY="0.004999999888241291" />
+                </Path.RenderTransform>
+              </Path>
+              <ContentPresenter x:Name="DownContent" Grid.Column="4" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" Grid.Row="3" Visibility="{TemplateBinding ContentVisibility}" VerticalAlignment="Center" />
+              <Path x:Name="DownDisabledVisualElement" Grid.ColumnSpan="7" Grid.Column="1" Data="F1 M 29.1183,41.4929L 46.5454,8.48244C 46.5454,8.48244 48.0975,5.49807 46.6288,3.07618C 45.16,0.654297 42.5871,0.862164 42.5871,0.862164L 5.53501,0.862164C 5.53501,0.862164 2.61313,0.836609 1.34747,3.22723C 0.0818189,5.61785 1.59229,8.47725 1.59229,8.47725L 19.035,41.472C 19.035,41.472 20.8058,45.8574 24.0454,45.8574C 27.285,45.8574 29.1183,41.4929 29.1183,41.4929 Z " Fill="White" Margin="0" Opacity="0.55" Grid.Row="1" Grid.RowSpan="6" Stretch="Fill" UseLayoutRounding="False" Visibility="Collapsed" />
+              <Path x:Name="DownFocusVisualElement" Grid.ColumnSpan="5" Grid.Column="2" Data="F1 M20.303598,5.3375316 L2.6138983,38.848248 C2.6138983,38.848248 1.2931327,41.649982 2.3087525,43.368782 C3.3243825,45.087482 5.5616698,44.857399 5.5616698,44.857399 L42.603298,44.856899 C42.603298,44.856899 44.992554,45.185165 46.031723,43.387348 C47.097397,41.543678 45.804707,39.037323 45.804707,39.037323 L27.945482,5.29632 C27.945482,5.29632 26.517365,1.8667291 24.111063,1.8667489 C21.704763,1.8667589 20.303598,5.3375316 20.303598,5.3375316 z" Margin="0" Grid.Row="2" Grid.RowSpan="4" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleY="-1" TranslateY="0.004999999888241291" />
+                </Path.RenderTransform>
+              </Path>
+            </Grid>
+            <Grid x:Name="ButtonUp" UseLayoutRounding="False" Visibility="Collapsed">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.056*" />
+                <ColumnDefinition Width="0.764*" />
+                <ColumnDefinition Width="0.054*" />
+                <ColumnDefinition Width="0.02*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.574*" />
+                <RowDefinition Height="0.281*" />
+                <RowDefinition Height="0.02*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.042*" />
+              </Grid.RowDefinitions>
+              <Path x:Name="UpBorder" Grid.ColumnSpan="7" Grid.Column="1" Data="F1 M 19.0148,5.2267L 1.58772,38.2371C 1.58772,38.2371 0.0356151,41.2215 1.50437,43.6434C 2.97312,46.0653 5.54606,45.8574 5.54606,45.8574L 42.5981,45.8574C 42.5981,45.8574 45.52,45.883 46.7856,43.4923C 48.0513,41.1017 46.5408,38.2423 46.5408,38.2423L 29.0981,5.24754C 29.0981,5.24754 27.3273,0.862171 24.0877,0.862156C 20.8481,0.862141 19.0148,5.2267 19.0148,5.2267 Z " Fill="{TemplateBinding BorderBrush}" Margin="0" Grid.Row="1" Grid.RowSpan="6" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="UpBorderFill" Grid.ColumnSpan="5" Grid.Column="2" Data="F1 M 20.1294,5.24234L 2.46272,38.7163C 2.46272,38.7163 1.37416,41.4663 2.38978,43.1851C 3.40541,44.9038 5.56167,44.8574 5.56167,44.8574L 42.6033,44.8569C 42.6033,44.8569 44.7856,45.0028 45.8898,43.0236C 46.9939,41.0444 45.6658,38.7424 45.6658,38.7424L 27.9575,5.24234C 27.9575,5.24234 26.4836,1.85739 24.0773,1.85741C 21.671,1.85742 20.1294,5.24234 20.1294,5.24234 Z " Fill="White" Margin="0" Grid.Row="2" Grid.RowSpan="4" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="UpBackground" Grid.ColumnSpan="3" Grid.Column="3" Data="F1 M21.590826,5.4212852 L4.3613453,37.896694 C3.062165,40.507851 3.8264813,42.904976 6.3928699,42.857399 C7.3677225,42.839329 39.418701,42.857399 41.720798,42.857399 C44.0229,42.857399 44.8354,40.399101 43.783401,38.565701 C37.718399,27.068001 26.514099,5.93613 26.154699,5.2484298 C25.1703,3.40503 22.83181,3.2813547 21.590826,5.4212852 z" Fill="{TemplateBinding Background}" Margin="0" Grid.Row="3" Grid.RowSpan="2" Stretch="Fill" />
+              <Path x:Name="UpBackgroundAnimation" Grid.ColumnSpan="3" Grid.Column="3" Data="F1 M21.590826,5.4212852 L4.3613453,37.896694 C3.062165,40.507851 3.8264813,42.904976 6.3928699,42.857399 C7.3677225,42.839329 39.418701,42.857399 41.720798,42.857399 C44.0229,42.857399 44.8354,40.399101 43.783401,38.565701 C37.718399,27.068001 26.514099,5.93613 26.154699,5.2484298 C25.1703,3.40503 22.83181,3.2813547 21.590826,5.4212852 z" Fill="#FF448DCA" Margin="0" Grid.Row="3" Grid.RowSpan="2" Stretch="Fill" Visibility="Collapsed" />
+                            <Path x:Name="UpBackgroundGradient"
+                                  Grid.ColumnSpan="5"
+                                  Grid.Column="2"
+                                  Data="F1 M 20.1294,5.24234L 2.46272,38.7163C 2.46272,38.7163 1.37416,41.4663 2.38978,43.1851C 3.40541,44.9038 5.56167,44.8574 5.56167,44.8574L 42.6033,44.8569C 42.6033,44.8569 44.7856,45.0028 45.8898,43.0236C 46.9939,41.0444 45.6658,38.7424 45.6658,38.7424L 27.9575,5.24234C 27.9575,5.24234 26.4836,1.85739 24.0773,1.85741C 21.671,1.85742 20.1294,5.24234 20.1294,5.24234 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="4"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Fill="{StaticResource System-BackgroundGradient}" />
+                            <Path x:Name="UpPressedVisualElement" Grid.ColumnSpan="5" Grid.Column="2" Data="F1 M20.303598,5.3375316 L2.6138983,38.848248 C2.6138983,38.848248 1.2931327,41.649982 2.3087525,43.368782 C3.3243825,45.087482 5.5616698,44.857399 5.5616698,44.857399 L42.603298,44.856899 C42.603298,44.856899 44.831306,45.220261 45.935509,43.241062 C47.039608,41.26186 45.610279,39.155899 45.610279,39.155899 L27.763754,5.3687 C27.763754,5.3687 26.517365,1.8667291 24.111063,1.8667489 C21.704763,1.8667589 20.303598,5.3375316 20.303598,5.3375316 z" Margin="0" Grid.Row="2" Grid.RowSpan="4" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed" />
+              <Path x:Name="UpBackgroundAnimation_True" Data="F1 M21.590826,5.4212852 L4.3613453,37.896694 C3.062165,40.507851 3.8264813,42.904976 6.3928699,42.857399 C7.3677225,42.839329 39.418701,42.857399 41.720798,42.857399 C44.0229,42.857399 44.8354,40.399101 43.783401,38.565701 C37.718399,27.068001 26.514099,5.93613 26.154699,5.2484298 C25.1703,3.40503 22.83181,3.2813547 21.590826,5.4212852 z" Fill="#FF448DCA" Margin="0" Grid.RowSpan="2" Stretch="Fill" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="3" Visibility="Collapsed" />
+                            <Path x:Name="UpBackgroundGradient_True"
+                                  Grid.ColumnSpan="5"
+                                  Grid.Column="2"
+                                  Data="F1 M 20.1294,5.24234L 2.46272,38.7163C 2.46272,38.7163 1.37416,41.4663 2.38978,43.1851C 3.40541,44.9038 5.56167,44.8574 5.56167,44.8574L 42.6033,44.8569C 42.6033,44.8569 44.7856,45.0028 45.8898,43.0236C 46.9939,41.0444 45.6658,38.7424 45.6658,38.7424L 27.9575,5.24234C 27.9575,5.24234 26.4836,1.85739 24.0773,1.85741C 21.671,1.85742 20.1294,5.24234 20.1294,5.24234 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="4"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Visibility="Collapsed"
+                                  Fill="{StaticResource System-BackgroundGradient_Pressed}" />
+                            <Path x:Name="UpPressedVisualElement_True" Grid.ColumnSpan="5" Data="F1 M20.303598,5.3375316 L2.6138983,38.848248 C2.6138983,38.848248 1.2931327,41.649982 2.3087525,43.368782 C3.3243825,45.087482 5.5616698,44.857399 5.5616698,44.857399 L42.603298,44.856899 C42.603298,44.856899 44.831306,45.220261 45.935509,43.241062 C47.039608,41.26186 45.610279,39.155899 45.610279,39.155899 L27.763754,5.3687 C27.763754,5.3687 26.517365,1.8667291 24.111063,1.8667489 C21.704763,1.8667589 20.303598,5.3375316 20.303598,5.3375316 z" Margin="0" Grid.Row="2" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Grid.RowSpan="4" Grid.Column="2" Visibility="Collapsed" />
+              <ContentPresenter x:Name="UpContent" Grid.Column="4" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" Grid.Row="4" Visibility="{TemplateBinding ContentVisibility}" VerticalAlignment="Center" />
+              <Path x:Name="UpDisabledVisualElement" Grid.ColumnSpan="7" Grid.Column="1" Data="F1 M 19.0148,5.2267L 1.58772,38.2371C 1.58772,38.2371 0.0356151,41.2215 1.50437,43.6434C 2.97312,46.0653 5.54606,45.8574 5.54606,45.8574L 42.5981,45.8574C 42.5981,45.8574 45.52,45.883 46.7856,43.4923C 48.0513,41.1017 46.5408,38.2423 46.5408,38.2423L 29.0981,5.24754C 29.0981,5.24754 27.3273,0.862171 24.0877,0.862156C 20.8481,0.862141 19.0148,5.2267 19.0148,5.2267 Z " Fill="White" Margin="0" Opacity="0.55" Grid.Row="1" Grid.RowSpan="6" Stretch="Fill" UseLayoutRounding="False" Visibility="Collapsed" />
+              <Path x:Name="UpFocusVisualElement" Grid.ColumnSpan="5" Grid.Column="2" Data="F1 M20.303598,5.3375316 L2.6138983,38.848248 C2.6138983,38.848248 1.2931327,41.649982 2.3087525,43.368782 C3.3243825,45.087482 5.5616698,44.857399 5.5616698,44.857399 L42.603298,44.856899 C42.603298,44.856899 44.831306,45.220261 45.935509,43.241062 C47.039608,41.26186 45.610279,39.155899 45.610279,39.155899 L27.763754,5.3687 C27.763754,5.3687 26.517365,1.8667291 24.111063,1.8667489 C21.704763,1.8667589 20.303598,5.3375316 20.303598,5.3375316 z" Margin="0" Grid.Row="2" Grid.RowSpan="4" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed" />
+            </Grid>
+            <Grid x:Name="ButtonRight" UseLayoutRounding="False">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.772*" />
+                <ColumnDefinition Width="0.082*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.062*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.313*" />
+                <RowDefinition Height="0.251*" />
+                <RowDefinition Height="0.31*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+              </Grid.RowDefinitions>
+              <Path x:Name="RightBorder" Grid.ColumnSpan="6" Data="F1 M 40.6307,18.877L 7.62028,1.44986C 7.62028,1.44986 4.6359,-0.102245 2.21402,1.3665C -0.207866,2.83525 8.11706e-008,5.4082 8.11706e-008,5.4082L 8.11706e-008,42.4603C 8.11706e-008,42.4603 -0.0255517,45.3821 2.36507,46.6478C 4.75569,47.9134 7.61508,46.403 7.61508,46.403L 40.6099,28.9603C 40.6099,28.9603 44.9952,27.1894 44.9953,23.9498C 44.9953,20.7102 40.6307,18.877 40.6307,18.877 Z " Fill="{TemplateBinding BorderBrush}" Margin="0" Grid.Row="1" Grid.RowSpan="7" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="RightBorderFill" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M 40.6151,19.9915L 7.14112,2.32486C 7.14112,2.32486 4.39108,1.2363 2.67235,2.25192C 0.953617,3.26755 0.999993,5.42381 0.999993,5.42381L 1.0005,42.4655C 1.0005,42.4655 0.854656,44.6478 2.83382,45.7519C 4.81298,46.8561 7.11506,45.528 7.11506,45.528L 40.6151,27.8196C 40.6151,27.8196 44,26.3457 44,23.9394C 44,21.5332 40.6151,19.9915 40.6151,19.9915 Z " Fill="White" Margin="0" Grid.Row="2" Grid.RowSpan="5" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="RightBackground" Grid.ColumnSpan="2" Grid.Column="2" Data="F1 M 41.557,21.5776L 6.80997,3.27338C 3.69482,1.75845 1.99999,3.62571 2,5.321C 1.99999,6.33816 2.00001,40.8672 2,42.6381C 1.99999,44.4089 3.95003,45.8887 6.48238,44.6756C 18.5697,38.3485 40.8147,26.5593 41.5377,26.1844C 43.4756,25.1575 43.4928,22.5075 41.557,21.5776 Z " Fill="{TemplateBinding Background}" Margin="0" Grid.Row="3" Grid.RowSpan="3" Stretch="Fill" />
+              <Path x:Name="RightBackgroundAnimation" Grid.ColumnSpan="2" Grid.Column="2" Data="F1 M 41.557,21.5776L 6.80997,3.27338C 3.69482,1.75845 1.99999,3.62571 2,5.321C 1.99999,6.33816 2.00001,40.8672 2,42.6381C 1.99999,44.4089 3.95003,45.8887 6.48238,44.6756C 18.5697,38.3485 40.8147,26.5593 41.5377,26.1844C 43.4756,25.1575 43.4928,22.5075 41.557,21.5776 Z " Fill="#FF448DCA" Margin="0" Grid.Row="3" Grid.RowSpan="3" Stretch="Fill" Visibility="Collapsed" />
+                            <Path x:Name="RightBackgroundGradient"
+                                  Grid.ColumnSpan="4"
+                                  Grid.Column="1"
+                                  Data="F1 M 40.6151,19.9915L 7.14112,2.32486C 7.14112,2.32486 4.39108,1.2363 2.67235,2.25192C 0.953617,3.26755 0.999993,5.42381 0.999993,5.42381L 1.0005,42.4655C 1.0005,42.4655 0.854656,44.6478 2.83382,45.7519C 4.81298,46.8561 7.11506,45.528 7.11506,45.528L 40.6151,27.8196C 40.6151,27.8196 44,26.3457 44,23.9394C 44,21.5332 40.6151,19.9915 40.6151,19.9915 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="5"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Fill="{StaticResource System-BackgroundGradient}" />
+                            <Path x:Name="RightPressedVisualElement" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M40.465511,20.187727 L6.9211226,2.4628751 C6.9211226,2.4628751 4.2422595,1.1382085 2.5235291,2.1538284 C0.80479622,3.1694584 0.99999303,5.42381 0.99999303,5.42381 L1.0005,42.4655 C1.0005,42.4655 0.68698144,44.711048 2.6661456,45.815147 C4.6453056,46.919346 6.9412026,45.361366 6.9412026,45.361366 L40.56778,27.657295 C40.56778,27.657295 44,26.345699 44,23.9394 C44,21.533199 40.465511,20.187727 40.465511,20.187727 z" Margin="0" Grid.Row="2" Grid.RowSpan="5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed" />
+              <Path x:Name="RightBackgroundAnimation_True" Grid.ColumnSpan="2" Grid.Column="2" Data="F1 M 41.557,21.5776L 6.80997,3.27338C 3.69482,1.75845 1.99999,3.62571 2,5.321C 1.99999,6.33816 2.00001,40.8672 2,42.6381C 1.99999,44.4089 3.95003,45.8887 6.48238,44.6756C 18.5697,38.3485 40.8147,26.5593 41.5377,26.1844C 43.4756,25.1575 43.4928,22.5075 41.557,21.5776 Z " Fill="#FF448DCA" Margin="0" Grid.Row="3" Grid.RowSpan="3" Stretch="Fill" Visibility="Collapsed" />
+                            <Path x:Name="RightBackgroundGradient_True"
+                                  Grid.ColumnSpan="4"
+                                  Grid.Column="1"
+                                  Data="F1 M 40.6151,19.9915L 7.14112,2.32486C 7.14112,2.32486 4.39108,1.2363 2.67235,2.25192C 0.953617,3.26755 0.999993,5.42381 0.999993,5.42381L 1.0005,42.4655C 1.0005,42.4655 0.854656,44.6478 2.83382,45.7519C 4.81298,46.8561 7.11506,45.528 7.11506,45.528L 40.6151,27.8196C 40.6151,27.8196 44,26.3457 44,23.9394C 44,21.5332 40.6151,19.9915 40.6151,19.9915 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="5"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Visibility="Collapsed"
+                                  Fill="{StaticResource System-BackgroundGradient_Pressed}" />
+                            <Path x:Name="RightPressedVisualElement_True" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M40.465511,20.187727 L6.9211226,2.4628751 C6.9211226,2.4628751 4.2422595,1.1382085 2.5235291,2.1538284 C0.80479622,3.1694584 0.99999303,5.42381 0.99999303,5.42381 L1.0005,42.4655 C1.0005,42.4655 0.68698144,44.711048 2.6661456,45.815147 C4.6453056,46.919346 6.9412026,45.361366 6.9412026,45.361366 L40.56778,27.657295 C40.56778,27.657295 44,26.345699 44,23.9394 C44,21.533199 40.465511,20.187727 40.465511,20.187727 z" Margin="0" Grid.Row="2" Grid.RowSpan="5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed" />
+              <ContentPresenter x:Name="RightContent" Grid.Column="2" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" Grid.Row="3" Grid.RowSpan="3" Visibility="{TemplateBinding ContentVisibility}" VerticalAlignment="Center" />
+              <Path x:Name="RightDisabledVisualElement" Grid.ColumnSpan="6" Data="F1 M 40.6307,18.877L 7.62028,1.44986C 7.62028,1.44986 4.6359,-0.102245 2.21402,1.3665C -0.207866,2.83525 8.11706e-008,5.4082 8.11706e-008,5.4082L 8.11706e-008,42.4603C 8.11706e-008,42.4603 -0.0255517,45.3821 2.36507,46.6478C 4.75569,47.9134 7.61508,46.403 7.61508,46.403L 40.6099,28.9603C 40.6099,28.9603 44.9952,27.1894 44.9953,23.9498C 44.9953,20.7102 40.6307,18.877 40.6307,18.877 Z " Fill="White" Margin="0" Opacity="0.55" Grid.Row="1" Grid.RowSpan="7" Stretch="Fill" UseLayoutRounding="False" Visibility="Collapsed" />
+              <Path x:Name="RightFocusVisualElement" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M40.465511,20.187727 L6.9211226,2.4628751 C6.9211226,2.4628751 4.2422595,1.1382085 2.5235291,2.1538284 C0.80479622,3.1694584 0.99999303,5.42381 0.99999303,5.42381 L1.0005,42.4655 C1.0005,42.4655 0.68698144,44.711048 2.6661456,45.815147 C4.6453056,46.919346 6.9412026,45.361366 6.9412026,45.361366 L40.56778,27.657295 C40.56778,27.657295 44,26.345699 44,23.9394 C44,21.533199 40.465511,20.187727 40.465511,20.187727 z" Margin="0" Grid.Row="2" Grid.RowSpan="5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed" />
+            </Grid>
+            <Grid x:Name="ButtonLeft" UseLayoutRounding="False" Visibility="Collapsed">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.02*" />
+                <ColumnDefinition Width="0.082*" />
+                <ColumnDefinition Width="0.774*" />
+                <ColumnDefinition Width="0.02*" />
+                <ColumnDefinition Width="0.021*" />
+                <ColumnDefinition Width="0.062*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.019*" />
+                <RowDefinition Height="0.315*" />
+                <RowDefinition Height="0.253*" />
+                <RowDefinition Height="0.31*" />
+                <RowDefinition Height="0.019*" />
+                <RowDefinition Height="0.021*" />
+                <RowDefinition Height="0.021*" />
+              </Grid.RowDefinitions>
+              <Path x:Name="LeftBorder" Grid.ColumnSpan="6" Data="F1 M 4.36455,28.8379L 37.375,46.265C 37.375,46.265 40.3594,47.8171 42.7812,46.3483C 45.2031,44.8796 44.9953,42.3066 44.9953,42.3066L 44.9953,5.25456C 44.9953,5.25456 45.0208,2.33268 42.6302,1.06703C 40.2396,-0.198627 37.3802,1.31184 37.3802,1.31184L 4.38539,18.7546C 4.38539,18.7546 1.85053e-005,20.5254 4.32954e-006,23.765C -9.84622e-006,27.0046 4.36455,28.8379 4.36455,28.8379 Z " Fill="{TemplateBinding BorderBrush}" Margin="0" Grid.Row="1" Grid.RowSpan="7" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="LeftBorderFill" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M 4.38019,27.7233L 37.8541,45.39C 37.8541,45.39 40.6042,46.4785 42.3229,45.4629C 44.0416,44.4473 43.9953,42.291 43.9953,42.291L 43.9948,5.24934C 43.9948,5.24934 44.1406,3.06706 42.1614,1.96291C 40.1823,0.858753 37.8802,2.18686 37.8802,2.18686L 4.38019,19.8952C 4.38019,19.8952 0.995242,21.3691 0.995256,23.7754C 0.99527,26.1817 4.38019,27.7233 4.38019,27.7233 Z " Fill="White" Margin="0" Grid.Row="2" Grid.RowSpan="5" Stretch="Fill" UseLayoutRounding="False" />
+              <Path x:Name="LeftBackground" Grid.ColumnSpan="2" Grid.Column="2" Data="F1 M 41.557,21.5776L 6.80997,3.27338C 3.69482,1.75845 1.99999,3.62571 2,5.321C 1.99999,6.33816 2.00001,40.8672 2,42.6381C 1.99999,44.4089 3.95003,45.8887 6.48238,44.6756C 18.5697,38.3485 40.8147,26.5593 41.5377,26.1844C 43.4756,25.1575 43.4928,22.5075 41.557,21.5776 Z " Fill="{TemplateBinding Background}" Margin="0" Grid.Row="3" Grid.RowSpan="3" RenderTransformOrigin="0.5,0.5" Stretch="Fill">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" />
+                </Path.RenderTransform>
+              </Path>
+              <Path x:Name="LeftBackgroundAnimation" Grid.ColumnSpan="2" Grid.Column="2" Data="F1 M 41.557,21.5776L 6.80997,3.27338C 3.69482,1.75845 1.99999,3.62571 2,5.321C 1.99999,6.33816 2.00001,40.8672 2,42.6381C 1.99999,44.4089 3.95003,45.8887 6.48238,44.6756C 18.5697,38.3485 40.8147,26.5593 41.5377,26.1844C 43.4756,25.1575 43.4928,22.5075 41.557,21.5776 Z " Fill="#FF448DCA" Margin="0" Grid.Row="3" Grid.RowSpan="3" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" />
+                </Path.RenderTransform>
+              </Path>
+                            <Path x:Name="LeftBackgroundGradient"
+                                  Grid.ColumnSpan="4"
+                                  Grid.Column="1"
+                                  Data="F1 M 40.6151,19.9915L 7.14112,2.32486C 7.14112,2.32486 4.39108,1.2363 2.67235,2.25192C 0.953617,3.26755 0.999993,5.42381 0.999993,5.42381L 1.0005,42.4655C 1.0005,42.4655 0.854656,44.6478 2.83382,45.7519C 4.81298,46.8561 7.11506,45.528 7.11506,45.528L 40.6151,27.8196C 40.6151,27.8196 44,26.3457 44,23.9394C 44,21.5332 40.6151,19.9915 40.6151,19.9915 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="5"
+                                  RenderTransformOrigin="0.5,0.5"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Fill="{StaticResource System-BackgroundGradient}">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" />
+                </Path.RenderTransform>
+              </Path>
+              <Path x:Name="LeftPressedVisualElement" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M40.465511,20.187727 L6.9211226,2.4628751 C6.9211226,2.4628751 4.2422595,1.1382085 2.5235291,2.1538284 C0.80479622,3.1694584 0.99999303,5.42381 0.99999303,5.42381 L1.0005,42.4655 C1.0005,42.4655 0.54296005,44.756294 2.5221241,45.860394 C4.5012841,46.964592 6.9866819,45.519733 6.9866819,45.519733 L40.582714,27.769958 C40.582714,27.769958 44.003681,26.399719 44.003681,23.99342 C44.003681,21.587219 40.465511,20.187727 40.465511,20.187727 z" HorizontalAlignment="Right" Margin="0" Grid.Row="2" Grid.RowSpan="5" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed" VerticalAlignment="Bottom">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" TranslateX="-0.032001495361328125" />
+                </Path.RenderTransform>
+              </Path>
+              <Path x:Name="LeftBackgroundAnimation_True" Data="F1 M 41.557,21.5776L 6.80997,3.27338C 3.69482,1.75845 1.99999,3.62571 2,5.321C 1.99999,6.33816 2.00001,40.8672 2,42.6381C 1.99999,44.4089 3.95003,45.8887 6.48238,44.6756C 18.5697,38.3485 40.8147,26.5593 41.5377,26.1844C 43.4756,25.1575 43.4928,22.5075 41.557,21.5776 Z " Fill="#FF448DCA" Margin="0" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Grid.Row="3" Grid.RowSpan="3" Grid.Column="2" Grid.ColumnSpan="2" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" />
+                </Path.RenderTransform>
+              </Path>
+                            <Path x:Name="LeftBackgroundGradient_True"
+                                  Grid.ColumnSpan="4"
+                                  Grid.Column="1"
+                                  Data="F1 M 40.6151,19.9915L 7.14112,2.32486C 7.14112,2.32486 4.39108,1.2363 2.67235,2.25192C 0.953617,3.26755 0.999993,5.42381 0.999993,5.42381L 1.0005,42.4655C 1.0005,42.4655 0.854656,44.6478 2.83382,45.7519C 4.81298,46.8561 7.11506,45.528 7.11506,45.528L 40.6151,27.8196C 40.6151,27.8196 44,26.3457 44,23.9394C 44,21.5332 40.6151,19.9915 40.6151,19.9915 Z "
+                                  Margin="0"
+                                  Grid.Row="2"
+                                  Grid.RowSpan="5"
+                                  RenderTransformOrigin="0.5,0.5"
+                                  Stretch="Fill"
+                                  UseLayoutRounding="False"
+                                  Visibility="Collapsed"
+                                  Fill="{StaticResource System-BackgroundGradient_Pressed}">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" />
+                </Path.RenderTransform>
+              </Path>
+              <Path x:Name="LeftPressedVisualElement_True" Grid.ColumnSpan="4" Data="F1 M40.465511,20.187727 L6.9211226,2.4628751 C6.9211226,2.4628751 4.2422595,1.1382085 2.5235291,2.1538284 C0.80479622,3.1694584 0.99999303,5.42381 0.99999303,5.42381 L1.0005,42.4655 C1.0005,42.4655 0.54296005,44.756294 2.5221241,45.860394 C4.5012841,46.964592 6.9866819,45.519733 6.9866819,45.519733 L40.582714,27.769958 C40.582714,27.769958 44.003681,26.399719 44.003681,23.99342 C44.003681,21.587219 40.465511,20.187727 40.465511,20.187727 z" Margin="0" Grid.RowSpan="5" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Grid.Row="2" Grid.Column="1" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" TranslateX="-0.032001495361328125" />
+                </Path.RenderTransform>
+              </Path>
+              <ContentPresenter x:Name="LeftContent" Grid.Column="3" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" Grid.Row="3" Grid.RowSpan="3" Visibility="{TemplateBinding ContentVisibility}" VerticalAlignment="Center" />
+              <Path x:Name="LeftDisabledVisualElement" Grid.ColumnSpan="6" Data="F1 M 4.36455,28.8379L 37.375,46.265C 37.375,46.265 40.3594,47.8171 42.7812,46.3483C 45.2031,44.8796 44.9953,42.3066 44.9953,42.3066L 44.9953,5.25456C 44.9953,5.25456 45.0208,2.33268 42.6302,1.06703C 40.2396,-0.198627 37.3802,1.31184 37.3802,1.31184L 4.38539,18.7546C 4.38539,18.7546 1.85053e-005,20.5254 4.32954e-006,23.765C -9.84622e-006,27.0046 4.36455,28.8379 4.36455,28.8379 Z " Fill="White" Margin="0" Opacity="0.55" Grid.Row="1" Grid.RowSpan="7" Stretch="Fill" UseLayoutRounding="False" Visibility="Collapsed" />
+              <Path x:Name="LeftFocusVisualElement" Grid.ColumnSpan="4" Grid.Column="1" Data="F1 M40.465511,20.187727 L6.8794155,2.5601499 C6.8794155,2.5601499 4.2874355,1.1727427 2.5687051,2.1883626 C0.84997219,3.2039926 0.98862255,5.3763213 0.98862255,5.3763213 L1.0005,42.4655 C1.0005,42.4655 0.57426929,44.802563 2.5534337,45.906662 C4.5325933,47.01086 7.0327039,45.458286 7.0327039,45.458286 L40.628735,27.754482 C40.628735,27.754482 44.003685,26.461485 44.003685,24.055185 C44.003685,21.648985 40.465511,20.187727 40.465511,20.187727 z" Margin="0" Grid.Row="2" Grid.RowSpan="5" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Stroke="#FF6DBDD1" UseLayoutRounding="False" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <CompositeTransform ScaleX="-1" TranslateX="-0.02500152587890625" />
+                </Path.RenderTransform>
+              </Path>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="FontFamily" Value="Portable User Interface" />
+    <Setter Property="Content" Value="Button" />
+    <Setter Property="UseLayoutRounding" Value="False" />
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.Base</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\ICSharpCode.SharpZipLib.Silverlight\ICSharpCode.SharpZipLib.Silverlight.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.LabVIEW.VI.SourceModel\NationalInstruments.LabVIEW.VI.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Shell\NationalInstruments.Shell.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel\NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.ClientInterfaces\NationalInstruments.X3.ClientInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Localization\NationalInstruments.X3.Localization.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.PluginInterfaces\NationalInstruments.X3.PluginInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Shared\NationalInstruments.X3.Shared.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+    <Resource Include="view/messagedialog.xaml" LogicalName="view/messagedialog.xaml" />
+    <Resource Include="view/popup/x3popupoverlay.xaml" LogicalName="view/popup/x3popupoverlay.xaml" />
+    <Resource Include="view/progressdialog.xaml" LogicalName="view/progressdialog.xaml" />
+    <Resource Include="view/resources/error-icon-128x128.png" LogicalName="view/resources/error-icon-128x128.png" />
+    <Resource Include="view/resources/error-icon.png" LogicalName="view/resources/error-icon.png" />
+    <Resource Include="view/resources/info-icon-128x128.png" LogicalName="view/resources/info-icon-128x128.png" />
+    <Resource Include="view/resources/info-icon.png" LogicalName="view/resources/info-icon.png" />
+    <Resource Include="view/resources/warning-icon-128x128.png" LogicalName="view/resources/warning-icon-128x128.png" />
+    <Resource Include="view/resources/warning-icon.png" LogicalName="view/resources/warning-icon.png" />
+    <Resource Include="view/smartwebbrowser.xaml" LogicalName="view/smartwebbrowser.xaml" />
+    <Resource Include="view/toolchildwindow.xaml" LogicalName="view/toolchildwindow.xaml" />
+  </ItemGroup>
+</Project>

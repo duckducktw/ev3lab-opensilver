@@ -1,0 +1,118 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DefineSilverlight>true</DefineSilverlight>
+    <OpenSilverDialect>Wpf</OpenSilverDialect>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <Compile Include="MainWindow.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/DH.Scrypt/DH.Scrypt.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/Divelements.SandDock/Divelements.SandDock.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/Divelements.SandRibbon/Divelements.SandRibbon.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/ICSharpCode.SharpZipLib.Silverlight/ICSharpCode.SharpZipLib.Silverlight.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/ImageTools.Filtering/ImageTools.Filtering.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/ImageTools.IO.Jpeg/ImageTools.IO.Jpeg.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/ImageTools.IO.Png/ImageTools.IO.Png.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/ImageTools.Utils/ImageTools.Utils.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/ImageTools/ImageTools.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/MathNet.Numerics/MathNet.Numerics.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/Microsoft.Silverlight.Testing/Microsoft.Silverlight.Testing.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/Microsoft.VisualStudio.QualityTools.UnitTesting.Silverlight/Microsoft.VisualStudio.QualityTools.UnitTesting.Silverlight.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Common/NationalInstruments.Common.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Composition/NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.ContextHelp.Associations/NationalInstruments.ContextHelp.Associations.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.ContextHelp/NationalInstruments.ContextHelp.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls.Booleans/NationalInstruments.Controls.Booleans.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls.Graphs/NationalInstruments.Controls.Graphs.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls.Industry/NationalInstruments.Controls.Industry.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls.LabVIEW.Design/NationalInstruments.Controls.LabVIEW.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls.LabVIEW/NationalInstruments.Controls.LabVIEW.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls.Numerics/NationalInstruments.Controls.Numerics.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Controls/NationalInstruments.Controls.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Core.TestUtilities/NationalInstruments.Core.TestUtilities.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Core/NationalInstruments.Core.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.ExternalFileSupport/NationalInstruments.ExternalFileSupport.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.GuidedHelpFramework.Design/NationalInstruments.GuidedHelpFramework.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.GuidedHelpFramework.Interfaces/NationalInstruments.GuidedHelpFramework.Interfaces.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.GuidedHelpFramework.Model/NationalInstruments.GuidedHelpFramework.Model.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.ArrayUtilities/NationalInstruments.LabVIEW.ArrayUtilities.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.Compiler.Interfaces/NationalInstruments.LabVIEW.Compiler.Interfaces.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.Compiler/NationalInstruments.LabVIEW.Compiler.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.CoreRuntime/NationalInstruments.LabVIEW.CoreRuntime.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.DFIR/NationalInstruments.LabVIEW.DFIR.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.DFIRTransforms/NationalInstruments.LabVIEW.DFIRTransforms.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.DFIRVIModelTranslation/NationalInstruments.LabVIEW.DFIRVIModelTranslation.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.Design/NationalInstruments.LabVIEW.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.ExecutionFramework.Interfaces/NationalInstruments.LabVIEW.ExecutionFramework.Interfaces.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.ExecutionFramework/NationalInstruments.LabVIEW.ExecutionFramework.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.FrontPanelRuntime/NationalInstruments.LabVIEW.FrontPanelRuntime.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.ILBackEndCompiler/NationalInstruments.LabVIEW.ILBackEndCompiler.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.Math/NationalInstruments.LabVIEW.Math.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.SemanticAnalysis/NationalInstruments.LabVIEW.SemanticAnalysis.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.SkinProviders/NationalInstruments.LabVIEW.SkinProviders.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.StringUtilities/NationalInstruments.LabVIEW.StringUtilities.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.Design/NationalInstruments.LabVIEW.VI.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.SourceModel/NationalInstruments.LabVIEW.VI.SourceModel.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler/NationalInstruments.LabVIEW.VI.VirtualMachine.Compiler.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.VirtualMachine.CompilerVisualizations/NationalInstruments.LabVIEW.VI.VirtualMachine.CompilerVisualizations.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.VirtualMachine.Emit/NationalInstruments.LabVIEW.VI.VirtualMachine.Emit.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.VirtualMachine.Target/NationalInstruments.LabVIEW.VI.VirtualMachine.Target.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.LabVIEW.VI.WireRouting/NationalInstruments.LabVIEW.VI.WireRouting.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.PlatformFramework.Diagnostics/NationalInstruments.PlatformFramework.Diagnostics.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.ProjectExplorer/NationalInstruments.ProjectExplorer.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.PropertyEditing.Design/NationalInstruments.PropertyEditing.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Shell/NationalInstruments.Shell.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.ShellControls/NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.SourceModel.PropertyEditing/NationalInstruments.SourceModel.PropertyEditing.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.SourceModel.WireRouting/NationalInstruments.SourceModel.WireRouting.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.SourceModel/NationalInstruments.SourceModel.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.VI.VirtualMachine.Runtime/NationalInstruments.VI.VirtualMachine.Runtime.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.VirtualMachine.CompilerAutomated.Tests/NationalInstruments.VirtualMachine.CompilerAutomated.Tests.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.VirtualMachine.Runtime.Core/NationalInstruments.VirtualMachine.Runtime.Core.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.VirtualMachine.TextCompiler/NationalInstruments.VirtualMachine.TextCompiler.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Web.NiDotComServices/NationalInstruments.Web.NiDotComServices.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Web.Projects/NationalInstruments.Web.Projects.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.Web.StorageServices/NationalInstruments.Web.StorageServices.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.ActivityEditor.Design/NationalInstruments.X3.ActivityEditor.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.App/NationalInstruments.X3.App.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.Base/NationalInstruments.X3.Base.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.BrickServerClient/NationalInstruments.X3.BrickServerClient.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.BrickServerShared/NationalInstruments.X3.BrickServerShared.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.ClientInterfaces/NationalInstruments.X3.ClientInterfaces.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.Communication.SocketClient/NationalInstruments.X3.Communication.SocketClient.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.DataLogExperiment.DataServices/NationalInstruments.X3.DataLogExperiment.DataServices.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.DataLogExperiment.ViewModels/NationalInstruments.X3.DataLogExperiment.ViewModels.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.DataLogExperiment.Views/NationalInstruments.X3.DataLogExperiment.Views.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.LauncherClient/NationalInstruments.X3.LauncherClient.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.LauncherShared/NationalInstruments.X3.LauncherShared.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.Localization/NationalInstruments.X3.Localization.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.Menu/NationalInstruments.X3.Menu.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.Model/NationalInstruments.X3.Model.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.PluginInterfaces/NationalInstruments.X3.PluginInterfaces.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.ServerInterfaces/NationalInstruments.X3.ServerInterfaces.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.Shared/NationalInstruments.X3.Shared.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.TestApp/NationalInstruments.X3.TestApp.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/NationalInstruments.X3.X3VI.Design/NationalInstruments.X3.X3VI.Design.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/Newtonsoft.Json/Newtonsoft.Json.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/WriteableBitmapEx/WriteableBitmapEx.csproj" />
+    <ProjectReference Include="/home/user/Data/Dev/LEGO/ev3lab-re/decompiled/niauthclient/niauthclient.csproj" />
+  </ItemGroup>
+</Project>

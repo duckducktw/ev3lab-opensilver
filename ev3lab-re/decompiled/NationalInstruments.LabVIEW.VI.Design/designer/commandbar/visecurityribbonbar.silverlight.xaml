@@ -1,0 +1,13 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.LabVIEW.VI.Design.CommandBar.VISecurityRibbonBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"                   
+    Header="Security"                  
+                    
+    smShell:RibbonPlacementProperties.ForPrimaryTab="False"                    
+    >
+
+    <smRibbon:RibbonButton x:Name="_passwordButton" Text="Password Protected" Size="Large"
+                            LargeImage="/NationalInstruments.LabVIEW.VI.Design;component/Designer/CommandBar/images/bp_setpassword_32x32.png"/>
+</smRibbon:RibbonGroup>

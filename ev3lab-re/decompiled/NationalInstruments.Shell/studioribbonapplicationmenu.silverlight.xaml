@@ -1,0 +1,47 @@
+﻿<ribbon:ApplicationPopup x:Class="NationalInstruments.Shell.StudioRibbonApplicationMenu"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:ribbon="clr-namespace:Divelements.SandRibbon;assembly=Divelements.SandRibbon"             
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    >
+    <ribbon:ApplicationPopup.Content>
+        <Rectangle Fill="White" Width="250" />
+    </ribbon:ApplicationPopup.Content>
+    <smRibbon:RibbonMenuItem Text="New" Image="Images/NewDocument_32x32.png">
+        <smRibbon:RibbonPopup x:Name="_newMenuRoot">
+            <ribbon:Separator />
+            <smRibbon:RibbonMenuItem Size="Large" x:Name="_newProjectMenuItem"/>
+        </smRibbon:RibbonPopup>
+    </smRibbon:RibbonMenuItem>
+
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_openMenuItem"/>
+    <ribbon:Separator />
+
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_saveMenuItem"/>
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_saveAllMenuItem"/>
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_saveAsMenuItem"/>
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_exportMenuItem"/>
+    <ribbon:Separator />
+    <smRibbon:RibbonMenuItem Activate="MenuItem_Activate" Text="Open Project" Image="Images/bp_openproject_32x32.png">
+        <smRibbon:RibbonPopup x:Name="_openProjectRoot">
+            <TextBlock Foreground="DarkGray" Text="LabVIEW Project" Margin="4,2,0,2" FontSize="12" />
+            <ribbon:Separator Margin="4, 6, 0, 0"></ribbon:Separator>
+            <TextBlock Foreground="DarkGray" Text="LabVIEW Zip Project" Margin="4,2,0,2" FontSize="12" />
+            <smRibbon:RibbonMenuItem Text="This Computer" Size="Large" x:Name="_importProjectMenuItem" />
+        </smRibbon:RibbonPopup>
+    </smRibbon:RibbonMenuItem>
+    <!--<smRibbon:RibbonMenuItem Size="Large" x:Name="_saveProjectMenuItem"/>-->
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_saveProjectAsMenuItem"/>
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_closeProjectMenuItem"/>
+    <smRibbon:RibbonMenuItem Size="Large" x:Name="_manageProjectMenuItem"/>
+    <ribbon:Separator />
+    <smRibbon:RibbonMenuItem x:Name="_optionsMenu" Text="Options" Image="Images/Options_32x32.png" >
+        <smRibbon:RibbonPopup>
+            <smRibbon:RibbonMenuItem Activate="MenuItem_Activate" Text="Install Locally..." Image="Images/SetupInstall_32x32.png" x:Name="_installMenuItem" />
+            <smRibbon:RibbonMenuItem Size="Large" x:Name="_preferencesMenuItem">
+            </smRibbon:RibbonMenuItem>
+        </smRibbon:RibbonPopup>
+    </smRibbon:RibbonMenuItem>
+    <ribbon:Separator />
+    <smRibbon:RibbonMenuItem x:Name="_exitMenuItem" Activate="MenuItem_Activate" Text="Exit" Image="Images/bp_close_32x32.png"/>
+</ribbon:ApplicationPopup>

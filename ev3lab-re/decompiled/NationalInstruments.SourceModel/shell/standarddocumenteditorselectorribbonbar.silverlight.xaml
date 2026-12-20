@@ -1,0 +1,16 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.SourceModel.Shell.StandardDocumentEditorSelectorRibbonBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="View"
+    ItemsSource="{Binding Path=Value.ActiveEditor.Editors}"                    
+    >
+    <ItemsControl.ItemTemplate>
+        <DataTemplate>
+            <smRibbon:RibbonButton Size="Large"
+                                 LargeImage="{Binding Path=Icon}"
+                                 IsChecked="{Binding Path=IsActive}"
+                                 Text="{Binding Path=Name}"/>
+        </DataTemplate>
+    </ItemsControl.ItemTemplate>
+</smRibbon:RibbonGroup>

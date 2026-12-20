@@ -1,0 +1,147 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.SourceModel</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\Divelements.SandDock\Divelements.SandDock.csproj" />
+    <ProjectReference Include="..\Divelements.SandRibbon\Divelements.SandRibbon.csproj" />
+    <ProjectReference Include="..\ICSharpCode.SharpZipLib.Silverlight\ICSharpCode.SharpZipLib.Silverlight.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Common\NationalInstruments.Common.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Composition\NationalInstruments.Composition.csproj" />
+    <ProjectReference Include="..\NationalInstruments.Core\NationalInstruments.Core.csproj" />
+    <ProjectReference Include="..\NationalInstruments.ShellControls\NationalInstruments.ShellControls.csproj" />
+    <ProjectReference Include="..\NationalInstruments.SourceModel.PropertyEditing\NationalInstruments.SourceModel.PropertyEditing.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Shared\NationalInstruments.X3.Shared.csproj" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="designer/autotool.xaml" LogicalName="designer/autotool.xaml" />
+    <Resource Include="designer/designerhierarchicalsingleboxpalette.silverlight.xaml" LogicalName="designer/designerhierarchicalsingleboxpalette.silverlight.xaml" />
+    <Resource Include="designer/designerpaletteholder.xaml" LogicalName="designer/designerpaletteholder.xaml" />
+    <Resource Include="designer/designerpropertiespage.silverlight.xaml" LogicalName="designer/designerpropertiespage.silverlight.xaml" />
+    <Resource Include="designer/floatingtoolbarcontent.silverlight.xaml" LogicalName="designer/floatingtoolbarcontent.silverlight.xaml" />
+    <Resource Include="designer/fontribbongroup.silverlight.xaml" LogicalName="designer/fontribbongroup.silverlight.xaml" />
+    <Resource Include="designer/messageadornercontrol.xaml" LogicalName="designer/messageadornercontrol.xaml" />
+    <Resource Include="designer/multiselectwireribbongroup.silverlight.xaml" LogicalName="designer/multiselectwireribbongroup.silverlight.xaml" />
+    <Resource Include="designer/navigatetool.xaml" LogicalName="designer/navigatetool.xaml" />
+    <Resource Include="designer/operatetool.xaml" LogicalName="designer/operatetool.xaml" />
+    <Resource Include="designer/placementtool.xaml" LogicalName="designer/placementtool.xaml" />
+    <Resource Include="designer/resources/auto_create_wires32.png" LogicalName="designer/resources/auto_create_wires32.png" />
+    <Resource Include="designer/resources/cleanupwire_16x16.png" LogicalName="designer/resources/cleanupwire_16x16.png" />
+    <Resource Include="designer/resources/cleanupwire_32x32.png" LogicalName="designer/resources/cleanupwire_32x32.png" />
+    <Resource Include="designer/resources/deleteselectedsegments_32x32.png" LogicalName="designer/resources/deleteselectedsegments_32x32.png" />
+    <Resource Include="designer/resources/delete_16x16.png" LogicalName="designer/resources/delete_16x16.png" />
+    <Resource Include="designer/resources/delete_32x32.png" LogicalName="designer/resources/delete_32x32.png" />
+    <Resource Include="designer/resources/disconnect_selection32.png" LogicalName="designer/resources/disconnect_selection32.png" />
+    <Resource Include="designer/resources/fontfill.png" LogicalName="designer/resources/fontfill.png" />
+    <Resource Include="designer/resources/info_24x24.png" LogicalName="designer/resources/info_24x24.png" />
+    <Resource Include="designer/resources/palettetreeview.png" LogicalName="designer/resources/palettetreeview.png" />
+    <Resource Include="designer/resources/palettetreewithgridview.png" LogicalName="designer/resources/palettetreewithgridview.png" />
+    <Resource Include="designer/resources/panning_42x42.png" LogicalName="designer/resources/panning_42x42.png" />
+    <Resource Include="designer/resources/pan_32x32.png" LogicalName="designer/resources/pan_32x32.png" />
+    <Resource Include="designer/resources/remove_broken_wires32.png" LogicalName="designer/resources/remove_broken_wires32.png" />
+    <Resource Include="designer/resources/remove_wires32.png" LogicalName="designer/resources/remove_wires32.png" />
+    <Resource Include="designer/resources/selectbranch_16x16.png" LogicalName="designer/resources/selectbranch_16x16.png" />
+    <Resource Include="designer/resources/selectbranch_32x32.png" LogicalName="designer/resources/selectbranch_32x32.png" />
+    <Resource Include="designer/resources/selectsegment_16x16.png" LogicalName="designer/resources/selectsegment_16x16.png" />
+    <Resource Include="designer/resources/selectsegment_32x32.png" LogicalName="designer/resources/selectsegment_32x32.png" />
+    <Resource Include="designer/resources/selectwire_16x16.png" LogicalName="designer/resources/selectwire_16x16.png" />
+    <Resource Include="designer/resources/selectwire_32x32.png" LogicalName="designer/resources/selectwire_32x32.png" />
+    <Resource Include="designer/selectiontool.xaml" LogicalName="designer/selectiontool.xaml" />
+    <Resource Include="designer/shapebuildertool.xaml" LogicalName="designer/shapebuildertool.xaml" />
+    <Resource Include="designer/terminaloptionsbutton.xaml" LogicalName="designer/terminaloptionsbutton.xaml" />
+    <Resource Include="designer/texthintvisual.xaml" LogicalName="designer/texthintvisual.xaml" />
+    <Resource Include="designer/texttool.xaml" LogicalName="designer/texttool.xaml" />
+    <Resource Include="designer/tooltiptool.xaml" LogicalName="designer/tooltiptool.xaml" />
+    <Resource Include="designer/wirecontextualribbongroup.xaml" LogicalName="designer/wirecontextualribbongroup.xaml" />
+    <Resource Include="designer/wiringtool.xaml" LogicalName="designer/wiringtool.xaml" />
+    <Resource Include="modeling/proxy/unknowncontrol.xaml" LogicalName="modeling/proxy/unknowncontrol.xaml" />
+    <Resource Include="resources/crosshair.png" LogicalName="resources/crosshair.png" />
+    <Resource Include="resources/document_16x16.png" LogicalName="resources/document_16x16.png" />
+    <Resource Include="resources/folderopen_16x16.png" LogicalName="resources/folderopen_16x16.png" />
+    <Resource Include="resources/newfolder_16x16.png" LogicalName="resources/newfolder_16x16.png" />
+    <Resource Include="resources/upfolder_16x16.png" LogicalName="resources/upfolder_16x16.png" />
+    <Resource Include="resources/wirecursor.png" LogicalName="resources/wirecursor.png" />
+    <Resource Include="shell/hyperlinkbutton.xaml" LogicalName="shell/hyperlinkbutton.xaml" />
+    <Resource Include="shell/images/bp_100percentzoom_32x32.png" LogicalName="shell/images/bp_100percentzoom_32x32.png" />
+    <Resource Include="shell/images/bp_autofitzpp__32x32.png" LogicalName="shell/images/bp_autofitzpp,_32x32.png" />
+    <Resource Include="shell/images/bp_copy_16x16.png" LogicalName="shell/images/bp_copy_16x16.png" />
+    <Resource Include="shell/images/bp_cut_16x16.png" LogicalName="shell/images/bp_cut_16x16.png" />
+    <Resource Include="shell/images/bp_delete_16x16.png" LogicalName="shell/images/bp_delete_16x16.png" />
+    <Resource Include="shell/images/bp_group_16x16.png" LogicalName="shell/images/bp_group_16x16.png" />
+    <Resource Include="shell/images/bp_magnifier_32x32.png" LogicalName="shell/images/bp_magnifier_32x32.png" />
+    <Resource Include="shell/images/bp_movetoback_16x16.png" LogicalName="shell/images/bp_movetoback_16x16.png" />
+    <Resource Include="shell/images/bp_movetofront_16x16.png" LogicalName="shell/images/bp_movetofront_16x16.png" />
+    <Resource Include="shell/images/bp_paste_32x32.png" LogicalName="shell/images/bp_paste_32x32.png" />
+    <Resource Include="shell/images/bp_redo_16x16.png" LogicalName="shell/images/bp_redo_16x16.png" />
+    <Resource Include="shell/images/bp_snaptobject_32x32.png" LogicalName="shell/images/bp_snaptobject_32x32.png" />
+    <Resource Include="shell/images/bp_snaptogrid_32x32.png" LogicalName="shell/images/bp_snaptogrid_32x32.png" />
+    <Resource Include="shell/images/bp_undo_16x16.png" LogicalName="shell/images/bp_undo_16x16.png" />
+    <Resource Include="shell/images/bp_ungroup_16x16.png" LogicalName="shell/images/bp_ungroup_16x16.png" />
+    <Resource Include="shell/images/bp_zoomin_16x16.png" LogicalName="shell/images/bp_zoomin_16x16.png" />
+    <Resource Include="shell/images/bp_zoomout_16x16.png" LogicalName="shell/images/bp_zoomout_16x16.png" />
+    <Resource Include="shell/images/bringforwardhs.png" LogicalName="shell/images/bringforwardhs.png" />
+    <Resource Include="shell/images/copy_plus_16x16.png" LogicalName="shell/images/copy_plus_16x16.png" />
+    <Resource Include="shell/images/deletedocument_16x16.png" LogicalName="shell/images/deletedocument_16x16.png" />
+    <Resource Include="shell/images/deletedocument_32x32.png" LogicalName="shell/images/deletedocument_32x32.png" />
+    <Resource Include="shell/images/document.png" LogicalName="shell/images/document.png" />
+    <Resource Include="shell/images/dragdrop_none.png" LogicalName="shell/images/dragdrop_none.png" />
+    <Resource Include="shell/images/edit.png" LogicalName="shell/images/edit.png" />
+    <Resource Include="shell/images/error_16x16.png" LogicalName="shell/images/error_16x16.png" />
+    <Resource Include="shell/images/exportdocument_16x16.png" LogicalName="shell/images/exportdocument_16x16.png" />
+    <Resource Include="shell/images/exportdocument_32x32.png" LogicalName="shell/images/exportdocument_32x32.png" />
+    <Resource Include="shell/images/info_16x16.png" LogicalName="shell/images/info_16x16.png" />
+    <Resource Include="shell/images/navigate.png" LogicalName="shell/images/navigate.png" />
+    <Resource Include="shell/images/newtab_16x16.png" LogicalName="shell/images/newtab_16x16.png" />
+    <Resource Include="shell/images/newtab_32x32.png" LogicalName="shell/images/newtab_32x32.png" />
+    <Resource Include="shell/images/ni.png" LogicalName="shell/images/ni.png" />
+    <Resource Include="shell/images/ok_16x16.png" LogicalName="shell/images/ok_16x16.png" />
+    <Resource Include="shell/images/opendocument_32x32.png" LogicalName="shell/images/opendocument_32x32.png" />
+    <Resource Include="shell/images/operate.png" LogicalName="shell/images/operate.png" />
+    <Resource Include="shell/images/palette.png" LogicalName="shell/images/palette.png" />
+    <Resource Include="shell/images/placeholder_16x16.png" LogicalName="shell/images/placeholder_16x16.png" />
+    <Resource Include="shell/images/placeholder_32x32.png" LogicalName="shell/images/placeholder_32x32.png" />
+    <Resource Include="shell/images/placement.png" LogicalName="shell/images/placement.png" />
+    <Resource Include="shell/images/progress_16x16.png" LogicalName="shell/images/progress_16x16.png" />
+    <Resource Include="shell/images/removefromproject_32x32.png" LogicalName="shell/images/removefromproject_32x32.png" />
+    <Resource Include="shell/images/run_16x16.png" LogicalName="shell/images/run_16x16.png" />
+    <Resource Include="shell/images/run_32x32.png" LogicalName="shell/images/run_32x32.png" />
+    <Resource Include="shell/images/saveas32.png" LogicalName="shell/images/saveas32.png" />
+    <Resource Include="shell/images/save_16x16.png" LogicalName="shell/images/save_16x16.png" />
+    <Resource Include="shell/images/save_32x32.png" LogicalName="shell/images/save_32x32.png" />
+    <Resource Include="shell/images/selectall_16x16.png" LogicalName="shell/images/selectall_16x16.png" />
+    <Resource Include="shell/images/sendbackwardhs.png" LogicalName="shell/images/sendbackwardhs.png" />
+    <Resource Include="shell/images/showproperties_32x32.png" LogicalName="shell/images/showproperties_32x32.png" />
+    <Resource Include="shell/images/warning_16x16.png" LogicalName="shell/images/warning_16x16.png" />
+    <Resource Include="shell/popupoverlay.xaml" LogicalName="shell/popupoverlay.xaml" />
+    <Resource Include="shell/standardalignmentribbongroup.xaml" LogicalName="shell/standardalignmentribbongroup.xaml" />
+    <Resource Include="shell/standarddocumenteditorselectorribbonbar.silverlight.xaml" LogicalName="shell/standarddocumenteditorselectorribbonbar.silverlight.xaml" />
+    <Resource Include="shell/standardeditribbonbar.xaml" LogicalName="shell/standardeditribbonbar.xaml" />
+    <Resource Include="shell/standardpaletteribbonbar.xaml" LogicalName="shell/standardpaletteribbonbar.xaml" />
+    <Resource Include="shell/standardprojectribbongroup.xaml" LogicalName="shell/standardprojectribbongroup.xaml" />
+    <Resource Include="shell/standardshowpropertiesribbongroup.xaml" LogicalName="shell/standardshowpropertiesribbongroup.xaml" />
+    <Resource Include="shell/standardwiringribbonbar.xaml" LogicalName="shell/standardwiringribbonbar.xaml" />
+    <Resource Include="shell/statusblurb.xaml" LogicalName="shell/statusblurb.xaml" />
+    <Resource Include="storage/mydocumentsfolderitem.silverlight.xaml" LogicalName="storage/mydocumentsfolderitem.silverlight.xaml" />
+    <Resource Include="storage/mydocumentsopenfiledialog.silverlight.xaml" LogicalName="storage/mydocumentsopenfiledialog.silverlight.xaml" />
+    <Resource Include="storage/mydocumentssavefiledialog.silverlight.xaml" LogicalName="storage/mydocumentssavefiledialog.silverlight.xaml" />
+    <Resource Include="storage/newfolderdialog.silverlight.xaml" LogicalName="storage/newfolderdialog.silverlight.xaml" />
+    <Resource Include="storage/savedatadialog.xaml" LogicalName="storage/savedatadialog.xaml" />
+    <Resource Include="themes/common.xaml" LogicalName="themes/common.xaml" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <!-- OpenSilver port: restore EmbeddedResource from .csproj.orig -->
+  <ItemGroup>
+    <None Remove="NationalInstruments.SourceModel.Designer.Resources.PropertyEditorIcons.xsd" />
+    <EmbeddedResource Include="NationalInstruments.SourceModel.Designer.Resources.PropertyEditorIcons.xsd" LogicalName="NationalInstruments.SourceModel.Designer.Resources.PropertyEditorIcons.xsd" />
+  </ItemGroup>
+</Project>

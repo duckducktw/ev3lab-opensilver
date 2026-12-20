@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Divelements.SandRibbon</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0169;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="resources/defaultimage16.png" LogicalName="resources/defaultimage16.png" />
+    <Resource Include="resources/defaultimage32.png" LogicalName="resources/defaultimage32.png" />
+    <Resource Include="resources/dialoglauncher.png" LogicalName="resources/dialoglauncher.png" />
+    <Resource Include="resources/help.png" LogicalName="resources/help.png" />
+    <Resource Include="themes/generic.xaml" LogicalName="themes/generic.xaml" />
+  </ItemGroup>
+  <!-- OpenSilver port: restore EmbeddedResource from .csproj.orig -->
+  <ItemGroup>
+    <None Remove="Divelements.SandRibbon.Button.icon.png" />
+    <None Remove="Divelements.SandRibbon.ButtonGroup.icon.png" />
+    <None Remove="Divelements.SandRibbon.ColorPicker.icon.png" />
+    <None Remove="Divelements.SandRibbon.ComboBox.icon.png" />
+    <None Remove="Divelements.SandRibbon.Heading.icon.png" />
+    <None Remove="Divelements.SandRibbon.Menu.icon.png" />
+    <None Remove="Divelements.SandRibbon.Ribbon.icon.png" />
+    <None Remove="Divelements.SandRibbon.RibbonGallery.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Button.icon.png" LogicalName="Divelements.SandRibbon.Button.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.ButtonGroup.icon.png" LogicalName="Divelements.SandRibbon.ButtonGroup.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.ColorPicker.icon.png" LogicalName="Divelements.SandRibbon.ColorPicker.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.ComboBox.icon.png" LogicalName="Divelements.SandRibbon.ComboBox.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Heading.icon.png" LogicalName="Divelements.SandRibbon.Heading.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Menu.icon.png" LogicalName="Divelements.SandRibbon.Menu.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.Ribbon.icon.png" LogicalName="Divelements.SandRibbon.Ribbon.icon.png" />
+    <EmbeddedResource Include="Divelements.SandRibbon.RibbonGallery.icon.png" LogicalName="Divelements.SandRibbon.RibbonGallery.icon.png" />
+  </ItemGroup>
+</Project>

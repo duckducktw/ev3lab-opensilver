@@ -1,0 +1,13 @@
+﻿<smRibbon:RibbonTab x:Class="NationalInstruments.LabVIEW.VI.Designer.LoopConditionRibbon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    Header="Configuration"
+    >
+    <local:CreateFromTerminalRibbonGroup/>
+    <smRibbon:RibbonGroup Header="Loop Condition">
+        <smRibbon:RibbonButton x:Name="_stopIfTrue" Size="Medium"/>
+        <smRibbon:RibbonButton x:Name="_continueIfTrue" Size="Medium"/>
+    </smRibbon:RibbonGroup>
+</smRibbon:RibbonTab>

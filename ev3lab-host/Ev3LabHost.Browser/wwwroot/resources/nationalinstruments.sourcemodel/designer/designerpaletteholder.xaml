@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="NationalInstruments.SourceModel.Designer.DesignerPaletteHolder"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l10n="clr-namespace:NationalInstruments.Core.Localization.Restricted;assembly=NationalInstruments.Core"
+    IsTabStop="True">
+    <Grid Background="White">
+        <TextBlock x:Name="_noPlacementText" Visibility="Collapsed" Foreground="#AAAAAA" HorizontalAlignment="Center" Margin="10,30,10,0" TextWrapping="Wrap" 
+                   Text="{l10n:Localizer}" />
+        <TextBlock x:Name="_noActiveDocumentText" Visibility="Collapsed" Foreground="#AAAAAA" HorizontalAlignment="Center" Margin="10,30,10,0" TextWrapping="Wrap"
+                   Text="{l10n:Localizer}" />
+        <TextBlock x:Name="_noPaletteForDocument" Visibility="Collapsed" Foreground="#AAAAAA" HorizontalAlignment="Center" Margin="10,30,10,0" TextWrapping="Wrap"
+                   Text="{l10n:Localizer}" />
+        <TextBlock x:Name="_noEditorText" Visibility="Collapsed" Foreground="#AAAAAA" HorizontalAlignment="Center" Margin="10,30,10,0" TextWrapping="Wrap"
+                   Text="{l10n:Localizer}" />
+        <Grid Background="Transparent" x:Name="SpotForPalettes" />
+    </Grid>
+</UserControl>

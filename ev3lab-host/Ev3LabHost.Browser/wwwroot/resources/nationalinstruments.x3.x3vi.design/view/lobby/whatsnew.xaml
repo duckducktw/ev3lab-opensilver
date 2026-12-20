@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="NationalInstruments.X3.X3VI.Design.View.Lobby.WhatsNew"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ws="clr-namespace:System.windows.controls"
+    xmlns:wf="clr-namespace.Ssystem.Windows.Forms;assembly=System.Windows.Forms"
+  	xmlns:sdk="http://schemas.microsoft.com/winfx/2006/xaml/presentation/sdk"
+	  xmlns:lobby="clr-namespace:NationalInstruments.X3.X3VI.Design.View.Lobby">
+
+    <Grid x:Name="LayoutRoot" HorizontalAlignment="Left" VerticalAlignment="Top" FlowDirection="{StaticResource ApplicationFlowDirection}">
+    <Border Background="Black" CornerRadius="4">
+      <Grid>
+        <Border Margin="1" CornerRadius="4">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0.5, 2.5" EndPoint="0.5,0">
+              <GradientStop Color="#E7E7E7" Offset="0"/>
+              <GradientStop Color="#FAF9F9" Offset="0.66"/>
+              <GradientStop Color="#FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Viewbox x:Name="WebViewBox" Grid.Row="0" Grid.Column="0"  Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="None" Margin="0,0,0,0">
+              <WebBrowser x:Name="WhatsNewView"  Grid.Row="1" Margin="2"/>
+             </Viewbox>
+            <Button x:Name="CloseButton" Grid.Row="1"  Grid.Column="1"  HorizontalAlignment="Right" VerticalAlignment="Top" Click="CloseButton_Click" Width="75" Margin="0,0,20,0" Height="22"/>
+            <CheckBox x:Name="DoNotShowWhatsNewAgainBox" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,3,0,0" Height="17"/>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

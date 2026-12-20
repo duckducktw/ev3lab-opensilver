@@ -1,0 +1,35 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="NationalInstruments.X3.X3VI.Design.View.DeviceManager.ExpandedPortSelectorControl"
+    xmlns:sdkConverters="clr-namespace:NationalInstruments.Core.ValueConverters;assembly=NationalInstruments.Core"
+    xmlns:loc="clr-namespace:NationalInstruments.X3.Localization;assembly=NationalInstruments.X3.Localization">
+
+    <UserControl.Resources>
+        <sdkConverters:InvertedBooleanToVisibilityConverter x:Key="InvertedBooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid x:Name="LayoutRoot" Width="127" Height="28">
+        <Border x:Name="PortSelectorBorder" BorderBrush="#FF545454" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="11"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="48"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Rectangle x:Name="VerticalDividerRect" Grid.RowSpan="2" Width="1" Margin="0" StrokeThickness="0" StrokeLineJoin="Round" HorizontalAlignment="Right" Fill="#FF545454"/>
+                <Rectangle x:Name="HorizontalDividerRect" Grid.Column="1" Height="1" Margin="0" StrokeThickness="0" StrokeLineJoin="Round" VerticalAlignment="Bottom" Fill="#FF545454"/>
+                <Border x:Name="StatusColorBar" Grid.RowSpan="2" Grid.Column="0" Margin="0,0,1,0"/>
+                <TextBlock x:Name="HardwareValueTextBlock" Text="{Binding HardwareValue}" TextAlignment="Center" VerticalAlignment="Center"
+                           FontSize="20" Foreground="#FF2D2D2D" Width="Auto" Height="Auto"
+                           Margin="0,-1,0,1" Grid.Column="1"
+                           ToolTipService.ToolTip="{loc:X3Localizer Resource='DeviceManager', Key='TooltipPortValue'}"/>
+                <Image x:Name="IconImagePlaceholder" Margin="0,0,0,0" Stretch="Uniform" Source="{Binding NewSelectedHardwarePolyGroupLargeIconPath}" Grid.Row="1" Height="62" VerticalAlignment="Top" HorizontalAlignment="Left" Width="62" Grid.Column="1"/>
+                <Image x:Name="BlockBasicsPictoImagePlaceholder" Margin="65,10,0,0" Stretch="Uniform" Source="{Binding NewSelectedHardwareModeLargeIconPath}" Grid.Row="1" Height="44" VerticalAlignment="Top" Width="44" HorizontalAlignment="Left" Grid.Column="1"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

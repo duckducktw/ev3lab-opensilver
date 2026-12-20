@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="NationalInstruments.LabVIEW.VI.Design.LiteralControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:local="clr-namespace:NationalInstruments.LabVIEW.VI.Design"
+    MinWidth="14">
+    <Grid x:Name="_root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Rectangle Width="2" Fill="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}"/>
+        <Border Grid.Column="1" BorderBrush="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" BorderThickness="1,0.6,1,0.6"
+                    HorizontalAlignment="Stretch" Background="White">
+            <TextBlock x:Name="_textBlock" Margin="1.5,-1.5,2,-1.5" MinHeight="14" HorizontalAlignment="Stretch" TextAlignment="Left" VerticalAlignment="Center"
+                           Text="{Binding Path=Text}" FontFamily="{StaticResource VIDiagramFontFamily}" FontSize="{StaticResource VIDiagramFontSize}"
+                           local:BackgroundSetter.TransparentBackground="True" />
+        </Border>
+        <Grid Grid.Column="2" Width="5" Height="14" VerticalAlignment="Top">
+            <Path VerticalAlignment="Top" Fill="{Binding Path=DataType, Converter={StaticResource TypeToBrush}}" 
+                      Stretch="Fill" Stroke="{StaticResource PrimitiveStroke}" StrokeThickness="0" Data="M0,0 L1,0 8,7 1,14 0,14 0,0 z" HorizontalAlignment="Left"/>
+        </Grid>
+    </Grid>
+</UserControl>

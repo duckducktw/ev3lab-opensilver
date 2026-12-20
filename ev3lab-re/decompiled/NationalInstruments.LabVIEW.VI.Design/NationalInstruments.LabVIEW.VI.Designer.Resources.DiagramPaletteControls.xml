@@ -1,0 +1,1016 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PaletteControls
+    PaletteBaseName="Diagram"
+    xmlns:sdk="http://www.ni.com/SourceModel.xsd"
+    xmlns:vi="http://www.ni.com/VirtualInstrument.xsd"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Category Display="Structures" UniqueId="D_STRUCTURES" Weight="0.1">
+    <Leaf Display="While Loop" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/WhileLoop_32x32.png" Summary="Place a Conditional Loop structure.">
+      <sdk:MergeScript>
+        <vi:WhileLoop DiagramId="d0" Size="140 140"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="For Loop" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ForLoop_32x32.png">
+      <sdk:MergeScript>
+        <vi:ForLoop Id="n0" DiagramId="d0" Size="140 140">
+          <vi:ForLoop.Count Terminals="n0, d0"/>
+        </vi:ForLoop>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Flat Sequence" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/FlatSequence_32x32.png">
+      <sdk:MergeScript>
+        <vi:FlatSequence Size="140 140">
+          <vi:FlatSequence.Frame Size="126 126"/>
+        </vi:FlatSequence>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Case Structure" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/CaseStructure_32x32.png">
+      <sdk:MergeScript>
+        <vi:CaseStructure Id="n0" DataType="Boolean" Size="140 140" Selected="d1" Default="d0">
+          <vi:CaseStructure.Case Pattern="False" Id="d0"/>
+          <vi:CaseStructure.Case Pattern="True" Id="d1"/>
+          <vi:CaseStructure.Selector TopLeft="0 42" Terminals="n0, d0, d1"/>
+        </vi:CaseStructure>
+      </sdk:MergeScript>
+    </Leaf>
+  </Category>
+  <Category Display="Numeric" Weight="0.2">
+    <Leaf Display="Numeric Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bd_literal_35x35.png" UniqueId="D_NumericLiteral" Weight="0.1">
+      <sdk:MergeScript>
+        <vi:Literal DataType="Double" Interpretation="Numeric">0.0</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Numeric Terminal" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bd_outputparameter_35x35.png" UniqueId="D_NumericTerminal" Weight=".15">
+      <sdk:MergeScript>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+          <vi:DataItem Name="Numeric" DataType="Double" CallUsage="Optional" AdaptToDiagramType="True"/>
+        </sdk:MergeItem>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument/BlockDiagram">
+          <vi:DataAccessor>
+            <vi:Terminal Direction="Input" Id="Numeric"/>
+          </vi:DataAccessor>
+        </sdk:MergeItem>
+      </sdk:MergeScript>
+    </Leaf>
+    <Category Display="Conversion" Weight="0.21">
+      <Leaf Display="To Signed 8-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToByteInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToByteInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Signed 16-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToWordInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToWordInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Signed 32-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToLongInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToLongInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Signed 64-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToQuadInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToQuadInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Unsigned 8-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToUnsignedByteInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToUnsignedByteInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Unsigned 16-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToUnsignedWordInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToUnsignedWordInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Unsigned 32-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToUnsignedLongInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToUnsignedLongInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Unsigned 64-bit Integer" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToUnsignedQuadInteger_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToUnsignedQuadInteger/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Single Precision Float" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToSinglePrecisionFloat_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToSinglePrecisionFloat/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="To Double Precision Float" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToDoublePrecisionFloat_32x32.png">
+        <sdk:MergeScript>
+          <vi:ToDoublePrecisionFloat/>
+        </sdk:MergeScript>
+      </Leaf>
+      <!--<Leaf Display="String To Byte Array" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:StringToByteArray/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <!--<Leaf Display="Byte Array To String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:ByteArrayToString/>
+        </sdk:MergeScript>
+      </Leaf>-->
+    </Category>
+    <Category Display="Data Manipulation" Weight="0.25">
+      <!--<Leaf Display="Flatten To String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:FlattenToString/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <!--<Leaf Display="Unflatten From String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:UnflattenFromString/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <Leaf Display="Mantissa &amp; Exponent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/MantissaAndExponent_32x32.png">
+        <sdk:MergeScript>
+          <vi:MantissaAndExponent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <!--<Leaf Display="Rotate Left With Carry" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:RotateLeftWithCarry/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <!--<Leaf Display="Rotate Right With Carry" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:RotateRightWithCarry/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <!--<Leaf Display="Logical Shift" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:LogicalShift/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <!--<Leaf Display="Rotate" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+        <sdk:MergeScript>
+          <vi:Rotate/>
+        </sdk:MergeScript>
+      </Leaf>-->
+      <Leaf Display="Split Number" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/SplitNumber_32x32.png">
+        <sdk:MergeScript>
+          <vi:SplitNumber/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Join Numbers" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/JoinNumbers_32x32.png">
+        <sdk:MergeScript>
+          <vi:JoinNumbers/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Swap Bytes" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/SwapBytes_32x32.png">
+        <sdk:MergeScript>
+          <vi:SwapBytes/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Swap Words" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/SwapWords_32x32.png">
+        <sdk:MergeScript>
+          <vi:SwapWords/>
+        </sdk:MergeScript>
+      </Leaf>
+    </Category>
+    <Leaf Display="Add" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Add_32x32.png">
+      <sdk:MergeScript>
+        <vi:Add/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Subtract" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Subtract_32x32.png">
+      <sdk:MergeScript>
+        <vi:Subtract/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Multiply" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Multiply_32x32.png">
+      <sdk:MergeScript>
+        <vi:Multiply/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Divide" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Divide_32x32.png">
+      <sdk:MergeScript>
+        <vi:Divide/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Quotient &amp; Remainder" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/QuotientAndRemainder_32x32.png">
+      <sdk:MergeScript>
+        <vi:QuotientAndRemainder/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Increment" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Increment_32x32.png">
+      <sdk:MergeScript>
+        <vi:Increment/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Decrement" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Decrement_32x32.png">
+      <sdk:MergeScript>
+        <vi:Decrement/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Add Array Elements" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/AddArrayElements_32x32.png">
+      <sdk:MergeScript>
+        <vi:AddArrayElements/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Multiply Array Elements" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/MultiplyArrayElements_32x32.png">
+      <sdk:MergeScript>
+        <vi:MultiplyArrayElements/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Absolute Value" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/AbsoluteValue_32x32.png">
+      <sdk:MergeScript>
+        <vi:AbsoluteValue/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Round To Nearest" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/RoundToNearest_32x32.png">
+      <sdk:MergeScript>
+        <vi:RoundToNearest/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Round Toward -Infinity" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/RoundTowardNegativeInfinity_32x32.png">
+      <sdk:MergeScript>
+        <vi:RoundTowardNegativeInfinity/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Round Toward +Infinity" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/RoundTowardPositiveInfinity_32x32.png">
+      <sdk:MergeScript>
+        <vi:RoundTowardPositiveInfinity/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Scale by Power of 2" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ScaleByPowerOf2_32x32.png">
+      <sdk:MergeScript>
+        <vi:ScaleByPowerOf2/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Square Root" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/SquareRoot_32x32.png">
+      <sdk:MergeScript>
+        <vi:SquareRoot/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Square" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Square_32x32.png">
+      <sdk:MergeScript>
+        <vi:Square/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Negate" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Negate_32x32.png">
+      <sdk:MergeScript>
+        <vi:Negate/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Reciprocal" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Reciprocal_32x32.png">
+      <sdk:MergeScript>
+        <vi:Reciprocal/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Sign" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Sign_32x32.png">
+      <sdk:MergeScript>
+        <vi:Sign/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Random Number" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bd_randomnumbers_35x35.png">
+      <sdk:MergeScript>
+        <vi:RandomNumber/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Positive Infinity" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/PositiveInfinity_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="28" Height="14" Facade="PositiveInfinityFacade" DataType="Double" Interpretation="Numeric">Infinity</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Negative Infinity" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NegativeInfinity_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="28" Height="14" Facade="NegativeInfinityFacade" DataType="Double" Interpretation="Numeric">-Infinity</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Pi" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Pi_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="14" Height="14" Facade="PiFacade" DataType="Double" Interpretation="Numeric">3.14159265358979323846</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="e" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/e_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="14" Height="14" Facade="EFacade" DataType="Double" Interpretation="Numeric">2.71828182845904523536</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Machine Epsilon" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/MachineEpsilon_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="14" Height="14" Facade="MachineEpsilonFacade" DataType="Double" Interpretation="Numeric">4.94065645841247E-324</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Category Display="Trigonometric" Weight="0.22">
+      <Leaf Display="Sine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Sine_32x32.png">
+        <sdk:MergeScript>
+          <vi:Sine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Cosine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Cosine_32x32.png">
+        <sdk:MergeScript>
+          <vi:Cosine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Tangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Tangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:Tangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Cosecant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Cosecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:Cosecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Secant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Secant_32x32.png">
+        <sdk:MergeScript>
+          <vi:Secant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Cotangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Cotangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:Cotangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Cosecant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseCosecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseCosecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Secant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseSecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseSecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Cotangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseCotangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseCotangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Sine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseSine_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseSine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Cosine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseCosine_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseCosine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Tangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseTangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseTangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Tangent (2 Input)" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseTangent2_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseTangent2/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Sine &amp; Cosine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/SineAndCosine_32x32.png">
+        <sdk:MergeScript>
+          <vi:SineAndCosine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Sinc" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Sinc_32x32.png">
+        <sdk:MergeScript>
+          <vi:Sinc/>
+        </sdk:MergeScript>
+      </Leaf>
+    </Category>
+    <Category Display="Exponential" UniqueId="ExponentialCategory" Weight="0.23">
+      <Leaf Display="Exponential" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Exponential_32x32.png">
+        <sdk:MergeScript>
+          <vi:Exponential/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Exponential (Arg) - 1" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Exponential2_32x32.png">
+        <sdk:MergeScript>
+          <vi:Exponential2/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Power Of 10" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/PowerOf10_32x32.png">
+        <sdk:MergeScript>
+          <vi:PowerOf10/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Power Of 2" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/PowerOf2_32x32.png">
+        <sdk:MergeScript>
+          <vi:PowerOf2/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Power Of X" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/PowerOfX_32x32.png">
+        <sdk:MergeScript>
+          <vi:PowerOfX/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Y-th Root of X" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/YthRootOfX_32x32.png">
+        <sdk:MergeScript>
+          <vi:YthRootOfX/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Natural Logarithm" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NaturalLogarithm_32x32.png">
+        <sdk:MergeScript>
+          <vi:NaturalLogarithm/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Natural Logarithm (Arg + 1)" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NaturalLogarithm2_32x32.png">
+        <sdk:MergeScript>
+          <vi:NaturalLogarithm2/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Logarithm Base 10" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/LogarithmBase10_32x32.png">
+        <sdk:MergeScript>
+          <vi:LogarithmBase10/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Logarithm Base 2" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/LogarithmBase2_32x32.png">
+        <sdk:MergeScript>
+          <vi:LogarithmBase2/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Logarithm Base X" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/LogarithmBaseX_32x32.png">
+        <sdk:MergeScript>
+          <vi:LogarithmBaseX/>
+        </sdk:MergeScript>
+      </Leaf>
+    </Category>
+    <Category Display="Hyperbolic" Weight="0.24">
+      <Leaf Display="Hyperbolic Sine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/HyperbolicSine_32x32.png">
+        <sdk:MergeScript>
+          <vi:HyperbolicSine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Hyperbolic Cosine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/HyperbolicCosine_32x32.png">
+        <sdk:MergeScript>
+          <vi:HyperbolicCosine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Hyperbolic Tangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/HyperbolicTangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:HyperbolicTangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Hyperbolic Cosecant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/HyperbolicCosecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:HyperbolicCosecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Hyperbolic Secant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/HyperbolicSecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:HyperbolicSecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Hyperbolic Cotangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/HyperbolicCotangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:HyperbolicCotangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Hyperbolic Sine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseHyperbolicSine_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseHyperbolicSine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Hyperbolic Cosine" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseHyperbolicCosine_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseHyperbolicCosine/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Hyperbolic Tangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseHyperbolicTangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseHyperbolicTangent/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Hyperbolic Cosecant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseHyperbolicCosecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseHyperbolicCosecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Hyperbolic Secant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseHyperbolicSecant_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseHyperbolicSecant/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Inverse Hyperbolic Cotangent" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InverseHyperbolicCotangent_32x32.png">
+        <sdk:MergeScript>
+          <vi:InverseHyperbolicCotangent/>
+        </sdk:MergeScript>
+      </Leaf>
+    </Category>
+  </Category>
+  <Category Display="Array" ToolTip="Array" UniqueId="D_Array" Weight="0.3">
+    <Leaf Display="1D Array Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ArrayConstant1D_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Facade="ArrayConstantFacade" Interpretation="Exact" DataType="Double[]" Width="56" Height="28">Double[]</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="1D Array Terminal" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ArrayTerminal1D_32x32.png" UniqueId="D_ArrayTerminal">
+      <sdk:MergeScript>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+          <vi:DataItem Name="Array" DataType="Double[]" CallUsage="Optional" AdaptToDiagramType="True"/>
+        </sdk:MergeItem>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument/BlockDiagram">
+          <vi:DataAccessor>
+            <vi:Terminal Direction="Input" Id="Array"/>
+          </vi:DataAccessor>
+        </sdk:MergeItem>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Array Size" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ArraySize.png">
+      <sdk:MergeScript>
+        <vi:ArraySize/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Index Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IndexArray.png">
+      <sdk:MergeScript>
+        <vi:ArrayIndex/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Replace Array Subset" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ReplaceArraySubset.png">
+      <sdk:MergeScript>
+        <vi:ReplaceArraySubset/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Insert Into Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InsertIntoArray.png">
+      <sdk:MergeScript>
+        <vi:InsertIntoArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Delete From Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/DeleteFromArray.png">
+      <sdk:MergeScript>
+        <vi:DeleteFromArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Initialize Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InitializeArray.png">
+      <sdk:MergeScript>
+        <vi:InitializeArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Build Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/BuildArray.png">
+      <sdk:MergeScript>
+        <vi:BuildArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Array Subset" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ArraySubset.png">
+      <sdk:MergeScript>
+        <vi:ArraySubset/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Array Max And Min" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ArrayMaxAndMin.png">
+      <sdk:MergeScript>
+        <vi:ArrayMaxAndMin/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Reshape Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ReshapeArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:ReshapeArray />
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Sort 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Sort1DArray.png">
+      <sdk:MergeScript>
+        <vi:Sort1DArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Search 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Search1DArray.png">
+      <sdk:MergeScript>
+        <vi:Search1DArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Split 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Split1DArray.png">
+      <sdk:MergeScript>
+        <vi:Split1DArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Reverse 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Reverse1DArray.png">
+      <sdk:MergeScript>
+        <vi:Reverse1DArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Rotate 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Rotate1DArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:Rotate1DArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Interpolate 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Interpolate1DArray.png">
+      <sdk:MergeScript>
+        <vi:Interpolate1DArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Threshold 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Threshold1DArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:Threshold1DArray />
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Interleave 1D Arrays" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Interleave1DArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:InterleaveArray />
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Decimate 1D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Decimate1DArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:DecimateArray />
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Transpose 2D Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Transpose2DArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:Transpose2DArray />
+      </sdk:MergeScript>
+    </Leaf>
+    <!--<Leaf Display="Array To Cluster" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:ArrayToCluster />            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Cluster To Array" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:ClusterToArray />            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Array To Matrix" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:ArrayToMatrix />            </sdk:MergeScript>        </Leaf>        <Leaf Display="Matrix To Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bd_product_35x35.png">            <sdk:MergeScript>                <vi:MatrixToArray />            </sdk:MergeScript>        </Leaf>-->
+  </Category>
+  <Category Display="Boolean" Weight="0.4">
+    <Leaf Display="True Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/TrueConstant_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="14" Height="14" Facade="BooleanConstantFacade" DataType="Boolean" Interpretation="Exact">True</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="False Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/FalseConstant_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="14" Height="14" Facade="BooleanConstantFacade" DataType="Boolean" Interpretation="Exact">False</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Boolean Terminal" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/BooleanTerminal_32x32.png" UniqueId="D_BooleanTerminal">
+      <sdk:MergeScript>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+          <vi:DataItem Name="Boolean" DataType="Boolean" CallUsage="Optional" AdaptToDiagramType="True"/>
+        </sdk:MergeItem>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument/BlockDiagram">
+          <vi:DataAccessor>
+            <vi:Terminal Direction="Input" Id="Boolean"/>
+          </vi:DataAccessor>
+        </sdk:MergeItem>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="And" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/And_32x32.png">
+      <sdk:MergeScript>
+        <vi:And/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Or" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Or_32x32.png">
+      <sdk:MergeScript>
+        <vi:Or/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Exclusive Or" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ExclusiveOr_32x32.png">
+      <sdk:MergeScript>
+        <vi:ExclusiveOr/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Not_32x32.png">
+      <sdk:MergeScript>
+        <vi:Not/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not And" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NotAnd_32x32.png">
+      <sdk:MergeScript>
+        <vi:NotAnd/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not Or" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NotOr_32x32.png">
+      <sdk:MergeScript>
+        <vi:NotOr/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not Exclusive Or" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NotExclusiveOr_32x32.png">
+      <sdk:MergeScript>
+        <vi:NotExclusiveOr/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Implies" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Implies_32x32.png">
+      <sdk:MergeScript>
+        <vi:Implies/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="And Array Elements" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/AndArrayElements_32x32.png">
+      <sdk:MergeScript>
+        <vi:AndArrayElements/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Or Array Elements" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/OrArrayElements_32x32.png">
+      <sdk:MergeScript>
+        <vi:OrArrayElements/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Number To Boolean Array" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NumberToBooleanArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:NumberToBooleanArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Boolean Array To Number" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/BooleanArrayToNumber_32x32.png">
+      <sdk:MergeScript>
+        <vi:BooleanArrayToNumber/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Boolean To (0,1)" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/BooleanToInteger_32x32.png">
+      <sdk:MergeScript>
+        <vi:BooleanToInteger/>
+      </sdk:MergeScript>
+    </Leaf>
+  </Category>
+  <Category Display="String" Weight="0.5">
+    <Leaf Display="String Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/StringConstant_32x32.png" UniqueId="D_StringLiteral">
+      <sdk:MergeScript>
+        <vi:Literal DataType="String" Interpretation="Exact"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Carriage Return Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/CarriageReturn_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="28" Height="14" Facade="CarriageReturnFacade" DataType="String" Interpretation="Exact">\r</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Line Feed Constant" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/LineFeed_32x32.png">
+      <sdk:MergeScript>
+        <vi:Literal Width="28" Height="14" Facade="LineFeedFacade" DataType="String" Interpretation="Exact">\n</vi:Literal>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="String Terminal" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/StringTerminal_32x32.png" UniqueId="D_StringTerminal">
+      <sdk:MergeScript>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument">
+          <vi:DataItem Name="String" DataType="String" CallUsage="Optional" AdaptToDiagramType="True"/>
+        </sdk:MergeItem>
+        <sdk:MergeItem Path="./ancestor::VirtualInstrument/BlockDiagram">
+          <vi:DataAccessor>
+            <vi:Terminal Direction="Input" Id="String"/>
+          </vi:DataAccessor>
+        </sdk:MergeItem>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="String Length" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/StringLength_32x32.png">
+      <sdk:MergeScript>
+        <vi:StringLength/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Concatenate Strings" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ConcatenateStrings_32x32.png">
+      <sdk:MergeScript>
+        <vi:ConcatenateStrings/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="String Subset" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/StringSubset_32x32.png">
+      <sdk:MergeScript>
+        <vi:StringSubset/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Replace Substring" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ReplaceSubstring_32x32.png">
+      <sdk:MergeScript>
+        <vi:ReplaceSubstring/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Search And Replace String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/SearchAndReplaceString_32x32.png">
+      <sdk:MergeScript>
+        <vi:SearchAndReplaceString/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Match Pattern" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/MatchPattern_32x32.png">
+      <sdk:MergeScript>
+        <vi:MatchPattern/>
+      </sdk:MergeScript>
+    </Leaf>
+    <!--<Leaf Display="Match Regular Expression" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">			<sdk:MergeScript>				<vi:BooleanToInteger/>			</sdk:MergeScript>		</Leaf>-->
+    <!--<Leaf Display="Format Date/Time String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:FormatDateTimeString/>            </sdk:MergeScript>        </Leaf>-->
+    <Leaf Display="Scan From String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ScanFromString_32x32.png">
+      <sdk:MergeScript>
+        <vi:ScanFromString/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Format Into String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/FormatIntoString_32x32.png">
+      <sdk:MergeScript>
+        <vi:FormatIntoString/>
+      </sdk:MergeScript>
+    </Leaf>
+    <!--<Leaf Display="Spreadsheet String To Array" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:SpreadsheetStringToArray/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Array To Spreadsheet String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:ArrayToSpreadsheetString/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Trim White Space" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">			<sdk:MergeScript>				<vi:BooleanToInteger/>			</sdk:MergeScript>		</Leaf>-->
+    <Leaf Display="To Upper Case" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToUpperCase_32x32.png">
+      <sdk:MergeScript>
+        <vi:ToUpperCase/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="To Lower Case" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToLowerCase_32x32.png">
+      <sdk:MergeScript>
+        <vi:ToLowerCase/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Rotate String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/RotateString_32x32.png">
+      <sdk:MergeScript>
+        <vi:RotateString/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Reverse String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ReverseString_32x32.png">
+      <sdk:MergeScript>
+        <vi:ReverseString/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Category Display="String/Number Conversion" Weight="0.25">
+      <Leaf Display="Number To Decimal String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NumberToDecimalString_32x32.png">
+        <sdk:MergeScript>
+          <vi:NumberToDecimalString/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Number To Hexadecimal String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NumberToHexadecimalString_32x32.png">
+        <sdk:MergeScript>
+          <vi:NumberToHexadecimalString/>
+        </sdk:MergeScript>
+      </Leaf>
+      <Leaf Display="Number To Octal String" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/NumberToOctalString_32x32.png">
+        <sdk:MergeScript>
+          <vi:NumberToOctalString/>
+        </sdk:MergeScript>
+      </Leaf>
+      <!--<Leaf Display="Number To Fractional String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:NumberToFractionalString/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Number To Exponential String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:NumberToExponentialString/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Number To Engineering String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:NumberToEngineeringString/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Format Value" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:FormatValue/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Decimal String To Number" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:DecimalStringToNumber/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Hexadecimal String To Number" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:HexadecimalStringToNumber/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Octal String To Number" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:OctalStringToNumber/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <!--<Leaf Display="Fract/Exp String To Number" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">
+      <sdk:MergeScript>
+        <vi:FractExpStringToNumber/>
+      </sdk:MergeScript>
+    </Leaf>-->
+      <Leaf Display="Scan Value" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ScanValue_32x32.png">
+        <sdk:MergeScript>
+          <vi:ScanValue/>
+        </sdk:MergeScript>
+      </Leaf>
+    </Category>
+  </Category>
+  <Category Display="Comparison" Weight="0.6">
+    <Leaf Display="Equal?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsEqual_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsEqual/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not Equal?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsNotEqual_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsNotEqual/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Greater?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsGreater_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsGreater/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Less?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsLess_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsLess/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Greater Or Equal?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsGreaterOrEqual_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsGreaterOrEqual/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Less Or Equal?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsLessOrEqual_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsLessOrEqual/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Equal To 0?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsEqualTo0_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsEqualTo0/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not Equal To 0?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsNotEqualTo0_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsNotEqualTo0/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Greater Than 0?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsGreaterThan0_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsGreaterThan0/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Less Than 0?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsLessThan0_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsLessThan0/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Greater Or Equal To 0?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsGreaterOrEqualTo0_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsGreaterOrEqualTo0/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Less Or Equal To 0?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsLessOrEqualTo0_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsLessOrEqualTo0/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Select" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Select_32x32.png">
+      <sdk:MergeScript>
+        <vi:Select/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Max And Min" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/MaxAndMin_32x32.png">
+      <sdk:MergeScript>
+        <vi:MaxAndMin/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="In Range and Coerce" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/InRangeAndCoerce_32x32.png">
+      <sdk:MergeScript>
+        <vi:InRangeAndCoerce/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Not a Number?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsNotANumber_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsNotANumberOrPathOrRefnum/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Empty Array?" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/IsEmptyArray_32x32.png">
+      <sdk:MergeScript>
+        <vi:IsEmptyArray/>
+      </sdk:MergeScript>
+    </Leaf>
+    <!--<Leaf Display="Empty String/Path?" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:IsEmptyStringPath/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Decimal Digit?" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:IsDecimalDigit/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Hex Digit?" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:IsHexDigit/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Octal Digit?" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:IsOctalDigit/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Printable?" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:IsPrintable/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="White Space?" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:IsWhiteSpace/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Lexical Class" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:LexicalClass/>            </sdk:MergeScript>        </Leaf>-->
+  </Category>
+  <Category Display="Cluster" ToolTip="Cluster" UniqueId="D_Cluster" Weight="0.65">
+    <!--		<Leaf Display="Bundle" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">			<sdk:MergeScript>				<vi:Bundle />			</sdk:MergeScript>		</Leaf>		<Leaf Display="Unbundle" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/bd_product_35x35.png">			<sdk:MergeScript>				<vi:Unbundle />			</sdk:MergeScript>		</Leaf> 		-->
+    <Leaf Display="Bundle Point" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/BundlePoint_32x32.png">
+      <sdk:MergeScript>
+        <vi:MethodCall Target="VI\.Lib:Bundle\ Point" Facade="BundlePointFacade"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Unbundle Point" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/UnbundlePoint_32x32.png">
+      <sdk:MergeScript>
+        <vi:MethodCall Target="VI\.Lib:Unbundle\ Point" Facade="UnbundlePointFacade"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Bundle Error" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/BundleError_32x32.png">
+      <sdk:MergeScript>
+        <vi:MethodCall Target="NationalInstruments:LabVIEW:CoreRuntime:Error:Bundle\ Error" Facade="BundleErrorFacade"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Unbundle Error" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/UnbundleError_32x32.png">
+      <sdk:MergeScript>
+        <vi:MethodCall Target="NationalInstruments:LabVIEW:CoreRuntime:Error:Unbundle\ Error" Facade="UnbundleErrorFacade"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Create Color" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/CreateColor_32x32.png">
+      <sdk:MergeScript>
+        <vi:MethodCall Target="VI\.Lib:Create\ Color" Facade="CreateColorFacade"/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="To More Specific Class" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/ToMoreSpecificClass_32x32.png">
+      <sdk:MergeScript>
+        <vi:ToMoreSpecificClass/>
+      </sdk:MergeScript>
+    </Leaf>
+  </Category>
+  <Category Display="Documentation" Weight="0.999">
+    <Leaf Display="Comment" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Comment_32x32.png" ToolTip="Comment" UniqueId="Comment" Weight="0.5">
+      <sdk:MergeScript>
+        <vi:Comment/>
+      </sdk:MergeScript>
+    </Leaf>
+  </Category>
+  <Category Display="Timing" Weight="0.8">
+    <Leaf Display="Tick Count (ms)" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/TickCount_32x32.png">
+      <sdk:MergeScript>
+        <vi:TickCount/>
+      </sdk:MergeScript>
+    </Leaf>
+    <Leaf Display="Wait (ms)" ImagePath="/NationalInstruments.LabVIEW.VI.Design;component/Designer/Resources/BlockDiagram/Wait_32x32.png">
+      <sdk:MergeScript>
+        <vi:WaitMs/>
+      </sdk:MergeScript>
+    </Leaf>
+    <!--<Leaf Display="Wait Until Next ms Multiple" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">			<sdk:MergeScript>				<vi:LexicalClass/>			</sdk:MergeScript>		</Leaf>-->
+    <!--<Leaf Display="To Timestamp" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:ToTimeStamp/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Get Date/Time String" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:GetDateTimeString/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Get Date/Time In Seconds" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:GetDateTimeInSeconds/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Date/Time To Seconds" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:DateTimeToSeconds/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Leaf Display="Seconds To Date/Time" ImagePath="/NationalInstruments.SourceModel;component/UserInterface/Images/placeholder_32x32.png">            <sdk:MergeScript>                <vi:SecondsToDateTime/>            </sdk:MergeScript>        </Leaf>-->
+    <!--<Link LinkToElementID="Format Date/Time String" Weight="0.5"/>-->
+  </Category>
+</PaletteControls>

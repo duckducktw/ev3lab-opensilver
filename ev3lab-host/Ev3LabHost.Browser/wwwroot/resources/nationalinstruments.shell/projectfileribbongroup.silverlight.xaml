@@ -1,0 +1,11 @@
+﻿<smRibbon:RibbonGroup x:Class="NationalInstruments.Shell.ProjectFileRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    Header="Project">
+    <smRibbon:RibbonButton x:Name="_newProjectButton" Size="Large"/>
+    <smRibbon:RibbonDropDownButton x:Name="_openProjectButton" Size="Large" IsSplit="True"/>
+    <smRibbon:RibbonButton x:Name="_saveAllButton" Size="Medium"/>
+    <smRibbon:RibbonButton x:Name="_closeProjectButton" Size="Medium"/>
+    <smRibbon:RibbonButton x:Name="_manageProjectsButton" Size="Large"/>
+</smRibbon:RibbonGroup>

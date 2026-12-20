@@ -1,0 +1,103 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="NationalInstruments.Controls.LabVIEW.Design.PropertyEditing.AxisOptions"
+    xmlns:winControls="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls"
+    xmlns:controls="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics"
+    xmlns:property="clr-namespace:NationalInstruments.PropertyEditing.Design;assembly=NationalInstruments.PropertyEditing.Design"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+    xmlns:toolkit="clr-namespace:System.Windows.Controls;assembly=System.Windows.Controls.Toolkit"
+    Background="LightGray">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/GraphPropertyDialogResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+	<Grid>
+        <Grid.Resources>
+            <local:RangeAdjusterToNameConverter x:Key="rangeAdjusterToNameConverter"/>
+        </Grid.Resources>
+        
+        <winControls:TabControl HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="10,5">
+            <winControls:TabItem x:Name="Scale_Options" Header="Scale Options">
+				<ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="10,0" Padding="0,0,0,0" VerticalAlignment="Stretch" Width="Auto" HorizontalAlignment="Left" BorderBrush="Transparent">
+					<StackPanel>
+						<TextBlock Width="Auto" Height="Auto" Text="Minimum" HorizontalAlignment="Stretch" Foreground="Black" Padding="1"/>
+                        <controls:DoubleNumericTextBox x:Name="_Minimum" Range="-1.7976931348623157E+308, 1.7976931348623157E+308" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" ValueChanged="RangeChangedEvent" Padding="1"/>
+                        <TextBlock Width="Auto" Height="Auto" Text="Maximum" HorizontalAlignment="Stretch" Foreground="Black" Padding="1"/>
+                        <controls:DoubleNumericTextBox x:Name="_Maximum" Range="-1.7976931348623157E+308, 1.7976931348623157E+308" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" ValueChanged="RangeChangedEvent" Padding="1"/>
+                        <TextBlock Width="Auto" Height="Auto" Text="Auto Scaling" HorizontalAlignment="Stretch" Foreground="Black" Padding="1"/>
+                        <ComboBox x:Name="_Adjuster" SelectionChanged="_Adjuster_SelectionChanged" Padding="1">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Mode=OneWay, Converter={StaticResource rangeAdjusterToNameConverter}}" IsHitTestVisible="False" BorderBrush="Transparent" Background="Transparent"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Width="Auto" Height="Auto" Text="Location" HorizontalAlignment="Stretch" Foreground="Black" Padding="1"/>
+                        <ComboBox x:Name="_Location" SelectionChanged="_Location_SelectionChanged" Padding="1">
+                            <ComboBoxItem Content="Near"/>
+                            <ComboBoxItem Content="Far"/>
+                        </ComboBox>
+                        <TextBlock Width="Auto" Height="Auto" Text="Mapping" HorizontalAlignment="Stretch" Foreground="Black" Padding="1"/>
+                        <ComboBox x:Name="_Mapping" SelectionChanged="Mapping_SelectionChanged" Padding="1">
+                            <ComboBoxItem Content="Linear"/>
+                            <ComboBoxItem Content="Logarithmic"/>
+                        </ComboBox>
+					</StackPanel>
+				</ScrollViewer>
+			</winControls:TabItem>
+			<winControls:TabItem x:Name="Tick_Options" Header="Tick Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="10,0" Padding="0,0,0,0" VerticalAlignment="Stretch" Width="Auto" HorizontalAlignment="Left" BorderBrush="Transparent">
+					<StackPanel>
+						<Grid Width="Auto" Visibility="Visible" Margin="0,0,0,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition MinWidth="200"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Width="Auto" Height="Auto" Text="Major Tick Count" HorizontalAlignment="Stretch"/>
+                                <controls:Int32NumericTextBox x:Name="_MajTickCount" Range="0, 1000, Int32" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" ValueChanged="_MajTickCount_ValChangedEvent" Padding="0,0,0,5"/>
+                                <TextBlock Width="Auto" Height="Auto" Text="Tick Width" Foreground="Black" HorizontalAlignment="Stretch"/>
+                                <controls:DoubleNumericTextBox x:Name="_TickWidth" Range="0, 20" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" ValueChanged="_TickWidth_ValChangedEvent" Padding="0,0,0,5"/>
+                                <TextBlock Width="Auto" Height="Auto" Text="Tick Length" Foreground="Black" HorizontalAlignment="Stretch"/>
+                                <controls:DoubleNumericTextBox x:Name="_TickLength" Range="0, 40" AllowUndefinedValues="False" HorizontalAlignment="Left" Height="Auto" Background="#FFFFFFFF" Width="100" ValueChanged="_TickLength_ValChangedEvent" Padding="0,0,0,5"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Width="Auto" Height="Auto" Text="Tick Brush" HorizontalAlignment="Stretch" Foreground="Black"/>
+                                <toolkit:Expander x:Name="_tickBrush"
+                                      HeaderTemplate="{StaticResource HeaderTemplate}"
+                                      ContentTemplate="{StaticResource ContentTemplate}" 
+                                      Style="{StaticResource ExpanderStyle}"
+                                      Margin="4" />
+                            </StackPanel>
+						</Grid>
+					</StackPanel>
+				</ScrollViewer>
+			</winControls:TabItem>
+			<winControls:TabItem x:Name="Grid_Options" Header="Grid Options">
+                <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="10,0" Padding="0,0,0,0" VerticalAlignment="Stretch" Width="Auto" HorizontalAlignment="Left" BorderBrush="Transparent">
+					<StackPanel>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+							<Grid.RowDefinitions>
+								<RowDefinition/>
+								<RowDefinition/>
+							</Grid.RowDefinitions>
+							<TextBlock Width="Auto" Height="Auto" Text="Grid Brush" HorizontalAlignment="Stretch" Foreground="Black"/>
+                            <toolkit:Expander x:Name="_gridBrush" Grid.Row="1"
+                                      HeaderTemplate="{StaticResource HeaderTemplate}"
+                                      ContentTemplate="{StaticResource ContentTemplate}" 
+                                      Style="{StaticResource ExpanderStyle}"
+                                      Margin="4" />
+                        </Grid>
+					</StackPanel>
+				</ScrollViewer>
+			</winControls:TabItem>
+		</winControls:TabControl>
+	</Grid>
+</UserControl>

@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:niGraphs="clr-namespace:NationalInstruments.Controls"
+                    xmlns:niPrimitivesGraphs="clr-namespace:NationalInstruments.Controls.Primitives"
+                    xmlns:niRegions="clr-namespace:NationalInstruments.Controls.Primitives.Regions;assembly=NationalInstruments.Controls"
+                    >
+    <Style TargetType="niPrimitivesGraphs:LegendGlyph">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="niPrimitivesGraphs:LegendGlyph">
+                    <niRegions:RegionPanel Name="PART_Root"
+                                           niRegions:RegionPanel.LayoutOptions="ClipLayout"
+                                           Background="{TemplateBinding Background}"
+                                           />                  
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,54 @@
+﻿<local:IntensityGraphRibbonGroupBase x:Class="NationalInstruments.Controls.LabVIEW.Design.Ribbons.IntensityGraphColorScaleHighLowRibbonGroup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:smRibbon="clr-namespace:NationalInstruments.ShellControls.Ribbon;assembly=NationalInstruments.ShellControls"
+    xmlns:smShell="clr-namespace:NationalInstruments.SourceModel.Shell;assembly=NationalInstruments.SourceModel"
+    xmlns:local="clr-namespace:NationalInstruments.Controls.LabVIEW.Design.Ribbons"
+    xmlns:ctlDesign="clr-namespace:NationalInstruments.Controls.LabVIEW.Design"
+    xmlns:shellControls="clr-namespace:NationalInstruments.ShellControls;assembly=NationalInstruments.ShellControls"
+    smShell:RibbonPlacementProperties.ContextualTabName="IntensityGraphSelectionContext"                    
+    smShell:RibbonPlacementProperties.ContextualTabIndex="1"
+    Header="High/Low Colors">
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.Resources>
+            <ctlDesign:SolidColorBrushToColorConverter x:Key="brushConverter"/>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <smRibbon:RibbonButton Size="Small" Grid.Column="0" Width="auto" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Activate="RecentHighColor_Activate"/>
+            <Rectangle x:Name="_highColorRect" Grid.Column="0" Width="16" Height="4" Margin="6,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+            <smRibbon:RibbonButton Grid.Column="1" Text="High Color">
+                <smRibbon:RibbonPopup>
+                  <shellControls:RibbonColorPicker Brush="{Binding HighColor, Mode=TwoWay, Converter={StaticResource brushConverter}}" x:Name="_highColorPicker" GradientEditorVisibility="Collapsed" NullBrushEditorVisibility="Collapsed"/>
+                </smRibbon:RibbonPopup>
+            </smRibbon:RibbonButton>
+
+        </Grid>
+        <Grid Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <smRibbon:RibbonButton Size="Small" Grid.Column="0" Width="auto" SmallImage="/NationalInstruments.Controls.LabVIEW.Design;component/Resources/paintbucket.png" Activate="RecentLowColor_Activate"/>
+            <Rectangle x:Name="_lowColorRect" Grid.Column="0" Width="16" Height="4" Margin="6,15,4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+            <smRibbon:RibbonButton Grid.Column="1" Text="Low Color">
+                <smRibbon:RibbonPopup>
+                  <shellControls:RibbonColorPicker Brush="{Binding LowColor, Mode=TwoWay, Converter={StaticResource brushConverter}}" x:Name="_lowColorPicker" GradientEditorVisibility="Collapsed" NullBrushEditorVisibility="Collapsed"/>
+                </smRibbon:RibbonPopup>
+            </smRibbon:RibbonButton>
+
+        </Grid>
+    </Grid>
+</local:IntensityGraphRibbonGroupBase>

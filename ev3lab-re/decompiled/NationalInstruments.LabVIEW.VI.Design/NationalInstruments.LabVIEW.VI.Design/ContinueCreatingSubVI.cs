@@ -1,0 +1,3 @@
+namespace NationalInstruments.LabVIEW.VI.Design;
+
+public delegate void ContinueCreatingSubVI(CreateSubVIFromSelectionValidationIssueResponse howHandled);
