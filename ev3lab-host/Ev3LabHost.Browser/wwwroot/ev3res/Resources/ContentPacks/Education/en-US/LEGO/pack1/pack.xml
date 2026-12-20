@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ContentPack>
+<version>1.0.1</version>
+<weight>0.2</weight>
+<title>Quick Start</title>
+<OnlyShowForEditorLanguage>en-US</OnlyShowForEditorLanguage>
+<img src="assets/0.png"></img>
+<background src="assets/1.png"></background>
+<toggleColor></toggleColor>
+<preview>
+  <title>Quick Start</title>
+  <img src="assets/2.png"></img>
+  <description>These small videos will help you get started with the LEGO® MINDSTORMS® EV3 technology and software.</description>
+</preview>
+<Categories>
+  <Category>
+  <title>User Guide</title>
+
+<attachments>
+<attachment src="ev3EditorHelpFolder_{1689CCBA-5432-490D-8C7D-E1C5304131DB}/ev3_user_guide.pdf" desc="User Guide" index="1"></attachment>
+</attachments>
+  <preview>
+    <title>User Guide</title>
+    <img src="assets/3.png"></img>
+    <description>Get an overview of the entire LEGO MINDSTORMS EV3 concept and technology by clicking on the below file.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Programming</title>
+  <preview>
+    <title>Programming</title>
+    <video><img src="assets/4.png"></img>assets/4.mp4</video>
+    <description>Get your first EV3 programming experience by connecting and controlling the Large Motor.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Programming Overview</title>
+  <preview>
+    <title>Programming Overview</title>
+    <video><img src="assets/5.png"></img>assets/5.mp4</video>
+    <description>Get introduced to the EV3 Software programming environment.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Data Logging</title>
+  <preview>
+    <title>Data Logging</title>
+    <video><img src="assets/6.png"></img>assets/6.mp4</video>
+    <description>Get your first data logging experience by connecting and acquiring data from the Gyro Sensor.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Data Logging Overview</title>
+  <preview>
+    <title>Data Logging Overview</title>
+    <video><img src="assets/7.png"></img>assets/7.mp4</video>
+    <description>Get introduced to the EV3 Software data logging environment.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Content Editor</title>
+  <preview>
+    <title>Content Editor</title>
+    <video><img src="assets/8.png"></img>assets/8.mp4</video>
+    <description>Get introduced to the EV3 Software Content Editor.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Content Editor - Teacher</title>
+
+<tags>
+  <tag type="teacherVersion_true" category=""></tag>
+</tags>
+  <preview>
+    <title>Content Editor - Teacher</title>
+    <video><img src="assets/9.png"></img>assets/9.mp4</video>
+    <description>Get introduced to the EV3 Software Content Editor in Teacher Mode.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+</Categories>
+</ContentPack>

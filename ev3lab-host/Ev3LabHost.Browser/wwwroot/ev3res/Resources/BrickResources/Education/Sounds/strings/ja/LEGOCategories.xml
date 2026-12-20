@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Categories>
+  <Category Name="Animals" DisplayName="動物" />
+  <Category Name="Colors" DisplayName="色" />
+  <Category Name="Communication" DisplayName="コミュニケーション" />
+  <Category Name="Expressions" DisplayName="表情" />
+  <Category Name="Information" DisplayName="情報" />
+  <Category Name="Mechanical" DisplayName="機械" />
+  <Category Name="Movements" DisplayName="動作" />
+  <Category Name="Numbers" DisplayName="数字" />
+  <Category Name="System" DisplayName="システム" />
+</Categories>

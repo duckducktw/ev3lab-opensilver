@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Filename" DataType="String" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" AdaptToDiagramType="true" />
+            <DataItem Name="Error\ in" DataType="UInt16" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="1" />
+            <DataItem Name="Error\ Out" DataType="UInt16" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <CaseStructure Id="n0" Bounds="112 42 1974 476" DataType="UInt16" UserSelectorBounds="929.633 0 114.733 14" Selected="d1" Default="d0">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 1960 462" Pattern="1, Default">
+                        <Wire Id="w4" Joints="N(b1:d0) h(819) v(-105) N(b25:d0)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 1960 462" Pattern="0">
+                        <StringLength Id="n3" Terminals="length=w6, string=w4" TopLeft="35 203" />
+                        <Wire Id="w4" Joints="N(b8:d1) h(7) v(21) N(n3:string) B(1) v(-42) h(77) h(154) N(b22:n17) B(6) v(35) N(n8:oldFileName) B(5) v(49) N(n11:string)" />
+                        <Subtract Id="n5" Terminals="x\-y=w10, y=w8, x=w6" TopLeft="126 224" />
+                        <Wire Id="w6" Joints="N(n3:length) h(35) v(21) N(n5:x)" />
+                        <Literal Id="n7" Terminals="Out=w8" Bounds="56 245 28 14" Interpretation="Exact" DataType="Int32">3</Literal>
+                        <Wire Id="w8" Joints="N(n7:Out) h(21) v(-7) N(n5:y)" />
+                        <StringSubset Id="n11" Terminals="substring=w12, length\ \(rest\)=w10, string=w4" TopLeft="175 189" />
+                        <Wire Id="w10" Joints="N(n5:x\-y) h(7) v(-14) N(n11:length\ \(rest\))" />
+                        <ConcatenateStrings VerticalChunkCount="2" Id="n12" Terminals="outString=w16, c0t0v=w12, c1t0v=w14" Bounds="238 189 28 28" />
+                        <Wire Id="w12" Joints="N(n11:substring) N(n12:c0t0v)" />
+                        <Literal Id="n13" Terminals="Out=w14" Bounds="175 238 35 14" Interpretation="Exact" DataType="String">"bak"</Literal>
+                        <Wire Id="w14" Joints="N(n13:Out) h(14) v(-35) N(n12:c1t0v)" />
+                        <MethodCall Id="n8" Bounds="287 175 28 28" Target="X3\.Lib:NXTFileRename">
+                            <Terminal Id="statusCode" Direction="Output" Wire="w21" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                            <Terminal Id="oldFileName" Direction="Input" Wire="w4" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="newFileName" Direction="Input" Wire="w16" DataType="String" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                        </MethodCall>
+                        <Wire Id="w16" Joints="N(n12:outString) h(10.876) v(35) N(b21:n17) B(1) N(n8:newFileName)" />
+                        <CaseStructure Id="n17" Bounds="357 35 1589 385" DataType="UInt16" UserSelectorBounds="737.133 0 114.733 14" Selected="D13" Default="D12">
+                            <CaseStructure.Case Id="D12" Bounds="7 7 1575 371" Pattern="1, Default">
+                                <Wire Id="w6" Joints="N(b17:D12) h(623) v(-35) N(b43:D12)" />
+                            </CaseStructure.Case>
+                            <CaseStructure.Case Id="D13" Bounds="7 7 1575 371" Pattern="0">
+                                <MethodCall Id="n1" Bounds="28 182 28 42" Target="X3\.Lib:NXTFileOpenRead">
+                                    <Terminal Id="statusCode" Direction="Output" Wire="w28" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                    <Terminal Id="handle" Direction="Output" Wire="w37" DataType="Byte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                    <Terminal Id="filename" Direction="Input" Wire="w5" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                    <Terminal Id="length" Direction="Output" Wire="w11" DataType="UInt32" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                </MethodCall>
+                                <Wire Id="w5" Joints="N(b21:D13) h(14) N(n1:filename) B(1) v(-14) h(231) v(70) N(b40:n29)" />
+                                <CaseStructure Id="n0" Bounds="140 203 105 91" DataType="Boolean" UserSelectorBounds="8.355 0 88.29 14" Selected="d1" Default="d0">
+                                    <CaseStructure.Case Id="d0" Bounds="7 7 91 77" Pattern="True">
+                                        <Multiply Id="n23" Terminals="x\*y=w8, y=w7, x=w4" TopLeft="35 14" />
+                                        <Wire Id="w4" Joints="N(b14:d0) h(14) v(7) N(n23:x)" />
+                                        <Literal Id="n6" Terminals="Out=w7" Bounds="7 35 28 14" Interpretation="Exact" DataType="UInt32">2</Literal>
+                                        <Wire Id="w7" Joints="N(n6:Out) h(-7) v(-7) N(n23:y)" />
+                                        <Wire Id="w8" Joints="N(n23:x\*y) h(7) v(-7) N(b15:d0)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Case Id="d1" Bounds="7 7 91 77" Pattern="False">
+                                        <Add Id="n23" Terminals="x\+y=w9, y=w7, x=w6" TopLeft="35 21" />
+                                        <Wire Id="w6" Joints="N(b14:d1) h(14) v(14) N(n23:x)" />
+                                        <Wire Id="w7" Joints="N(b16:d1) h(14) v(-7) N(n23:y)" />
+                                        <Wire Id="w9" Joints="N(n23:x\+y) h(14) v(-14) N(b15:d1)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Selector Id="b6" Terminals="n0=w12, d0, d1" TopLeft="0 28" />
+                                    <CaseStructure.Tunnel Id="b14" Terminals="n0=w11, d0=w4, d1=w6" TopLeft="0 14" />
+                                    <CaseStructure.Tunnel Id="b15" Terminals="n0=w21, d0=w8, d1=w9" TopLeft="91 21" />
+                                    <CaseStructure.Tunnel Id="b16" Terminals="n0=w14, d0, d1=w7" TopLeft="0 49" />
+                                </CaseStructure>
+                                <IsLess Id="n23" Terminals="x\ \&lt;\ y\?=w12, y=w14, x=w11" TopLeft="91 224" />
+                                <Wire Id="w11" Joints="N(n1:length) h(21) h(49) v(7) N(b14:n0) B(1) v(14) N(n23:x)" />
+                                <Wire Id="w12" Joints="N(n23:x\ \&lt;\ y\?) N(b6:n0)" />
+                                <Literal Id="n13" Terminals="Out=w14" Bounds="28 245 42 14" Interpretation="Exact" DataType="UInt32">1024</Literal>
+                                <Wire Id="w14" Joints="N(n13:Out) h(7) v(-1.488) v(-5.512) N(n23:y) B(2) h(7) v(8.488) N(b16:n0)" />
+                                <MethodCall Id="n2" Bounds="273 161 28 42" Target="X3\.Lib:NXTFileOpenWrite">
+                                    <Terminal Id="statusCode" Direction="Output" Wire="w27" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                    <Terminal Id="handle" Direction="Output" Wire="w39" DataType="Byte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                    <Terminal Id="filename" Direction="Input" Wire="w19" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                    <Terminal Id="length\ in" Direction="Input" Wire="w21" DataType="UInt32" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                                    <Terminal Id="length\ out" Direction="Output" DataType="UInt32" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                </MethodCall>
+                                <Wire Id="w19" Joints="N(b22:D13) h(266) N(b39:n29) B(1) N(n2:filename)" />
+                                <Wire Id="w21" Joints="N(b15:n0) h(21) v(-35) N(n2:length\ in)" />
+                                <IsEqualTo0 Id="n22" Terminals="x\ \=\ 0\?=w25, x=w28" TopLeft="329 133" />
+                                <IsEqualTo0 Id="n24" Terminals="x\ \=\ 0\?=w26, x=w27" TopLeft="329 154" />
+                                <And Id="n25" Terminals="x\ \.and\.\ y\?=w33, y=w26, x=w25" TopLeft="371 133" />
+                                <Wire Id="w25" Joints="N(n22:x\ \=\ 0\?) N(n25:x)" />
+                                <Wire Id="w26" Joints="N(n24:x\ \=\ 0\?) h(7) v(-7) N(n25:y)" />
+                                <Wire Id="w27" Joints="N(n2:statusCode) h(7) v(-7) h(14) N(n24:x) B(3) v(14) N(b34:n29)" />
+                                <Wire Id="w28" Joints="N(n1:statusCode) h(112) v(-49) h(98) N(n22:x) B(3) v(-56) N(b33:n29)" />
+                                <CaseStructure Id="n29" Bounds="441 42 1120 315" DataType="Boolean" UserSelectorBounds="515.855 0 88.29 14" Selected="D31" Default="D31">
+                                    <CaseStructure.Case Id="D31" Bounds="7 7 1106 301" Pattern="True">
+                                        <WhileLoop Id="n27" Bounds="56 49 504 238" DiagramId="d0">
+                                            <WhileLoop.Iteration Id="n1" TopLeft="7 203" />
+                                            <WhileLoop.Condition Id="n2" Terminals="Input=w10" TopLeft="469 182" />
+                                            <MethodCall Id="n4" Bounds="84 49 28 56" Target="X3\.Lib:NXTFileRead">
+                                                <Terminal Id="statusCode" Direction="Output" Wire="w17" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                <Terminal Id="handle\ in" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                                <Terminal Id="handle\ out" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                                <Terminal Id="buffer" Direction="Output" Wire="w23" DataType="String" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                                <Terminal Id="length\ in" Direction="Input" Wire="w8" DataType="UInt32" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                                                <Terminal Id="length\ out" Direction="Output" Wire="w25" DataType="UInt32" Hotspot="1 0.5" Bounds="14 42 14 14" />
+                                            </MethodCall>
+                                            <MethodCall Id="n5" Bounds="245 49 28 56" Target="X3\.Lib:NXTFileWrite">
+                                                <Terminal Id="statusCode" Direction="Output" Wire="w22" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                <Terminal Id="handle\ in" Direction="Input" Wire="w26" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                                <Terminal Id="handle\ out" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                                <Terminal Id="buffer\ in" Direction="Input" Wire="w23" DataType="String" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                                                <Terminal Id="buffer\ out" Direction="Output" DataType="String" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                                <Terminal Id="length\ in" Direction="Input" Wire="w25" DataType="UInt32" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                                                <Terminal Id="length\ out" Direction="Output" DataType="UInt32" Hotspot="1 0.5" Bounds="14 42 14 14" />
+                                            </MethodCall>
+                                            <Wire Id="w5" Joints="N(b10:d0) h(14) v(-35) h(21) N(n4:handle\ in) B(3) v(-35) N(b26:d0)" />
+                                            <Literal Id="n7" Terminals="Out=w8" Bounds="35 91 42 14" Interpretation="Exact" DataType="UInt32">1024</Literal>
+                                            <Wire Id="w8" Joints="N(n7:Out) N(n4:length\ in)" />
+                                            <Or Id="n27" Terminals="x\ \.or\.\ y\?=w10, y=w24, x=w12" TopLeft="413 161" />
+                                            <Wire Id="w10" Joints="N(n27:x\ \.or\.\ y\?) h(7) v(14) N(n2:Input)" />
+                                            <Or Id="n11" Terminals="x\ \.or\.\ y\?=w12, y=w16, x=w21" TopLeft="364 126" />
+                                            <Wire Id="w12" Joints="N(n11:x\ \.or\.\ y\?) h(14) v(28) N(n27:x)" />
+                                            <Wire Id="w16" Joints="N(n19:x\ \!\=\ 0\?) h(32.5) v(-7) N(n11:y)" />
+                                            <Wire Id="w17" Joints="N(n4:statusCode) h(63) v(98) N(n19:x)" />
+                                            <Wire Id="w21" Joints="N(n25:x\ \!\=\ 0\?) N(n11:x)" />
+                                            <Wire Id="w22" Joints="N(n5:statusCode) h(21) v(50.296) h(3.5) v(26.704) N(n25:x)" />
+                                            <Wire Id="w23" Joints="N(n4:buffer) N(n5:buffer\ in)" />
+                                            <IsNotEqualTo0 Id="n25" Terminals="x\ \!\=\ 0\?=w21, x=w22" TopLeft="301 126" />
+                                            <IsNotEqualTo0 Id="n19" Terminals="x\ \!\=\ 0\?=w16, x=w17" TopLeft="301 147" />
+                                            <IsLessOrEqualTo0 Id="n20" Terminals="x\ \&lt;\=\ 0\?=w24, x=w25" TopLeft="287 189" />
+                                            <Wire Id="w24" Joints="N(n20:x\ \&lt;\=\ 0\?) h(77) v(-14) N(n27:y)" />
+                                            <Wire Id="w25" Joints="N(n4:length\ out) h(28) v(98) N(n20:x) B(1) N(n5:length\ in)" />
+                                            <Wire Id="w26" Joints="N(b23:d0) h(231) h(42) v(-70) N(b24:d0) B(1) v(-91) N(n5:handle\ in)" />
+                                            <WhileLoop.Tunnel AutoIndex="False" Id="b10" Terminals="n27=w27, d0=w5" TopLeft="0 105" />
+                                            <WhileLoop.Tunnel AutoIndex="False" Id="b23" Terminals="n27=w25, d0=w26" TopLeft="0 161" />
+                                            <WhileLoop.Tunnel AutoIndex="False" Id="b24" Terminals="n27=w26, d0=w26" TopLeft="490 91" />
+                                            <WhileLoop.Tunnel AutoIndex="False" Id="b26" Terminals="n27=w28, d0=w5" TopLeft="490 35" />
+                                        </WhileLoop>
+                                        <FlatSequence Id="n11" Bounds="721 140 240 70">
+                                            <FlatSequence.Frame Id="D11" Bounds="7 7 70 56">
+                                                <MethodCall Id="n12" Bounds="28 21 28 14" Target="X3\.Lib:NXTFileClose">
+                                                    <Terminal Id="statusCode" Direction="Output" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="handle" Direction="Input" Wire="w6" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w6" Joints="N(b27:D11) N(n12:handle)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D19" Bounds="84 7 72 56">
+                                                <MethodCall Id="n4" Bounds="28 21 28 14" Target="X3\.Lib:NXTFileClose">
+                                                    <Terminal Id="statusCode" Direction="Output" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="handle" Direction="Input" Wire="w6" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w6" Joints="N(b25:D19) N(n4:handle)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D23" Bounds="163 7 70 56">
+                                                <MethodCall Id="n9" Bounds="28 28 28 14" Target="X3\.Lib:NXTFileDelete">
+                                                    <Terminal Id="statusCode" Direction="Output" Wire="w6" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="fileName" Direction="Input" Wire="w4" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w4" Joints="N(b20:D23) v(-14) N(n9:fileName)" />
+                                                <Wire Id="w6" Joints="N(n9:statusCode) N(b22:D23)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Tunnel Id="b20" Terminals="n11=w22, D23=w4" TopLeft="170 56" />
+                                            <FlatSequence.Tunnel Id="b22" Terminals="n11=w24, D23=w6" TopLeft="210 35" />
+                                            <FlatSequence.Tunnel Id="b25" Terminals="n11=w26, D19=w6" TopLeft="105 56" />
+                                            <FlatSequence.Tunnel Id="b27" Terminals="n11=w28, D11=w6" TopLeft="0 28" />
+                                        </FlatSequence>
+                                        <Wire Id="w22" Joints="N(b40:D31) h(28) v(98) h(863) N(b20:n11)" />
+                                        <Wire Id="w24" Joints="N(b22:n11) h(77) v(-126) N(b41:D31)" />
+                                        <Wire Id="w25" Joints="N(b37:D31) N(b23:n27)" />
+                                        <Wire Id="w26" Joints="N(b24:n27) h(84) v(77) h(189) N(b25:n11)" />
+                                        <Wire Id="w27" Joints="N(b35:D31) N(b10:n27)" />
+                                        <Wire Id="w28" Joints="N(b26:n27) h(154) v(84) N(b27:n11)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Case Id="D32" Bounds="7 7 1106 301" Pattern="False">
+                                        <Wire Id="w4" Joints="N(b33:D32) h(42) v(-14) h(105) v(21) N(n35:t) B(1) h(22.185) v(7) N(n25:x)" />
+                                        <Select Id="n35" Terminals="s\?\ t\:f=w30, f=w10, s=w9, t=w4" TopLeft="168 35" />
+                                        <Wire Id="w9" Joints="N(n25:x\ \!\=\ 0\?) h(28) v(14) N(n35:s)" />
+                                        <Wire Id="w10" Joints="N(b34:D32) h(21) v(-56) N(n35:f)" />
+                                        <Wire Id="w15" Joints="N(b35:D32) N(b17:n11)" />
+                                        <FlatSequence Id="n11" Bounds="231 126 371 70">
+                                            <FlatSequence.Frame Id="D11" Bounds="7 7 54 56">
+                                                <MethodCall Id="n12" Bounds="14 21 28 14" Target="X3\.Lib:NXTFileClose">
+                                                    <Terminal Id="statusCode" Direction="Output" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="handle" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w3" Joints="N(b17:D11) N(n12:handle)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D19" Bounds="68 7 72 56">
+                                                <MethodCall Id="n4" Bounds="28 21 28 14" Target="X3\.Lib:NXTFileClose">
+                                                    <Terminal Id="statusCode" Direction="Output" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="handle" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w3" Joints="N(b19:D19) v(-21) N(n4:handle)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D23" Bounds="147 7 70 56">
+                                                <MethodCall Id="n9" Bounds="28 28 28 14" Target="X3\.Lib:NXTFileDelete">
+                                                    <Terminal Id="statusCode" Direction="Output" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="fileName" Direction="Input" Wire="w4" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w4" Joints="N(b22:D23) v(12.47) v(15.53) N(n9:fileName) B(1) h(56) v(15.53) N(b25:D23)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D26" Bounds="224 7 140 56">
+                                                <MethodCall Id="n8" Bounds="77 14 28 28" Target="X3\.Lib:NXTFileRename">
+                                                    <Terminal Id="statusCode" Direction="Output" DataType="UInt16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                                    <Terminal Id="oldFileName" Direction="Input" Wire="w7" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                    <Terminal Id="newFileName" Direction="Input" Wire="w5" DataType="String" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w5" Joints="N(b25:D26) N(n8:newFileName)" />
+                                                <Wire Id="w7" Joints="N(b26:D26) v(-28) N(n8:oldFileName)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Tunnel Id="b17" Terminals="n11=w15, D11=w3" TopLeft="0 28" />
+                                            <FlatSequence.Tunnel Id="b19" Terminals="n11=w21, D19=w3" TopLeft="77 56" />
+                                            <FlatSequence.Tunnel Id="b22" Terminals="n11=w24, D23=w4" TopLeft="154 0" />
+                                            <FlatSequence.Tunnel Id="b25" Terminals="D26=w5, D23=w4" TopLeft="213.5 35" />
+                                            <FlatSequence.Tunnel Id="b26" Terminals="n11=w28, D26=w7" TopLeft="259 56" />
+                                        </FlatSequence>
+                                        <Wire Id="w21" Joints="N(b37:D32) h(308) N(b19:n11)" />
+                                        <Wire Id="w24" Joints="N(b39:D32) h(28) v(56) h(357) N(b22:n11)" />
+                                        <Wire Id="w28" Joints="N(b40:D32) h(7) v(14) h(483) N(b26:n11)" />
+                                        <Wire Id="w30" Joints="N(n35:s\?\ t\:f) N(b41:D32)" />
+                                        <IsNotEqualTo0 Id="n25" Terminals="x\ \!\=\ 0\?=w9, x=w4" TopLeft="84 35" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Selector Id="b29" Terminals="n29=w33, D31, D32" TopLeft="0 98" />
+                                    <CaseStructure.Tunnel Id="b33" Terminals="n29=w28, D31, D32=w4" TopLeft="0 35" />
+                                    <CaseStructure.Tunnel Id="b34" Terminals="n29=w27, D31, D32=w10" TopLeft="0 126" />
+                                    <CaseStructure.Tunnel Id="b35" Terminals="n29=w37, D31=w27, D32=w15" TopLeft="0 161" />
+                                    <CaseStructure.Tunnel Id="b37" Terminals="n29=w39, D31=w25, D32=w21" TopLeft="0 217" />
+                                    <CaseStructure.Tunnel Id="b39" Terminals="n29=w19, D31, D32=w24" TopLeft="0 56" />
+                                    <CaseStructure.Tunnel Id="b40" Terminals="n29=w5, D31=w22, D32=w28" TopLeft="0 196" />
+                                    <CaseStructure.Tunnel Id="b41" Terminals="n29=w43, D31=w24, D32=w30" TopLeft="1106 56" />
+                                </CaseStructure>
+                                <Wire Id="w33" Joints="N(n25:x\ \.and\.\ y\?) N(b29:n29)" />
+                                <Wire Id="w37" Joints="N(n1:handle) h(42) v(-7) h(164) v(14) N(b35:n29)" />
+                                <Wire Id="w39" Joints="N(n2:handle) h(70) v(84) N(b37:n29)" />
+                                <Wire Id="w43" Joints="N(b41:n29) N(b43:D13)" />
+                            </CaseStructure.Case>
+                            <CaseStructure.Selector Id="b17" Terminals="n17=w21, D12=w6, D13" TopLeft="0 140" />
+                            <CaseStructure.Tunnel Id="b21" Terminals="n17=w16, D12, D13=w5" TopLeft="0 189" />
+                            <CaseStructure.Tunnel Id="b22" Terminals="n17=w4, D12, D13=w19" TopLeft="0 105" />
+                            <CaseStructure.Tunnel Id="b43" Terminals="n17=w25, D12=w6, D13=w43" TopLeft="1575 105" />
+                        </CaseStructure>
+                        <Wire Id="w21" Joints="N(n8:statusCode) N(b17:n17)" />
+                        <Wire Id="w25" Joints="N(b43:n17) N(b25:d1)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b1" Terminals="n0=w7, d0=w4, d1" TopLeft="0 252" />
+                    <CaseStructure.Tunnel Id="b8" Terminals="n0=w8, d0, d1=w4" TopLeft="0 189" />
+                    <CaseStructure.Tunnel Id="b25" Terminals="n0=w12, d0=w4, d1=w25" TopLeft="1960 147" />
+                </CaseStructure>
+                <DataAccessor DataItem="Filename" Id="n8" Bounds="-56 231 77 14">
+                    <Terminal Id="String" Direction="Output" Wire="w8" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Error in" Id="n10" Bounds="-49 294 70 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w7" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w7" Joints="N(n10:Numeric) N(b1:n0)" />
+                <Wire Id="w8" Joints="N(n8:String) N(b8:n0)" />
+                <DataAccessor DataItem="Error Out" Id="n30" Bounds="2107 189 84 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w12" Hotspot="0 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <Wire Id="w12" Joints="N(b25:n0) N(n30:Value)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

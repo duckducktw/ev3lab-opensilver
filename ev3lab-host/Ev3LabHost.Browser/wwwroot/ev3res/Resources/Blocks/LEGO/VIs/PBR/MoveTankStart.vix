@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Speed\ Left" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="50" />
+            <DataItem Name="Speed\ Right" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="2" DefaultValue="50" />
+            <DataItem Name="Ports" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="Brake\ At\ End" DataType="Boolean" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="4" DefaultValue="True" />
+            <DataItem Name="Degrees" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="3" DefaultValue="360" />
+            <DataItem Name="layer" DataType="SByte" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="bitfield" DataType="SByte" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="1" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Degrees" Id="n35" Bounds="1085 413 77 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w63" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                </DataAccessor>
+                <MethodCall Id="n50" Bounds="1925 210 28 42" Target="X3\.Lib:PBrickPortConvertMotor">
+                    <Terminal Id="port" Direction="Input" Wire="w51" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="layer" Direction="Output" Wire="w65" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                    <Terminal Id="bitfield" Direction="Output" Wire="w66" DataType="SByte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                    <Terminal Id="inverted" Direction="Output" Wire="w53" DataType="Boolean" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                </MethodCall>
+                <Wire Id="w32" Joints="N(n24:abs\(x\)) N(n26:x)" />
+                <Wire Id="w30" Joints="N(n26:x\ \&gt;\ y\?) N(n25:s)" />
+                <Wire Id="w36" Joints="N(n29:abs\(x\)) h(21) v(-7) N(n26:y)" />
+                <Wire Id="w51" Joints="N(n12:Value) N(n50:port)" />
+                <Wire Id="w49" Joints="N(n27:Out) N(n60:t)" />
+                <DataAccessor DataItem="Speed Left" Id="n16" Bounds="1260 385 91 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w75" Hotspot="1 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Speed Right" Id="n28" Bounds="1260 462 98 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w72" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+                <AbsoluteValue Id="n24" Terminals="abs\(x\)=w32, x=w74" TopLeft="1540 413" />
+                <Select Id="n25" Terminals="s\?\ t\:f=w67, f=w73, s=w30, t=w74" TopLeft="1715 406" />
+                <IsGreater Id="n26" Terminals="x\ \&gt;\ y\?=w30, y=w36, x=w32" TopLeft="1610 413" />
+                <AbsoluteValue Id="n29" Terminals="abs\(x\)=w36, x=w73" TopLeft="1540 434" />
+                <DataAccessor DataItem="Ports" Id="n12" Bounds="1827 210 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w51" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <CaseStructure Id="n48" Bounds="2198 287 126 77" DataType="Boolean" UserSelectorBounds="17.998 0 90.003 14" Selected="D54" Default="D53">
+                    <CaseStructure.Case Id="D53" Bounds="7 7 112 63" Pattern="False">
+                        <Wire Id="w4" Joints="N(b26:D53) v(-7) h(63) v(-21) N(b25:D53)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D54" Bounds="7 7 112 63" Pattern="True">
+                        <Wire Id="w13" Joints="N(n13:x\-y) N(b25:D54)" />
+                        <Subtract Id="n13" Terminals="x\-y=w13, y=w7, x=w6" TopLeft="63 14" />
+                        <Literal Id="n53" Terminals="Out=w6" Bounds="14 14 28 14" Interpretation="Exact" DataType="Single">0</Literal>
+                        <Wire Id="w6" Joints="N(n53:Out) N(n13:x)" />
+                        <Wire Id="w7" Joints="N(b26:D54) v(-21) N(n13:y)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b24" Terminals="n48=w53, D53, D54" TopLeft="0 35" />
+                    <CaseStructure.Tunnel Id="b25" Terminals="n48=w56, D53=w4, D54=w13" TopLeft="112 28" />
+                    <CaseStructure.Tunnel Id="b26" Terminals="n48=w50, D53=w4, D54=w7" TopLeft="35 63" />
+                </CaseStructure>
+                <Literal Id="n27" Terminals="Out=w49" Bounds="1988 665 28 14" Interpretation="Exact" DataType="UInt16">1</Literal>
+                <Select Id="n60" Terminals="s\?\ t\:f=w31, f=w60, s=w62, t=w49" TopLeft="2058 665" />
+                <IsLessThan0 Id="n23" Terminals="x\ \&lt;\ 0\?=w76, x=w63" TopLeft="1295 413" />
+                <AbsoluteValue Id="n61" Terminals="abs\(x\)=w64, x=w63" TopLeft="1211 574" />
+                <CaseStructure Id="n66" Bounds="1379 350 140 140" DataType="Boolean" UserSelectorBounds="24.998 0 90.003 14" Selected="D23" Default="D22">
+                    <CaseStructure.Case Id="D22" Bounds="7 7 126 126" Pattern="False">
+                        <Wire Id="w4" Joints="N(b39:D22) h(105) v(-7) N(b40:D22)" />
+                        <Wire Id="w7" Joints="N(b41:D22) h(105) v(-7) N(b42:D22)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D23" Bounds="7 7 126 126" Pattern="True">
+                        <Wire Id="w10" Joints="N(b39:D23) N(n14:y)" />
+                        <Wire Id="w11" Joints="N(n14:x\-y) N(b40:D23)" />
+                        <Wire Id="w14" Joints="N(n13:x\-y) N(b42:D23)" />
+                        <Wire Id="w6" Joints="N(n53:Out) h(7) v(7) N(n13:x)" />
+                        <Wire Id="w7" Joints="N(b41:D23) N(n13:y)" />
+                        <Subtract Id="n13" Terminals="x\-y=w14, y=w7, x=w6" TopLeft="77 14" />
+                        <Literal Id="n53" Terminals="Out=w6" Bounds="35 7 28 14" Interpretation="Exact" DataType="Single">0</Literal>
+                        <Subtract Id="n14" Terminals="x\-y=w11, y=w10, x=w16" TopLeft="70 91" />
+                        <Literal Id="n15" Terminals="Out=w16" Bounds="21 70 28 14" Interpretation="Exact" DataType="Single">0</Literal>
+                        <Wire Id="w16" Joints="N(n15:Out) h(7) v(21) N(n14:x)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b38" Terminals="n66=w76, D22, D23" TopLeft="0 63" />
+                    <CaseStructure.Tunnel Id="b39" Terminals="n66=w72, D22=w4, D23=w10" TopLeft="0 112" />
+                    <CaseStructure.Tunnel Id="b40" Terminals="n66=w73, D22=w4, D23=w11" TopLeft="126 105" />
+                    <CaseStructure.Tunnel Id="b41" Terminals="n66=w75, D22=w7, D23=w7" TopLeft="0 35" />
+                    <CaseStructure.Tunnel Id="b42" Terminals="n66=w74, D22=w7, D23=w14" TopLeft="126 28" />
+                </CaseStructure>
+                <Wire Id="w60" Joints="N(n49:Out) h(7) v(-28) N(n60:f)" />
+                <Wire Id="w62" Joints="N(n63:x\ \.and\.\ y\?) h(7) v(14) N(n60:s)" />
+                <Wire Id="w63" Joints="N(n35:Value) h(35) N(n23:x) B(1) v(161) N(n61:x)" />
+                <Wire Id="w53" Joints="N(n50:inverted) h(7) v(84) N(b24:n48)" />
+                <Wire Id="w75" Joints="N(n16:Value) N(b41:n66)" />
+                <Wire Id="w72" Joints="N(n28:Value) N(b39:n66)" />
+                <Wire Id="w74" Joints="N(b42:n66) h(14) v(-7) h(126) v(35) v(119) N(b68:n0) B(4) N(n25:t) B(1) v(35) N(n24:x)" />
+                <Wire Id="w73" Joints="N(b40:n66) h(14) v(84) h(175) N(b67:n0) B(3) v(-105) N(n25:f) B(1) v(-21) N(n29:x)" />
+                <Wire Id="w50" Joints="N(b64:n0) h(154) N(b26:n48)" />
+                <Wire Id="w56" Joints="N(b25:n48) h(63) v(140) N(n74:turn)" />
+                <Wire Id="w31" Joints="N(n60:s\?\ t\:f) h(336) v(-196) N(n74:brake)" />
+                <Wire Id="w76" Joints="N(n23:x\ \&lt;\ 0\?) N(b38:n66)" />
+                <Wire Id="w64" Joints="N(n61:abs\(x\)) h(1155) v(-105) N(n74:steps)" />
+                <And Id="n63" Terminals="x\ \.and\.\ y\?=w62, y=w78, x=w77" TopLeft="1925 658" />
+                <Wire Id="w77" Joints="N(n62:x\ \!\=\ 0\?) h(7) v(42) N(n63:x)" />
+                <Wire Id="w78" Joints="N(n58:Value) h(126) v(-28) N(n63:y)" />
+                <DataAccessor DataItem="Brake At End" Id="n58" Bounds="1687 700 105 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w78" Hotspot="1 0.5" Bounds="0 0 105 14" />
+                </DataAccessor>
+                <Literal Id="n49" Terminals="Out=w60" Bounds="1988 721 28 14" Interpretation="Exact" DataType="UInt16">0</Literal>
+                <IsNotEqualTo0 Id="n62" Terminals="x\ \!\=\ 0\?=w77, x=w67" TopLeft="1869 616" />
+                <MethodCall Id="n74" Bounds="2450 413 28 84" Target="X3\.Lib:PBrickOutputStepSync">
+                    <Terminal Id="layer" Direction="Input" Wire="w65" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="nos" Direction="Input" Wire="w66" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                    <Terminal Id="speed" Direction="Input" Wire="w67" DataType="SByte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                    <Terminal Id="turn" Direction="Input" Wire="w56" DataType="Int16" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                    <Terminal Id="steps" Direction="Input" Wire="w64" DataType="Int32" Hotspot="0 0.5" Bounds="0 56 14 14" />
+                    <Terminal Id="brake" Direction="Input" Wire="w31" DataType="Byte" Hotspot="0 0.5" Bounds="0 70 14 14" />
+                </MethodCall>
+                <Wire Id="w65" Joints="N(n50:layer) h(126) v(-14) N(n64:Value) B(1) h(350) v(203) N(n74:layer)" />
+                <DataAccessor DataItem="layer" Id="n64" Bounds="2093 196 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w65" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w66" Joints="N(n50:bitfield) h(77) v(28) N(n65:Value) B(1) h(378) v(203) N(n74:nos)" />
+                <DataAccessor DataItem="bitfield" Id="n65" Bounds="2044 252 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w66" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <CaseStructure Id="n0" Bounds="1890 448 196 119" DataType="Int32" UserSelectorBounds="46.997 0 102.007 14" Selected="d1" Default="d1">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 182 105" Pattern="0">
+                        <Wire Id="w6" Joints="N(b65:d0) h(7) v(14) N(b64:d0)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 182 105" Pattern="Default">
+                        <Multiply Id="n44" Terminals="x\*y=w8, y=w46, x=w52" TopLeft="112 35" />
+                        <Divide Id="n47" Terminals="x\/y=w52, y=w10, x=w48" TopLeft="56 14" />
+                        <Literal Id="n56" Terminals="Out=w48" Bounds="14 14 35 14" Interpretation="Exact" DataType="Double">100</Literal>
+                        <Subtract Id="n42" Terminals="x\-y=w46, y=w12, x=w14" TopLeft="70 70" />
+                        <Wire Id="w8" Joints="N(n44:x\*y) N(b64:d1)" />
+                        <Wire Id="w10" Joints="N(b65:d1) N(n47:y)" />
+                        <Wire Id="w12" Joints="N(b67:d1) N(n42:y)" />
+                        <Wire Id="w14" Joints="N(b68:d1) N(n42:x)" />
+                        <Wire Id="w46" Joints="N(n42:x\-y) h(7) v(-28) N(n44:y)" />
+                        <Wire Id="w52" Joints="N(n47:x\/y) h(21) v(14) N(n44:x)" />
+                        <Wire Id="w48" Joints="N(n56:Out) N(n47:x)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b65" Terminals="n0=w67, d0=w6, d1=w10" TopLeft="0 35" />
+                    <CaseStructure.Tunnel Id="b64" Terminals="n0=w50, d0=w6, d1=w8" TopLeft="182 49" />
+                    <CaseStructure.Tunnel Id="b67" Terminals="n0=w73, d0, d1=w12" TopLeft="0 91" />
+                    <CaseStructure.Tunnel Id="b68" Terminals="n0=w74, d0, d1=w14" TopLeft="0 77" />
+                </CaseStructure>
+                <Wire Id="w67" Joints="N(n25:s\?\ t\:f) h(77) v(63) N(b65:n0) B(2) v(133) N(n62:x) B(1) h(497) v(20) h(126) v(1) N(n74:speed)" />
+            </BlockDiagram>
+            <Icon>
+                <Model:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Height="70" Width="56">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                    <Model:IconPanel.Background>
+                        <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                            <ation:LinearGradientBrush.Transform>
+                                <ation:MatrixTransform />
+                            </ation:LinearGradientBrush.Transform>
+                            <ation:LinearGradientBrush.RelativeTransform>
+                                <ation:MatrixTransform />
+                            </ation:LinearGradientBrush.RelativeTransform>
+                            <ation:GradientStop Color="#FFF6F5C6" />
+                            <ation:GradientStop Color="#FFFFFFFE" Offset="0.25" />
+                            <ation:GradientStop Color="#FFF6F5C6" Offset="1" />
+                        </ation:LinearGradientBrush>
+                    </Model:IconPanel.Background>
+                    <ation:Rectangle x:Name="Template" Width="NaN" Height="NaN" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0, 13, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Fill="#00FFFFFF" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                    </ation:Rectangle>
+                    <ation:Rectangle x:Name="Template2" Width="NaN" Height="14" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <ation:Rectangle.Fill>
+                            <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <ation:LinearGradientBrush.Transform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.Transform>
+                                <ation:LinearGradientBrush.RelativeTransform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.RelativeTransform>
+                                <ation:GradientStop Color="#FFFFFFFF" />
+                                <ation:GradientStop Color="#FFD5EAEA" Offset="1" />
+                            </ation:LinearGradientBrush>
+                        </ation:Rectangle.Fill>
+                    </ation:Rectangle>
+                    <ation:TextBlock x:Name="Template3" Width="NaN" Height="NaN" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, -0.100000001490116, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Text="SubVI" FontFamily="Portable User Interface" FontSize="10" FontWeight="Normal" Foreground="#FF000000">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </Model:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

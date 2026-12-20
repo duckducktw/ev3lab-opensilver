@@ -118,7 +118,7 @@ public partial class ShapeBuilderTool : UserControl, IDesignerTool, IPlacementTo
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0097: Expected Obj, but got Unknown
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(NextSegment, OnNextSegment));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(NextSegment, new KeyGesture((Key)2, (ModifierKeys)0)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(NextSegment, new KeyGesture(Key.Tab, ModifierKeys.None)));
 		DesigntimeCanvas.AddMouseLeftButtonDown((DependencyObject)(object)this, OnMouseLeftButtonDown);
 		DesigntimeCanvas.AddMouseMove((DependencyObject)(object)this, OnMouseMove);
 		DesigntimeCanvas.AddMouseLeftButtonUp((DependencyObject)(object)this, OnMouseLeftButtonUp);

@@ -17,9 +17,9 @@ public static class NumericControlCommands
 
 	internal static readonly ReadOnlyCollection<RoutedCommand> AllNumericControlCommands = new ReadOnlyCollection<RoutedCommand>(new RoutedCommand[4] { _commitValueRoutedCommand, _cancelValueRoutedCommand, _incrementRoutedCommand, _decrementRoutedCommand });
 
-	internal static readonly System.Windows.Input.InputGesture DefaultCommitValueGesture = new KeyGesture((Key)3);
+	internal static readonly System.Windows.Input.InputGesture DefaultCommitValueGesture = new KeyGesture(Key.Enter);
 
-	internal static readonly System.Windows.Input.InputGesture DefaultCancelValueGesture = new KeyGesture((Key)8);
+	internal static readonly System.Windows.Input.InputGesture DefaultCancelValueGesture = new KeyGesture(Key.Escape);
 
 	internal static readonly System.Windows.Input.InputGesture DefaultIncrementGesture = new KeyGesture(Key.Up);
 

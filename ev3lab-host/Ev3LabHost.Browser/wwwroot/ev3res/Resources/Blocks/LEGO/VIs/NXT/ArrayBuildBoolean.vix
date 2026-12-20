@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="arrayInBoolean" DataType="Boolean[]" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" DefaultValue="Boolean[]" />
+            <DataItem Name="arrayOutBoolean" DataType="Boolean[]" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="Boolean[]" />
+            <DataItem Name="valueIn" DataType="Boolean" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="1" AdaptToDiagramType="true" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:erics="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics" xmlns:orlib="clr-namespace:System;assembly=mscorlib" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:leans="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Booleans" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Modeling.Proxy;assembly=NationalInstruments.SourceModel" xmlns:nidesigner="NationalInstruments.Designer" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480">
+                    <erics:ArrayViewer x:Name="arrayOutBoolean" VisibleRows="1" VisibleColumns="1" Value="{Binding Path=arrayOutBoolean, Mode=TwoWay}" TabIndex="4" ElementType="{x:Type orlib:Boolean}" ArrayRank="1" Width="NaN" Height="NaN" Margin="0" ation:Canvas.Left="366.57683181762695" ation:Canvas.Top="92.5">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label2" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                        <erics:ArrayViewer.ElementTemplate>
+                            <ation:DataTemplate>
+                                <leans:RoundLED x:Name="LED" Width="35" Height="35" TrueContent="ON" FalseContent="OFF" Model:DesignerNodeProperties.ParameterDirection="input" IsReadOnly="True" MinWidth="30" MinHeight="30" ContentVisibility="Collapsed" ation:Grid.Row="0" TabIndex="4" Model0:DataTemplateProxy.ContextID="c4a6793c-a730-4603-b515-bdd6f75c7e19" Value="{Binding Path=Value}">
+                                    <fpruntime:AnimationProperties.Animations>
+                                        <fpruntime:AnimationsContainer />
+                                    </fpruntime:AnimationProperties.Animations>
+                                    <fpruntime:EventProperties.Events>
+                                        <fpruntime:EventContainer />
+                                    </fpruntime:EventProperties.Events>
+                                    <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                                        <fpruntime:BuddyProperties BuddyReferences="Label,Label3" />
+                                    </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                                </leans:RoundLED>
+                            </ation:DataTemplate>
+                        </erics:ArrayViewer.ElementTemplate>
+                    </erics:ArrayViewer>
+                    <ation:TextBlock x:Name="Label2" Text="arrayOutBoolean" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="366.57683181762695" ation:Canvas.Top="72.5" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="arrayOutBoolean" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:ArrayViewer x:Name="arrayInBoolean" VisibleRows="1" VisibleColumns="1" Value="{Binding Path=arrayInBoolean, Mode=TwoWay}" TabIndex="6" ElementType="{x:Type orlib:Boolean}" ArrayRank="1" Width="NaN" Height="NaN" Margin="0" ation:Canvas.Left="118.07682800292969" ation:Canvas.Top="81">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label3" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                        <erics:ArrayViewer.ElementTemplate>
+                            <ation:DataTemplate>
+                                <leans:PowerSwitch x:Name="PowerSwitch" nidesigner:Name="Power\ Switch" Width="58" Height="58" ClickMode="Press" MinWidth="16" MinHeight="16" ation:Grid.Row="0" TabIndex="6" Model0:DataTemplateProxy.ContextID="3f6b56e7-bbc6-4fa6-a5d9-d88416736195" Value="{Binding Path=Value}">
+                                    <fpruntime:AnimationProperties.Animations>
+                                        <fpruntime:AnimationsContainer />
+                                    </fpruntime:AnimationProperties.Animations>
+                                    <fpruntime:EventProperties.Events>
+                                        <fpruntime:EventContainer />
+                                    </fpruntime:EventProperties.Events>
+                                    <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                                        <fpruntime:BuddyProperties BuddyReferences="Label,Label4" />
+                                    </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                                </leans:PowerSwitch>
+                            </ation:DataTemplate>
+                        </erics:ArrayViewer.ElementTemplate>
+                    </erics:ArrayViewer>
+                    <ation:TextBlock x:Name="Label3" Text="arrayInBoolean" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="118.07682800292969" ation:Canvas.Top="61" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="arrayInBoolean" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </fpruntime:FrontPanelCanvas>
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="arrayInBoolean" Id="n2" Bounds="406 133 126 14">
+                    <Terminal Id="Array" Direction="Output" Hotspot="1 0.5" Bounds="0 0 126 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="arrayOutBoolean" Id="n6" Bounds="630 133 140 14">
+                    <Terminal Id="Array" Direction="Input" Hotspot="0 0.5" Bounds="0 0 140 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="valueIn" Id="n8" Bounds="406 147 70 14">
+                    <Terminal Id="Boolean" Direction="Output" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

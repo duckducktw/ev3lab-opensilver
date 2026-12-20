@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPack>
+<version>1.0.0</version>
+<weight>0.1</weight>
+<title>Model Core Set</title>
+<OnlyShowForEditorLanguage>en-US</OnlyShowForEditorLanguage>
+<img src="assets/0.png"></img>
+<background src="assets/1.png"></background>
+<toggleColor></toggleColor>
+
+<tags>
+  <tag type="CP" category="Content Pack">Model Core Set
+</tag>
+</tags>
+<preview>
+  <title>Model Core Set</title>
+  <img src="assets/2.png"></img>
+  <description>These models will inspire and challenge your robotic skills. Take LEGO® MINDSTORMS® EV3 to another level.</description>
+</preview>
+<Categories>
+  <Category>
+  <title>Model Instructions</title>
+  <preview>
+    <title>Model Instructions</title>
+    <img src="assets/3.png"></img>
+    <description>Build, download and run these great models of varying degrees of difficulty.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Gyro Boy</title>
+    <img src=""></img>
+    <projectPath>projects/mcs_Model Instructions_Gyro Boy.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Model Core Set</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Medium Motor </tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type="
+SW" category="Software">My Block</tag>
+  <tag type="
+SW" category="Software">Switch Block</tag>
+  <tag type="SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Variable Block</tag>
+  <tag type=" SW" category="Software">Math Block</tag>
+  <tag type="SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Gyro Sensor Block</tag>
+  <tag type=" SW" category="Software">Unregulated Motor Block</tag>
+  <tag type=" SW" category="Software">Logic Operations Block</tag>
+  <tag type=" SW" category="Software">Compare Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" BI" category="Building Instructions">Gyro Boy 
+</tag>
+</tags>
+    <preview>
+      <title>Gyro Boy</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Color Sorter</title>
+    <img src=""></img>
+    <projectPath>projects/mcs_Model Instructions_Color Sorter.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Model Core Set</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Medium Motor </tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type="
+SW" category="Software">Variable Block</tag>
+  <tag type="SW" category="Software">Array Operations Block</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type="SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type="SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" SW" category="Software">Color Sensor Block</tag>
+  <tag type=" SW" category="Software">Brick Buttons Block</tag>
+  <tag type=" SW" category="Software">Text Block</tag>
+  <tag type=" BI" category="Building Instructions">Color Sorter 
+</tag>
+</tags>
+    <preview>
+      <title>Color Sorter</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Puppy</title>
+    <img src=""></img>
+    <projectPath>projects/mcs_Model Instructions_Puppy.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Model Core Set</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Medium Motor</tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type=" SW" category="Software">Variable Block</tag>
+  <tag type="SW" category="Software">Loop Block</tag>
+  <tag type="
+SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">My Block</tag>
+  <tag type="SW" category="Software">Compare Block</tag>
+  <tag type="SW" category="Software">Logic Operations Block</tag>
+  <tag type=" SW" category="Software">Math Block</tag>
+  <tag type="SW" category="Software">Random Block</tag>
+  <tag type=" SW" category="Software">Motor Rotation Block</tag>
+  <tag type="SW" category="Software">Large Motor Block</tag>
+  <tag type=" SW" category="Software">Medium Motor Block</tag>
+  <tag type=" SW" category="Software">Color Sensor Block</tag>
+  <tag type=" SW" category="Software">Touch Sensor Block</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Timer Block</tag>
+  <tag type=" BI" category="Building Instructions">Puppy </tag>
+</tags>
+    <preview>
+      <title>Puppy</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Robot Arm H25</title>
+    <img src=""></img>
+    <projectPath>projects/mcs_Model Instructions_Robot Arm H25.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Model Core Set</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Medium Motor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type="
+SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Switch Block</tag>
+  <tag type="
+SW" category="Software">Brick Buttons Block</tag>
+  <tag type="SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type="SW" category="Software">Medium Motor Block</tag>
+  <tag type=" SW" category="Software">Large Motor Block</tag>
+  <tag type="
+BI" category="Building Instructions">Robot Arm H25 
+</tag>
+</tags>
+    <preview>
+      <title>Robot Arm H25</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+</Categories>
+</ContentPack>

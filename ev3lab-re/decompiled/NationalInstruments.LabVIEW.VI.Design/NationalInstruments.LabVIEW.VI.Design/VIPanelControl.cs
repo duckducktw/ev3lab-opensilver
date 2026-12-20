@@ -283,8 +283,8 @@ public partial class VIPanelControl : VIXamlDocumentEditControl, IProvideRibbonC
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(CopyPanelValuesCommand, OnCopyValues));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(ExportDataCommand, OnExportValues));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(ExportDataToExcelCommand, OnExportToExcel, CanExportToExcel));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ToggleEditPanelCommand, new KeyGesture((Key)42, (ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ToggleEditPanelCommand, new KeyGesture((Key)42, (ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ToggleEditPanelCommand, new KeyGesture(Key.M, ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ToggleEditPanelCommand, new KeyGesture(Key.M, ModifierKeys.Windows)));
 		InitializeComponent();
 		DesignerSurfaceProperties.SetAllowContentControlReplacementProperty((DependencyObject)(object)Designer, allowContentControlReplacement: true);
 		SelectionTool.SetClickSelectionThreshold((DependencyObject)(object)this, 0.5);

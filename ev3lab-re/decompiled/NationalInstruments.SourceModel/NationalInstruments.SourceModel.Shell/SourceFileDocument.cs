@@ -113,15 +113,18 @@ public abstract class SourceFileDocument : Document, IPersistableDocument
 		CommandBindings.Add(new CommandBinding(DocumentCommands.Redo, OnRedo, CanRedo));
 		ProjectCommandBindings.Add(new CommandBinding(DocumentCommands.ExportDocument, OnExportDocument));
 		ProjectCommandBindings.Add(new CommandBinding(DocumentCommands.SaveDocument, OnSave, CanSave));
-		InputBindings.Add(new InputBinding(DocumentCommands.Undo, new KeyGesture((Key)55, (ModifierKeys)2)));
-		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture((Key)55, (ModifierKeys)6)));
-		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture((Key)54, (ModifierKeys)2)));
-		InputBindings.Add(new InputBinding(DocumentCommands.SaveDocument, new KeyGesture((Key)48, (ModifierKeys)2)));
-		InputBindings.Add(new InputBinding(DocumentCommands.SaveAs, new KeyGesture((Key)48, (ModifierKeys)6)));
-		InputBindings.Add(new InputBinding(DocumentCommands.Undo, new KeyGesture((Key)55, (ModifierKeys)8)));
-		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture((Key)55, (ModifierKeys)12)));
-		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture((Key)54, (ModifierKeys)8)));
-		InputBindings.Add(new InputBinding(DocumentCommands.SaveDocument, new KeyGesture((Key)48, (ModifierKeys)8)));
+		InputBindings.Add(new InputBinding(DocumentCommands.Undo, new KeyGesture(Key.Z, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture(Key.Z, ModifierKeys.Control | ModifierKeys.Shift)));
+		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture(Key.Y, ModifierKeys.Control)));
+		if (!OperatingSystem.IsBrowser())
+		{
+			InputBindings.Add(new InputBinding(DocumentCommands.SaveDocument, new KeyGesture(Key.S, ModifierKeys.Control)));
+			InputBindings.Add(new InputBinding(DocumentCommands.SaveAs, new KeyGesture(Key.S, ModifierKeys.Control | ModifierKeys.Shift)));
+			InputBindings.Add(new InputBinding(DocumentCommands.SaveDocument, new KeyGesture(Key.S, ModifierKeys.Windows)));
+		}
+		InputBindings.Add(new InputBinding(DocumentCommands.Undo, new KeyGesture(Key.Z, ModifierKeys.Windows)));
+		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture(Key.Z, ModifierKeys.Shift | ModifierKeys.Windows)));
+		InputBindings.Add(new InputBinding(DocumentCommands.Redo, new KeyGesture(Key.Y, ModifierKeys.Windows)));
 	}
 
 	public override void InitializeToEnvoy(Envoy item)

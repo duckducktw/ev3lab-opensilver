@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0"  xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="port" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="statusCode" DataType="SByte" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="Idle\?" DataType="Boolean" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="1" DefaultValue="False" />
+            <DataItem Name="Fatal\ Error\?" DataType="Boolean" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="2" DefaultValue="False" />
+            <DataItem Name="bytesReady" DataType="Byte" DefaultTerminalDirection="Output" DefaultValue="0" />
+            <FrontPanel>
+                <Model:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" x:Name="FrontPanel" />
+            </FrontPanel>
+            <BlockDiagram>
+                <MethodCall Id="n55" Bounds="532 245 28 28" Target="X3\.Lib:NXTCommLSCheckStatus">
+                    <Terminal Id="statusCode" Direction="Output" Wire="w9" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                    <Terminal Id="port" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="bytesReady" Direction="Output" Wire="w13" DataType="Byte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                </MethodCall>
+                <Wire Id="w3" Joints="N(n4:Value) N(n55:port)" />
+                <DataAccessor DataItem="port" Id="n4" Bounds="371 245 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w3" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <IsEqualTo0 Id="n5" Terminals="x\ \=\ 0\?=w10, x=w9" TopLeft="686 245" />
+                <IsLessThan0 Id="n6" Terminals="x\ \&lt;\ 0\?=w11, x=w9" TopLeft="686 273" />
+                <DataAccessor DataItem="statusCode" Id="n7" Bounds="777 203 91 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w9" Hotspot="0 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <Wire Id="w9" Joints="N(n55:statusCode) h(98) N(n5:x) B(1) v(-42) N(n7:Value) B(1) v(28) N(n6:x)" />
+                <DataAccessor DataItem="Idle?" Id="n8" Bounds="777 245 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w10" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w10" Joints="N(n5:x\ \=\ 0\?) N(n8:Value)" />
+                <DataAccessor DataItem="Fatal Error?" Id="n10" Bounds="777 273 98 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w11" Hotspot="0 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+                <Wire Id="w11" Joints="N(n6:x\ \&lt;\ 0\?) N(n10:Value)" />
+                <DataAccessor DataItem="bytesReady" Id="n12" Bounds="784 322 84 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w13" Hotspot="0 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <Wire Id="w13" Joints="N(n55:bytesReady) h(77) v(63) N(n12:Value)" />
+            </BlockDiagram>
+            <Icon>
+                <Model:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:x0="http://schemas.microsoft.com/client/2007" Height="56" Width="56">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                    <Model:IconPanel.Background>
+                        <x0:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                            <x0:LinearGradientBrush.Transform>
+                                <x0:MatrixTransform />
+                            </x0:LinearGradientBrush.Transform>
+                            <x0:LinearGradientBrush.RelativeTransform>
+                                <x0:MatrixTransform />
+                            </x0:LinearGradientBrush.RelativeTransform>
+                            <x0:GradientStop Color="#FFF6F5C6" />
+                            <x0:GradientStop Color="#FFFFFFFE" Offset="0.25" />
+                            <x0:GradientStop Color="#FFF6F5C6" Offset="1" />
+                        </x0:LinearGradientBrush>
+                    </Model:IconPanel.Background>
+                    <x0:Rectangle x:Name="Template" Width="NaN" Height="NaN" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0, 13, 0, 0" x0:Grid.Row="0" x0:Grid.Column="0" x0:Grid.RowSpan="1" x0:Grid.ColumnSpan="1" Fill="#00FFFFFF" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                    </x0:Rectangle>
+                    <x0:Rectangle x:Name="Template2" Width="NaN" Height="14" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0" x0:Grid.Row="0" x0:Grid.Column="0" x0:Grid.RowSpan="1" x0:Grid.ColumnSpan="1" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <x0:Rectangle.Fill>
+                            <x0:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <x0:LinearGradientBrush.Transform>
+                                    <x0:MatrixTransform />
+                                </x0:LinearGradientBrush.Transform>
+                                <x0:LinearGradientBrush.RelativeTransform>
+                                    <x0:MatrixTransform />
+                                </x0:LinearGradientBrush.RelativeTransform>
+                                <x0:GradientStop Color="#FFFFFFFF" />
+                                <x0:GradientStop Color="#FFD5EAEA" Offset="1" />
+                            </x0:LinearGradientBrush>
+                        </x0:Rectangle.Fill>
+                    </x0:Rectangle>
+                    <x0:TextBlock x:Name="Template3" Width="NaN" Height="NaN" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, -0.100000001490116, 0, 0" x0:Grid.Row="0" x0:Grid.Column="0" x0:Grid.RowSpan="1" x0:Grid.ColumnSpan="1" Text="SubVI" FontFamily="Portable User Interface" FontSize="10" FontWeight="Normal" Foreground="#FF000000">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </x0:TextBlock>
+                </Model:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

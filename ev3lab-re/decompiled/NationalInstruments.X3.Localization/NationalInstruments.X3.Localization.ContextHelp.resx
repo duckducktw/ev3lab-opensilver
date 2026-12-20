@@ -27,235 +27,205 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ContentEditorActionPickerGoToNamedSlide_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenProjectTemplate_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingScreenshot_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToProgram_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectPropertiesPage_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculation_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectPropertiesPage_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerVideo_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationFunctionPicker_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorUserEditableOption_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableShowHideDataset_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorWideControlOption_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectDescription_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerSound_Title" xml:space="preserve"><value /></data>
-  <data name="ProgrammingDataWire_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingExperimentConfiguration_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableColorAndPlotStyle_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToPreviousSlide_Content" xml:space="preserve"><value /></data>
-  <data name="ProgrammingSequenceWire_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageMemoryBar_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesMyBlocks_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesImages_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesVariables_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesVariables_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationDatasetPicker_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectDescription_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculation_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingAnalysis_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToNextSlide_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageConnectionType_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideAction_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerText_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableColorAndPlotStyle_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorToggleTeacherStudentMode_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerDocument_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingComment_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesSounds_Link" xml:space="preserve"><value /></data>
-  <data name="ProgrammingBlockElementsDynamic_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorTeacherNotesThumbnail_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationFunctionPicker_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBrickName_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageWirelessSetup_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageRunSelected_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingGraphProgramming_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageMemoryBrowser_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerText_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePagePortView_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingUpload_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerTable_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingGraphProgramming_Title" xml:space="preserve"><value /></data>
-  <data name="MyBlock_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToNextSlide_Link" xml:space="preserve"><value /></data>
-  <data name="MyBlock_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageDownloadAndRun_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationDatasetPicker_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingOscilloscope_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorToggleViewEditMode_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageConnectionType_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToExperiment_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorToggleViewEditMode_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageDownloadAndRun_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectTitle_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideFormatPicker_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesPrograms_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableShowHideDataset_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectPropertiesPage_Link" xml:space="preserve"><value /></data>
-  <data name="ProgrammingCanvasComment_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingScreenshot_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerTable_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingOscilloscope_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditor_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToExperiment_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTable_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorUserEditableOption_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorWideControlOption_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorToggleTeacherStudentMode_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenProjectTemplate_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingScreenshot_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesImages_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingMinimumValue_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingUpload_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesDaisyChainMode_Link" xml:space="preserve"><value /></data>
-  <data name="MyBlockParameter_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectVideo_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingMaximumValue_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectPicture_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingPrediction_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableMoveDatasetToAxis_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationFunctionPicker_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesDaisyChainMode_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesVariables_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerImage_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageAvailableBricks_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToPaletteBlock_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToProgram_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorToggleViewEditMode_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingMinimumValue_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageMemoryBrowser_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectTitle_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageDownloadAndRun_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesDaisyChainMode_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesShareProject_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectDescription_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerText_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerWebcam_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerVideo_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerDocument_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenMultiplePrograms_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBatteryLevel_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToNamedSlide_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBrickInformation_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageRunSelected_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableMoveDatasetToAxis_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingFullScale_Link" xml:space="preserve"><value /></data>
-  <data name="MyBlock_Content" xml:space="preserve"><value /></data>
-  <data name="ProgrammingSequenceWire_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToExperiment_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesPrograms_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableShowHideDataset_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageWirelessSetup_Content" xml:space="preserve"><value /></data>
-  <data name="MyBlockParameter_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToPreviousSlide_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBrickInformation_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageConnectionType_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBrickInformation_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingAutoScale_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesImages_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToNextSlide_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingMaximumValue_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideFormatPicker_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingPrediction_Title" xml:space="preserve"><value /></data>
-  <data name="ProgrammingCanvasComment_Link" xml:space="preserve"><value /></data>
-  <data name="ProgrammingCanvasComment_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesSounds_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBatteryLevel_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationDatasetPicker_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerBuildingInstruction_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageMemoryBrowser_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageWirelessSetup_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePagePortView_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorUserEditableOption_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingFullScale_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesSounds_Content" xml:space="preserve"><value /></data>
-  <data name="ProgrammingBlockElementsDynamic_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenMultiplePrograms_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerSound_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerWebcam_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenWebsite_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageMemoryBar_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingMinimumValue_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToNamedSlide_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesMyBlocks_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingUpload_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingComment_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTable_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingAutoScale_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableSensorUnit_Link" xml:space="preserve"><value /></data>
-  <data name="MyBlockParameter_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesPrograms_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingGraphProgramming_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingOscilloscope_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenWebsite_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingPrediction_Link" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBatteryLevel_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerImage_Title" xml:space="preserve"><value /></data>
-  <data name="ProgrammingBlockElementsDynamic_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageAvailableBricks_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenMultiplePrograms_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageRunSelected_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePagePortView_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorWideControlOption_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectVideo_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBrickName_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerSound_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerWebcam_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingMaximumValue_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationCalculateButton_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideAction_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingComment_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditor_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerTable_Title" xml:space="preserve"><value /></data>
-  <data name="ProgrammingSequenceWire_Link" xml:space="preserve"><value /></data>
-  <data name="ProgrammingDataWire_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTable_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToPaletteBlock_Content" xml:space="preserve"><value /></data>
-  <data name="ProgrammingDataWire_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingFullScale_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesMyBlocks_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToPreviousSlide_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerBuildingInstruction_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingAnalysis_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerBuildingInstruction_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageAvailableBricks_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageMemoryBar_Link" xml:space="preserve"><value /></data>
-  <data name="DataloggingAnalysis_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideAction_Content" xml:space="preserve"><value /></data>
-  <data name="DataloggingAutoScale_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingExperimentConfiguration_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectVideo_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageDownload_Title" xml:space="preserve"><value /></data>
-  <data name="DataloggingExperimentConfiguration_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerDocument_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditor_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageBrickName_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationCalculatedDatasetName_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableSensorUnit_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenWebsite_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationCalculatedDatasetName_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorToggleTeacherStudentMode_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorTeacherNotesThumbnail_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableColorAndPlotStyle_Title" xml:space="preserve"><value /></data>
-  <data name="HardwarePageDownload_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesShareProject_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToProgram_Content" xml:space="preserve"><value /></data>
-  <data name="HardwarePageDownload_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectPicture_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationCalculateButton_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationCalculateButton_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorTeacherNotesThumbnail_Link" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectTitle_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculation_Title" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesShareProject_Content" xml:space="preserve"><value /></data>
-  <data name="ProjectPropertiesProjectPicture_Content" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableSensorUnit_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerVideo_Link" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetTableMoveDatasetToAxis_Link" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerGoToPaletteBlock_Title" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideTypePickerImage_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorSlideFormatPicker_Content" xml:space="preserve"><value /></data>
-  <data name="ContentEditorActionPickerOpenProjectTemplate_Title" xml:space="preserve"><value /></data>
-  <data name="DataLoggingDatasetCalculationCalculatedDatasetName_Link" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="DataloggingScreenshot_Title" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="ProjectPropertiesProjectPropertiesPage_Title" xml:space="preserve"><value>Project Properties</value></data>
+  <data name="DataLoggingDatasetCalculation_Link" xml:space="preserve"><value>DatasetCalculation.html#DataLoggingDatasetCalculation</value></data>
+  <data name="ProjectPropertiesProjectPropertiesPage_Content" xml:space="preserve"><value>The Project Properties page gives an overview of your project and is used to manage the project files.</value></data>
+  <data name="ContentEditorSlideTypePickerVideo_Content" xml:space="preserve"><value>&lt;p&gt;&lt;b&gt;Notes:&lt;/b&gt; Select a video file and a cover image.&lt;/p&gt;</value></data>
+  <data name="DataLoggingDatasetCalculationFunctionPicker_Title" xml:space="preserve"><value>Functions List</value></data>
+  <data name="ContentEditorUserEditableOption_Content" xml:space="preserve"><value>Enabling this option permits the section to be edited in View mode.</value></data>
+  <data name="DataLoggingDatasetTableShowHideDataset_Link" xml:space="preserve"><value>DatasetTable.html#DataLoggingDatasetTableShowHideDataset</value></data>
+  <data name="ContentEditorWideControlOption_Content" xml:space="preserve"><value>This setting allows the content to scroll horizontally if it is wider than the page.</value></data>
+  <data name="ProjectPropertiesProjectDescription_Title" xml:space="preserve"><value>Project Description</value></data>
+  <data name="ContentEditorSlideTypePickerSound_Title" xml:space="preserve"><value>Sound</value></data>
+  <data name="ProgrammingDataWire_Content" xml:space="preserve"><value>A Data Wire allows you to supply an input value for a programming block using an output value from another block in your program. This allows you to create interactions between blocks and create more complex behaviors for your robot.</value></data>
+  <data name="DataloggingExperimentConfiguration_Content" xml:space="preserve"><value>The Experiment Configuration tab is used to set up an experiment.  This includes how long the experiment runs, how often it logs data from the sensors, and which sensors will be used to collect data.You can open Experiment Configuration by clicking the Experiment Configuration tab.</value></data>
+  <data name="DataLoggingDatasetTableColorAndPlotStyle_Content" xml:space="preserve"><value>You can customize your graph by changing the Color and Plot Style for each Dataset.  Measured sensor data plots are drawn with a solid line. Predictions are drawn with a dotted line.</value></data>
+  <data name="ProgrammingSequenceWire_Content" xml:space="preserve"><value>When Programming Blocks are not directly next to each other, you can connect them. Drag a Sequence Wire from the first block to the second block.You can remove a Sequence Wire by clicking the Sequence Plug Entry of the second block.</value></data>
+  <data name="HardwarePageMemoryBar_Title" xml:space="preserve"><value>Memory Bar</value></data>
+  <data name="ProjectPropertiesMyBlocks_Content" xml:space="preserve"><value>Sometimes you make a great mini-program that you want to use again in another Project or Program. The My Block Builder helps you take this mini-program, which is a number of blocks you select in the work area, and group them together to create a My Block.Over time you may develop a library of My Blocks that you can trade with other MINDSTORMS users.</value></data>
+  <data name="ProjectPropertiesImages_Title" xml:space="preserve"><value>Images</value></data>
+  <data name="ProjectPropertiesVariables_Content" xml:space="preserve"><value>Variables are managed from the Project Properties Page. Use the Copy and Paste button to move Variables between Projects. Use the Delete button to delete variables and the Add button to add a new Variable.You can Read from a Variable and Write to a variable using the Variable block.</value></data>
+  <data name="ProjectPropertiesVariables_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesVariables</value></data>
+  <data name="DataLoggingDatasetCalculationDatasetPicker_Link" xml:space="preserve"><value>DatasetCalculation.html#DataLoggingDatasetCalculationDatasetPicker</value></data>
+  <data name="ProjectPropertiesProjectDescription_Content" xml:space="preserve"><value>Write a description of your project</value></data>
+  <data name="DataLoggingDatasetCalculation_Content" xml:space="preserve"><value>Dataset Calculation is used to perform calculations on existing Datasets, in order to create new Datasets.</value></data>
+  <data name="DataloggingAnalysis_Title" xml:space="preserve"><value>Analysis Tool</value></data>
+  <data name="HardwarePageConnectionType_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageConnectionType</value></data>
+  <data name="ContentEditorSlideAction_Title" xml:space="preserve"><value>Page Action</value></data>
+  <data name="ContentEditorSlideTypePickerText_Content" xml:space="preserve"><value>The text you write can be customized with different font, size, color, and styles. You can also format your text to perform actions when you click on them using images and create numbered/bullet lists. </value></data>
+  <data name="DataLoggingDatasetTableColorAndPlotStyle_Link" xml:space="preserve"><value>DatasetTable.html#DataLoggingDatasetTableColorAndPlotStyle</value></data>
+  <data name="ContentEditorSlideTypePickerDocument_Title" xml:space="preserve"><value>Document</value></data>
+  <data name="DataloggingComment_Title" xml:space="preserve"><value>Comment Tool</value></data>
+  <data name="ProjectPropertiesSounds_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesSounds</value></data>
+  <data name="ProgrammingBlockElementsDynamic_Link" xml:space="preserve"><value>PortSelector.html#ProgrammingBlockElementsDynamic</value></data>
+  <data name="ContentEditorTeacherNotesThumbnail_Content" xml:space="preserve"><value>Teacher notes can include additional information, hints and tips, possible solutions, or common mistakes and misconceptions.Each Page is divided into the notes that the Teacher can see and a page that the Student can see. For each Student page, multiple Teacher notes can be associated. If you delete a Student Page, the associated Teacher Page will also be deleted.</value></data>
+  <data name="DataLoggingDatasetCalculationFunctionPicker_Content" xml:space="preserve"><value>Functions can be used to perform calculations on your Datasets.</value></data>
+  <data name="HardwarePageBrickName_Title" xml:space="preserve"><value>Brick Name</value></data>
+  <data name="HardwarePageWirelessSetup_Title" xml:space="preserve"><value>Wireless Setup</value></data>
+  <data name="HardwarePageRunSelected_Title" xml:space="preserve"><value>Run Selected</value></data>
+  <data name="DataLoggingGraphProgramming_Content" xml:space="preserve"><value>Graph Programming allows your robot to perform actions based on the data recorded during an experiment.</value></data>
+  <data name="HardwarePageMemoryBrowser_Content" xml:space="preserve"><value>Opens up the Memory Browser for file management.</value></data>
+  <data name="ContentEditorSlideTypePickerText_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerText</value></data>
+  <data name="HardwarePagePortView_Title" xml:space="preserve"><value>Port View</value></data>
+  <data name="DataloggingUpload_Link" xml:space="preserve"><value>ManagingLogFiles.html#DataloggingUpload</value></data>
+  <data name="ContentEditorSlideTypePickerTable_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerTable</value></data>
+  <data name="DataLoggingGraphProgramming_Title" xml:space="preserve"><value>Graph Programming</value></data>
+  <data name="MyBlock_Title" xml:space="preserve"><value>My Block Builder</value></data>
+  <data name="MyBlock_Link" xml:space="preserve"><value>MyBlockBuilder.html#MyBlock</value></data>
+  <data name="HardwarePageDownloadAndRun_Content" xml:space="preserve"><value>download the program to the EV3 Brick and run it immediately</value></data>
+  <data name="DataLoggingDatasetCalculationDatasetPicker_Content" xml:space="preserve"><value>This list shows the Datasets available for use in the Dataset Calculation.  Click on a Dataset from this list to automatically insert it into the Formula Field.</value></data>
+  <data name="DataloggingOscilloscope_Title" xml:space="preserve"><value>Oscilloscope Mode</value></data>
+  <data name="ContentEditorToggleViewEditMode_Content" xml:space="preserve"><value>The Edit Mode allows you to view or edit your activity.</value></data>
+  <data name="HardwarePageConnectionType_Content" xml:space="preserve"><value>The current connection between your computer and EV3 Brick.</value></data>
+  <data name="ContentEditorToggleViewEditMode_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorToggleViewEditMode</value></data>
+  <data name="HardwarePageDownloadAndRun_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageDownloadAndRun</value></data>
+  <data name="ProjectPropertiesProjectTitle_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesProjectTitle</value></data>
+  <data name="ContentEditorSlideFormatPicker_Title" xml:space="preserve"><value>Select Page Format</value></data>
+  <data name="ProjectPropertiesPrograms_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesPrograms</value></data>
+  <data name="DataLoggingDatasetTableShowHideDataset_Content" xml:space="preserve"><value>Show or hide a dataset in your dataset table by clicking on the eye icon.</value></data>
+  <data name="ProjectPropertiesProjectPropertiesPage_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesProjectPropertiesPage</value></data>
+  <data name="ProgrammingCanvasComment_Title" xml:space="preserve"><value>Comments</value></data>
+  <data name="DataloggingScreenshot_Content" xml:space="preserve"><value>Take a picture of your Graph Area.</value></data>
+  <data name="ContentEditorSlideTypePickerTable_Content" xml:space="preserve"><value>&lt;p&gt;&lt;b&gt;Notes:&lt;/b&gt; Add and remove columns and rows as necessary.&lt;/p&gt;</value></data>
+  <data name="DataloggingOscilloscope_Content" xml:space="preserve"><value>Oscilloscope Mode lets you see the sensor values for the sensors connected to the EV3 Brick in real time.   Start/Stop Oscilloscope Mode to turn it on and off.</value></data>
+  <data name="ContentEditor_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditor</value></data>
+  <data name="DataLoggingDatasetTable_Title" xml:space="preserve"><value>Dataset Table</value></data>
+  <data name="ContentEditorUserEditableOption_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorUserEditableOption</value></data>
+  <data name="ContentEditorWideControlOption_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorWideControlOption</value></data>
+  <data name="DataloggingScreenshot_Link" xml:space="preserve"><value>CreatingExperiments.html#DataloggingScreenshot</value></data>
+  <data name="ProjectPropertiesImages_Content" xml:space="preserve"><value>List of project Images</value></data>
+  <data name="DataloggingMinimumValue_Content" xml:space="preserve"><value>You can manually set the maximum and minimum values for the Y-Axis and X-Axis by clicking on the numbers on the axes and changing them.</value></data>
+  <data name="DataloggingUpload_Content" xml:space="preserve"><value>Upload your collected datasets from the EV3 Brick to the Graph area and Dataset Table</value></data>
+  <data name="ProjectPropertiesDaisyChainMode_Link" xml:space="preserve"><value>DaisyChaining.html#ProjectPropertiesDaisyChainMode</value></data>
+  <data name="MyBlockParameter_Link" xml:space="preserve"><value>MyBlockBuilder.html#MyBlockParameter</value></data>
+  <data name="ProjectPropertiesProjectVideo_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesProjectVideo</value></data>
+  <data name="DataloggingMaximumValue_Content" xml:space="preserve"><value>You can manually set the maximum and minimum values for the Y-Axis and X-Axis by clicking on the numbers on the axes and changing them.</value></data>
+  <data name="ProjectPropertiesProjectPicture_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesProjectPicture</value></data>
+  <data name="DataloggingPrediction_Content" xml:space="preserve"><value>The Prediction Tool is used to forecast the possible outcomes of your experiment.  You might, for example, want to predict how the temperature of a cup of hot water will change with time. Predictions can be made by drawing freehand or by specifying a function.  Predictions can be modified as required.</value></data>
+  <data name="DataLoggingDatasetTableMoveDatasetToAxis_Content" xml:space="preserve"><value>Datasets can be combined on one Y-Axis, or separated to different Y-Axes.  It can be a good idea to combine Datasets; to ‘bundle’ the same sensor type on the same Y-Axis.  For example, if you use two Color Sensors for one experiment, you will have two Y-Axes.</value></data>
+  <data name="DataLoggingDatasetCalculationFunctionPicker_Link" xml:space="preserve"><value>DatasetCalculation.html#DataLoggingDatasetCalculationFunctionPicker</value></data>
+  <data name="ProjectPropertiesDaisyChainMode_Title" xml:space="preserve"><value>Daisy Chaining</value></data>
+  <data name="ProjectPropertiesVariables_Title" xml:space="preserve"><value>Variables</value></data>
+  <data name="ContentEditorSlideTypePickerImage_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerImage</value></data>
+  <data name="HardwarePageAvailableBricks_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageAvailableBricks</value></data>
+  <data name="ContentEditorToggleViewEditMode_Title" xml:space="preserve"><value>Edit Mode</value></data>
+  <data name="DataloggingMinimumValue_Title" xml:space="preserve"><value>Experiments</value></data>
+  <data name="HardwarePageMemoryBrowser_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageMemoryBrowser</value></data>
+  <data name="ProjectPropertiesProjectTitle_Title" xml:space="preserve"><value>Project Title</value></data>
+  <data name="HardwarePageDownloadAndRun_Title" xml:space="preserve"><value>Download and Run</value></data>
+  <data name="ProjectPropertiesDaisyChainMode_Content" xml:space="preserve"><value>Daisy Chaining allows you to connect EV3 Bricks together using EV3 USB Cables. You can then use the first EV3 Brick in the chain to control the motors and read the sensors of the daisy chained EV3 Bricks.  Up to four EV3 Bricks can be daisy chained. Select the Daisy Chaining check box on the Project Properties Page to enable Daisy Chaining.</value></data>
+  <data name="ProjectPropertiesShareProject_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesShareProject</value></data>
+  <data name="ProjectPropertiesProjectDescription_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesProjectDescription</value></data>
+  <data name="ContentEditorSlideTypePickerText_Title" xml:space="preserve"><value>Text</value></data>
+  <data name="ContentEditorSlideTypePickerWebcam_Title" xml:space="preserve"><value>Webcam</value></data>
+  <data name="ContentEditorSlideTypePickerVideo_Title" xml:space="preserve"><value>Video</value></data>
+  <data name="ContentEditorSlideTypePickerDocument_Content" xml:space="preserve"><value>&lt;p&gt;&lt;b&gt;Notes:&lt;/b&gt; This could be Text, Video, Sound, or a Webcam Image for documenting your project.&lt;/p&gt;</value></data>
+  <data name="HardwarePageBatteryLevel_Content" xml:space="preserve"><value>Indicates how much power is left in your battery.</value></data>
+  <data name="HardwarePageBrickInformation_Content" xml:space="preserve"><value>The Brick Information tab displays important information about the EV3 Brick that is currently connected.</value></data>
+  <data name="HardwarePageRunSelected_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageRunSelected</value></data>
+  <data name="DataLoggingDatasetTableMoveDatasetToAxis_Title" xml:space="preserve"><value>Move Dataset to Axis</value></data>
+  <data name="DataloggingFullScale_Link" xml:space="preserve"><value>CreatingExperiments.html#DataloggingFullScale</value></data>
+  <data name="MyBlock_Content" xml:space="preserve"><value>Sometimes you make a great mini-program that you want to use again in another Project or Program. The My Block Builder helps you take this mini-program, which is a number of blocks you select in the work area, and group them together to create a My Block.Over time you may develop a library of My Blocks that you can trade with other MINDSTORMS users.</value></data>
+  <data name="ProgrammingSequenceWire_Title" xml:space="preserve"><value>Sequence Wires</value></data>
+  <data name="ProjectPropertiesPrograms_Content" xml:space="preserve"><value>List of project Programs</value></data>
+  <data name="DataLoggingDatasetTableShowHideDataset_Title" xml:space="preserve"><value>Show/Hide Datasets</value></data>
+  <data name="HardwarePageWirelessSetup_Content" xml:space="preserve"><value>Opens the Wireless Setup Tool to set up a wireless connection between your software and the EV3 Brick.</value></data>
+  <data name="MyBlockParameter_Content" xml:space="preserve"><value>Sometimes you make a great mini-program that you want to use again in another Project or Program. The My Block Builder helps you take this mini-program, which is a number of blocks you select in the work area, and group them together to create a My Block.Over time you may develop a library of My Blocks that you can trade with other MINDSTORMS users.</value></data>
+  <data name="HardwarePageBrickInformation_Title" xml:space="preserve"><value>Brick Information</value></data>
+  <data name="HardwarePageConnectionType_Title" xml:space="preserve"><value>Connection Type</value></data>
+  <data name="HardwarePageBrickInformation_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageBrickInformation</value></data>
+  <data name="DataloggingAutoScale_Content" xml:space="preserve"><value>Choose Auto Scale to scale the Y-Axis to the minimum and maximum values of the data collected. For example, if a Motor Rotation sensor only moved between -180 degrees and +180 degrees in the experiment, then these would be the new minimum and maximum values for the Y-Axis.</value></data>
+  <data name="ProjectPropertiesImages_Link" xml:space="preserve"><value>ProjectPropertiesPage.html#ProjectPropertiesImages</value></data>
+  <data name="DataloggingMaximumValue_Title" xml:space="preserve"><value>Experiments</value></data>
+  <data name="ContentEditorSlideFormatPicker_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideFormatPicker</value></data>
+  <data name="DataloggingPrediction_Title" xml:space="preserve"><value>Prediction Tool</value></data>
+  <data name="ProgrammingCanvasComment_Link" xml:space="preserve"><value>ProgrammingEnvironment.html#ProgrammingCanvasComment</value></data>
+  <data name="ProgrammingCanvasComment_Content" xml:space="preserve"><value>Comments are useful for making notes about your program on the Programming Canvas. After placing your comment, drag and resize the Comment box and write a comment.</value></data>
+  <data name="ProjectPropertiesSounds_Title" xml:space="preserve"><value>Sounds</value></data>
+  <data name="HardwarePageBatteryLevel_Title" xml:space="preserve"><value>Battery Level</value></data>
+  <data name="DataLoggingDatasetCalculationDatasetPicker_Title" xml:space="preserve"><value>Datasets</value></data>
+  <data name="ContentEditorSlideTypePickerBuildingInstruction_Title" xml:space="preserve"><value>Building Instructions</value></data>
+  <data name="HardwarePageMemoryBrowser_Title" xml:space="preserve"><value>Memory Browser</value></data>
+  <data name="HardwarePageWirelessSetup_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageWirelessSetup</value></data>
+  <data name="HardwarePagePortView_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePagePortView</value></data>
+  <data name="ContentEditorUserEditableOption_Title" xml:space="preserve"><value>User Editable</value></data>
+  <data name="DataloggingFullScale_Title" xml:space="preserve"><value>Experiments</value></data>
+  <data name="ProjectPropertiesSounds_Content" xml:space="preserve"><value>List of project Sounds</value></data>
+  <data name="ProgrammingBlockElementsDynamic_Title" xml:space="preserve"><value>Wired Port Input</value></data>
+  <data name="ContentEditorSlideTypePickerSound_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerSound</value></data>
+  <data name="ContentEditorSlideTypePickerWebcam_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerWebcam</value></data>
+  <data name="HardwarePageMemoryBar_Content" xml:space="preserve"><value>The amount of memory being used on your EV3 Brick.</value></data>
+  <data name="DataloggingMinimumValue_Link" xml:space="preserve"><value>CreatingExperiments.html#DataloggingMinimumValue</value></data>
+  <data name="ProjectPropertiesMyBlocks_Link" xml:space="preserve"><value>MyBlockBuilder.html#ProjectPropertiesMyBlocks</value></data>
+  <data name="DataloggingUpload_Title" xml:space="preserve"><value>Upload</value></data>
+  <data name="DataloggingComment_Content" xml:space="preserve"><value>Use the Comment tool to enter comments in the Graph Area. You can give the comment a heading. You can drag the comment box to where you want it, and minimize or maximize it.</value></data>
+  <data name="DataLoggingDatasetTable_Link" xml:space="preserve"><value>DatasetTable.html#DataLoggingDatasetTable</value></data>
+  <data name="DataloggingAutoScale_Link" xml:space="preserve"><value>CreatingExperiments.html#DataloggingAutoScale</value></data>
+  <data name="DataLoggingDatasetTableSensorUnit_Link" xml:space="preserve"><value>DatasetTable.html#DataLoggingDatasetTableSensorUnit</value></data>
+  <data name="MyBlockParameter_Title" xml:space="preserve"><value>My Block Builder</value></data>
+  <data name="ProjectPropertiesPrograms_Title" xml:space="preserve"><value>Programs</value></data>
+  <data name="DataLoggingGraphProgramming_Link" xml:space="preserve"><value>GraphProgramming.html#DataLoggingGraphProgramming</value></data>
+  <data name="DataloggingOscilloscope_Link" xml:space="preserve"><value>Oscilloscope.html#DataloggingOscilloscope</value></data>
+  <data name="DataloggingPrediction_Link" xml:space="preserve"><value>PredictionTool.html#DataloggingPrediction</value></data>
+  <data name="HardwarePageBatteryLevel_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageBatteryLevel</value></data>
+  <data name="ContentEditorSlideTypePickerImage_Title" xml:space="preserve"><value>Image</value></data>
+  <data name="ProgrammingBlockElementsDynamic_Content" xml:space="preserve"><value>If you select the Dynamic Port in the port list, a Port input will be added to the Inputs area of the programming block. This allows you to specify the port using a Numeric Data Wire connected to the Port input.</value></data>
+  <data name="HardwarePageAvailableBricks_Title" xml:space="preserve"><value>Available Bricks</value></data>
+  <data name="HardwarePageRunSelected_Content" xml:space="preserve"><value>download only the highlighted blocks to the EV3 Brick and run them immediately</value></data>
+  <data name="HardwarePagePortView_Content" xml:space="preserve"><value>The Port View tab displays information about the sensors and motors connected to the EV3 Brick. When your EV3 Brick is connected to the computer, these are automatically identified.  </value></data>
+  <data name="ContentEditorWideControlOption_Title" xml:space="preserve"><value>Wide Control</value></data>
+  <data name="ProjectPropertiesProjectVideo_Title" xml:space="preserve"><value>Project Video</value></data>
+  <data name="HardwarePageBrickName_Content" xml:space="preserve"><value>The name of your EV3 Brick.</value></data>
+  <data name="ContentEditorSlideTypePickerSound_Content" xml:space="preserve"><value>&lt;p&gt;&lt;b&gt;Notes:&lt;/b&gt; Add a sound file.&lt;/p&gt;</value></data>
+  <data name="ContentEditorSlideTypePickerWebcam_Content" xml:space="preserve"><value>&lt;p&gt;&lt;b&gt;Notes:&lt;/b&gt; Take a picture with your connected Webcam.&lt;/p&gt;</value></data>
+  <data name="DataloggingMaximumValue_Link" xml:space="preserve"><value>CreatingExperiments.html#DataloggingMaximumValue</value></data>
+  <data name="DataLoggingDatasetCalculationCalculateButton_Title" xml:space="preserve"><value>Calculate</value></data>
+  <data name="ContentEditorSlideAction_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideAction</value></data>
+  <data name="DataloggingComment_Link" xml:space="preserve"><value>CreatingExperiments.html#DataloggingComment</value></data>
+  <data name="ContentEditor_Content" xml:space="preserve"><value>The Content Editor is used to document your Project.  You can create pages that hold descriptions, photos, videos and even building instructions. Each page can be customized with different layouts and can automatically perform a range of actions, such as opening specific programs or highlighting a particular programming block.</value></data>
+  <data name="ContentEditorSlideTypePickerTable_Title" xml:space="preserve"><value>Table</value></data>
+  <data name="ProgrammingSequenceWire_Link" xml:space="preserve"><value>CreatingPrograms.html#ProgrammingSequenceWire</value></data>
+  <data name="ProgrammingDataWire_Link" xml:space="preserve"><value>DataWires.html#ProgrammingDataWire</value></data>
+  <data name="DataLoggingDatasetTable_Content" xml:space="preserve"><value>The Dataset Table contains all the X-Axis Values and Y-Axis Values of your Datasets.  You can modify how each of your Datasets are displayed on the graph.</value></data>
+  <data name="ProgrammingDataWire_Title" xml:space="preserve"><value>Data Wires</value></data>
+  <data name="DataloggingFullScale_Content" xml:space="preserve"><value>Choose Full Scale to scale the Y-Axis to the maximum range of a sensor. For example, Full Scale is 0 to 8 for a Color Sensor in Color mode, and 0 to 100 for a Color Sensor in Reflected Light Intensity mode.</value></data>
+  <data name="ProjectPropertiesMyBlocks_Title" xml:space="preserve"><value>My Block Builder</value></data>
+  <data name="ContentEditorSlideTypePickerBuildingInstruction_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerBuildingInstruction</value></data>
+  <data name="DataloggingAnalysis_Content" xml:space="preserve"><value>The Analysis tool is used to examine an experiment’s data or predictions. The analysis can be done on either a single point (Point Analysis) or a section of data (Section Analysis).</value></data>
+  <data name="ContentEditorSlideTypePickerBuildingInstruction_Content" xml:space="preserve"><value>Building Instructions are used to insert multi-step building instructions into the Content Editor.  The building instructions must be created as individual JPG or PNG images before they are used in the Content Editor.  Use the + and – buttons to insert and remove images.  Hover over the main image to reveal controls to move steps left or right. Click the double arrows to move the image forward or backward in the sequence.</value></data>
+  <data name="HardwarePageAvailableBricks_Content" xml:space="preserve"><value>The Available Bricks tab shows the EV3 Bricks that are currently available for connection. More information on connecting to these EV3 Bricks can be found in Connecting to your EV3 Brick.</value></data>
+  <data name="HardwarePageMemoryBar_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageMemoryBar</value></data>
+  <data name="DataloggingAnalysis_Link" xml:space="preserve"><value>AnalysisTool.html#DataloggingAnalysis</value></data>
+  <data name="ContentEditorSlideAction_Content" xml:space="preserve"><value>When a Page is opened, it can automatically trigger an action. You can assign this action to a Page.</value></data>
+  <data name="DataloggingAutoScale_Title" xml:space="preserve"><value>Experiments</value></data>
+  <data name="DataloggingExperimentConfiguration_Link" xml:space="preserve"><value>ExperimentConfiguration.html#DataloggingExperimentConfiguration</value></data>
+  <data name="ProjectPropertiesProjectVideo_Content" xml:space="preserve"><value>Add a video and a cover image</value></data>
+  <data name="HardwarePageDownload_Title" xml:space="preserve"><value>Download</value></data>
+  <data name="DataloggingExperimentConfiguration_Title" xml:space="preserve"><value>Experiment Set Up</value></data>
+  <data name="ContentEditorSlideTypePickerDocument_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerDocument</value></data>
+  <data name="ContentEditor_Title" xml:space="preserve"><value>Content Editor</value></data>
+  <data name="HardwarePageBrickName_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageBrickName</value></data>
+  <data name="DataLoggingDatasetCalculationCalculatedDatasetName_Content" xml:space="preserve"><value>This is the ID of your dataset. You can rename your calculated dataset to something more meaningful.</value></data>
+  <data name="DataLoggingDatasetTableSensorUnit_Content" xml:space="preserve"><value>Changing the units of measurement (for example, from Degrees to Rotations) will cause the Dataset Values to change accordingly.</value></data>
+  <data name="DataLoggingDatasetCalculationCalculatedDatasetName_Title" xml:space="preserve"><value>Calculated Dataset Name</value></data>
+  <data name="ContentEditorTeacherNotesThumbnail_Title" xml:space="preserve"><value>Teacher Mode</value></data>
+  <data name="DataLoggingDatasetTableColorAndPlotStyle_Title" xml:space="preserve"><value>Color and Plot Style</value></data>
+  <data name="HardwarePageDownload_Link" xml:space="preserve"><value>HardwarePage.html#HardwarePageDownload</value></data>
+  <data name="ProjectPropertiesShareProject_Title" xml:space="preserve"><value>Share Project</value></data>
+  <data name="HardwarePageDownload_Content" xml:space="preserve"><value>download the program to the EV3 Brick</value></data>
+  <data name="ProjectPropertiesProjectPicture_Title" xml:space="preserve"><value>Project Picture</value></data>
+  <data name="DataLoggingDatasetCalculationCalculateButton_Link" xml:space="preserve"><value>DatasetCalculation.html#DataLoggingDatasetCalculationCalculateButton</value></data>
+  <data name="DataLoggingDatasetCalculationCalculateButton_Content" xml:space="preserve"><value>Once a formula has been created in the Formula Field, click Calculate to generate a new Dataset and place it on the Graph Area.  This Dataset will be given its own Y-Axis. You can change the Color and Plot Style using the Dataset Table tab.</value></data>
+  <data name="ContentEditorTeacherNotesThumbnail_Link" xml:space="preserve"><value>Teacher_Mode.html#ContentEditorTeacherNotesThumbnail</value></data>
+  <data name="ProjectPropertiesProjectTitle_Content" xml:space="preserve"><value>This Title is shown in the Lobby</value></data>
+  <data name="DataLoggingDatasetCalculation_Title" xml:space="preserve"><value>Dataset Calculation</value></data>
+  <data name="ProjectPropertiesShareProject_Content" xml:space="preserve"><value>Click Share Project to go to the Mindstorms Website.  Here you can share your creation with the world.</value></data>
+  <data name="ProjectPropertiesProjectPicture_Content" xml:space="preserve"><value>Add a JPG or PNG image</value></data>
+  <data name="DataLoggingDatasetTableSensorUnit_Title" xml:space="preserve"><value>Sensor Units</value></data>
+  <data name="ContentEditorSlideTypePickerVideo_Link" xml:space="preserve"><value>ContentEditor.html#ContentEditorSlideTypePickerVideo</value></data>
+  <data name="DataLoggingDatasetTableMoveDatasetToAxis_Link" xml:space="preserve"><value>DatasetTable.html#DataLoggingDatasetTableMoveDatasetToAxis</value></data>
+  <data name="ContentEditorSlideTypePickerImage_Content" xml:space="preserve"><value>&lt;p&gt;&lt;b&gt;Notes:&lt;/b&gt; Add an image (in PNG or JPG format).&lt;/p&gt;</value></data>
+  <data name="ContentEditorSlideFormatPicker_Content" xml:space="preserve"><value>Select Page Format is used to define the size of the page.  Each page can have its own Page Format.</value></data>
+  <data name="DataLoggingDatasetCalculationCalculatedDatasetName_Link" xml:space="preserve"><value>DatasetCalculation.html#DataLoggingDatasetCalculationCalculatedDatasetName</value></data>
   </root>

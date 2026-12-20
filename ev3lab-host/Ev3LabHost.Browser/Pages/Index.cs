@@ -68,6 +68,8 @@ namespace Ev3LabHost.Browser.Pages
         protected async override Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
+            // Expose browser origin so Client.GetUriForFileRead can resolve MEMFS /LEGO/MINDSTORMS EV3/Resources/* via HTTP
+            System.Environment.SetEnvironmentVariable("EV3_BASE_URI", Nav.BaseUri);
             try
             {
                 await ExtractResourcesAsync();

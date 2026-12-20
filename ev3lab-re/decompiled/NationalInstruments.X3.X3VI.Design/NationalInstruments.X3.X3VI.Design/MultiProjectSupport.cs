@@ -293,7 +293,7 @@ public class MultiProjectSupport : IMultiProjectSupport, IPartImportsSatisfiedNo
 			{
 				actionWhenDone();
 			}
-			if (ConfigTokens.DeveloperMode)
+			if (ConfigTokens.DeveloperMode && !OperatingSystem.IsBrowser())
 			{
 				Thread thread = new Thread(() =>
 				{

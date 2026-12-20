@@ -27,18 +27,36 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ActivityMoveImageLeft" xml:space="preserve"><value /></data>
-  <data name="ActivityRemoveImage" xml:space="preserve"><value /></data>
-  <data name="ActivityMoveImageRight" xml:space="preserve"><value /></data>
-  <data name="SoundEditorNoRecordingDeviceAvailable" xml:space="preserve"><value /></data>
-  <data name="SoundEditorFileTooBig" xml:space="preserve"><value /></data>
-  <data name="SoundEditorMicrophoneAccessDenied" xml:space="preserve"><value /></data>
-  <data name="SoundEditorNoDefaultAudioCaptureDevice" xml:space="preserve"><value /></data>
-  <data name="SoundEditorCouldNotReadWAV" xml:space="preserve"><value /></data>
-  <data name="SoundEditorCouldNotReadMP3" xml:space="preserve"><value /></data>
-  <data name="SoundEditorChannelError" xml:space="preserve"><value /></data>
-  <data name="ConnectionTips" xml:space="preserve"><value /></data>
-  <data name="SoundEditorBitsPerSampleError" xml:space="preserve"><value /></data>
-  <data name="ProjectFromFutureUpdateRequiredWarning" xml:space="preserve"><value /></data>
-  <data name="WirelessToolUSBOnlyError" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ActivityMoveImageLeft" xml:space="preserve"><value>Move Image Left</value></data>
+  <data name="ActivityRemoveImage" xml:space="preserve"><value>Remove Image</value></data>
+  <data name="ActivityMoveImageRight" xml:space="preserve"><value>Move Image Right</value></data>
+  <data name="SoundEditorNoRecordingDeviceAvailable" xml:space="preserve"><value>No recording device available.</value></data>
+  <data name="SoundEditorFileTooBig" xml:space="preserve"><value>The selected file is too big.</value></data>
+  <data name="SoundEditorMicrophoneAccessDenied" xml:space="preserve"><value>Microphone access denied.</value></data>
+  <data name="SoundEditorNoDefaultAudioCaptureDevice" xml:space="preserve"><value>No default audio capture device.</value></data>
+  <data name="SoundEditorCouldNotReadWAV" xml:space="preserve"><value>Could not read WAV file.</value></data>
+  <data name="SoundEditorCouldNotReadMP3" xml:space="preserve"><value>Could not read MP3 file.</value></data>
+  <data name="SoundEditorChannelError" xml:space="preserve"><value>Audio file must have either 1 or 2 channels.</value></data>
+  <data name="ConnectionTips" xml:space="preserve"><value>Unable to communicate to the Brick. Here are some troubleshooting tips.
+
+For USB connections:
+* Unplug and reconnect the Brick's USB cable
+   (Do not connect both ends of the USB cable to the brick)
+* If the problem persists, restart the Brick
+
+For Bluetooth verify that:
+* Bluetooth is enabled on the Brick
+* The "iPhone/iPad/iPod" option on the Brick is not enabled
+* The Brick is in range of the computer
+
+For Wi-Fi verify that:
+* Wi-Fi has been turned on on the Brick
+   (this must be done each time the Brick is turned on)
+* The Brick and computer are on the same network
+* No other machine is connected to the Brick</value></data>
+  <data name="SoundEditorBitsPerSampleError" xml:space="preserve"><value>Audio file must be 8, 16, or 32 bits per sample.</value></data>
+  <data name="ProjectFromFutureUpdateRequiredWarning" xml:space="preserve"><value>This file is from a future version of MINDSTORMS EV3 and cannot be opened. Please upgrade to the latest version of the software to open the file.
+
+You can upgrade to the latest version now. Go to Help &gt; Check for Software Updates.</value></data>
+  <data name="WirelessToolUSBOnlyError" xml:space="preserve"><value>You must be connected to the EV3 Brick over USB or Bluetooth to use this tool.</value></data>
   </root>

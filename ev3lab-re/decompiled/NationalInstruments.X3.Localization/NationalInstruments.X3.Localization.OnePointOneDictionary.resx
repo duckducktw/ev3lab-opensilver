@@ -27,28 +27,33 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="StringValidationASCII" xml:space="preserve"><value /></data>
-  <data name="LaunchProblemExplanation" xml:space="preserve"><value /></data>
-  <data name="PrintingBuildingInstructionsOn" xml:space="preserve"><value /></data>
-  <data name="PrintingPagesWatermark" xml:space="preserve"><value /></data>
-  <data name="StringValidationMaxLength" xml:space="preserve"><value /></data>
-  <data name="StringValidationNumber" xml:space="preserve"><value /></data>
-  <data name="StringValidationFileName" xml:space="preserve"><value /></data>
-  <data name="PrintingDiagram" xml:space="preserve"><value /></data>
-  <data name="PrintingPagesLabel" xml:space="preserve"><value /></data>
-  <data name="PrintingAllPages" xml:space="preserve"><value /></data>
-  <data name="TooltipMoveSlideDown" xml:space="preserve"><value /></data>
-  <data name="PrintingCurrentPage" xml:space="preserve"><value /></data>
-  <data name="PrintingSpecificPagesInputError" xml:space="preserve"><value /></data>
-  <data name="PrintingStudentSlides" xml:space="preserve"><value /></data>
-  <data name="PrintingDatalogger" xml:space="preserve"><value /></data>
-  <data name="HelpPrivacyAndCookiePolicy" xml:space="preserve"><value /></data>
-  <data name="TooltipCommentBlock" xml:space="preserve"><value /></data>
-  <data name="PrintingErrorGeneric" xml:space="preserve"><value /></data>
-  <data name="PrintingContent" xml:space="preserve"><value /></data>
-  <data name="PrintingStudentAndTeacherSlides" xml:space="preserve"><value /></data>
-  <data name="PrintingBuildingInstructionsOff" xml:space="preserve"><value /></data>
-  <data name="PrintingSpecificPage" xml:space="preserve"><value /></data>
-  <data name="PrintingNoPagesError" xml:space="preserve"><value /></data>
-  <data name="TooltipMoveSlideUp" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="StringValidationASCII" xml:space="preserve"><value>This field may only contain the following characters: {0}</value></data>
+  <data name="LaunchProblemExplanation" xml:space="preserve"><value>LEGO MINDSTORMS EV3 has detected a problem during application launch. 
+
+Press OK to close the application and get more information about fixing the problem.</value></data>
+  <data name="PrintingBuildingInstructionsOn" xml:space="preserve"><value>Building Instructions On</value></data>
+  <data name="LaunchProblemCancelButtonText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="PrintingPagesWatermark" xml:space="preserve"><value>1,2,4-9</value></data>
+  <data name="StringValidationMaxLength" xml:space="preserve"><value>This text can only be {0} characters long.</value></data>
+  <data name="StringValidationNumber" xml:space="preserve"><value>This field may only contain numbers.</value></data>
+  <data name="StringValidationFileName" xml:space="preserve"><value>The file name may only contain the following characters: {0}</value></data>
+  <data name="PrintingDiagram" xml:space="preserve"><value>Diagram</value></data>
+  <data name="LaunchProblemOKButtonText" xml:space="preserve"><value>OK</value></data>
+  <data name="PrintingPagesLabel" xml:space="preserve"><value>Pages:</value></data>
+  <data name="PrintingAllPages" xml:space="preserve"><value>All Pages</value></data>
+  <data name="TooltipMoveSlideDown" xml:space="preserve"><value>Move Slide Down</value></data>
+  <data name="PrintingCurrentPage" xml:space="preserve"><value>Current Page</value></data>
+  <data name="PrintingSpecificPagesInputError" xml:space="preserve"><value>This field is not formatted correctly. Example of proper formats: 1,2,4,5 or 1,2,4-6,9 or 4-8</value></data>
+  <data name="PrintingStudentSlides" xml:space="preserve"><value>Student Pages</value></data>
+  <data name="PrintingDatalogger" xml:space="preserve"><value>Data Logger</value></data>
+  <data name="HelpPrivacyAndCookiePolicy" xml:space="preserve"><value>Privacy and Cookies policy</value></data>
+  <data name="LaunchProblemDialogTitle" xml:space="preserve"><value>LEGO MINDSTORMS EV3 Launch Problem</value></data>
+  <data name="TooltipCommentBlock" xml:space="preserve"><value>Comment</value></data>
+  <data name="PrintingErrorGeneric" xml:space="preserve"><value>Error Printing</value></data>
+  <data name="PrintingContent" xml:space="preserve"><value>Content</value></data>
+  <data name="PrintingStudentAndTeacherSlides" xml:space="preserve"><value>Student and Teacher Pages</value></data>
+  <data name="PrintingBuildingInstructionsOff" xml:space="preserve"><value>Building Instructions Off</value></data>
+  <data name="PrintingSpecificPage" xml:space="preserve"><value>Specific Pages</value></data>
+  <data name="PrintingNoPagesError" xml:space="preserve"><value>There are no pages to print.</value></data>
+  <data name="TooltipMoveSlideUp" xml:space="preserve"><value>Move Slide Up</value></data>
   </root>

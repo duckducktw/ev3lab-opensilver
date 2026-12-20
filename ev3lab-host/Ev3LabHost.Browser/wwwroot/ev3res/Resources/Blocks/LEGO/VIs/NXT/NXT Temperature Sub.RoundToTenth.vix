@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="x" DataType="Single" DefaultTerminalDirection="Output" CallUsage="Recommended" CallDirection="Input" CallIndex="0" />
+            <DataItem Name="Rounded\ to\ tenth" DataType="Single" DefaultTerminalDirection="Input" CallUsage="Recommended" CallDirection="Output" CallIndex="0" />
+            <FrontPanel>
+                <Model:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:x0="http://schemas.microsoft.com/client/2007" x:Name="FrontPanel" />
+            </FrontPanel>
+            <BlockDiagram>
+                <DataAccessor DataItem="x" Id="n1" Bounds="366 182 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w8" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Rounded to tenth" Id="n2" Bounds="541 196 126 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w10" Hotspot="0 0.5" Bounds="0 0 126 14" />
+                </DataAccessor>
+                <Literal Id="n3" Terminals="Out=w13" Bounds="377 161 28 14" Interpretation="Exact" DataType="Single">10</Literal>
+                <Literal Id="n4" Terminals="Out=w9" Bounds="460 201 28 14" Interpretation="Exact" DataType="Int16">10</Literal>
+                <Multiply Id="n5" Terminals="x\*y=w12, y=w8, x=w13" TopLeft="406 158" />
+                <ToWordInteger Id="n6" Terminals="\16bit\ integer=w11, number=w12" TopLeft="450 158" />
+                <Divide Id="n7" Terminals="x\/y=w10, y=w9, x=w11" TopLeft="489 188" />
+                <Wire Id="w8" Joints="N(n1:Value) h(7) v(-5) h(-44) v(-5) N(n5:y)" />
+                <Wire Id="w9" Joints="N(n4:Out) h(0.5) v(1) N(n7:y)" />
+                <Wire Id="w10" Joints="N(n7:x\/y) h(17) v(1) N(n2:Value)" />
+                <Wire Id="w11" Joints="N(n6:\16bit\ integer) h(5.5) v(30) N(n7:x)" />
+                <Wire Id="w12" Joints="N(n5:x\*y) h(9) v(-7) N(n6:number)" />
+                <Wire Id="w13" Joints="N(n3:Out) h(0.5) v(-3) N(n5:x)" />
+            </BlockDiagram>
+            <Icon>
+                <Model:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" Height="56" Width="56" Background="#FFE0E0E0">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                </Model:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

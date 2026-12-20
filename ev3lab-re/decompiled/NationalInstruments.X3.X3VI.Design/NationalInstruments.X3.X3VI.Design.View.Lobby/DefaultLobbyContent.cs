@@ -92,9 +92,18 @@ public partial class DefaultLobbyContent : UserControl, IPartImportsSatisfiedNot
 		}
 		((FrameworkElement)this).DataContext = X3Editor;
 		IEnumerable<string> itemsSource = null;
-		if (Application.Current.IsRunningOutOfBrowser)
+		if (Application.Current.IsRunningOutOfBrowser || OperatingSystem.IsBrowser())
 		{
-			itemsSource = Directory.EnumerateFiles(X3Editor.InternalProjectsRoot, X3Editor.ProjectExtensionPattern, SearchOption.AllDirectories).Concat(Directory.EnumerateFiles(X3Editor.InstalledProjectsRoot, X3Editor.ProjectExtensionPattern, SearchOption.AllDirectories));
+			List<string> templates = new List<string>();
+			if (!string.IsNullOrEmpty(X3Editor.InternalProjectsRoot) && Directory.Exists(X3Editor.InternalProjectsRoot))
+			{
+				templates.AddRange(Directory.EnumerateFiles(X3Editor.InternalProjectsRoot, X3Editor.ProjectExtensionPattern, SearchOption.AllDirectories));
+			}
+			if (!string.IsNullOrEmpty(X3Editor.InstalledProjectsRoot) && Directory.Exists(X3Editor.InstalledProjectsRoot))
+			{
+				templates.AddRange(Directory.EnumerateFiles(X3Editor.InstalledProjectsRoot, X3Editor.ProjectExtensionPattern, SearchOption.AllDirectories));
+			}
+			itemsSource = templates;
 		}
 		((ItemsControl)InstalledList).ItemsSource = itemsSource;
 	}

@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="LayeredSinglePortNumber" DataType="Double" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" AdaptToDiagramType="true" />
+            <DataItem Name="NXTPort" DataType="Byte" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="0" />
+            <DataItem Name="valid\?" DataType="Boolean" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="1" AdaptToDiagramType="true" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="LayeredSinglePortNumber" Id="n1" Bounds="175 175 175 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w7" Hotspot="1 0.5" Bounds="0 0 175 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="NXTPort" Id="n2" Bounds="770 175 77 14">
+                    <Terminal Id="Numeric" Direction="Input" Wire="w8" Hotspot="0 0.5" Bounds="0 0 77 14" />
+                </DataAccessor>
+                <CaseStructure Id="n0" Bounds="399 91 336 231" DataType="Int32" UserSelectorBounds="116.997 0 102.007 14" Selected="D14" Default="D14">
+                    <CaseStructure.Case Id="D13" Bounds="7 7 322 217" Pattern="101">
+                        <Literal Id="n4" Terminals="Out=w5" Bounds="154 77 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <Wire Id="w5" Joints="N(n4:Out) N(b8:D13)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="168 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D13)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D15" Bounds="7 7 322 217" Pattern="1">
+                        <Literal Id="n4" Terminals="Out=w5" Bounds="154 77 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <Wire Id="w5" Joints="N(n4:Out) N(b8:D15)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="168 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D15)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d0" Bounds="7 7 322 217" Pattern="102">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="161 77 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:d0)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="168 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:d0)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D16" Bounds="7 7 322 217" Pattern="2">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="161 77 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:D16)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="168 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D16)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D10" Bounds="7 7 322 217" Pattern="103">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="161 77 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:D10)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="161 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D10)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D17" Bounds="7 7 322 217" Pattern="3">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="161 77 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:D17)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="161 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D17)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D18" Bounds="7 7 322 217" Pattern="104">
+                        <Literal Id="n4" Terminals="Out=w5" Bounds="140 77 28 14" Interpretation="Exact" DataType="Byte">3</Literal>
+                        <Wire Id="w5" Joints="N(n4:Out) N(b8:D18)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="154 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D18)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D19" Bounds="7 7 322 217" Pattern="4">
+                        <Literal Id="n4" Terminals="Out=w5" Bounds="147 77 28 14" Interpretation="Exact" DataType="Byte">3</Literal>
+                        <Wire Id="w5" Joints="N(n4:Out) N(b8:D19)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="154 140 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D19)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D14" Bounds="7 7 322 217" Pattern="Default">
+                        <Literal Id="n4" Terminals="Out=w5" Bounds="147 77 28 14" Interpretation="Exact" DataType="Byte">4</Literal>
+                        <Wire Id="w5" Joints="N(n4:Out) N(b8:D14)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="161 140 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b13:D14)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b3" Terminals="n0=w7, d0, D10, D13, D14, D15, D16, D17, D18, D19" TopLeft="0 84" />
+                    <CaseStructure.Tunnel Id="b8" Terminals="n0=w8, d0=w4, D10=w4, D13=w5, D14=w5, D15=w5, D16=w4, D17=w4, D18=w5, D19=w5" TopLeft="322 84" />
+                    <CaseStructure.Tunnel Id="b13" Terminals="n0=w13, d0=w7, D10=w7, D13=w7, D14=w7, D15=w7, D16=w7, D17=w7, D18=w7, D19=w7" TopLeft="322 147" />
+                </CaseStructure>
+                <Wire Id="w7" Joints="N(n1:Numeric) N(b3:n0)" />
+                <Wire Id="w8" Joints="N(b8:n0) N(n2:Numeric)" />
+                <DataAccessor DataItem="valid?" Id="n12" Bounds="770 238 70 14">
+                    <Terminal Id="Boolean" Direction="Input" Wire="w13" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w13" Joints="N(b13:n0) N(n12:Boolean)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

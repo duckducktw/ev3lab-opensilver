@@ -269,15 +269,16 @@ public class X3Deployment
 			X3Log.DebugLog.Assert(package.BuiltPackageIdentity != null, "Warning: package.BuiltPackageIdentity is null");
 			string text2;
 			string key;
+			string runtimeType = _deviceModel.ConnectedDevice?.RuntimeType ?? "EV3";
 			if (_deploymentType == DeploymentType.Application)
 			{
-				text2 = _deployedPathPrefix + ((_appNameOverride != null) ? _appNameOverride : _projectDeploymentInfo.DeploymentFolderName) + ((_deviceModel.ConnectedDevice.RuntimeType == "NXT") ? ".rxe" : ".rbf");
+				text2 = _deployedPathPrefix + ((_appNameOverride != null) ? _appNameOverride : _projectDeploymentInfo.DeploymentFolderName) + ((runtimeType == "NXT") ? ".rxe" : ".rbf");
 				key = _deployedPathPrefix + package.BuiltPackageIdentity.Name;
 			}
 			else
 			{
 				X3Log.DebugLog.Assert(item.Key.DocumentName != null, "Warning: documentAndSelfOrCompanion.Key.DocumentName is null");
-				if (_deviceModel.ConnectedDevice.RuntimeType == "NXT")
+				if (runtimeType == "NXT")
 				{
 					text2 = Path.GetFileNameWithoutExtension(item.Key.DocumentName) + ".rxe";
 					key = package.BuiltPackageIdentity.Name;
@@ -348,12 +349,13 @@ public class X3Deployment
 				memoryStream.Position = 0L;
 				byte[] array = new byte[memoryStream.Length];
 				memoryStream.Read(array, 0, (int)memoryStream.Length);
-				if (_deviceModel.ConnectedDevice.RuntimeType == "NXT" && item.EndsWith(".rsf", StringComparison.OrdinalIgnoreCase))
+				string rt = _deviceModel.ConnectedDevice?.RuntimeType ?? "EV3";
+				if (rt == "NXT" && item.EndsWith(".rsf", StringComparison.OrdinalIgnoreCase))
 				{
 					string text = item.Remove(item.Length - 4) + ".rso";
 					_brickPathsToBuffers[_deployedPathPrefix + text] = array;
 				}
-				else if (_deviceModel.ConnectedDevice.RuntimeType == "NXT" && item.EndsWith(".rgf", StringComparison.OrdinalIgnoreCase))
+				else if (rt == "NXT" && item.EndsWith(".rgf", StringComparison.OrdinalIgnoreCase))
 				{
 					string text2 = item.Remove(item.Length - 4) + ".ric";
 					byte[] value = RGFhelper.Convert2RIC(array);
@@ -370,6 +372,34 @@ public class X3Deployment
 	private void DownloadFiles()
 	{
 		X3Log.DebugLog.WriteLine("Started downloading files to brick");
+		// OpenSilver/WASM port: when no physical brick is connected in browser, save compiled .rbf/.rxe to MEMFS and report cleanly
+		if (OperatingSystem.IsBrowser() && !_deviceModel.IsDeviceSelected)
+		{
+			const string outRoot = "/LEGO/Projects/Compiled";
+			Directory.CreateDirectory(outRoot);
+			List<string> summary = new List<string>();
+			foreach (KeyValuePair<string, byte[]> kvp in _brickPathsToBuffers)
+			{
+				string rel = kvp.Key.Replace('\\', '/').TrimStart('/');
+				string dest = Path.Combine(outRoot, rel);
+				string dir = Path.GetDirectoryName(dest);
+				if (!string.IsNullOrEmpty(dir))
+				{
+					Directory.CreateDirectory(dir);
+				}
+				File.WriteAllBytes(dest, kvp.Value);
+				string line = $"{rel} ({kvp.Value.Length} bytes)";
+				summary.Add(line);
+				Console.WriteLine("[COMPILE] " + line);
+			}
+			_deviceModel.IsDeploying = false;
+			_deviceModel.RunPending = false;
+			string msg = summary.Count > 0
+				? "Compiled successfully (no physical EV3 brick connected in browser):\n" + string.Join("\n", summary)
+				: "Compilation completed with no output files (no physical EV3 brick connected in browser).";
+			MessageDialog.ShowMessage(msg);
+			return;
+		}
 		if (_deploymentType != DeploymentType.RunSelected)
 		{
 			_deviceModel.IssueQueuedRequest(new CleanProjectDirectoryRequest

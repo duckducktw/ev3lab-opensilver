@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPack>
+<version>1.0.0</version>
+<weight>0.3</weight>
+<title>File</title>
+<OnlyShowForEditorLanguage>en-US</OnlyShowForEditorLanguage>
+<img src="assets/0.png"></img>
+<background src="assets/1.png"></background>
+<toggleColor></toggleColor>
+<preview>
+  <title>File</title>
+  <description>Open a saved project, create a new project or select from a list of recently-opened projects.</description>
+</preview>
+<Categories>
+  <Category>
+  <title>Open Project</title>
+  <preview>
+    <title>Open Project</title>
+    <description>Open a saved project.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Open Project</title>
+    <img src=""></img>
+    <projectPath>projects/fi_Open Project_Open Project.ev3</projectPath>
+
+<tags>
+  <tag type="cmpCaption_Open" category=""></tag>
+</tags>
+    <preview>
+      <title>Open Project</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>New Project</title>
+  <preview>
+    <title>New Project</title>
+    <description>Create a new project containing experiments and programs.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Program</title>
+    <img src=""></img>
+    <projectPath>projects/fi_New Project_Program.ev3</projectPath>
+
+<tags>
+  <tag type="cmpCaption_Programming" category=""></tag>
+</tags>
+    <preview>
+      <title>Program</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Experiment</title>
+    <img src=""></img>
+    <projectPath>projects/fi_New Project_Experiment.ev3</projectPath>
+
+<tags>
+  <tag type="cmpCaption_Experiment" category=""></tag>
+</tags>
+    <preview>
+      <title>Experiment</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Open Recent</title>
+
+<tags>
+  <tag type="cmpCaption_OpenRecent" category=""></tag>
+</tags>
+  <preview>
+    <title>Open Recent</title>
+    <description>Select from a list of recently-opened projects.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+</Categories>
+</ContentPack>

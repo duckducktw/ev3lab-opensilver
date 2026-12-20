@@ -133,7 +133,8 @@ public static class DesignerUIHelpers
 			{
 				Rect hitRect = rectHitTestParameters.HitRect;
 				Rect val4 = val2.TransformBounds(hitRect);
-				enumerable = VisualTreeHelper.FindElementsInHostCoordinates(val4, (UIElement)(object)((reference is UIElement) ? reference : null));
+				// OpenSilver port: VisualTreeHelper.FindElementsInHostCoordinates(Rect, UIElement) is [NotImplemented] and returns empty.
+				enumerable = FindElementsInHostRect(val4, val, rootVisual);
 			}
 		}
 		catch (ArgumentException)
@@ -174,6 +175,49 @@ public static class DesignerUIHelpers
 				{
 					break;
 				}
+			}
+		}
+	}
+
+	// OpenSilver port: visual-tree rect intersection fallback for VisualTreeHelper.FindElementsInHostCoordinates(Rect, UIElement)
+	private static List<UIElement> FindElementsInHostRect(Rect hostRect, UIElement subtree, UIElement rootVisual)
+	{
+		List<UIElement> result = new List<UIElement>();
+		if (subtree == null || rootVisual == null)
+		{
+			return result;
+		}
+		CollectIntersectingElements(subtree, hostRect, rootVisual, result);
+		return result;
+	}
+
+	private static void CollectIntersectingElements(UIElement element, Rect hostRect, UIElement rootVisual, List<UIElement> result)
+	{
+		if (element == null || element.Visibility != Visibility.Visible || !element.IsHitTestVisible)
+		{
+			return;
+		}
+		int childCount = VisualTreeHelper.GetChildrenCount((DependencyObject)(object)element);
+		for (int i = childCount - 1; i >= 0; i--)
+		{
+			if (VisualTreeHelper.GetChild((DependencyObject)(object)element, i) is UIElement child)
+			{
+				CollectIntersectingElements(child, hostRect, rootVisual, result);
+			}
+		}
+		if (element is FrameworkElement fe && fe.ActualWidth > 0.0 && fe.ActualHeight > 0.0)
+		{
+			try
+			{
+				GeneralTransform t = element.TransformToVisual(rootVisual);
+				Rect bounds = t.TransformBounds(new Rect(0.0, 0.0, fe.ActualWidth, fe.ActualHeight));
+				if (bounds.Left <= hostRect.Right && bounds.Right >= hostRect.Left && bounds.Top <= hostRect.Bottom && bounds.Bottom >= hostRect.Top)
+				{
+					result.Add(element);
+				}
+			}
+			catch
+			{
 			}
 		}
 	}

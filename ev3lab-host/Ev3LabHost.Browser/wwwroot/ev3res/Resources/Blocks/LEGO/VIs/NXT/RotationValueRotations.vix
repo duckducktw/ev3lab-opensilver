@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="Rotations" DataType="Single" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="MotorPort" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Rotations" Id="n6" Bounds="770 203 84 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w17" Hotspot="0 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="MotorPort" Id="n9" Bounds="350 196 84 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <Wire Id="w4" Joints="N(n9:Value) N(n22:LayeredSinglePortNumber)" />
+                <Wire Id="w13" Joints="N(n22:NXTPort) N(b29:n11)" />
+                <Wire Id="w14" Joints="N(n22:valid\?) N(b27:n11)" />
+                <Wire Id="w15" Joints="N(b28:n11) N(n14:x)" />
+                <MethodCall Id="n22" Bounds="469 196 56 56" Target="ConvertEV3SinglePortNumberToNXTPort\.vix">
+                    <Terminal Id="LayeredSinglePortNumber" Direction="Input" Wire="w4" DataType="Double" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="NXTPort" Direction="Output" Wire="w13" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                    <Terminal Id="valid\?" Direction="Output" Wire="w14" DataType="Boolean" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                </MethodCall>
+                <CaseStructure Id="n11" Bounds="553 154 126 119" DataType="Boolean" UserSelectorBounds="17.998 0 90.003 14" Selected="D14" Default="D13">
+                    <CaseStructure.Case Id="D13" Bounds="7 7 112 105" Pattern="False">
+                        <Literal Id="n6" Terminals="Out=w7" Bounds="21 56 28 14" Interpretation="Exact" DataType="Int32">0</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) h(7) v(-21) N(b28:D13)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D14" Bounds="7 7 112 105" Pattern="True">
+                        <MethodCall Id="n19" Bounds="35 35 56 56" Target="RotationCore\.vix">
+                            <Terminal Id="port\ in" Direction="Input" Wire="w7" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="Reset" Direction="Input" Wire="w8" DataType="Boolean" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="Degrees" Direction="Output" Wire="w9" DataType="Int32" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                        </MethodCall>
+                        <Wire Id="w8" Joints="N(n7:Out) N(n19:Reset)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n7" Terminals="Out=w8" Bounds="14 49 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                        <Wire Id="w7" Joints="N(b29:D14) N(n19:port\ in)" />
+                        <Wire Id="w9" Joints="N(n19:Degrees) N(b28:D14)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b27" Terminals="n11=w14, D13, D14" TopLeft="0 56" />
+                    <CaseStructure.Tunnel Id="b28" Terminals="n11=w15, D13=w7, D14=w9" TopLeft="112 42" />
+                    <CaseStructure.Tunnel Id="b29" Terminals="n11=w13, D13, D14=w7" TopLeft="0 42" />
+                </CaseStructure>
+                <Divide Id="n14" Terminals="x\/y=w17, y=w16, x=w15" TopLeft="728 196" />
+                <Literal Id="n15" Terminals="Out=w16" Bounds="686 210 35 14" Interpretation="Exact" DataType="Double">360</Literal>
+                <Wire Id="w16" Joints="N(n15:Out) N(n14:y)" />
+                <Wire Id="w17" Joints="N(n14:x\/y) N(n6:Value)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

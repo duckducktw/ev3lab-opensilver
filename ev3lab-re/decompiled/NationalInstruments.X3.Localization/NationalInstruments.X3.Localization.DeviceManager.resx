@@ -27,63 +27,63 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="DeleteAllButton" xml:space="preserve"><value /></data>
-  <data name="TooltipMemoryBrowser" xml:space="preserve"><value /></data>
-  <data name="ProjectsFolderName" xml:space="preserve"><value /></data>
-  <data name="SDCardToggleButton" xml:space="preserve"><value /></data>
-  <data name="TooltipShowWifi" xml:space="preserve"><value /></data>
-  <data name="BrickToggleButton" xml:space="preserve"><value /></data>
-  <data name="GigaByteAbbreviation" xml:space="preserve"><value /></data>
-  <data name="TooltipWirelessSetup" xml:space="preserve"><value /></data>
-  <data name="ApplicationsLabel" xml:space="preserve"><value /></data>
-  <data name="TooltipBrickName" xml:space="preserve"><value /></data>
-  <data name="ConnectionTypeLabel" xml:space="preserve"><value /></data>
-  <data name="TooltipConnect" xml:space="preserve"><value /></data>
-  <data name="ProjectsLabel" xml:space="preserve"><value /></data>
-  <data name="KiloByteAbbreviation" xml:space="preserve"><value /></data>
-  <data name="ImportButton" xml:space="preserve"><value /></data>
-  <data name="TooltipHideWifi" xml:space="preserve"><value /></data>
-  <data name="DeleteButton" xml:space="preserve"><value /></data>
-  <data name="UploadButton" xml:space="preserve"><value /></data>
-  <data name="TooltipRefresh" xml:space="preserve"><value /></data>
-  <data name="DateHeader" xml:space="preserve"><value /></data>
-  <data name="TooltipDisconnect" xml:space="preserve"><value /></data>
-  <data name="TooltipShowUSB" xml:space="preserve"><value /></data>
-  <data name="CopyButton" xml:space="preserve"><value /></data>
-  <data name="MegaByteAbbreviation" xml:space="preserve"><value /></data>
-  <data name="TooltipUpload" xml:space="preserve"><value /></data>
-  <data name="SizeHeader" xml:space="preserve"><value /></data>
-  <data name="TooltipBrickInformation" xml:space="preserve"><value /></data>
-  <data name="TooltipShowBT" xml:space="preserve"><value /></data>
-  <data name="ComputerToggleButton" xml:space="preserve"><value /></data>
-  <data name="TooltipCollapse" xml:space="preserve"><value /></data>
-  <data name="TooltipStop" xml:space="preserve"><value /></data>
-  <data name="TooltipWifi" xml:space="preserve"><value /></data>
-  <data name="NameHeader" xml:space="preserve"><value /></data>
-  <data name="TooltipExpand" xml:space="preserve"><value /></data>
-  <data name="FirmwareLabel" xml:space="preserve"><value /></data>
-  <data name="ApplicationsFolderName" xml:space="preserve"><value /></data>
-  <data name="TooltipMemoryBar" xml:space="preserve"><value /></data>
-  <data name="TooltipHideBT" xml:space="preserve"><value /></data>
-  <data name="TooltipDownload" xml:space="preserve"><value /></data>
-  <data name="ByteAbbreviation" xml:space="preserve"><value /></data>
-  <data name="TooltipDownloadRun" xml:space="preserve"><value /></data>
-  <data name="TooltipNoBrickConnected" xml:space="preserve"><value /></data>
-  <data name="MemoryBrowserWindowTitle" xml:space="preserve"><value /></data>
-  <data name="FreeSpaceLabel" xml:space="preserve"><value /></data>
-  <data name="TooltipBrickLayer" xml:space="preserve"><value /></data>
-  <data name="CloseButton" xml:space="preserve"><value /></data>
-  <data name="TooltipUSB" xml:space="preserve"><value /></data>
-  <data name="DownloadButton" xml:space="preserve"><value /></data>
-  <data name="TooltipPortView" xml:space="preserve"><value /></data>
-  <data name="TooltipPortValue" xml:space="preserve"><value /></data>
-  <data name="TooltipAvailableBricks" xml:space="preserve"><value /></data>
-  <data name="TooltipBatteryLevel" xml:space="preserve"><value /></data>
-  <data name="PasteButton" xml:space="preserve"><value /></data>
-  <data name="TooltipResetValue" xml:space="preserve"><value /></data>
-  <data name="TooltipHideUSB" xml:space="preserve"><value /></data>
-  <data name="TooltipSelectInput" xml:space="preserve"><value /></data>
-  <data name="TooltipBluetooth" xml:space="preserve"><value /></data>
-  <data name="DataLogFileManagerTitle" xml:space="preserve"><value /></data>
-  <data name="TooltipRunSelected" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="DeleteAllButton" xml:space="preserve"><value>Delete All</value></data>
+  <data name="TooltipMemoryBrowser" xml:space="preserve"><value>Open Memory Browser</value></data>
+  <data name="ProjectsFolderName" xml:space="preserve"><value>Projects</value></data>
+  <data name="SDCardToggleButton" xml:space="preserve"><value>SD Card</value></data>
+  <data name="TooltipShowWifi" xml:space="preserve"><value>Show Wi-Fi</value></data>
+  <data name="BrickToggleButton" xml:space="preserve"><value>Brick</value></data>
+  <data name="GigaByteAbbreviation" xml:space="preserve"><value>GB</value></data>
+  <data name="TooltipWirelessSetup" xml:space="preserve"><value>Open Wireless Setup</value></data>
+  <data name="ApplicationsLabel" xml:space="preserve"><value>Applications</value></data>
+  <data name="TooltipBrickName" xml:space="preserve"><value>Brick Name</value></data>
+  <data name="ConnectionTypeLabel" xml:space="preserve"><value>Connection Type:</value></data>
+  <data name="TooltipConnect" xml:space="preserve"><value>Connect</value></data>
+  <data name="ProjectsLabel" xml:space="preserve"><value>Projects</value></data>
+  <data name="KiloByteAbbreviation" xml:space="preserve"><value>KB</value></data>
+  <data name="ImportButton" xml:space="preserve"><value>Import</value></data>
+  <data name="TooltipHideWifi" xml:space="preserve"><value>Hide Wi-Fi</value></data>
+  <data name="DeleteButton" xml:space="preserve"><value>Delete</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Upload</value></data>
+  <data name="TooltipRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="DateHeader" xml:space="preserve"><value>Date</value></data>
+  <data name="TooltipDisconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="TooltipShowUSB" xml:space="preserve"><value>Show USB</value></data>
+  <data name="CopyButton" xml:space="preserve"><value>Copy</value></data>
+  <data name="MegaByteAbbreviation" xml:space="preserve"><value>MB</value></data>
+  <data name="TooltipUpload" xml:space="preserve"><value>Upload</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>Size</value></data>
+  <data name="TooltipBrickInformation" xml:space="preserve"><value>Brick Information</value></data>
+  <data name="TooltipShowBT" xml:space="preserve"><value>Show Bluetooth</value></data>
+  <data name="ComputerToggleButton" xml:space="preserve"><value>Computer</value></data>
+  <data name="TooltipCollapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="TooltipStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="TooltipWifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="NameHeader" xml:space="preserve"><value>Name</value></data>
+  <data name="TooltipExpand" xml:space="preserve"><value>Expand</value></data>
+  <data name="FirmwareLabel" xml:space="preserve"><value>Firmware:</value></data>
+  <data name="ApplicationsFolderName" xml:space="preserve"><value>Applications</value></data>
+  <data name="TooltipMemoryBar" xml:space="preserve"><value>Memory Bar</value></data>
+  <data name="TooltipHideBT" xml:space="preserve"><value>Hide Bluetooth</value></data>
+  <data name="TooltipDownload" xml:space="preserve"><value>Download</value></data>
+  <data name="ByteAbbreviation" xml:space="preserve"><value>B</value></data>
+  <data name="TooltipDownloadRun" xml:space="preserve"><value>Download and Run</value></data>
+  <data name="TooltipNoBrickConnected" xml:space="preserve"><value>No Brick Connected</value></data>
+  <data name="MemoryBrowserWindowTitle" xml:space="preserve"><value>Memory Browser</value></data>
+  <data name="FreeSpaceLabel" xml:space="preserve"><value>Free Space</value></data>
+  <data name="TooltipBrickLayer" xml:space="preserve"><value>Brick Layer</value></data>
+  <data name="CloseButton" xml:space="preserve"><value>Close</value></data>
+  <data name="TooltipUSB" xml:space="preserve"><value>USB</value></data>
+  <data name="DownloadButton" xml:space="preserve"><value>Download</value></data>
+  <data name="TooltipPortView" xml:space="preserve"><value>Port View</value></data>
+  <data name="TooltipPortValue" xml:space="preserve"><value>Port Value</value></data>
+  <data name="TooltipAvailableBricks" xml:space="preserve"><value>Available Bricks</value></data>
+  <data name="TooltipBatteryLevel" xml:space="preserve"><value>Battery Level</value></data>
+  <data name="PasteButton" xml:space="preserve"><value>Paste</value></data>
+  <data name="TooltipResetValue" xml:space="preserve"><value>Reset Value</value></data>
+  <data name="TooltipHideUSB" xml:space="preserve"><value>Hide USB</value></data>
+  <data name="TooltipSelectInput" xml:space="preserve"><value>Select Input</value></data>
+  <data name="TooltipBluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="DataLogFileManagerTitle" xml:space="preserve"><value>Data Log File Manager</value></data>
+  <data name="TooltipRunSelected" xml:space="preserve"><value>Run Selected</value></data>
   </root>

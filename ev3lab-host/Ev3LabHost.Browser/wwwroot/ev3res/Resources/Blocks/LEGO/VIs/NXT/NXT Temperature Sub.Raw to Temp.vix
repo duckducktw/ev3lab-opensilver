@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Upper\ Byte" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="Recommended" CallDirection="Input" CallIndex="0" />
+            <DataItem Name="Lower\ Byte" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="Recommended" CallDirection="Input" CallIndex="1" />
+            <DataItem Name="Deg\ C" DataType="Single" DefaultTerminalDirection="Input" CallUsage="Recommended" CallDirection="Output" CallIndex="0" />
+            <DataItem Name="Deg\ F" DataType="Single" DefaultTerminalDirection="Input" CallUsage="Recommended" CallDirection="Output" CallIndex="1" />
+            <DataItem Name="Raw\ Value" DataType="UInt16" DefaultTerminalDirection="Input" CallUsage="Recommended" CallDirection="Output" CallIndex="2" />
+            <FrontPanel>
+                <Model:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:x0="http://schemas.microsoft.com/client/2007" x:Name="FrontPanel" />
+            </FrontPanel>
+            <BlockDiagram>
+                <Literal Id="n1" Terminals="Out=w40" Bounds="305 354 42 14" Interpretation="Exact" DataType="UInt16">2047</Literal>
+                <DataAccessor DataItem="Deg C" Id="n2" Bounds="919 263 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w29" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Literal Id="n3" Terminals="Out=w39" Bounds="659 367 35 14" Interpretation="Exact" DataType="Single">1.8</Literal>
+                <Literal Id="n4" Terminals="Out=w37" Bounds="712 330 28 14" Interpretation="Exact" DataType="Single">32</Literal>
+                <DataAccessor DataItem="Deg F" Id="n5" Bounds="919 357 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w28" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Literal Id="n6" Terminals="Out=w36" Bounds="15 290 35 14" Interpretation="Exact" DataType="UInt16">256</Literal>
+                <DataAccessor DataItem="Upper Byte" Id="n7" Bounds="-40 258 91 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w33" Hotspot="1 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Lower Byte" Id="n8" Bounds="-40 304 91 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w32" Hotspot="1 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Raw Value" Id="n9" Bounds="324 262 91 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w31" Hotspot="0 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <Multiply Id="n10" Terminals="x\*y=w35, y=w36, x=w33" TopLeft="58 277" />
+                <Add Id="n11" Terminals="x\+y=w34, y=w32, x=w35" TopLeft="98 291" />
+                <WhileLoop Id="n12" Bounds="139 288 128 117" DiagramId="D13">
+                    <WhileLoop.Iteration Id="n1" Terminals="Output=w14" TopLeft="20 49" />
+                    <WhileLoop.Condition ContinueIfTrue="true" Id="n2" Terminals="Input=w12" TopLeft="90 65" />
+                    <Literal Id="n5" Terminals="Out=w13" Bounds="23 74 28 14" Interpretation="Exact" DataType="Int32">3</Literal>
+                    <Literal Id="n6" Terminals="Out=w11" Bounds="44 28 28 14" Interpretation="Exact" DataType="UInt16">2</Literal>
+                    <Divide Id="n7" Terminals="x\/y=w10, y=w11, x=w9" TopLeft="67 4" />
+                    <IsLess Id="n8" Terminals="x\ \&lt;\ y\?=w12, y=w13, x=w14" TopLeft="42 57" />
+                    <Wire Id="w9" Joints="N(b14:i0) h(30) v(-3) N(n7:x)" />
+                    <Wire Id="w10" Joints="N(n7:x\/y) h(6) v(-4) N(b13:D13)" />
+                    <Wire Id="w11" Joints="N(n6:Out) h(-2.5) v(-10) N(n7:y)" />
+                    <Wire Id="w12" Joints="N(n8:x\ \&lt;\ y\?) h(13) v(1) N(n2:Input)" />
+                    <Wire Id="w13" Joints="N(n5:Out) h(-4.5) v(-3) N(n8:y)" />
+                    <Wire Id="w14" Joints="N(n1:Output) h(4) v(8) N(n8:x)" />
+                    <WhileLoop.RightShiftRegister Id="b13" Terminals="n12=w31, D13=w10" TopLeft="114 14" />
+                    <WhileLoop.LeftShiftRegister RightRegister="b13" Id="b14" Terminals="o0=w34, i0=w9" TopLeft="0 14" />
+                </WhileLoop>
+                <IsGreater Id="n16" Terminals="x\ \&gt;\ y\?=w41, y=w40, x=w31" TopLeft="348 323" />
+                <CaseStructure Id="n17" Bounds="395 275 189 132" DataType="Boolean" UserSelectorBounds="48.9466667175293 0 91.1066665649414 22" Selected="D19" Default="D19">
+                    <CaseStructure.Case Id="D19" Bounds="7 7 175 118" Pattern="False">
+                        <Literal Id="n4" Terminals="Out=w8" Bounds="36 82 28 14" Interpretation="Exact" DataType="UInt16">16</Literal>
+                        <Divide Id="n5" Terminals="x\/y=w7, y=w8, x=w6" TopLeft="57 51" />
+                        <Wire Id="w6" Joints="N(b21:D19) h(25) v(29) N(n5:x)" />
+                        <Wire Id="w7" Joints="N(n5:x\/y) h(41.5) v(2) N(b20:D19)" />
+                        <Wire Id="w8" Joints="N(n4:Out) h(-3.5) v(-17) N(n5:y)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D20" Bounds="7 7 175 118" Pattern="True">
+                        <Literal Id="n4" Terminals="Out=w12" Bounds="38 61 28 14" Interpretation="Exact" DataType="UInt16">16</Literal>
+                        <Literal Id="n5" Terminals="Out=w11" Bounds="72 81 28 14" Interpretation="Exact" DataType="UInt16">256</Literal>
+                        <Divide Id="n6" Terminals="x\/y=w10, y=w12, x=w8" TopLeft="67 48" />
+                        <Subtract Id="n7" Terminals="x\-y=w9, y=w11, x=w10" TopLeft="112 55" />
+                        <Wire Id="w8" Joints="N(b21:D20) h(30) v(26) N(n6:x)" />
+                        <Wire Id="w9" Joints="N(n7:x\-y) h(14) v(-2) N(b20:D20)" />
+                        <Wire Id="w10" Joints="N(n6:x\/y) N(n7:x)" />
+                        <Wire Id="w11" Joints="N(n5:Out) h(6) v(-12) N(n7:y)" />
+                        <Wire Id="w12" Joints="N(n4:Out) h(0.5) v(1) N(n6:y)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b17" Terminals="n17=w41, D19, D20" TopLeft="0 58" />
+                    <CaseStructure.Tunnel Id="b20" Terminals="n17=w30, D19=w7, D20=w9" TopLeft="175 67" />
+                    <CaseStructure.Tunnel Id="b21" Terminals="n17=w31, D19=w6, D20=w8" TopLeft="0 29" />
+                </CaseStructure>
+                <MethodCall Id="n23" Bounds="833 255 56 56" Target="NXT\ Temperature\ Sub\.RoundToTenth\.vix">
+                    <Terminal Id="x" Direction="Input" Wire="w30" DataType="Single" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="Rounded\ to\ tenth" Direction="Output" Wire="w29" DataType="Single" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                </MethodCall>
+                <Multiply Id="n24" Terminals="x\*y=w38, y=w39, x=w30" TopLeft="699 354" />
+                <Add Id="n25" Terminals="x\+y=w27, y=w38, x=w37" TopLeft="766 349" />
+                <MethodCall Id="n26" Bounds="835 349 56 56" Target="NXT\ Temperature\ Sub\.RoundToTenth\.vix">
+                    <Terminal Id="x" Direction="Input" Wire="w27" DataType="Single" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="Rounded\ to\ tenth" Direction="Output" Wire="w28" DataType="Single" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                </MethodCall>
+                <Wire Id="w27" Joints="N(n25:x\+y) h(20.5) v(-7) N(n26:x)" />
+                <Wire Id="w28" Joints="N(n26:Rounded\ to\ tenth) h(14) v(8) N(n5:Value)" />
+                <Wire Id="w29" Joints="N(n23:Rounded\ to\ tenth) h(15) v(8) N(n2:Value)" />
+                <Wire Id="w30" Joints="N(b20:n17) h(57.5) h(67) v(-87) N(n23:x) B(1) v(12) N(n24:x)" />
+                <Wire Id="w31" Joints="N(b13:n12) h(28.5) v(-40) N(n9:Value) B(1) h(12) v(21) N(n16:x) B(4) h(23.5) v(2) N(b21:n17)" />
+                <Wire Id="w32" Joints="N(n8:Value) h(7) v(16) h(33) v(-15) N(n11:y)" />
+                <Wire Id="w33" Joints="N(n7:Value) h(7) N(n10:x)" />
+                <Wire Id="w34" Joints="N(n11:x\+y) h(6.5) v(4) N(b14:o0)" />
+                <Wire Id="w35" Joints="N(n10:x\*y) h(6) v(7) N(n11:x)" />
+                <Wire Id="w36" Joints="N(n6:Out) h(4) v(1) N(n10:y)" />
+                <Wire Id="w37" Joints="N(n4:Out) h(19) v(19) N(n25:x)" />
+                <Wire Id="w38" Joints="N(n24:x\*y) h(19.5) v(2) N(n25:y)" />
+                <Wire Id="w39" Joints="N(n3:Out) h(2.5) v(1) N(n24:y)" />
+                <Wire Id="w40" Joints="N(n1:Out) h(0.5) v(-17) N(n16:y)" />
+                <Wire Id="w41" Joints="N(n16:x\ \&gt;\ y\?) h(12) v(3) N(b17:n17)" />
+            </BlockDiagram>
+            <Icon>
+                <Model:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" Height="56" Width="56" Background="#FFE0E0E0">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                </Model:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

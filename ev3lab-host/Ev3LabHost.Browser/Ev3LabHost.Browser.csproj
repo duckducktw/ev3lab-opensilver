@@ -6,6 +6,8 @@
     <OpenSilverDialect>Wpf</OpenSilverDialect>
     <PublishTrimmed>true</PublishTrimmed>
     <WasmEnableSIMD>false</WasmEnableSIMD>
+    <!-- Speed up publish with 2600+ static image files under wwwroot/ev3res -->
+    <BlazorEnableCompression>false</BlazorEnableCompression>
     <!-- Uncomment to enable AOT compilation when publishing -->
     <!--<RunAOTCompilation>true</RunAOTCompilation>-->
   </PropertyGroup>

@@ -115,7 +115,7 @@ public class X3RichTextBox : RichTextBox
 		{
 			base.OnKeyDown(e);
 		}
-		else if ((int)e.Key == 2)
+		else if (e.Key == System.Windows.Input.Key.Tab)
 		{
 			TextSelection selection = ((RichTextBox)this).Selection;
 			Run val = new Run();
@@ -125,17 +125,17 @@ public class X3RichTextBox : RichTextBox
 		}
 		else if ((((int)Keyboard.Modifiers) & 2) == 2)
 		{
-			if ((int)e.Key == 48)
+			if (e.Key == System.Windows.Input.Key.S)
 			{
 				RaiseControlSPressed();
 				e.Handled = true;
 			}
-			else if ((int)e.Key == 55 || (int)e.Key == 54)
+			else if (e.Key == System.Windows.Input.Key.Z || e.Key == System.Windows.Input.Key.Y)
 			{
 				base.OnKeyDown(e);
 				e.Handled = true;
 			}
-			else if ((int)e.Key == 31)
+			else if (e.Key == System.Windows.Input.Key.B)
 			{
 				if (((RichTextBox)this).Selection.GetPropertyValue(Inline.FontWeightProperty) is FontWeight && (FontWeight)((RichTextBox)this).Selection.GetPropertyValue(Inline.FontWeightProperty) == FontWeights.Normal)
 				{
@@ -147,7 +147,7 @@ public class X3RichTextBox : RichTextBox
 				}
 				e.Handled = true;
 			}
-			else if ((int)e.Key == 38)
+			else if (e.Key == System.Windows.Input.Key.I)
 			{
 				if (((RichTextBox)this).Selection.GetPropertyValue(Inline.FontStyleProperty) is FontStyle && (FontStyle)((RichTextBox)this).Selection.GetPropertyValue(Inline.FontStyleProperty) == FontStyles.Normal)
 				{
@@ -159,7 +159,7 @@ public class X3RichTextBox : RichTextBox
 				}
 				e.Handled = true;
 			}
-			else if ((int)e.Key == 50)
+			else if (e.Key == System.Windows.Input.Key.U)
 			{
 				if (((RichTextBox)this).Selection.GetPropertyValue(Inline.TextDecorationsProperty) == null)
 				{
@@ -171,12 +171,12 @@ public class X3RichTextBox : RichTextBox
 				}
 				e.Handled = true;
 			}
-			else if ((int)e.Key == 32 || (int)e.Key == 53)
+			else if (e.Key == System.Windows.Input.Key.C || e.Key == System.Windows.Input.Key.X)
 			{
-				CopyCut((int)e.Key == 53);
+				CopyCut(e.Key == System.Windows.Input.Key.X);
 				e.Handled = true;
 			}
-			else if ((int)e.Key == 51)
+			else if (e.Key == System.Windows.Input.Key.V)
 			{
 				Paste();
 				e.Handled = true;
@@ -186,7 +186,7 @@ public class X3RichTextBox : RichTextBox
 				base.OnKeyDown(e);
 			}
 		}
-		else if ((int)e.Key == 15 || (int)e.Key == 17 || (int)e.Key == 14 || (int)e.Key == 16)
+		else if (e.Key == System.Windows.Input.Key.Up || e.Key == System.Windows.Input.Key.Down || e.Key == System.Windows.Input.Key.Left || e.Key == System.Windows.Input.Key.Right)
 		{
 			base.OnKeyDown(e);
 			e.Handled = true;

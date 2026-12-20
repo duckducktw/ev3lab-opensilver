@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="RawVolume" DataType="Double" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" AdaptToDiagramType="true" />
+            <DataItem Name="Volume" DataType="Double" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="0" AdaptToDiagramType="true" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="RawVolume" Id="n1" Bounds="133 217 98 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w21" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+                <Add Id="n2" Terminals="x\+y=w7, y=w22, x=w21" TopLeft="259 217" />
+                <Literal Id="n4" Terminals="Out=w22" Bounds="203 231 28 14" Interpretation="Exact" DataType="Double">24</Literal>
+                <QuotientAndRemainder Id="n6" Terminals="floor\(x\/y\)=w25, y=w23, x=w7" TopLeft="315 224" />
+                <Wire Id="w7" Joints="N(n2:x\+y) N(n6:x)" />
+                <IsLessOrEqual Id="n8" Terminals="x\ \&lt;\=\ y\?=w13, y=w11, x=w25" TopLeft="378 238" />
+                <Literal Id="n10" Terminals="Out=w11" Bounds="336 252 28 14" Interpretation="Exact" DataType="Double">4</Literal>
+                <Wire Id="w11" Joints="N(n10:Out) h(7) v(14) h(56) v(-7) N(n12:f) B(1) N(n8:y)" />
+                <Select Id="n12" Terminals="s\?\ t\:f=w19, f=w11, s=w13, t=w25" TopLeft="434 231" />
+                <Wire Id="w13" Joints="N(n8:x\ \&lt;\=\ y\?) N(n12:s)" />
+                <DataAccessor DataItem="Volume" Id="n14" Bounds="497 245 70 14">
+                    <Terminal Id="Numeric" Direction="Input" Wire="w19" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w21" Joints="N(n1:Numeric) N(n2:x)" />
+                <Wire Id="w22" Joints="N(n4:Out) h(13) v(21) N(n21:x) B(1) N(n2:y)" />
+                <Wire Id="w23" Joints="N(n21:x\+y) v(-21) N(n6:y)" />
+                <Add Id="n21" Terminals="x\+y=w23, y=w24, x=w22" TopLeft="259 252" />
+                <Literal Id="n22" Terminals="Out=w24" Bounds="203 266 28 14" Interpretation="Exact" DataType="Double">1</Literal>
+                <Wire Id="w24" Joints="N(n22:Out) N(n21:y)" />
+                <Wire Id="w25" Joints="N(n6:floor\(x\/y\)) h(28) v(-14) h(56) v(7) N(n12:t) B(1) N(n8:x)" />
+                <Wire Id="w19" Joints="N(n12:s\?\ t\:f) N(n14:Numeric)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

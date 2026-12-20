@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.7" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="Message\ Title" DataType="String" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" AdaptToDiagramType="true" />
+            <DataItem Name="Receiving\ Brick\ Name" DataType="String" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="1" AdaptToDiagramType="true" />
+            <DataItem Name="SentMessage" DataType="Single" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="2" />
+            <DataItem Name="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="3" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <FlatSequence Id="n17" Bounds="378 231 1561 245">
+                    <FlatSequence.Frame Id="D18" Bounds="7 7 637 231">
+                        <DataAccessor DataItem="Message Title" Id="n1" Bounds="294 133 105 14">
+                            <Terminal Id="String" Direction="Output" Wire="w10" Hotspot="1 0.5" Bounds="0 0 105 14" />
+                        </DataAccessor>
+                        <DataAccessor DataItem="Receiving Brick Name" Id="n2" Bounds="21 56 154 14">
+                            <Terminal Id="String" Direction="Output" Wire="w8" Hotspot="1 0.5" Bounds="0 0 154 14" />
+                        </DataAccessor>
+                        <DataAccessor DataItem="SentMessage" Id="n3" Bounds="392 175 105 14">
+                            <Terminal Id="String" Direction="Output" Wire="w13" Hotspot="1 0.5" Bounds="0 0 105 14" />
+                        </DataAccessor>
+                        <Literal Id="n5" Terminals="Out=w9" Bounds="483 119 28 14" Interpretation="Exact" DataType="SByte">2</Literal>
+                        <Literal Id="n8" Terminals="Out=w11" Bounds="455 147 28 14" Interpretation="Exact" DataType="SByte">3</Literal>
+                        <Literal Id="n14" Terminals="Out=w12" Bounds="455 161 28 14" Interpretation="Exact" DataType="SByte">1</Literal>
+                        <MethodCall Id="n9" Bounds="525 105 28 84" Target="X3\.Lib:PBrickMailboxWriteF">
+                            <Terminal Id="brickName" Direction="Input" Wire="w8" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="hardwareEnum" Direction="Input" Wire="w9" DataType="SByte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="mailboxName" Direction="Input" Wire="w10" DataType="String" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                            <Terminal Id="type" Direction="Input" Wire="w11" DataType="SByte" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                            <Terminal Id="numValues" Direction="Input" Wire="w12" DataType="SByte" Hotspot="0 0.5" Bounds="0 56 14 14" />
+                            <Terminal Id="value" Direction="Input" Wire="w13" DataType="Single" Hotspot="0 0.5" Bounds="0 70 14 14" />
+                        </MethodCall>
+                        <Wire Id="w8" Joints="N(n2:String) h(217) N(b14:D18) B(1) v(49) N(n9:brickName)" />
+                        <Wire Id="w10" Joints="N(n1:String) N(n9:mailboxName)" />
+                        <Wire Id="w13" Joints="N(n3:String) N(n9:value)" />
+                        <Wire Id="w9" Joints="N(n5:Out) N(n9:hardwareEnum)" />
+                        <Wire Id="w11" Joints="N(n8:Out) N(n9:type)" />
+                        <Wire Id="w12" Joints="N(n14:Out) N(n9:numValues)" />
+                    </FlatSequence.Frame>
+                    <FlatSequence.Frame Id="D8" Bounds="651 7 903 231">
+                        <Wire Id="w3" Joints="N(b14:D8) N(b11:n20)" />
+                        <WhileLoop Id="n20" Bounds="35 21 826 154" DiagramId="D21">
+                            <WhileLoop.Iteration Id="n1" TopLeft="7 119" />
+                            <WhileLoop.Condition Id="n2" Terminals="Input=w8" TopLeft="791 119" />
+                            <FlatSequence Id="n42" Bounds="14 14 735 105">
+                                <FlatSequence.Frame Id="D28" Bounds="7 7 595 91">
+                                    <Or Id="n50" Terminals="x\ \.or\.\ y\?=w18, y=w25, x=w17" TopLeft="560 28" />
+                                    <Wire Id="w17" Joints="N(n10:x\ \=\ 0\?) h(144.5) v(14) N(n50:x)" />
+                                    <Wire Id="w8" Joints="N(n15:Value) N(n13:x)" />
+                                    <Wire Id="w9" Joints="N(n5:interruptsSet) N(n13:y)" />
+                                    <Wire Id="w21" Joints="N(n13:x\ \.and\.\ y\?) N(n47:x)" />
+                                    <Wire Id="w25" Joints="N(n47:x\ \&gt;\ 0\?) h(7) v(-14) N(n50:y)" />
+                                    <IsEqualTo0 Id="n10" Terminals="x\ \=\ 0\?=w17, x=w20" TopLeft="385 14" />
+                                    <And Id="n13" Terminals="x\ \.and\.\ y\?=w21, y=w9, x=w8" TopLeft="483 49" />
+                                    <ConfigurableMethodCall Id="n5" Bounds="455 63 20 20" Target="X3\.Lib:GetInterruptGlobal">
+                                        <ConfigurableMethodTerminal ConfiguredValue="X3GlobalInterruptMaster">
+                                            <Terminal Id="name" Direction="Input" DataType="String" Hotspot="0 0.5" Bounds="0 0 0 0" />
+                                        </ConfigurableMethodTerminal>
+                                        <ConfigurableMethodTerminal>
+                                            <Terminal Id="interruptsSet" Direction="Output" Wire="w9" DataType="Int32" Hotspot="1 0.5" Bounds="6 0 14 14" />
+                                        </ConfigurableMethodTerminal>
+                                    </ConfigurableMethodCall>
+                                    <IsGreaterThan0 Id="n47" Terminals="x\ \&gt;\ 0\?=w25, x=w21" TopLeft="525 56" />
+                                    <Wire Id="w18" Joints="N(n50:x\ \.or\.\ y\?) N(b19:D28)" />
+                                    <DataAccessor DataItem="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" Id="n15" Bounds="14 49 427 14">
+                                        <Terminal Id="Value" Direction="Output" Wire="w8" Hotspot="1 0.5" Bounds="0 0 427 14" />
+                                    </DataAccessor>
+                                    <Literal Id="n17" Terminals="Out=w19" Bounds="133 14 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                                    <Wire Id="w19" Joints="N(n17:Out) N(n45:hardware)" />
+                                    <Wire Id="w20" Joints="N(n45:busy) N(n10:x)" />
+                                    <Wire Id="w22" Joints="N(b21:D28) h(63) v(21) N(n45:name)" />
+                                    <MethodCall Id="n45" Bounds="238 14 28 28" Target="X3\.Lib:PBrickComTestDevice">
+                                        <Terminal Id="hardware" Direction="Input" Wire="w19" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                        <Terminal Id="name" Direction="Input" Wire="w22" DataType="String" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                        <Terminal Id="busy" Direction="Output" Wire="w20" DataType="Byte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                    </MethodCall>
+                                </FlatSequence.Frame>
+                                <FlatSequence.Frame Id="D43" Bounds="609 7 119 91">
+                                    <MethodCall Id="n11" Bounds="77 56 28 14" Target="X3\.Lib:PBrickTimerReady">
+                                        <Terminal Id="timer" Direction="Input" Wire="w15" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                    </MethodCall>
+                                    <Wire Id="w13" Joints="N(n14:Out) N(n12:timeToWait)" />
+                                    <Wire Id="w15" Joints="N(n12:timer) h(7) v(0.5) h(-1) v(0.5) N(n11:timer)" />
+                                    <MethodCall Id="n12" Bounds="36 55 28 14" Target="X3\.Lib:PBrickTimerWait">
+                                        <Terminal Id="timeToWait" Direction="Input" Wire="w13" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                        <Terminal Id="timer" Direction="Output" Wire="w15" DataType="Int32" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                    </MethodCall>
+                                    <Literal Id="n14" Terminals="Out=w13" Bounds="8 55 28 14" Interpretation="Exact" DataType="Int32">20</Literal>
+                                    <Wire Id="w8" Joints="N(b19:D43) h(101.5) v(7) N(b20:D43)" />
+                                </FlatSequence.Frame>
+                                <FlatSequence.Tunnel Id="b19" Terminals="D28=w18, D43=w8" TopLeft="598.5 42" />
+                                <FlatSequence.Tunnel Id="b20" Terminals="n42=w8, D43=w8" TopLeft="721 49" />
+                                <FlatSequence.Tunnel Id="b21" Terminals="n42=w10, D28=w22" TopLeft="0 14" />
+                            </FlatSequence>
+                            <Wire Id="w8" Joints="N(b20:n42) h(7) v(56) N(n2:Input)" />
+                            <Wire Id="w10" Joints="N(b11:D21) N(b21:n42)" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b11" Terminals="n20=w3, D21=w10" TopLeft="0 35" />
+                        </WhileLoop>
+                    </FlatSequence.Frame>
+                    <FlatSequence.Tunnel Id="b14" Terminals="D8=w3, D18=w8" TopLeft="640.5 63" />
+                </FlatSequence>
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

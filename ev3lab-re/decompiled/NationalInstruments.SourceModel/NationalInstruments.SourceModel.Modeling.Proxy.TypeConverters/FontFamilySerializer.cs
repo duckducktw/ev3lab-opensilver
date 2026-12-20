@@ -13,6 +13,7 @@ public class FontFamilySerializer : ToStringSerializer<FontFamily>
 {
 	protected override FontFamily StringToType(ITypeDescriptorContext context, CultureInfo culture, string input)
 	{
-		return System.Windows.Media.Fonts.SystemFontFamilies.First((FontFamily family) => family.Source == input);
+		// OpenSilver port: SystemFontFamilies does not include Windows fonts like "Segoe UI"; fall back to new FontFamily(input)
+		return System.Windows.Media.Fonts.SystemFontFamilies.FirstOrDefault((FontFamily family) => family.Source == input) ?? new FontFamily(input);
 	}
 }

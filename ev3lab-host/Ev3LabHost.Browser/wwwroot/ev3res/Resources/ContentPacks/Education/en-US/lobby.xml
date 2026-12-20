@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Lobby>
+<Textdirection>LEFT</Textdirection>
+<LocalizedContent>
+  <Open>Open</Open>
+  <NarrowBy>Narrow By</NarrowBy>
+  <ClearAll>Clear All</ClearAll>
+  <View>View</View>
+  <Search>Search</Search>
+  <UpgradeUrl>http://www.LEGOeducation.us/UpgradeEV3</UpgradeUrl>
+  <Created>Created</Created>
+  <Modified>Modified</Modified>
+  <LastOpened>Last Opened</LastOpened>
+  <Show>Show Only</Show>
+  <FeatureNotSupported>Feature not included!</FeatureNotSupported>
+  <Hide>Hide</Hide>
+</LocalizedContent>
+</Lobby>

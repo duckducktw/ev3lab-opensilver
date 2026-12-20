@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Categories>
+  <Category Name="Animals" DisplayName="동물" />
+  <Category Name="Colors" DisplayName="색상" />
+  <Category Name="Communication" DisplayName="대화" />
+  <Category Name="Expressions" DisplayName="표현" />
+  <Category Name="Information" DisplayName="정보" />
+  <Category Name="Mechanical" DisplayName="기계" />
+  <Category Name="Movements" DisplayName="이동" />
+  <Category Name="Numbers" DisplayName="번호" />
+  <Category Name="System" DisplayName="시스템" />
+</Categories>

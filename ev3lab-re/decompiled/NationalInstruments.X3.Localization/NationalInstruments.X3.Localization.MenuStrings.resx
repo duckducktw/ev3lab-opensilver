@@ -27,51 +27,50 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="FileNewProject" xml:space="preserve"><value /></data>
-  <data name="FileNewProgram" xml:space="preserve"><value /></data>
-  <data name="HeaderTools" xml:space="preserve"><value /></data>
-  <data name="HelpSupport" xml:space="preserve"><value /></data>
-  <data name="ToolsMyBlockBuilder" xml:space="preserve"><value /></data>
-  <data name="HelpShowContextHelp" xml:space="preserve"><value /></data>
-  <data name="CloseDocument" xml:space="preserve"><value /></data>
-  <data name="ToolsViewGraphDuringDataLogging" xml:space="preserve"><value /></data>
-  <data name="HelpAbout" xml:space="preserve"><value /></data>
-  <data name="FilePrint" xml:space="preserve"><value /></data>
-  <data name="ToolsRemoteControl" xml:space="preserve"><value /></data>
-  <data name="HelpShowOverlayHelp" xml:space="preserve"><value /></data>
-  <data name="HelpSoftwareUpdate" xml:space="preserve"><value /></data>
-  <data name="FileNewExperiment" xml:space="preserve"><value /></data>
-  <data name="ToolsRemoveValuesFromDataset" xml:space="preserve"><value /></data>
-  <data name="ToolsDownloadAsApp" xml:space="preserve"><value /></data>
-  <data name="HelpContents" xml:space="preserve"><value /></data>
-  <data name="ToolsEditDatasets" xml:space="preserve"><value /></data>
-  <data name="FileNewExperimentProject" xml:space="preserve"><value /></data>
-  <data name="EditCut" xml:space="preserve"><value /></data>
-  <data name="ToolsFirmwareUpdate" xml:space="preserve"><value /></data>
-  <data name="ToolsPresentPortView" xml:space="preserve"><value /></data>
-  <data name="HeaderHelp" xml:space="preserve"><value /></data>
-  <data name="HeaderFile" xml:space="preserve"><value /></data>
-  <data name="HeaderEdit" xml:space="preserve"><value /></data>
-  <data name="ToolsBlockImportExportWizard" xml:space="preserve"><value /></data>
-  <data name="ToolsImportOnBrickProgram" xml:space="preserve"><value /></data>
-  <data name="ToolsWirelessSetup" xml:space="preserve"><value /></data>
-  <data name="FileOpenProject" xml:space="preserve"><value /></data>
-  <data name="ToolsCreateDataLoggingProgram" xml:space="preserve"><value /></data>
-  <data name="ToolsCalibrateSensors" xml:space="preserve"><value /></data>
-  <data name="FileNewProgrammingProject" xml:space="preserve"><value /></data>
-  <data name="EditUndo" xml:space="preserve"><value /></data>
-  <data name="EditRedo" xml:space="preserve"><value /></data>
-  <data name="EditCopy" xml:space="preserve"><value /></data>
-  <data name="ToolsDataLogFileManager" xml:space="preserve"><value /></data>
-  <data name="FileExit" xml:space="preserve"><value /></data>
-  <data name="HelpGiveFeedback" xml:space="preserve"><value /></data>
-  <data name="EditLanguages" xml:space="preserve"><value /></data>
-  <data name="FileCloseProject" xml:space="preserve"><value /></data>
-  <data name="FileSaveProject" xml:space="preserve"><value /></data>
-  <data name="HelpShowUserGuide" xml:space="preserve"><value /></data>
-  <data name="ToolsSoundEditor" xml:space="preserve"><value /></data>
-  <data name="ToolsImageEditor" xml:space="preserve"><value /></data>
-  <data name="EditPaste" xml:space="preserve"><value /></data>
-  <data name="ToolsMemoryBrowser" xml:space="preserve"><value /></data>
-  <data name="FileSaveProjectAs" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="FileNewProject" xml:space="preserve"><value>New Project</value></data>
+  <data name="FileNewProgram" xml:space="preserve"><value>Add _Program</value></data>
+  <data name="HeaderTools" xml:space="preserve"><value>Tools</value></data>
+  <data name="HelpSupport" xml:space="preserve"><value>Support</value></data>
+  <data name="ToolsMyBlockBuilder" xml:space="preserve"><value>My Block _Builder</value></data>
+  <data name="HelpShowContextHelp" xml:space="preserve"><value>Show Context Help</value></data>
+  <data name="CloseDocument" xml:space="preserve"><value>Close _Document</value></data>
+  <data name="ToolsViewGraphDuringDataLogging" xml:space="preserve"><value>View _Graph during Data Logging</value></data>
+  <data name="HelpAbout" xml:space="preserve"><value>About LEGO® MINDSTORMS® EV3</value></data>
+  <data name="FilePrint" xml:space="preserve"><value>Print</value></data>
+  <data name="ToolsRemoteControl" xml:space="preserve"><value>_Remote Control</value></data>
+  <data name="HelpShowOverlayHelp" xml:space="preserve"><value>Show Overlay Help</value></data>
+  <data name="HelpSoftwareUpdate" xml:space="preserve"><value>Check for Software _Updates</value></data>
+  <data name="FileNewExperiment" xml:space="preserve"><value>Add _Experiment</value></data>
+  <data name="ToolsRemoveValuesFromDataset" xml:space="preserve"><value>Remove _Values from Dataset</value></data>
+  <data name="ToolsDownloadAsApp" xml:space="preserve"><value>_Download as App</value></data>
+  <data name="HelpContents" xml:space="preserve"><value>Show EV3 Help</value></data>
+  <data name="ToolsEditDatasets" xml:space="preserve"><value>E_xport Datasets</value></data>
+  <data name="FileNewExperimentProject" xml:space="preserve"><value>Experiment</value></data>
+  <data name="EditCut" xml:space="preserve"><value>Cut</value></data>
+  <data name="ToolsFirmwareUpdate" xml:space="preserve"><value>_Firmware Update</value></data>
+  <data name="ToolsPresentPortView" xml:space="preserve"><value>Present Port View</value></data>
+  <data name="HeaderHelp" xml:space="preserve"><value>Help</value></data>
+  <data name="HeaderFile" xml:space="preserve"><value>File</value></data>
+  <data name="HeaderEdit" xml:space="preserve"><value>Edit</value></data>
+  <data name="ToolsBlockImportExportWizard" xml:space="preserve"><value>Block _Import</value></data>
+  <data name="ToolsImportOnBrickProgram" xml:space="preserve"><value>Import Brick Program</value></data>
+  <data name="ToolsWirelessSetup" xml:space="preserve"><value>_Wireless Setup</value></data>
+  <data name="FileOpenProject" xml:space="preserve"><value>Open Project...</value></data>
+  <data name="ToolsCreateDataLoggingProgram" xml:space="preserve"><value>_Create Data Logging Program</value></data>
+  <data name="FileNewProgrammingProject" xml:space="preserve"><value>Program</value></data>
+  <data name="EditUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="EditRedo" xml:space="preserve"><value>Redo</value></data>
+  <data name="EditCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="ToolsDataLogFileManager" xml:space="preserve"><value>Data _Log File Manager</value></data>
+  <data name="FileExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="HelpGiveFeedback" xml:space="preserve"><value>Give _Feedback</value></data>
+  <data name="EditLanguages" xml:space="preserve"><value>Change _Language</value></data>
+  <data name="FileCloseProject" xml:space="preserve"><value>Close Project</value></data>
+  <data name="FileSaveProject" xml:space="preserve"><value>Save Project</value></data>
+  <data name="HelpShowUserGuide" xml:space="preserve"><value>Show User Guide</value></data>
+  <data name="ToolsSoundEditor" xml:space="preserve"><value>_Sound Editor</value></data>
+  <data name="ToolsImageEditor" xml:space="preserve"><value>Image _Editor</value></data>
+  <data name="EditPaste" xml:space="preserve"><value>Paste</value></data>
+  <data name="ToolsMemoryBrowser" xml:space="preserve"><value>_Memory Browser</value></data>
+  <data name="FileSaveProjectAs" xml:space="preserve"><value>Save Project As...</value></data>
   </root>

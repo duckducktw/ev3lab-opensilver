@@ -21,7 +21,7 @@ public partial class SpecialTerminalView : UserControl, ICreateTerminalPopup<str
 
 
 
-	private BlockTerminalViewModel ViewModel => (BlockTerminalViewModel)((FrameworkElement)ValueDisplayWrapper).DataContext;
+	private BlockTerminalViewModel ViewModel => ((FrameworkElement)ValueDisplayWrapper).DataContext as BlockTerminalViewModel;
 
 	public ITransactionManager TransactionManager => ViewModel.TransactionManager;
 

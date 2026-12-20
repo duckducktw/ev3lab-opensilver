@@ -1,0 +1,27 @@
+﻿<config>
+  <globals />
+  <defaults>
+    <appId>ev3_desktop_edu</appId>
+    <locale>en-US</locale>
+    <version>1.0.0</version>
+  </defaults>
+  <app-specifics>
+    <availableAppVersion>1.4.0</availableAppVersion>
+    <appUpdateURL>https://education.lego.com/downloads/mindstorms-ev3</appUpdateURL>
+    <availableFirmwareVersion>1.9</availableFirmwareVersion>
+    <firmwareUpdateURL>https://education.lego.com/support/mindstorms-ev3/firmware-update?domainredir=lego.com</firmwareUpdateURL>
+    <minimumVersion>1.2.0</minimumVersion>
+    <minimumVersionText>New features have been added to this app. Please upgrade your app through your store.</minimumVersionText>
+    <killSwitch>0</killSwitch>
+    <killSwitchText>This app is no longer being maintained by The LEGO Group. Please delete it from your device.</killSwitchText>
+    <whatsNewURL>http://www.legoeducation.com</whatsNewURL>
+    <whatsNewUpdateVersion>0</whatsNewUpdateVersion>
+    <whatsNewTeacherOnly>0</whatsNewTeacherOnly>
+    <helpcontents>https://ev3-help-online.api.education.lego.com/Education/en-us</helpcontents>
+    <helpSupport>https://education.lego.com/support</helpSupport>
+    <userGuide>https://le-www-live-s.legocdn.com/ev3/userguide/ev3_userguide_enus.pdf</userGuide>
+    <cookiePolicy>http://lego.com/go/7/cookie</cookiePolicy>
+    <privacyPolicy>http://lego.com/go/7/privacy</privacyPolicy>
+    <launchProblem>http://legoeducation.com/EV3launchissues</launchProblem>
+  </app-specifics>
+</config>

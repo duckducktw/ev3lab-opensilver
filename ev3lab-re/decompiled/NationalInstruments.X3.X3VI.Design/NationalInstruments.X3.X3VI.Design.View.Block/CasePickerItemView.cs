@@ -14,7 +14,7 @@ public partial class CasePickerItemView : UserControl
 {
 
 
-	public CasePickerItemViewModel ViewModel => (CasePickerItemViewModel)((FrameworkElement)this).DataContext;
+	public CasePickerItemViewModel ViewModel => ((FrameworkElement)this).DataContext as CasePickerItemViewModel;
 
 	public CasePickerItemView()
 	{

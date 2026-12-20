@@ -161,11 +161,11 @@ public class VIDocument : SourceFileDocument, ISearchablePresentation, ISkinUpda
 		CommandBindings.Add(new CommandBinding(TopLevelCommand, OnTopLevel, OnUpdateTopLevel));
 		CommandBindings.Add(new CommandBinding(ReentrantExecutionCommand, OnReentrantExecution, OnUpdateReentrantExecution));
 		CommandBindings.Add(new CommandBinding(DeleteSelection, OnDeleteSelection, CanDelete));
-		InputBindings.Add(new InputBinding(DeleteSelection, new KeyGesture((Key)19, (ModifierKeys)0)));
-		InputBindings.Add(new InputBinding(DeleteSelection, new KeyGesture((Key)1, (ModifierKeys)0)));
+		InputBindings.Add(new InputBinding(DeleteSelection, new KeyGesture(Key.Delete, ModifierKeys.None)));
+		InputBindings.Add(new InputBinding(DeleteSelection, new KeyGesture(Key.Back, ModifierKeys.None)));
 		CommandBindings.Add(new CommandBinding(SelectAll, OnSelectAll));
-		InputBindings.Add(new InputBinding(SelectAll, new KeyGesture((Key)30, (ModifierKeys)2)));
-		InputBindings.Add(new InputBinding(SelectAll, new KeyGesture((Key)30, (ModifierKeys)8)));
+		InputBindings.Add(new InputBinding(SelectAll, new KeyGesture(Key.A, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(SelectAll, new KeyGesture(Key.A, ModifierKeys.Windows)));
 	}
 
 	public override void InitializeToEnvoy(Envoy envoy)

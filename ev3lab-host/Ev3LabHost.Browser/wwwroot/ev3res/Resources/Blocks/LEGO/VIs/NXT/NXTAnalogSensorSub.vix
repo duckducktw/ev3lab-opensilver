@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Port" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="SensorType" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="0" />
+            <DataItem Name="SensorMode" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="2" DefaultValue="0" />
+            <DataItem Name="raw" DataType="UInt16" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="scaled" DataType="UInt16" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="1" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Port" Id="n4" Bounds="98 182 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w15" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="SensorType" Id="n6" Bounds="70 238 98 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w7" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+                <Wire Id="w7" Joints="N(n6:Value) N(b18:n0)" />
+                <DataAccessor DataItem="SensorMode" Id="n8" Bounds="70 252 98 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w9" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+                <Wire Id="w9" Joints="N(n8:Value) N(b19:n0)" />
+                <DataAccessor DataItem="raw" Id="n10" Bounds="721 238 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w11" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w11" Joints="N(b20:n0) N(n10:Value)" />
+                <DataAccessor DataItem="scaled" Id="n12" Bounds="721 252 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w13" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w13" Joints="N(b21:n0) N(n12:Value)" />
+                <MethodCall Id="n14" Bounds="196 182 56 56" Target="ConvertEV3SensorPortNumberToNXTPort\.vix">
+                    <Terminal Id="LayeredSinglePortNumber" Direction="Input" Wire="w15" DataType="Double" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="NXTPort" Direction="Output" Wire="w16" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                    <Terminal Id="valid\?" Direction="Output" Wire="w22" DataType="Boolean" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                </MethodCall>
+                <Wire Id="w15" Joints="N(n4:Value) N(n14:LayeredSinglePortNumber)" />
+                <Wire Id="w16" Joints="N(n14:NXTPort) N(b17:n0)" />
+                <CaseStructure Id="n0" Bounds="315 161 322 182" DataType="Boolean" UserSelectorBounds="115.998 0 90.003 14" Selected="d1" Default="d0">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 308 168" Pattern="False">
+                        <Literal Id="n7" Terminals="Out=w8" Bounds="210 70 28 14" Interpretation="Exact" DataType="UInt16">0</Literal>
+                        <Wire Id="w8" Joints="N(n7:Out) h(29) N(b20:d0) B(1) v(14) N(b21:d0)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 308 168" Pattern="True">
+                        <MethodCall Id="n17" Bounds="91 56 56 56" Target="SetTypeAndMode\.vix">
+                            <Terminal Id="Port" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="SensorType" Direction="Input" Wire="w7" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="SensorMode" Direction="Input" Wire="w9" DataType="Byte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                            <Terminal Id="Port\ Out" Direction="Output" Wire="w21" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                            <Terminal Id="Changed\?" Direction="Output" DataType="Boolean" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                        </MethodCall>
+                        <MethodCall Id="n45" Bounds="210 56 28 42" Target="X3\.Lib:NXTGetInValueScaled">
+                            <Terminal Id="port\ in" Direction="Input" Wire="w21" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="port\ out" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                            <Terminal Id="raw" Direction="Output" Wire="w11" DataType="UInt16" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                            <Terminal Id="scaled" Direction="Output" Wire="w13" DataType="UInt16" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                        </MethodCall>
+                        <Wire Id="w5" Joints="N(b17:d1) h(49) v(42) N(n17:Port)" />
+                        <Wire Id="w7" Joints="N(b18:d1) N(n17:SensorType)" />
+                        <Wire Id="w9" Joints="N(b19:d1) N(n17:SensorMode)" />
+                        <Wire Id="w11" Joints="N(n45:raw) N(b20:d1)" />
+                        <Wire Id="w13" Joints="N(n45:scaled) N(b21:d1)" />
+                        <Wire Id="w21" Joints="N(n17:Port\ Out) N(n45:port\ in)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b16" Terminals="n0=w22, d0, d1" TopLeft="0 35" />
+                    <CaseStructure.Tunnel Id="b17" Terminals="n0=w16, d0, d1=w5" TopLeft="0 21" />
+                    <CaseStructure.Tunnel Id="b18" Terminals="n0=w7, d0, d1=w7" TopLeft="0 77" />
+                    <CaseStructure.Tunnel Id="b19" Terminals="n0=w9, d0, d1=w9" TopLeft="0 91" />
+                    <CaseStructure.Tunnel Id="b20" Terminals="n0=w11, d0=w8, d1=w11" TopLeft="308 77" />
+                    <CaseStructure.Tunnel Id="b21" Terminals="n0=w13, d0=w8, d1=w13" TopLeft="308 91" />
+                </CaseStructure>
+                <Wire Id="w22" Joints="N(n14:valid\?) N(b16:n0)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

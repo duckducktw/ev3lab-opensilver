@@ -233,6 +233,22 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 	public Uri GetUriForFileRead(string path)
 	{
 		string text = AbsolutizePath(path);
+		// OpenSilver/WASM port: serve /LEGO/MINDSTORMS EV3/Resources/* over HTTP from wwwroot/ev3res/
+		if (OperatingSystem.IsBrowser())
+		{
+			string baseUri = Environment.GetEnvironmentVariable("EV3_BASE_URI");
+			if (!string.IsNullOrEmpty(baseUri))
+			{
+				string norm = text.Replace('\\', '/');
+				const string rootPrefix = "/LEGO/MINDSTORMS EV3/";
+				if (norm.StartsWith(rootPrefix, StringComparison.OrdinalIgnoreCase))
+				{
+					string rel = norm.Substring(rootPrefix.Length);
+					string encoded = string.Join("/", rel.Split('/').Select(Uri.EscapeDataString));
+					return new Uri(baseUri.TrimEnd('/') + "/ev3res/" + encoded, UriKind.Absolute);
+				}
+			}
+		}
 		text = (Helpers.IsMac ? "file:///" : "file://") + text.Replace(Path.DirectorySeparatorChar, '/');
 		return new Uri(text, UriKind.Absolute);
 	}
@@ -292,6 +308,12 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 			promptComplete(new List<string>());
 			return;
 		}
+		// OpenSilver/WASM port: provide an in-browser MEMFS Save/Open file dialog instead of waiting on desktop SocketServer
+		if (OperatingSystem.IsBrowser())
+		{
+			ShowBrowserStorageDialog(options, promptComplete);
+			return;
+		}
 		_interactionBlocker.StartBlocking();
 		EventHandler<FileDialogFinishedEventArgs> onFileDialogFinished = null;
 		onFileDialogFinished = (object sender, FileDialogFinishedEventArgs fileDialogFinishedArgs) =>
@@ -321,6 +343,150 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 		X3StartPromptForStorageNameRequest x3StartPromptForStorageNameRequest2 = x3StartPromptForStorageNameRequest;
 		x3StartPromptForStorageNameRequest2.Options.InitialDirectory = initialDirectory;
 		IssueRequest(x3StartPromptForStorageNameRequest2, null);
+	}
+
+	private void ShowBrowserStorageDialog(X3PromptForStorageNameOptions options, X3PromptForStorageNameComplete promptComplete)
+	{
+		const string projectsDir = "/LEGO/Projects";
+		Directory.CreateDirectory(projectsDir);
+
+		var win = new System.Windows.Controls.ChildWindow();
+		win.Title = options.PromptForOpen ? "Open Project" : "Save Project";
+		win.Width = 420;
+
+		var root = new System.Windows.Controls.StackPanel { Margin = new Thickness(12) };
+		string defaultExt = ".ev3";
+		if (!string.IsNullOrEmpty(options.Filter))
+		{
+			int starDot = options.Filter.IndexOf("*.");
+			if (starDot >= 0)
+			{
+				int end = options.Filter.IndexOfAny(new[] { ';', '|', ' ', ')' }, starDot);
+				string ext = (end > starDot ? options.Filter.Substring(starDot + 1, end - starDot - 1) : options.Filter.Substring(starDot + 1)).Trim();
+				if (ext.StartsWith(".") && ext.Length > 1 && !ext.Contains("*"))
+				{
+					defaultExt = ext;
+				}
+			}
+		}
+
+		bool completed = false;
+		Action<List<string>> finish = (List<string> files) =>
+		{
+			if (completed) return;
+			completed = true;
+			promptComplete?.Invoke(files);
+		};
+
+		if (options.PromptForOpen)
+		{
+			var label = new System.Windows.Controls.TextBlock
+			{
+				Text = "Saved files in browser workspace (" + projectsDir + "):",
+				Margin = new Thickness(0, 0, 0, 6)
+			};
+			root.Children.Add(label);
+
+			var listBox = new System.Windows.Controls.ListBox { Height = 160, Margin = new Thickness(0, 0, 0, 10) };
+			string[] allFiles = Directory.Exists(projectsDir) ? Directory.GetFiles(projectsDir) : Array.Empty<string>();
+			foreach (string f in allFiles.OrderBy(x => x))
+			{
+				listBox.Items.Add(Path.GetFileName(f));
+			}
+			if (listBox.Items.Count > 0)
+			{
+				listBox.SelectedIndex = 0;
+			}
+			else
+			{
+				root.Children.Add(new System.Windows.Controls.TextBlock
+				{
+					Text = "(No saved projects yet — save a project first.)",
+					Margin = new Thickness(0, 0, 0, 8)
+				});
+			}
+			root.Children.Add(listBox);
+
+			var btnPanel = new System.Windows.Controls.StackPanel
+			{
+				Orientation = System.Windows.Controls.Orientation.Horizontal,
+				HorizontalAlignment = HorizontalAlignment.Right
+			};
+			var openBtn = new System.Windows.Controls.Button { Content = "Open", Width = 80, Margin = new Thickness(0, 0, 8, 0) };
+			var cancelBtn = new System.Windows.Controls.Button { Content = "Cancel", Width = 80 };
+			openBtn.Click += (s, e) =>
+			{
+				string sel = listBox.SelectedItem as string;
+				if (!string.IsNullOrEmpty(sel))
+				{
+					finish(new List<string> { Path.Combine(projectsDir, sel) });
+				}
+				else
+				{
+					finish(new List<string>());
+				}
+				win.Close();
+			};
+			cancelBtn.Click += (s, e) =>
+			{
+				finish(new List<string>());
+				win.Close();
+			};
+			btnPanel.Children.Add(openBtn);
+			btnPanel.Children.Add(cancelBtn);
+			root.Children.Add(btnPanel);
+		}
+		else
+		{
+			var label = new System.Windows.Controls.TextBlock
+			{
+				Text = "File name (saved to " + projectsDir + "):",
+				Margin = new Thickness(0, 0, 0, 6)
+			};
+			root.Children.Add(label);
+
+			string defName = string.IsNullOrWhiteSpace(options.DefaultFileName) ? "Project" + defaultExt : Path.GetFileName(options.DefaultFileName);
+			if (!defName.EndsWith(defaultExt, StringComparison.OrdinalIgnoreCase))
+			{
+				defName += defaultExt;
+			}
+			var tb = new System.Windows.Controls.TextBox { Text = defName, Margin = new Thickness(0, 0, 0, 12) };
+			root.Children.Add(tb);
+
+			var btnPanel = new System.Windows.Controls.StackPanel
+			{
+				Orientation = System.Windows.Controls.Orientation.Horizontal,
+				HorizontalAlignment = HorizontalAlignment.Right
+			};
+			var saveBtn = new System.Windows.Controls.Button { Content = "Save", Width = 80, Margin = new Thickness(0, 0, 8, 0) };
+			var cancelBtn = new System.Windows.Controls.Button { Content = "Cancel", Width = 80 };
+			saveBtn.Click += (s, e) =>
+			{
+				string name = (tb.Text ?? "").Trim();
+				if (string.IsNullOrEmpty(name))
+				{
+					name = "Project" + defaultExt;
+				}
+				if (!name.EndsWith(defaultExt, StringComparison.OrdinalIgnoreCase))
+				{
+					name += defaultExt;
+				}
+				finish(new List<string> { Path.Combine(projectsDir, name) });
+				win.Close();
+			};
+			cancelBtn.Click += (s, e) =>
+			{
+				finish(new List<string>());
+				win.Close();
+			};
+			btnPanel.Children.Add(saveBtn);
+			btnPanel.Children.Add(cancelBtn);
+			root.Children.Add(btnPanel);
+		}
+
+		win.Closed += (s, e) => finish(new List<string>());
+		win.Content = root;
+		win.Show();
 	}
 
 	public string ComputeInitialDirectory(string initialInitialDirectory)

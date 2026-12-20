@@ -368,14 +368,21 @@ public partial class X3DiagramPaletteDesign : UserControl, IWeakEventListener
 		DesignerPalette.SetSelectedPaletteElements(selectedPaletteElements);
 		if (SelectedElements.Count() > 0)
 		{
+			_ignoreMouseDownEvent = MouseHelper.ActiveMouseEvent;
 			RegisterOnAnyMouseLeftButtonDown((Delegate)new MouseButtonEventHandler(OnAnyMouseLeftButtonDown));
 		}
 	}
 
+	private MouseEventArgs _ignoreMouseDownEvent;
+
 	private void OnAnyMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
 	{
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Expected Obj, but got Unknown
+		// OpenSilver port: ignore the same MouseLeftButtonDown event that triggered RegisterOnAnyMouseLeftButtonDown
+		if (object.ReferenceEquals(e, _ignoreMouseDownEvent))
+		{
+			_ignoreMouseDownEvent = null;
+			return;
+		}
 		if (!DocumentEditSite.DoNotUseMe((DependencyObject)(object)this))
 		{
 			IUserInterface exportedValue = DocumentEditSite.GetEditSite((DependencyObject)(object)this).Host.CompositionContainer.GetExportedValue<IUserInterface>();

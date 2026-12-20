@@ -212,12 +212,12 @@ public sealed partial class OnSlideChangedChildWindow : X3ChildWindow
 		//IL_001e: Invalid comparison between Unknown and I4
 		if (sender == _textBoxArg1)
 		{
-			if ((int)((UIElement)_textBoxArg2).Visibility == 1 && (int)e.Key == 3)
+			if ((int)((UIElement)_textBoxArg2).Visibility == 1 && e.Key == System.Windows.Input.Key.Enter)
 			{
 				Finish();
 			}
 		}
-		else if (sender == _textBoxArg2 && (int)e.Key == 3)
+		else if (sender == _textBoxArg2 && e.Key == System.Windows.Input.Key.Enter)
 		{
 			Finish();
 		}

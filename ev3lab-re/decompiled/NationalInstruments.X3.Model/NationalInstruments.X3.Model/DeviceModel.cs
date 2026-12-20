@@ -1122,7 +1122,7 @@ public class DeviceModel : INotifyPropertyChanged, IPartImportsSatisfiedNotifica
 	private void DownloadCore(DeploymentType deployment, string newAppName)
 	{
 		_startDownloadDateTime = DateTime.Now;
-		if (!IsDeviceSelected)
+		if (!IsDeviceSelected && !OperatingSystem.IsBrowser())
 		{
 			RunPending = false;
 		}

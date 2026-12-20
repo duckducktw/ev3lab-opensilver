@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Scaler" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" />
+            <DataItem Name="Scalee" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" />
+            <DataItem Name="Scaled" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Scaler" Id="n1" Bounds="231 70 70 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Scalee" Id="n2" Bounds="231 133 70 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w5" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Multiply Id="n3" Terminals="x\*y=w7, y=w5, x=w4" TopLeft="413 77" />
+                <Wire Id="w4" Joints="N(n1:Numeric) h(7) v(7) N(n3:x)" />
+                <Wire Id="w5" Joints="N(n2:Numeric) h(12) v(-42) N(n3:y)" />
+                <QuotientAndRemainder Id="n6" Terminals="floor\(x\/y\)=w11, y=w9, x=w7" TopLeft="525 112" />
+                <Wire Id="w7" Joints="N(n3:x\*y) h(7) v(28) N(n6:x)" />
+                <Literal Id="n8" Terminals="Out=w9" Bounds="406 133 35 14" Interpretation="Exact" DataType="Int32">100</Literal>
+                <Wire Id="w9" Joints="N(n8:Out) h(42) v(-7) N(n6:y)" />
+                <DataAccessor DataItem="Scaled" Id="n10" Bounds="623 126 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w11" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w11" Joints="N(n6:floor\(x\/y\)) N(n10:Value)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

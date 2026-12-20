@@ -157,6 +157,7 @@ public class CurrentProjectSupport : IProvideProjectDeploymentInfo, IGetCopyrigh
 			select t).ToList();
 		foreach (SourceFileReference item in list)
 		{
+			Console.WriteLine($"[SAVEALL] BeginGetSourceFile: name='{item.Name}' path='{item.StoragePath}' parent='{item.Parent?.GetType().Name}'");
 			item.BeginGetSourceFile(null, null);
 		}
 		EditorHelpers.PerformActionWhenNoLoadsPending(project, () =>
@@ -168,6 +169,7 @@ public class CurrentProjectSupport : IProvideProjectDeploymentInfo, IGetCopyrigh
 			{
 				foreach (SourceFileReference item2 in enumerable)
 				{
+					Console.WriteLine($"[SAVEALL] UNLOADED: name='{item2.Name}' path='{item2.StoragePath}' parent='{item2.Parent?.GetType().Name}' loadsPending={project.LoadsPending}");
 					X3Log.DebugLog.Assert(condition: true, string.Concat(new object[10]
 					{
 						"File: ",

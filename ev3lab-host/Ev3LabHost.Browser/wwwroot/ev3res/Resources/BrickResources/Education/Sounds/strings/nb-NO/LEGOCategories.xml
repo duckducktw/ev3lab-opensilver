@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Categories>
+  <Category Name="Animals" DisplayName="Dyr" />
+  <Category Name="Colors" DisplayName="Farger" />
+  <Category Name="Communication" DisplayName="Kommunikasjon" />
+  <Category Name="Expressions" DisplayName="Uttrykk" />
+  <Category Name="Information" DisplayName="Informasjon" />
+  <Category Name="Mechanical" DisplayName="Mekanisk" />
+  <Category Name="Movements" DisplayName="Bevegelser" />
+  <Category Name="Numbers" DisplayName="Numre" />
+  <Category Name="System" DisplayName="System" />
+</Categories>

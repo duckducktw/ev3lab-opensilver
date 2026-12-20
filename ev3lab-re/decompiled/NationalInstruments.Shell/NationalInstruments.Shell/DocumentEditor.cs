@@ -181,7 +181,7 @@ public partial class DocumentEditor : UserControl, INotifyPropertyChanged, ISign
 		DocumentEditSite.SetEditSite((DependencyObject)(object)this, _editSite);
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(DocumentCommands.NextDocumentEditor, OnNextEditor));
 		// OpenSilver port: Silverlight (Key)63 is Key.F8 (Key.F with ModifierKeys.None throws NotSupportedException)
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DocumentCommands.AutoFitZoom, new KeyGesture(Key.F8, (ModifierKeys)0)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DocumentCommands.AutoFitZoom, new KeyGesture(Key.F8, ModifierKeys.None)));
 		((FrameworkElement)this).Loaded += HandleLoaded;
 		InitializeComponent();
 		PlatformInit();

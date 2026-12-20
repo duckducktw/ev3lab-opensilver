@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Numeric" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" />
+            <DataItem Name="Pow2" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Numeric" Id="n1" Bounds="266 161 77 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w7" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Pow2" Id="n2" Bounds="602 168 70 14">
+                    <Terminal Id="Numeric" Direction="Input" Wire="w8" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <CaseStructure Id="n0" Bounds="420 105 140 140" DataType="Byte" UserSelectorBounds="19.658332824707 0 100.683334350586 14" Selected="d0" Default="D11">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 126 126" Pattern="1">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="70 56 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:d0)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D10" Bounds="7 7 126 126" Pattern="2">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="70 56 28 14" Interpretation="Exact" DataType="Byte">4</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:D10)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D11" Bounds="7 7 126 126" Pattern="Default">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="70 56 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b8:D11)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 126 126" Pattern="0">
+                        <Literal Id="n8" Terminals="Out=w4" Bounds="56 56 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                        <Wire Id="w4" Joints="N(n8:Out) N(b8:d1)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b3" Terminals="n0=w7, d0, d1, D10, D11" TopLeft="0 56" />
+                    <CaseStructure.Tunnel Id="b8" Terminals="n0=w8, d0=w4, d1=w4, D10=w4, D11=w4" TopLeft="126 63" />
+                </CaseStructure>
+                <Wire Id="w7" Joints="N(n1:Numeric) N(b3:n0)" />
+                <Wire Id="w8" Joints="N(b8:n0) N(n2:Numeric)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

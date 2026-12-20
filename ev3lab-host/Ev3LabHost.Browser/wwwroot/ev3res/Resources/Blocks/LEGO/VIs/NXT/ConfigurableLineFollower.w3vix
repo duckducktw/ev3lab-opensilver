@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument Name="ConfigurableLineFollower" IsTopLevel="False" IsReentrant="False" Description="Description" Version="1.0.0.455" OverridingModelDefinitionType="X3VIDocument" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+          <DataItem Name="SequenceIn" DataType="NationalInstruments:LabVIEW:VI:SourceModel:SequenceWire" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="-1" AdaptToDiagramType="True" />
+          <DataItem Name="SequenceOut" DataType="NationalInstruments:LabVIEW:VI:SourceModel:SequenceWire" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="-1" AdaptToDiagramType="True" />
+          <DataItem Name="LightSensor" DataType="SByte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="-1" AdaptToDiagramType="True" />
+            <DataItem Name="LeftMotor" DataType="SByte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="-1" AdaptToDiagramType="True" />
+            <DataItem Name="RightMotor" DataType="SByte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="-1" AdaptToDiagramType="True" />
+            <FrontPanel>
+                <vimodel:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vimodel="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" x:Name="FrontPanel" />
+            </FrontPanel>
+            <BlockDiagram>
+                <Wire Id="w4" Joints="N(n1:Numeric) N(b8:n4)" />
+                <Wire Id="w7" Joints="N(n6:Numeric) N(b10:n4)" />
+                <Wire Id="w10" Joints="N(n19:Numeric) N(b12:n4)" />
+                <WhileLoop Id="n4" Bounds="224 70 385 343" DiagramId="d0">
+                    <Wire Id="w3" Joints="N(n4:Value) h(54) N(n3:Ratio)" />
+                    <Wire Id="w6" Joints="N(n8:Out) v(7) N(n2:Input)" />
+                    <Wire Id="w9" Joints="N(b8:d0) h(14) N(n4:Port)" />
+                    <Wire Id="w11" Joints="N(b10:d0) h(145) v(-65) h(18) v(1.27332999999999) N(n3:LeftMotor)" />
+                    <Wire Id="w13" Joints="N(b12:d0) h(159) v(-76.1799964904785) N(n3:RightMotor)" />
+                    <WhileLoop.Iteration Id="n1" TopLeft="7 308" />
+                    <WhileLoop.Condition ContinueIfTrue="False" Id="n2" Terminals="Input=w6" TopLeft="343 308" />
+                    <ConfigurableMethodCall Id="n3" Bounds="175 56 100 167.639999389648" Target="Move" Expanded="True">
+                        <ConfigurableMethodTerminal ConfiguredValue="0" Hidden="False">
+                            <Terminal Id="LeftMotor" Direction="Input" Wire="w11" DataType="SByte" Hotspot="0 0.5" Bounds="0 100 100 22.5466690063477" />
+                        </ConfigurableMethodTerminal>
+                        <ConfigurableMethodTerminal ConfiguredValue="2" Hidden="False">
+                            <Terminal Id="RightMotor" Direction="Input" Wire="w13" DataType="SByte" Hotspot="0 0.5" Bounds="0 122.546669006348 100 22.5466690063477" />
+                        </ConfigurableMethodTerminal>
+                        <ConfigurableMethodTerminal ConfiguredValue="" Hidden="False">
+                            <Terminal Id="Ratio" Direction="Input" Wire="w3" DataType="SByte" Hotspot="0 0.5" Bounds="0 145.093338012695 100 22.5466613769531" />
+                        </ConfigurableMethodTerminal>
+                    </ConfigurableMethodCall>
+                    <ConfigurableMethodCall Id="n4" Bounds="21 77 100 145.093338012695" Target="LineSensor" Expanded="True">
+                        <ConfigurableMethodTerminal ConfiguredValue="2" Hidden="False">
+                            <Terminal Id="Port" Direction="Input" Wire="w9" DataType="SByte" Hotspot="0 0.5" Bounds="0 100 100 22.5466690063477" />
+                        </ConfigurableMethodTerminal>
+                        <ConfigurableMethodTerminal ConfiguredValue="" Hidden="False">
+                            <Terminal Id="Value" Direction="Output" Wire="w3" DataType="Double" Hotspot="1 0.5" Bounds="0 122.546669006348 100 22.5466690063477" />
+                        </ConfigurableMethodTerminal>
+                    </ConfigurableMethodCall>
+                    <Literal Facade="BooleanConstantFacade" Id="n8" Terminals="Out=w6" Bounds="308 301 28 14" Interpretation="Dynamic" DataType="Boolean">False</Literal>
+                    <WhileLoop.Tunnel AutoIndex="False" Id="b8" Terminals="n4=w4, d0=w9" TopLeft="0 189" />
+                    <WhileLoop.Tunnel AutoIndex="False" Id="b10" Terminals="n4=w7, d0=w11" TopLeft="0 231" />
+                    <WhileLoop.Tunnel AutoIndex="False" Id="b12" Terminals="n4=w10, d0=w13" TopLeft="0 266" />
+                </WhileLoop>
+                <DataAccessor DataItem="LightSensor" Id="n1" Bounds="105 259 70 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="LeftMotor" Id="n6" Bounds="105 301 91 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w7" Hotspot="1 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="RightMotor" Id="n19" Bounds="105 336 98 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w10" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

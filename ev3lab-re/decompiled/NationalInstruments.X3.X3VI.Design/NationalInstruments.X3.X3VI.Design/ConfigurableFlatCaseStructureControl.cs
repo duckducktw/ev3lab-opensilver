@@ -33,7 +33,7 @@ public partial class ConfigurableFlatCaseStructureControl : UserControl, IElemen
 
 	private ConfigurableFlatCaseStructureEditor Editor { get; set; }
 
-	public ConfigurableCaseStructureViewModel ViewModel => (ConfigurableCaseStructureViewModel)((FrameworkElement)this).DataContext;
+	public ConfigurableCaseStructureViewModel ViewModel => ((FrameworkElement)this).DataContext as ConfigurableCaseStructureViewModel;
 
 	public NestedDiagram SelectedDiagram
 	{

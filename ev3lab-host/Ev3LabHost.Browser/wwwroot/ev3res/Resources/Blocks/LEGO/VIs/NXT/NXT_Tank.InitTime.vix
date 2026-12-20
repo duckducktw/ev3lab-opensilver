@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Output\ Port\ Left" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="0" />
+            <DataItem Name="Power\ Left" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="3" DefaultValue="0" />
+            <DataItem Name="Output\ Port\ Right" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="2" />
+            <DataItem Name="Power\ Right" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="4" />
+            <DataItem Name="Port\ Left" DataType="Byte" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="1" DefaultValue="0" />
+            <DataItem Name="Port\ Right" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="2" DefaultValue="0" />
+            <DataItem Name="Motor\ Bits\ Left" DataType="Int32" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="3" />
+            <DataItem Name="Motor\ Bits\ Rights" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="4" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Output Port Left" Id="n4" Bounds="336 196 119 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w28" Hotspot="1 0.5" Bounds="0 0 119 14" />
+                </DataAccessor>
+                <Wire Id="w28" Joints="N(n4:Value) h(20) N(b26:n19) B(1) v(42) N(n25:Left\ Motor\ Port)" />
+                <DataAccessor DataItem="Output Port Right" Id="n26" Bounds="329 210 126 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w36" Hotspot="1 0.5" Bounds="0 0 126 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Power Left" Id="n6" Bounds="406 378 91 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w41" Hotspot="1 0.5" Bounds="0 0 91 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Power Right" Id="n27" Bounds="399 392 98 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w38" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                </DataAccessor>
+                <Wire Id="w41" Joints="N(n6:Value) N(b34:n19)" />
+                <Wire Id="w38" Joints="N(n27:Numeric) N(b35:n19)" />
+                <Wire Id="w36" Joints="N(n26:Numeric) h(7) N(b30:n19) B(1) v(42) N(n25:Right\ Motor\ Port)" />
+                <MethodCall Id="n25" Bounds="497 238 56 56" Target="NXT_Tank\.CreateMotorBits\.vix">
+                    <Terminal Id="Left\ Motor\ Port" Direction="Input" Wire="w28" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="Right\ Motor\ Port" Direction="Input" Wire="w36" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                    <Terminal Id="Motor\ Bits\ Left" Direction="Output" Wire="w45" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                    <Terminal Id="Motor\ Bits\ Right" Direction="Output" Wire="w43" DataType="Byte" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                </MethodCall>
+                <FlatSequence Id="n19" Bounds="658 161 189 266">
+                    <FlatSequence.Frame Id="D42" Bounds="7 7 175 252">
+                        <Wire Id="w3" Joints="N(b26:D42) N(n38:Output\ Port\ left)" />
+                        <Wire Id="w5" Joints="N(b30:D42) N(n38:Output\ Port\ right)" />
+                        <Wire Id="w7" Joints="N(b34:D42) h(21) v(-154) N(n38:Speed\ Left)" />
+                        <Wire Id="w9" Joints="N(b35:D42) h(28) v(-154) N(n38:Speed\ Right)" />
+                        <Wire Id="w13" Joints="N(n38:Output\ Port\ Left) N(b44:D42)" />
+                        <Wire Id="w15" Joints="N(n38:Output\ Port\ Right) N(b45:D42)" />
+                        <Wire Id="w20" Joints="N(b38:D42) N(b40:D42)" />
+                        <Wire Id="w22" Joints="N(b33:D42) N(b41:D42)" />
+                        <Literal Id="n35" Terminals="Out=w36" Bounds="49 84 28 14" Interpretation="Exact" DataType="Int32">0</Literal>
+                        <Wire Id="w36" Joints="N(n35:Out) N(n38:TachoLimit)" />
+                        <MethodCall Id="n38" Bounds="91 28 56 84" Target="NXT_Tank\.MoveCore\.vix">
+                            <Terminal Id="Output\ Port\ left" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="Output\ Port\ right" Direction="Input" Wire="w5" DataType="Int32" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="Speed\ Left" Direction="Input" Wire="w7" DataType="Int32" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                            <Terminal Id="Speed\ Right" Direction="Input" Wire="w9" DataType="Int32" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                            <Terminal Id="TachoLimit" Direction="Input" Wire="w36" DataType="Int32" Hotspot="0 0.5" Bounds="0 56 14 14" />
+                            <Terminal Id="Output\ Port\ Left" Direction="Output" Wire="w13" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                            <Terminal Id="Output\ Port\ Right" Direction="Output" Wire="w15" DataType="Byte" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                        </MethodCall>
+                    </FlatSequence.Frame>
+                    <FlatSequence.Tunnel Id="b26" Terminals="n19=w28, D42=w3" TopLeft="0 35" />
+                    <FlatSequence.Tunnel Id="b30" Terminals="n19=w36, D42=w5" TopLeft="0 49" />
+                    <FlatSequence.Tunnel Id="b34" Terminals="n19=w41, D42=w7" TopLeft="0 217" />
+                    <FlatSequence.Tunnel Id="b35" Terminals="n19=w38, D42=w9" TopLeft="0 231" />
+                    <FlatSequence.Tunnel Id="b44" Terminals="n19=w17, D42=w13" TopLeft="175 35" />
+                    <FlatSequence.Tunnel Id="b45" Terminals="n19=w18, D42=w15" TopLeft="175 49" />
+                    <FlatSequence.Tunnel Id="b46" Terminals="n19=w31, D42" TopLeft="0 77" />
+                    <FlatSequence.Tunnel Id="b32" Terminals="n19=w33, D42" TopLeft="0 133" />
+                    <FlatSequence.Tunnel Id="b33" Terminals="n19=w43, D42=w22" TopLeft="0 203" />
+                    <FlatSequence.Tunnel Id="b38" Terminals="n19=w45, D42=w20" TopLeft="0 189" />
+                    <FlatSequence.Tunnel Id="b40" Terminals="n19=w40, D42=w20" TopLeft="175 189" />
+                    <FlatSequence.Tunnel Id="b41" Terminals="n19=w42, D42=w22" TopLeft="175 203" />
+                </FlatSequence>
+                <DataAccessor DataItem="Port Left" Id="n29" Bounds="861 196 77 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w17" Hotspot="0 0.5" Bounds="0 0 77 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Port Right" Id="n28" Bounds="861 210 84 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w18" Hotspot="0 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <MethodCall Id="n8" Bounds="595 238 56 56" Target="PortSemaphore\.Acquire\.vix">
+                    <Terminal Id="MotorBits" Direction="Input" Wire="w45" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="TookControl\?" Direction="Output" Wire="w31" DataType="Boolean" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                </MethodCall>
+                <MethodCall Id="n30" Bounds="595 294 56 56" Target="PortSemaphore\.Acquire\.vix">
+                    <Terminal Id="MotorBits" Direction="Input" Wire="w43" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="TookControl\?" Direction="Output" Wire="w33" DataType="Boolean" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                </MethodCall>
+                <DataAccessor DataItem="Motor Bits Left" Id="n41" Bounds="861 350 112 14">
+                    <Terminal Id="Numeric" Direction="Input" Wire="w40" Hotspot="0 0.5" Bounds="0 0 112 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Motor Bits Rights" Id="n36" Bounds="861 364 126 14">
+                    <Terminal Id="Numeric" Direction="Input" Wire="w42" Hotspot="0 0.5" Bounds="0 0 126 14" />
+                </DataAccessor>
+                <Wire Id="w45" Joints="N(n25:Motor\ Bits\ Left) h(21) v(112) N(b38:n19) B(1) N(n8:MotorBits)" />
+                <Wire Id="w43" Joints="N(n25:Motor\ Bits\ Right) h(8) v(112) N(b33:n19) B(1) h(27) v(42) N(n30:MotorBits)" />
+                <Wire Id="w42" Joints="N(b41:n19) N(n36:Numeric)" />
+                <Wire Id="w40" Joints="N(b40:n19) N(n41:Numeric)" />
+                <Wire Id="w33" Joints="N(n30:TookControl\?) N(b32:n19)" />
+                <Wire Id="w31" Joints="N(n8:TookControl\?) N(b46:n19)" />
+                <Wire Id="w18" Joints="N(b45:n19) N(n28:Value)" />
+                <Wire Id="w17" Joints="N(b44:n19) N(n29:Value)" />
+            </BlockDiagram>
+            <Icon>
+                <Model:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Height="112" Width="56">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                    <Model:IconPanel.Background>
+                        <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                            <ation:LinearGradientBrush.Transform>
+                                <ation:MatrixTransform />
+                            </ation:LinearGradientBrush.Transform>
+                            <ation:LinearGradientBrush.RelativeTransform>
+                                <ation:MatrixTransform />
+                            </ation:LinearGradientBrush.RelativeTransform>
+                            <ation:GradientStop Color="#FFF6F5C6" />
+                            <ation:GradientStop Color="#FFFFFFFE" Offset="0.25" />
+                            <ation:GradientStop Color="#FFF6F5C6" Offset="1" />
+                        </ation:LinearGradientBrush>
+                    </Model:IconPanel.Background>
+                    <ation:Rectangle x:Name="Template" Width="NaN" Height="NaN" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0, 13, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Fill="#00FFFFFF" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                    </ation:Rectangle>
+                    <ation:Rectangle x:Name="Template2" Width="NaN" Height="14" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <ation:Rectangle.Fill>
+                            <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <ation:LinearGradientBrush.Transform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.Transform>
+                                <ation:LinearGradientBrush.RelativeTransform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.RelativeTransform>
+                                <ation:GradientStop Color="#FFFFFFFF" />
+                                <ation:GradientStop Color="#FFD5EAEA" Offset="1" />
+                            </ation:LinearGradientBrush>
+                        </ation:Rectangle.Fill>
+                    </ation:Rectangle>
+                    <ation:TextBlock x:Name="Template3" Width="NaN" Height="NaN" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, -0.100000001490116, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Text="SubVI" FontFamily="Portable User Interface" FontSize="10" FontWeight="Normal" Foreground="#FF000000">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </Model:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

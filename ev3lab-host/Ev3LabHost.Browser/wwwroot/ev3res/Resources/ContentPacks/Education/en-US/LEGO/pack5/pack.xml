@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ContentPack>
+<version>1.0.0</version>
+<weight>0.0</weight>
+<title>Model Expansion Set</title>
+<OnlyShowForEditorLanguage>en-US</OnlyShowForEditorLanguage>
+<img src="assets/0.png"></img>
+<background src="assets/1.png"></background>
+<toggleColor></toggleColor>
+
+<tags>
+<tag type="CP" category="Content Pack">Model Expansion Set</tag>
+</tags>
+<preview>
+  <title>Model Expansion Set</title>
+  <img src="assets/2.png"></img>
+  <description>These models combine the Core Set and the Expansion Set, allowing you to build bigger models with more complex functions.</description>
+</preview>
+<Categories>
+ <Category>
+ <title>Model Instructions</title>
+  <preview>
+    <title>Model Instructions</title>
+    <img src="assets/3.png"></img>
+    <description>These big and complex models are designed to inspire you and to push the limit of your LEGO® MINDSTORMS® EV3 projects.</description>
+  </preview>
+ <Projects>
+   <Project>
+ <title>Tank Bot</title>
+   <img src=""></img>
+   <projectPath>projects/mes_Model Instructions_Tank Bot.ev3</projectPath>
+
+<tags>
+<tag type="CP" category="Content Packs">Model Expansion Set</tag>
+<tag type=" HW" category="Hardware">Large Motor</tag>
+<tag type=" HW" category="Hardware">Gyro Sensor</tag>
+<tag type=" SW" category="Software">Switch Block</tag>
+<tag type=" SW" category="Software">Loop Block</tag>
+<tag type=" SW" category="Software">Variable Block</tag>
+<tag type=" SW" category="Software">Wait Block</tag>
+<tag type=" SW" category="Software">Gyro Sensor Block</tag>
+<tag type=" SW" category="Software">Display Block</tag>
+<tag type=" SW" category="Software">Sound Block</tag>
+<tag type=" SW" category="Software">Logic Block</tag>
+<tag type=" SW" category="Software">Move Tank Block</tag>
+<tag type=" BI" category="Building Instructions">Tank Bot</tag>
+</tags>
+    <preview>
+      <title>Tank Bot</title>
+    </preview>
+</Project>
+   <Project>
+ <title>Znap</title>
+   <img src=""></img>
+   <projectPath>projects/mes_Model Instructions_Znap.ev3</projectPath>
+
+<tags>
+<tag type="CP" category="Content Packs">Model Expansion Set</tag>
+<tag type=" HW" category="Hardware">Large Motor</tag>
+<tag type=" HW" category="Hardware">Medium Motor</tag>
+<tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+<tag type=" SW" category="Software">Variable Block</tag>
+<tag type=" SW" category="Software">Loop Block</tag>
+<tag type=" SW" category="Software">Switch Block</tag>
+<tag type=" SW" category="Software">Sound Block</tag>
+<tag type=" SW" category="Software">My Block</tag>
+<tag type=" SW" category="Software">Math Block</tag>
+<tag type=" SW" category="Software">Random Block</tag>
+<tag type=" SW" category="Software">Medium Motor Block</tag>
+<tag type=" SW" category="Software">Move Tank Block</tag>
+<tag type=" SW" category="Software">Wait Block</tag>
+<tag type=" SW" category="Software">Timer Block</tag>
+<tag type=" BI" category="Building Instructions">Znap</tag>
+</tags>
+    <preview>
+      <title>Znap</title>
+    </preview>
+</Project>
+   <Project>
+ <title>Stairclimber</title>
+   <img src=""></img>
+   <projectPath>projects/mes_Model Instructions_Stairclimber.ev3</projectPath>
+
+<tags>
+<tag type="CP" category="Content Packs">Model Expansion Set</tag>
+<tag type=" HW" category="Hardware">Large Motor</tag>
+<tag type=" HW" category="Hardware">Medium Motor</tag>
+<tag type=" HW" category="Hardware">Touch Sensor</tag>
+<tag type=" HW" category="Hardware">Gyro Sensor</tag>
+<tag type=" SW" category="Software">Variable Block</tag>
+<tag type=" SW" category="Software">Loop Block</tag>
+<tag type=" SW" category="Software">Switch Block</tag>
+<tag type=" SW" category="Software">Display Block</tag>
+<tag type=" SW" category="Software">My Block</tag>
+<tag type=" SW" category="Software">Compare Block</tag>
+<tag type=" SW" category="Software">Math Block</tag>
+<tag type=" SW" category="Software">Motor Rotation Block</tag>
+<tag type=" SW" category="Software">Wait Block</tag>
+<tag type=" BI" category="Building Instructions">Stair Climber</tag>
+</tags>
+    <preview>
+      <title>Stairclimber</title>
+    </preview>
+</Project>
+   <Project>
+ <title>Elephant</title>
+   <img src=""></img>
+   <projectPath>projects/mes_Model Instructions_Elephant.ev3</projectPath>
+
+<tags>
+<tag type="CP" category="Content Packs">Model Expansion Set</tag>
+<tag type=" HW" category="Hardware">Large Motor</tag>
+<tag type=" HW" category="Hardware">Medium Motor</tag>
+<tag type=" HW" category="Hardware">Touch Sensor</tag>
+<tag type=" HW" category="Hardware">Color Sensor</tag>
+<tag type=" SW" category="Software">Variable Block</tag>
+<tag type=" SW" category="Software">Loop Block</tag>
+<tag type=" SW" category="Software">Switch Block</tag>
+<tag type=" SW" category="Software">Sound Block</tag>
+<tag type=" SW" category="Software">My Block</tag>
+<tag type=" SW" category="Software">Compare Block</tag>
+<tag type=" SW" category="Software">Math Block</tag>
+<tag type=" SW" category="Software">MMotor Rotation Block/tag>
+<tag type=" SW" category="Software">Large Motor Block</tag>
+<tag type=" SW" category="Software">Medium Motor Block</tag>
+<tag type=" SW" category="Software">Wait Block</tag>
+<tag type=" BI" category="Building Instructions">Elephant</tag>
+</tags>
+    <preview>
+      <title>Elephant</title>
+    </preview>
+</Project>
+   <Project>
+ <title>Spinner Factory</title>
+   <img src=""></img>
+   <projectPath>projects/mes_Model Instructions_Spinner Factory.ev3</projectPath>
+
+<tags>
+<tag type="CP" category="Content Packs">Model Expansion Set</tag>
+<tag type=" HW" category="Hardware">Large Motor</tag>
+<tag type=" HW" category="Hardware">Medium Motor</tag>
+<tag type=" HW" category="Hardware">Touch Sensor</tag>
+<tag type=" HW" category="Hardware">Color Sensor</tag>
+<tag type=" SW" category="Software">Variable Block</tag>
+<tag type=" SW" category="Software">Loop Block</tag>
+<tag type=" SW" category="Software">Switch Block</tag>
+<tag type=" SW" category="Software">Display Block</tag>
+<tag type=" SW" category="Software">Sound Block</tag>
+<tag type=" SW" category="Software">My Block</tag>
+<tag type=" SW" category="Software">Compare Block</tag>
+<tag type=" SW" category="Software">Logic Operations Block</tag>
+<tag type=" SW" category="Software">Math Block</tag>
+<tag type=" SW" category="Software">Random Block</tag>
+<tag type=" SW" category="Software">Motor Rotation Block</tag>
+<tag type=" SW" category="Software">Large Motor Block</tag>
+<tag type=" SW" category="Software">Medium Motor Block</tag>
+<tag type=" SW" category="Software">Color Sensor Block</tag>
+<tag type=" SW" category="Software">Touch Sensor Block</tag>
+<tag type=" SW" category="Software">Brick Status Light Block</tag>
+<tag type=" SW" category="Software">Wait Block</tag>
+<tag type=" SW" category="Software">Timer Block</tag>
+<tag type=" BI" category="Building Instructions">Znap </tag>
+</tags>
+    <preview>
+      <title>Spinner Factory</title>
+    </preview>
+</Project>
+   <Project>
+ <title>Remote Control</title>
+   <img src=""></img>
+   <projectPath>projects/mes_Model Instructions_Remote Control.ev3</projectPath>
+
+<tags>
+<tag type="CP" category="Content Packs">Model Expansion Set</tag>
+<tag type=" HW" category="Hardware">Large Motor</tag>
+<tag type=" HW" category="Hardware">Medium Motor</tag>
+<tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+<tag type=" SW" category="Software">Variable Block</tag>
+<tag type=" SW" category="Software">Loop Block</tag>
+<tag type=" SW" category="Software">Switch Block</tag>
+<tag type="SW"  category="Software">Display Block</tag>
+<tag type=" SW" category="Software">Sound Block</tag>
+<tag type=" SW" category="Software">My Block</tag>
+<tag type=" SW" category="Software">Compare Block</tag>
+<tag type=" SW" category="Software">Logic Operations Block</tag>
+<tag type=" SW" category="Software">Math Block</tag>
+<tag type=" SW" category="Software">Random Block</tag>
+<tag type=" SW" category="Software">Motor Rotation Block</tag>
+<tag type=" SW" category="Software">Large Motor Block</tag>
+<tag type=" SW" category="Software">Medium Motor Block</tag>
+<tag type=" SW" category="Software">Color Sensor Block</tag>
+<tag type=" SW" category="Software">Touch Sensor Block</tag>
+<tag type=" SW" category="Software">Brick Status Light Block</tag>
+<tag type=" SW" category="Software">Wait Block</tag>
+<tag type=" SW" category="Software">Timer Block</tag>
+<tag type=" BI" category="Building Instructions">Znap </tag>
+</tags>
+    <preview>
+      <title>Remote Control</title>
+    </preview>
+</Project>
+ </Projects>
+  </Category>
+ <Category>
+ <title>LEGO® Element Survey</title>
+
+<attachments>
+<attachment src="attachments/0.pdf" desc="LEGO® Element Survey 45560" index="1"></attachment>
+</attachments>
+  <preview>
+    <title>LEGO® Element Survey</title>
+    <img src="assets/4.png"></img>
+    <description>Click the file below to view a complete list of the LEGO elements available in the 45560 Expansion Set.</description>
+  </preview>
+ <Projects>
+ </Projects>
+  </Category>
+</Categories>
+</ContentPack>

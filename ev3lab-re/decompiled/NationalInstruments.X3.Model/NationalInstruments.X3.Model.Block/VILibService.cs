@@ -33,7 +33,7 @@ public class VILibService : IVILibService, IPartImportsSatisfiedNotification
 
 	public void OnImportsSatisfied()
 	{
-		if (!Application.Current.IsRunningOutOfBrowser)
+		if (!Application.Current.IsRunningOutOfBrowser && !OperatingSystem.IsBrowser())
 		{
 			return;
 		}
@@ -91,7 +91,7 @@ public class VILibService : IVILibService, IPartImportsSatisfiedNotification
 			return null;
 		}
 		string text2 = target.ToString();
-		if (Application.Current.IsRunningOutOfBrowser)
+		if (Application.Current.IsRunningOutOfBrowser || OperatingSystem.IsBrowser())
 		{
 			Dictionary<string, string> dictionary = _targetToDictionary[text];
 			if (dictionary.ContainsKey(text2))

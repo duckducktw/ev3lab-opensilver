@@ -68,6 +68,7 @@ public static class PlatformClipboard
 
 	private static bool ShouldUseInternalClipboard()
 	{
-		return InternalOnly;
+		// OpenSilver/WASM port: browser clipboard read is async/permission-gated; use in-memory clipboard
+		return InternalOnly || System.OperatingSystem.IsBrowser();
 	}
 }

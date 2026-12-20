@@ -144,32 +144,32 @@ public class X3VIDiagramControl : VIDiagramControl
 		//IL_00d2: Invalid comparison between Unknown and I4
 		if ((int)Keyboard.Modifiers == 0)
 		{
-			if ((int)e.Key == 21 && !IsATextBoxFocused())
+			if (e.Key == System.Windows.Input.Key.D1 && !IsATextBoxFocused())
 			{
 				X3StudioWindow x3StudioWindow = VisualTreeWalker.FindAncestorOrSelfOfType<X3StudioWindow>((DependencyObject)(object)this);
 				x3StudioWindow.Palette.GoToPalette(PaletteType.Action);
 			}
-			else if ((int)e.Key == 22 && !IsATextBoxFocused())
+			else if (e.Key == System.Windows.Input.Key.D2 && !IsATextBoxFocused())
 			{
 				X3StudioWindow x3StudioWindow2 = VisualTreeWalker.FindAncestorOrSelfOfType<X3StudioWindow>((DependencyObject)(object)this);
 				x3StudioWindow2.Palette.GoToPalette(PaletteType.Flow);
 			}
-			else if ((int)e.Key == 23 && !IsATextBoxFocused())
+			else if (e.Key == System.Windows.Input.Key.D3 && !IsATextBoxFocused())
 			{
 				X3StudioWindow x3StudioWindow3 = VisualTreeWalker.FindAncestorOrSelfOfType<X3StudioWindow>((DependencyObject)(object)this);
 				x3StudioWindow3.Palette.GoToPalette(PaletteType.Sensor);
 			}
-			else if ((int)e.Key == 24 && !IsATextBoxFocused())
+			else if (e.Key == System.Windows.Input.Key.D4 && !IsATextBoxFocused())
 			{
 				X3StudioWindow x3StudioWindow4 = VisualTreeWalker.FindAncestorOrSelfOfType<X3StudioWindow>((DependencyObject)(object)this);
 				x3StudioWindow4.Palette.GoToPalette(PaletteType.Data);
 			}
-			else if ((int)e.Key == 25 && !IsATextBoxFocused())
+			else if (e.Key == System.Windows.Input.Key.D5 && !IsATextBoxFocused())
 			{
 				X3StudioWindow x3StudioWindow5 = VisualTreeWalker.FindAncestorOrSelfOfType<X3StudioWindow>((DependencyObject)(object)this);
 				x3StudioWindow5.Palette.GoToPalette(PaletteType.Advanced);
 			}
-			else if ((int)e.Key == 26 && !IsATextBoxFocused())
+			else if (e.Key == System.Windows.Input.Key.D6 && !IsATextBoxFocused())
 			{
 				X3StudioWindow x3StudioWindow6 = VisualTreeWalker.FindAncestorOrSelfOfType<X3StudioWindow>((DependencyObject)(object)this);
 				x3StudioWindow6.Palette.GoToPalette(PaletteType.MyBlock);

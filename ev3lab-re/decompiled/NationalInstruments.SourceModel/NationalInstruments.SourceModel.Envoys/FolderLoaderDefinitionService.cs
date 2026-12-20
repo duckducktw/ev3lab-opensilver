@@ -102,7 +102,7 @@ public class FolderLoaderDefinitionService : ProjectService, ILoaderDefinitionSe
 				OpenReadStream(tryPath, AssociatedItem.Project.Host.Dispatcher, (Stream s, Exception e) =>
 				{
 					_outstandingStreams.Remove(tryPath);
-					if (e == null && AssociatedItem != null && AssociatedItem.Project != null && !AssociatedItem.Project.IsClosed && AssociatedItem.TransactionManager != null && !ChildItemWithPathExists(tryPath))
+					if (s != null && e == null && AssociatedItem != null && AssociatedItem.Project != null && !AssociatedItem.Project.IsClosed && AssociatedItem.TransactionManager != null && !ChildItemWithPathExists(tryPath))
 					{
 						using (IActiveTransaction activeTransaction = AssociatedItem.TransactionManager.BeginTransaction("Add project document", TransactionPurpose.UserNonDirtying))
 						{

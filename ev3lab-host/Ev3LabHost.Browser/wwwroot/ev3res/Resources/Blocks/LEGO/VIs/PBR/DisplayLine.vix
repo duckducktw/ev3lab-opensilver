@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.9" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="X1" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="50" />
+            <DataItem Name="Y1" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="2" DefaultValue="20" />
+            <DataItem Name="X2" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="3" DefaultValue="130" />
+            <DataItem Name="Y2" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="4" DefaultValue="100" />
+            <DataItem Name="Invert\ Color" DataType="Boolean" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="5" AdaptToDiagramType="true" DefaultValue="False" />
+            <DataItem Name="Clear\ Screen" DataType="Boolean" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" AdaptToDiagramType="true" DefaultValue="True" />
+            <DataItem Name="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="7" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:nidesigner="NationalInstruments.Designer" xmlns:leans="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Booleans" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:erics="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480">
+                    <leans:PowerSwitch x:Name="InvertColor" nidesigner:Name="Invert\ Color" Width="58" Height="58" ClickMode="Press" MinWidth="16" MinHeight="16" Value="{Binding Path=Invert\ Color, Mode=TwoWay}" TabIndex="2" Margin="0" ation:Canvas.Left="106" ation:Canvas.Top="81">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </leans:PowerSwitch>
+                    <ation:TextBlock x:Name="Label" Text="Invert Color" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="106" ation:Canvas.Top="61" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="InvertColor" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:SingleNumericTextBox x:Name="X1" Width="69" Height="22" Value="{Binding Path=X1, Mode=TwoWay}" TabIndex="4" Margin="0" ation:Canvas.Left="259.5" ation:Canvas.Top="75">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label2" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label2" Text="X1" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="259.5" ation:Canvas.Top="55" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="X1" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:SingleNumericTextBox x:Name="Y1" Width="69" Height="22" Value="{Binding Path=Y1, Mode=TwoWay}" TabIndex="6" Margin="0" ation:Canvas.Left="259.5" ation:Canvas.Top="131">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label3" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label3" Text="Y1" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="259.5" ation:Canvas.Top="111" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="Y1" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:SingleNumericTextBox x:Name="X2" Width="69" Height="22" Value="{Binding Path=X2, Mode=TwoWay}" TabIndex="8" Margin="0" ation:Canvas.Left="259.5" ation:Canvas.Top="194">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label4" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label4" Text="X2" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="259.5" ation:Canvas.Top="174" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="X2" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:SingleNumericTextBox x:Name="Y2" Width="69" Height="22" Value="{Binding Path=Y2, Mode=TwoWay}" TabIndex="10" Margin="0" ation:Canvas.Left="259.5" ation:Canvas.Top="269">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label5" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label5" Text="Y2" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="259.5" ation:Canvas.Top="249" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="Y2" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <leans:PowerSwitch x:Name="ClearScreen" nidesigner:Name="Clear\ Screen" Width="58" Height="58" ClickMode="Press" MinWidth="16" MinHeight="16" Value="{Binding Path=Clear\ Screen, Mode=TwoWay}" TabIndex="12" Margin="0" ation:Canvas.Left="114" ation:Canvas.Top="179">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label6" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </leans:PowerSwitch>
+                    <ation:TextBlock x:Name="Label6" Text="Clear Screen" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="114" ation:Canvas.Top="159" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="ClearScreen" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </fpruntime:FrontPanelCanvas>
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <CaseStructure Id="n0" Bounds="168 175 1323 441" DataType="Boolean" UserSelectorBounds="616.498 0 90.003 14" Selected="d1">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 1309 427" Pattern="True" />
+                    <CaseStructure.Case Id="d1" Bounds="7 7 1309 427" Pattern="False">
+                        <FlatSequence Id="n5" Bounds="35 42 1197 315">
+                            <FlatSequence.Frame Id="D4" Bounds="7 7 497 301">
+                                <CaseStructure Id="n0" Bounds="189 35 112 98" DataType="Boolean" UserSelectorBounds="10.998 0 90.003 14" Selected="d0" Default="d0">
+                                    <CaseStructure.Case Id="d0" Bounds="7 7 98 84" Pattern="False">
+                                        <Literal Id="n4" Terminals="Out=w5" Bounds="42 28 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                                        <Wire Id="w5" Joints="N(n4:Out) N(b6:d0)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Case Id="d1" Bounds="7 7 98 84" Pattern="True">
+                                        <Literal Id="n4" Terminals="Out=w5" Bounds="35 28 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                                        <Wire Id="w5" Joints="N(n4:Out) N(b6:d1)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Selector Id="b1" Terminals="n0=w9, d0, d1" TopLeft="0 42" />
+                                    <CaseStructure.Tunnel Id="b6" Terminals="n0=w6, d0=w5, d1=w5" TopLeft="98 35" />
+                                </CaseStructure>
+                                <Wire Id="w6" Joints="N(b6:n0) h(7) v(-35) N(b15:D4)" />
+                                <DataAccessor DataItem="Invert Color" Id="n6" Bounds="49 70 112 14">
+                                    <Terminal Id="Boolean" Direction="Output" Wire="w9" Hotspot="1 0.5" Bounds="0 0 112 14" />
+                                </DataAccessor>
+                                <Wire Id="w9" Joints="N(n6:Boolean) h(7) v(7) N(b1:n0)" />
+                                <DataAccessor DataItem="Clear Screen" Id="n10" Bounds="14 189 112 14">
+                                    <Terminal Id="Boolean" Direction="Output" Wire="w18" Hotspot="1 0.5" Bounds="0 0 112 14" />
+                                </DataAccessor>
+                                <CaseStructure Id="n14" Bounds="196 154 287 140" DataType="Boolean" UserSelectorBounds="98.498 0 90.003 14" Selected="D17" Default="D16">
+                                    <CaseStructure.Case Id="D16" Bounds="7 7 273 126" Pattern="False" />
+                                    <CaseStructure.Case Id="D17" Bounds="7 7 273 126" Pattern="True">
+                                        <FlatSequence Id="n8" Bounds="28 35 210 70">
+                                            <FlatSequence.Frame Id="D8" Bounds="7 7 105 56">
+                                                <MethodCall Id="n5" Bounds="42 21 28 14" Target="X3\.Lib:PBrickUITopLine">
+                                                    <Terminal Id="enabled" Direction="Input" Wire="w7" DataType="Boolean" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w7" Joints="N(n6:Out) N(n5:enabled)" />
+                                                <Literal Facade="BooleanConstantFacade" Id="n6" Terminals="Out=w7" Bounds="14 21 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D7" Bounds="119 7 84 56">
+                                                <MethodCall Id="n16" Bounds="49 14 28 14" Target="X3\.Lib:PBrickUIDrawClean">
+                                                    <Terminal Id="code" Direction="Input" Wire="w21" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w21" Joints="N(n20:Out) N(n16:code)" />
+                                                <Literal Id="n20" Terminals="Out=w21" Bounds="14 14 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                                            </FlatSequence.Frame>
+                                        </FlatSequence>
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Selector Id="b14" Terminals="n14=w18, D16, D17" TopLeft="0 42" />
+                                </CaseStructure>
+                                <Wire Id="w18" Joints="N(n10:Boolean) h(63) v(7) N(b14:n14)" />
+                            </FlatSequence.Frame>
+                            <FlatSequence.Frame Id="D6" Bounds="511 7 532 301">
+                                <Literal Id="n2" Terminals="Out=w3" Bounds="77 21 28 14" Interpretation="Exact" DataType="Byte">3</Literal>
+                                <Wire Id="w3" Joints="N(n2:Out) N(n81:code)" />
+                                <Wire Id="w5" Joints="N(b15:D6) N(n81:color)" />
+                                <DataAccessor DataItem="X1" Id="n6" Bounds="217 49 77 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w10" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                                </DataAccessor>
+                                <DataAccessor DataItem="Y1" Id="n8" Bounds="217 63 77 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w11" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                                </DataAccessor>
+                                <DataAccessor DataItem="X2" Id="n10" Bounds="217 77 77 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w12" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                                </DataAccessor>
+                                <MethodCall Id="n81" Bounds="322 21 28 84" Target="X3\.Lib:PBrickUIDrawLine">
+                                    <Terminal Id="code" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                    <Terminal Id="color" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                    <Terminal Id="xStart" Direction="Input" Wire="w10" DataType="UInt16" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                                    <Terminal Id="yStart" Direction="Input" Wire="w11" DataType="UInt16" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                                    <Terminal Id="xEnd" Direction="Input" Wire="w12" DataType="UInt16" Hotspot="0 0.5" Bounds="0 56 14 14" />
+                                    <Terminal Id="yEnd" Direction="Input" Wire="w13" DataType="UInt16" Hotspot="0 0.5" Bounds="0 70 14 14" />
+                                </MethodCall>
+                                <DataAccessor DataItem="Y2" Id="n12" Bounds="217 91 77 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w13" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                                </DataAccessor>
+                                <Wire Id="w10" Joints="N(n6:Value) N(n81:xStart)" />
+                                <Wire Id="w11" Joints="N(n8:Value) N(n81:yStart)" />
+                                <Wire Id="w12" Joints="N(n10:Value) N(n81:xEnd)" />
+                                <Wire Id="w13" Joints="N(n12:Value) N(n81:yEnd)" />
+                            </FlatSequence.Frame>
+                            <FlatSequence.Frame Id="D7" Bounds="1050 7 140 301">
+                                <MethodCall Id="n17" Bounds="91 56 28 14" Target="X3\.Lib:PBrickUIDrawUpdate">
+                                    <Terminal Id="code" Direction="Input" Wire="w23" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                </MethodCall>
+                                <Wire Id="w23" Joints="N(n22:Out) N(n17:code)" />
+                                <Literal Id="n22" Terminals="Out=w23" Bounds="56 56 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                            </FlatSequence.Frame>
+                            <FlatSequence.Tunnel Id="b15" Terminals="D6=w5, D4=w6" TopLeft="500.5 42" />
+                        </FlatSequence>
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b6" Terminals="n0=w12, d0, d1" TopLeft="0 42" />
+                </CaseStructure>
+                <Wire Id="w12" Joints="N(n41:x\ \&gt;\ 0\?) h(7) v(-168) N(b6:n0)" />
+                <Wire Id="w4" Joints="N(n39:Numeric) h(21) v(28) N(n42:x)" />
+                <Wire Id="w9" Joints="N(n26:interruptsSet) N(n42:y)" />
+                <Wire Id="w39" Joints="N(n42:x\ \.and\.\ y\?) N(n41:x)" />
+                <DataAccessor DataItem="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" Id="n39" Bounds="-476 350 427 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 427 14" />
+                </DataAccessor>
+                <ConfigurableMethodCall Id="n26" Bounds="-105 392 20 20" Target="X3\.Lib:GetInterruptGlobal">
+                    <ConfigurableMethodTerminal ConfiguredValue="X3GlobalInterruptMaster">
+                        <Terminal Id="name" Direction="Input" DataType="String" Hotspot="0 0.5" Bounds="0 0 0 0" />
+                    </ConfigurableMethodTerminal>
+                    <ConfigurableMethodTerminal>
+                        <Terminal Id="interruptsSet" Direction="Output" Wire="w9" DataType="Int32" Hotspot="1 0.5" Bounds="6 0 14 14" />
+                    </ConfigurableMethodTerminal>
+                </ConfigurableMethodCall>
+                <IsGreaterThan0 Id="n41" Terminals="x\ \&gt;\ 0\?=w12, x=w39" TopLeft="70 385" />
+                <And Id="n42" Terminals="x\ \.and\.\ y\?=w39, y=w9, x=w4" TopLeft="14 378" />
+            </BlockDiagram>
+            <Icon>
+                <Model0:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model0="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Height="112" Width="56">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                    <Model0:IconPanel.Background>
+                        <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                            <ation:LinearGradientBrush.Transform>
+                                <ation:MatrixTransform />
+                            </ation:LinearGradientBrush.Transform>
+                            <ation:LinearGradientBrush.RelativeTransform>
+                                <ation:MatrixTransform />
+                            </ation:LinearGradientBrush.RelativeTransform>
+                            <ation:GradientStop Color="#FFF6F5C6" />
+                            <ation:GradientStop Color="#FFFFFFFE" Offset="0.25" />
+                            <ation:GradientStop Color="#FFF6F5C6" Offset="1" />
+                        </ation:LinearGradientBrush>
+                    </Model0:IconPanel.Background>
+                    <ation:Rectangle x:Name="Template" Width="NaN" Height="NaN" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0, 13, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Fill="#00FFFFFF" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                    </ation:Rectangle>
+                    <ation:Rectangle x:Name="Template2" Width="NaN" Height="14" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <ation:Rectangle.Fill>
+                            <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <ation:LinearGradientBrush.Transform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.Transform>
+                                <ation:LinearGradientBrush.RelativeTransform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.RelativeTransform>
+                                <ation:GradientStop Color="#FFFFFFFF" />
+                                <ation:GradientStop Color="#FFD5EAEA" Offset="1" />
+                            </ation:LinearGradientBrush>
+                        </ation:Rectangle.Fill>
+                    </ation:Rectangle>
+                    <ation:TextBlock x:Name="Template3" Width="NaN" Height="NaN" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, -0.100000001490116, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Text="SubVI" FontFamily="Portable User Interface" FontSize="10" FontWeight="Normal" Foreground="#FF000000">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                    </ation:TextBlock>
+                </Model0:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

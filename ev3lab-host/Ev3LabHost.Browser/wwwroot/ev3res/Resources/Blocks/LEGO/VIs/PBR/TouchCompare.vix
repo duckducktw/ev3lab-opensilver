@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="Result" DataType="Boolean" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="0" AdaptToDiagramType="true" />
+            <DataItem Name="Value" DataType="Single" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="1" DefaultValue="0" />
+            <DataItem Name="Pressed\,\ Released\ or\ Bumped" DataType="Single" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="1" DefaultValue="1" />
+            <DataItem Name="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="2" />
+            <DataItem Name="Port" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:nidesigner="NationalInstruments.Designer" xmlns:erics="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480">
+                    <erics:SingleNumericTextBox x:Name="PressedReleasedorBumped" nidesigner:Name="Pressed\,\ Released\ or\ Bumped" Width="69" Height="22" Value="{Binding Path=Pressed\,\ Released\ or\ Bumped, Mode=TwoWay}" TabIndex="2" Margin="0" ation:Canvas.Left="177.5" ation:Canvas.Top="123">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label" Text="Pressed, Released or Bumped" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="177.5" ation:Canvas.Top="103" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="PressedReleasedorBumped" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </fpruntime:FrontPanelCanvas>
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Result" Id="n2" Bounds="994 147 70 14">
+                    <Terminal Id="Boolean" Direction="Input" Wire="w46" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Value" Id="n19" Bounds="721 28 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w20" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w20" Joints="N(b26:n0) h(26) v(56) N(n13:x) B(1) v(-56) N(n19:Value)" />
+                <DataAccessor DataItem="Pressed, Released or Bumped" Id="n20" Bounds="70 175 210 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w11" Hotspot="1 0.5" Bounds="0 0 210 14" />
+                </DataAccessor>
+                <IsEqual Id="n13" Terminals="x\ \=\ y\?=w45, y=w11, x=w20" TopLeft="707 140" />
+                <Wire Id="w11" Joints="N(n20:Numeric) h(420) v(-21) N(n13:y)" />
+                <Wire Id="w10" Joints="N(n49:portOut) h(82) N(b21:n10) B(1) v(91) N(b31:n0)" />
+                <Wire Id="w31" Joints="N(n31:Out) h(7) v(7) N(n30:x)" />
+                <Wire Id="w32" Joints="N(n30:x\ \=\ y\?) N(n29:s)" />
+                <Wire Id="w34" Joints="N(n4:Out) h(7) v(28) N(n29:t)" />
+                <Wire Id="w35" Joints="N(b24:n10) v(14) h(200) v(-14) N(n30:y) B(2) h(94) v(-7) N(n29:f)" />
+                <Wire Id="w37" Joints="N(b29:n10) h(233) v(28) N(b35:n0)" />
+                <Wire Id="w38" Joints="N(n29:s\?\ t\:f) N(b17:n0)" />
+                <FlatSequence Id="n10" Bounds="-336 -63 287 140">
+                    <FlatSequence.Frame Id="D22" Bounds="7 7 140 126">
+                        <Wire Id="w7" Joints="N(b21:D22) h(7) v(-35) h(53) v(28) N(n1:port) B(3) N(b22:D22)" />
+                        <Wire Id="w6" Joints="N(b45:D22) h(84) v(28) N(n1:layer) B(1) N(b47:D22)" />
+                        <Wire Id="w8" Joints="N(n7:Out) N(n1:type)" />
+                        <Wire Id="w16" Joints="N(n16:Out) N(n1:Mode)" />
+                        <Literal Id="n7" Terminals="Out=w8" Bounds="28 77 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <MethodCall Id="n1" Bounds="98 49 28 56" Target="X3\.Lib:PBrickInputRead">
+                            <Terminal Id="layer" Direction="Input" Wire="w6" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="port" Direction="Input" Wire="w7" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="type" Direction="Input" Wire="w8" DataType="Byte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                            <Terminal Id="Mode" Direction="Input" Wire="w16" DataType="Byte" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                            <Terminal Id="pct" Direction="Output" Wire="w15" DataType="Byte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                        </MethodCall>
+                        <Literal Id="n16" Terminals="Out=w16" Bounds="63 91 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <Wire Id="w15" Joints="N(n1:pct) h(7) v(7) h(130) v(56) N(b24:D22)" />
+                    </FlatSequence.Frame>
+                    <FlatSequence.Frame Id="D11" Bounds="154 7 126 126">
+                        <MethodCall Id="n14" Bounds="77 56 28 28" Target="X3\.Lib:PBrickInputGetChanges">
+                            <Terminal Id="layer" Direction="Input" Wire="w17" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="port" Direction="Input" Wire="w4" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="value" Direction="Output" Wire="w8" DataType="Single" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                        </MethodCall>
+                        <Wire Id="w4" Joints="N(b22:D11) h(28) v(35) N(n14:port)" />
+                        <Wire Id="w17" Joints="N(b47:D11) h(38.5) v(35) N(n14:layer)" />
+                        <Wire Id="w8" Joints="N(n14:value) N(b29:D11)" />
+                    </FlatSequence.Frame>
+                    <FlatSequence.Tunnel Id="b21" Terminals="n10=w10, D22=w7" TopLeft="0 77" />
+                    <FlatSequence.Tunnel Id="b22" Terminals="D22=w7, D11=w4" TopLeft="143.5 42" />
+                    <FlatSequence.Tunnel Id="b24" Terminals="n10=w35, D22=w15" TopLeft="133 126" />
+                    <FlatSequence.Tunnel Id="b29" Terminals="n10=w37, D11=w8" TopLeft="273 63" />
+                    <FlatSequence.Tunnel Id="b45" Terminals="n10=w47, D22=w6" TopLeft="0 28" />
+                    <FlatSequence.Tunnel Id="b47" Terminals="D11=w17, D22=w6" TopLeft="143.5 28" />
+                </FlatSequence>
+                <CaseStructure Id="n0" Bounds="196 -7 441 154" DataType="Byte" UserSelectorBounds="161.997 0 117.007 14" Selected="d0" Default="d0">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 427 140" Pattern="0, Default">
+                        <IsNotEqualTo0 Id="n36" Terminals="x\ \!\=\ 0\?=w7, x=w5" TopLeft="28 35" />
+                        <Wire Id="w5" Joints="N(b35:d0) v(7) N(n36:x)" />
+                        <Wire Id="w7" Joints="N(n36:x\ \!\=\ 0\?) h(7) v(14) h(84) v(7) N(b13:n32)" />
+                        <Literal Id="n8" Terminals="Out=w9" Bounds="28 14 28 14" Interpretation="Exact" DataType="Single">2</Literal>
+                        <Wire Id="w9" Joints="N(n8:Out) h(21) v(14) h(28) v(7) N(b14:n32)" />
+                        <Wire Id="w10" Joints="N(b17:d0) h(147) v(7) N(b16:n32)" />
+                        <Wire Id="w11" Joints="N(b15:n32) h(7) v(21) h(28) v(28) N(b26:d0)" />
+                        <CaseStructure Id="n32" Bounds="161 14 217 119" DataType="Boolean" UserSelectorBounds="63.498 0 90.003 14" Selected="D35" Default="D34">
+                            <CaseStructure.Case Id="D34" Bounds="7 7 203 105" Pattern="False">
+                                <Wire Id="w6" Joints="N(b16:D34) h(49) v(-35) N(b15:D34)" />
+                            </CaseStructure.Case>
+                            <CaseStructure.Case Id="D35" Bounds="7 7 203 105" Pattern="True">
+                                <MethodCall Id="n1" Bounds="56 70 28 28" Target="X3\.Lib:PBrickInputClearChanges">
+                                    <Terminal Id="layer" Direction="Input" Wire="w11" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                    <Terminal Id="port" Direction="Input" Wire="w8" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                </MethodCall>
+                                <Wire Id="w5" Joints="N(b14:D35) N(b15:D35)" />
+                                <Wire Id="w8" Joints="N(b18:D35) N(n1:port)" />
+                                <Wire Id="w11" Joints="N(b20:D35) N(n1:layer)" />
+                            </CaseStructure.Case>
+                            <CaseStructure.Selector Id="b13" Terminals="n32=w7, D34, D35" TopLeft="0 42" />
+                            <CaseStructure.Tunnel Id="b14" Terminals="n32=w9, D34, D35=w5" TopLeft="0 21" />
+                            <CaseStructure.Tunnel Id="b15" Terminals="n32=w11, D34=w6, D35=w5" TopLeft="203 21" />
+                            <CaseStructure.Tunnel Id="b16" Terminals="n32=w10, D34=w6, D35" TopLeft="0 56" />
+                            <CaseStructure.Tunnel Id="b18" Terminals="n32=w19, D34, D35=w8" TopLeft="0 91" />
+                            <CaseStructure.Tunnel Id="b20" Terminals="n32=w22, D34, D35=w11" TopLeft="0 77" />
+                        </CaseStructure>
+                        <Wire Id="w19" Joints="N(b31:d0) N(b18:n32)" />
+                        <Wire Id="w22" Joints="N(b48:d0) N(b20:n32)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 427 140" Pattern="1">
+                        <Wire Id="w5" Joints="N(b17:d1) h(95) v(21) N(b26:d1)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b17" Terminals="n0=w38, d0=w10, d1=w5" TopLeft="0 70" />
+                    <CaseStructure.Tunnel Id="b26" Terminals="n0=w20, d0=w11, d1=w5" TopLeft="427 91" />
+                    <CaseStructure.Tunnel Id="b35" Terminals="n0=w37, d0=w5, d1" TopLeft="0 35" />
+                    <CaseStructure.Tunnel Id="b31" Terminals="n0=w10, d0=w19, d1" TopLeft="0 112" />
+                    <CaseStructure.Tunnel Id="b48" Terminals="n0=w47, d0=w22, d1" TopLeft="0 98" />
+                </CaseStructure>
+                <Select Id="n29" Terminals="s\?\ t\:f=w38, f=w35, s=w32, t=w34" TopLeft="126 49" />
+                <IsEqual Id="n30" Terminals="x\ \=\ y\?=w32, y=w35, x=w31" TopLeft="35 56" />
+                <Literal Id="n31" Terminals="Out=w31" Bounds="-35 49 35 14" Interpretation="Exact" DataType="Byte">100</Literal>
+                <Literal Id="n4" Terminals="Out=w34" Bounds="49 21 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                <Wire Id="w4" Joints="N(n39:Numeric) h(21) v(28) N(n42:x)" />
+                <Wire Id="w9" Joints="N(n5:interruptsSet) N(n42:y)" />
+                <Wire Id="w39" Joints="N(n42:x\ \.and\.\ y\?) N(n41:x)" />
+                <DataAccessor DataItem="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" Id="n39" Bounds="280 210 427 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 427 14" />
+                </DataAccessor>
+                <ConfigurableMethodCall Id="n5" Bounds="651 252 20 20" Target="X3\.Lib:GetInterruptGlobal">
+                    <ConfigurableMethodTerminal ConfiguredValue="X3GlobalInterruptMaster">
+                        <Terminal Id="name" Direction="Input" DataType="String" Hotspot="0 0.5" Bounds="0 0 0 0" />
+                    </ConfigurableMethodTerminal>
+                    <ConfigurableMethodTerminal>
+                        <Terminal Id="interruptsSet" Direction="Output" Wire="w9" DataType="Int32" Hotspot="1 0.5" Bounds="6 0 14 14" />
+                    </ConfigurableMethodTerminal>
+                </ConfigurableMethodCall>
+                <IsGreaterThan0 Id="n41" Terminals="x\ \&gt;\ 0\?=w44, x=w39" TopLeft="847 245" />
+                <And Id="n42" Terminals="x\ \.and\.\ y\?=w39, y=w9, x=w4" TopLeft="770 238" />
+                <Or Id="n43" Terminals="x\ \.or\.\ y\?=w46, y=w44, x=w45" TopLeft="952 210" />
+                <Wire Id="w44" Joints="N(n41:x\ \&gt;\ 0\?) h(70) v(-21) N(n43:y)" />
+                <Wire Id="w45" Joints="N(n13:x\ \=\ y\?) h(53) v(63) N(n43:x)" />
+                <Wire Id="w46" Joints="N(n43:x\ \.or\.\ y\?) h(7) v(-70) N(n2:Boolean)" />
+                <Wire Id="w43" Joints="N(n44:Value) N(n49:port)" />
+                <DataAccessor DataItem="Port" Id="n44" Bounds="-623 0 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w43" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w47" Joints="N(n49:layer) h(35) v(-35) h(66) N(b45:n10) B(3) v(126) N(b48:n0)" />
+                <MethodCall Id="n49" Bounds="-518 0 28 28" Target="X3\.Lib:PBrickPortConvertInput">
+                    <Terminal Id="port" Direction="Input" Wire="w43" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="layer" Direction="Output" Wire="w47" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                    <Terminal Id="portOut" Direction="Output" Wire="w10" DataType="SByte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                </MethodCall>
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

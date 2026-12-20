@@ -112,7 +112,7 @@ public class BlockNodeView : Control, IGetSizableFrameworkElement, ITextEditable
 
 	public ItemsControl TerminalListElement { get; private set; }
 
-	private BlockNodeViewModel ViewModel => (BlockNodeViewModel)((FrameworkElement)this).DataContext;
+	private BlockNodeViewModel ViewModel => ((FrameworkElement)this).DataContext as BlockNodeViewModel;
 
 	public TextBlock CommentBlockTextBlock => _commentBlockTextBlock;
 

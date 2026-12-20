@@ -27,75 +27,76 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="WirelessDialogDeleteNetworkMessage" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogTitle" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateImportSuccessful" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateIdle" xml:space="preserve"><value /></data>
-  <data name="VariableDialogTitle" xml:space="preserve"><value /></data>
-  <data name="TooltipBrickName" xml:space="preserve"><value /></data>
-  <data name="BluetoothPasskeyDetailedText" xml:space="preserve"><value /></data>
-  <data name="TooltipRefresh" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateExportSuccessful" xml:space="preserve"><value /></data>
-  <data name="NXTSoundSensor" xml:space="preserve"><value /></data>
-  <data name="BlockImportNameListHeader" xml:space="preserve"><value /></data>
-  <data name="BluetoothPasskeySimpleText" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogEditButton" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogChooseNetworkTitle" xml:space="preserve"><value /></data>
-  <data name="WirelessStateUnavailable" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogNetworkNameLabel" xml:space="preserve"><value /></data>
-  <data name="EV3ColorSensor" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogInvalidPasswordMessage" xml:space="preserve"><value /></data>
-  <data name="ChangeEffectiveOnEditorRestart" xml:space="preserve"><value /></data>
-  <data name="AboutTitle" xml:space="preserve"><value /></data>
-  <data name="DownloadAsAppAppNameWatermark" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorListMaxHeader" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateSearchComplete" xml:space="preserve"><value /></data>
-  <data name="LanguageChangeDialogText" xml:space="preserve"><value /></data>
-  <data name="DatasetRemoveValuesFromLabel" xml:space="preserve"><value /></data>
-  <data name="VariableTypeNumeric" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateImportCompletedWithErrors" xml:space="preserve"><value /></data>
-  <data name="WirelessNameWatermark" xml:space="preserve"><value /></data>
-  <data name="DatasetRemoveValuesTitle" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateExporting" xml:space="preserve"><value /></data>
-  <data name="BlockImportLoadFrom" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorTitle" xml:space="preserve"><value /></data>
-  <data name="WirelessSSIDHeader" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogConnectButton" xml:space="preserve"><value /></data>
-  <data name="NXTLightSensor" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorListSensorTypeHeader" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogPasswordLabel" xml:space="preserve"><value /></data>
-  <data name="BlockImportSelectBlocksLabel" xml:space="preserve"><value /></data>
-  <data name="DatasetRemoveValuesToLabel" xml:space="preserve"><value /></data>
-  <data name="BlockImportUnknownVersion" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogEncryptionLabel" xml:space="preserve"><value /></data>
-  <data name="WirelessStateConnected" xml:space="preserve"><value /></data>
-  <data name="BlockImportTabManage" xml:space="preserve"><value /></data>
-  <data name="BlockImportTitle" xml:space="preserve"><value /></data>
-  <data name="BlockImportStatusLabel" xml:space="preserve"><value /></data>
-  <data name="VariableTypeText" xml:space="preserve"><value /></data>
-  <data name="BlockImportTabImport" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogEncryptionNone" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogEncryptionWPA2" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorListDefaultHeader" xml:space="preserve"><value /></data>
-  <data name="WirelessStatusHeader" xml:space="preserve"><value /></data>
-  <data name="TooltipLogFilePreview" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogAddButton" xml:space="preserve"><value /></data>
-  <data name="VariableNameWatermark" xml:space="preserve"><value /></data>
-  <data name="VariableTypeBoolean" xml:space="preserve"><value /></data>
-  <data name="BluetoothPasskeyTitle" xml:space="preserve"><value /></data>
-  <data name="BluetoothPasskeyLabel" xml:space="preserve"><value /></data>
-  <data name="WirelessDialogRemoveButton" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateImporting" xml:space="preserve"><value /></data>
-  <data name="BlockImportVersionListHeader" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorListMinHeader" xml:space="preserve"><value /></data>
-  <data name="VariableTypeBooleanArray" xml:space="preserve"><value /></data>
-  <data name="CalibrateButtonText" xml:space="preserve"><value /></data>
-  <data name="BlockImportInstalledBlockListLabel" xml:space="preserve"><value /></data>
-  <data name="BlockImportStateExportCompletedWithErrors" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorExplination" xml:space="preserve"><value /></data>
-  <data name="ContextHelpTitle" xml:space="preserve"><value /></data>
-  <data name="VariableTypeNumericArray" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorCurrentLabel" xml:space="preserve"><value /></data>
-  <data name="CalibrateSensorListPortHeader" xml:space="preserve"><value /></data>
-  <data name="WirelessStateAvailable" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="WirelessDialogDeleteNetworkMessage" xml:space="preserve"><value>Are you sure you want to remove this network?</value></data>
+  <data name="WirelessDialogTitle" xml:space="preserve"><value>Wireless Setup</value></data>
+  <data name="BlockImportStateImportSuccessful" xml:space="preserve"><value>Import Successful</value></data>
+  <data name="BlockImportStateIdle" xml:space="preserve"><value>Idle</value></data>
+  <data name="VariableDialogTitle" xml:space="preserve"><value>New Variable</value></data>
+  <data name="TooltipBrickName" xml:space="preserve"><value>Brick Name</value></data>
+  <data name="BluetoothPasskeyDetailedText" xml:space="preserve"><value>Passkeys are used for security when connecting to Bluetooth devices. It is recommended to use a passkey of between 4 and 15 digits for best security.</value></data>
+  <data name="TooltipRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="BlockImportStateExportSuccessful" xml:space="preserve"><value>Export Successful</value></data>
+  <data name="NXTSoundSensor" xml:space="preserve"><value>NXT Sound Sensor</value></data>
+  <data name="BlockImportNameListHeader" xml:space="preserve"><value>Name</value></data>
+  <data name="BluetoothPasskeySimpleText" xml:space="preserve"><value>Enter a Passkey to use with this device.</value></data>
+  <data name="WirelessDialogEditButton" xml:space="preserve"><value>Edit</value></data>
+  <data name="WirelessDialogChooseNetworkTitle" xml:space="preserve"><value>Choose a Network</value></data>
+  <data name="WirelessStateUnavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="WirelessDialogNetworkNameLabel" xml:space="preserve"><value>Network Name:</value></data>
+  <data name="EV3ColorSensor" xml:space="preserve"><value>EV3 Color Sensor</value></data>
+  <data name="WirelessDialogInvalidPasswordMessage" xml:space="preserve"><value>Please check that you have entered the correct password.</value></data>
+  <data name="ChangeEffectiveOnEditorRestart" xml:space="preserve"><value>You must restart the EV3 editor for this change to take effect.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>About</value></data>
+  <data name="DownloadAsAppAppNameWatermark" xml:space="preserve"><value>App Name</value></data>
+  <data name="CalibrateSensorListMaxHeader" xml:space="preserve"><value>Max</value></data>
+  <data name="BlockImportStateSearchComplete" xml:space="preserve"><value>Search Complete</value></data>
+  <data name="LanguageChangeDialogText" xml:space="preserve"><value>You must restart the MINDSTORMS EV3 software for this language change to take effect.</value></data>
+  <data name="DatasetRemoveValuesFromLabel" xml:space="preserve"><value>Remove values from:</value></data>
+  <data name="VariableTypeNumeric" xml:space="preserve"><value>Numeric</value></data>
+  <data name="BlockImportStateImportCompletedWithErrors" xml:space="preserve"><value>Import Completed With Errors</value></data>
+  <data name="WirelessNameWatermark" xml:space="preserve"><value>Name</value></data>
+  <data name="DatasetRemoveValuesTitle" xml:space="preserve"><value>Remove Values</value></data>
+  <data name="BlockImportStateExporting" xml:space="preserve"><value>Exporting "{0}"...</value></data>
+  <data name="BlockImportLoadFrom" xml:space="preserve"><value>Load From:</value></data>
+  <data name="BlockImportNotAPath" xml:space="preserve"><value>&lt;Not A Path&gt;</value></data>
+  <data name="CalibrateSensorTitle" xml:space="preserve"><value>Calibrate Sensor</value></data>
+  <data name="WirelessSSIDHeader" xml:space="preserve"><value>Network Name (SSID)</value></data>
+  <data name="WirelessDialogConnectButton" xml:space="preserve"><value>Connect</value></data>
+  <data name="NXTLightSensor" xml:space="preserve"><value>NXT Light Sensor</value></data>
+  <data name="CalibrateSensorListSensorTypeHeader" xml:space="preserve"><value>Sensor Type</value></data>
+  <data name="WirelessDialogPasswordLabel" xml:space="preserve"><value>Password:</value></data>
+  <data name="BlockImportSelectBlocksLabel" xml:space="preserve"><value>Select Blocks to Import</value></data>
+  <data name="DatasetRemoveValuesToLabel" xml:space="preserve"><value>to:</value></data>
+  <data name="BlockImportUnknownVersion" xml:space="preserve"><value>Unknown Version</value></data>
+  <data name="WirelessDialogEncryptionLabel" xml:space="preserve"><value>Encryption:</value></data>
+  <data name="WirelessStateConnected" xml:space="preserve"><value>Connected</value></data>
+  <data name="BlockImportTabManage" xml:space="preserve"><value>Manage</value></data>
+  <data name="BlockImportTitle" xml:space="preserve"><value>Block Import and Export</value></data>
+  <data name="BlockImportStatusLabel" xml:space="preserve"><value>Status:</value></data>
+  <data name="VariableTypeText" xml:space="preserve"><value>Text</value></data>
+  <data name="BlockImportTabImport" xml:space="preserve"><value>Import</value></data>
+  <data name="WirelessDialogEncryptionNone" xml:space="preserve"><value>None</value></data>
+  <data name="WirelessDialogEncryptionWPA2" xml:space="preserve"><value>WPA2</value></data>
+  <data name="CalibrateSensorListDefaultHeader" xml:space="preserve"><value>Default</value></data>
+  <data name="WirelessStatusHeader" xml:space="preserve"><value>Status</value></data>
+  <data name="TooltipLogFilePreview" xml:space="preserve"><value>Log File Preview</value></data>
+  <data name="WirelessDialogAddButton" xml:space="preserve"><value>Add</value></data>
+  <data name="VariableNameWatermark" xml:space="preserve"><value>Variable Name</value></data>
+  <data name="VariableTypeBoolean" xml:space="preserve"><value>Logic</value></data>
+  <data name="BluetoothPasskeyTitle" xml:space="preserve"><value>Enter Passkey</value></data>
+  <data name="BluetoothPasskeyLabel" xml:space="preserve"><value>Passkey:</value></data>
+  <data name="WirelessDialogRemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="BlockImportStateImporting" xml:space="preserve"><value>Importing "{0}"...</value></data>
+  <data name="BlockImportVersionListHeader" xml:space="preserve"><value>Version</value></data>
+  <data name="CalibrateSensorListMinHeader" xml:space="preserve"><value>Min</value></data>
+  <data name="VariableTypeBooleanArray" xml:space="preserve"><value>Logic Array</value></data>
+  <data name="CalibrateButtonText" xml:space="preserve"><value>Calibrate</value></data>
+  <data name="BlockImportInstalledBlockListLabel" xml:space="preserve"><value>Installed Blocks List:</value></data>
+  <data name="BlockImportStateExportCompletedWithErrors" xml:space="preserve"><value>Export Completed With Errors</value></data>
+  <data name="CalibrateSensorExplination" xml:space="preserve"><value>Select a sensor for calibration and check that it is plugged in.</value></data>
+  <data name="ContextHelpTitle" xml:space="preserve"><value>Context Help</value></data>
+  <data name="VariableTypeNumericArray" xml:space="preserve"><value>Numeric Array</value></data>
+  <data name="CalibrateSensorCurrentLabel" xml:space="preserve"><value>Current:</value></data>
+  <data name="CalibrateSensorListPortHeader" xml:space="preserve"><value>Port</value></data>
+  <data name="WirelessStateAvailable" xml:space="preserve"><value>Available</value></data>
   </root>

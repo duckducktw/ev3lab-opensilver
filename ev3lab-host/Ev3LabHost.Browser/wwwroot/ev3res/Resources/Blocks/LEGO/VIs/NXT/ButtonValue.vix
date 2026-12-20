@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="Value" DataType="Single" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model1="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model1:DesignerSurfaceProperties.CanSnapToObjects="True" Model1:DesignerSurfaceProperties.SnapToObjects="True" Model1:DesignerSurfaceProperties.ShowSnaplines="True" Model1:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Value" Id="n2" Bounds="1162 238 70 14">
+                    <Terminal Id="Boolean" Direction="Input" Wire="w17" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w17" Joints="N(b10:n29) N(n2:Boolean)" />
+                <Comment Bounds="581 -21 161 112" SizeMode="User" AttachStyle="Free">
+                    <Content>X3 Button Enum
+0 = nothing
+1 Left
+2 Center / Select
+3 Right
+4 Up
+5 Down</Content>
+                </Comment>
+                <Comment Bounds="756 -21 217 105" SizeMode="User" AttachStyle="Free">
+                    <Content>For the language to match button enum values between NXT brick and PBR brick, Left, Center, Right must be the first 3 elements.
+
+Since the VM for the PBR uses a different enumeration, map it here.</Content>
+                </Comment>
+                <WhileLoop Id="n8" Bounds="329 189 609 196" DiagramId="d0">
+                    <WhileLoop.Iteration Id="n1" Terminals="Output=w16" TopLeft="7 161" />
+                    <WhileLoop.Condition Id="n2" Terminals="Input=w18" TopLeft="574 161" />
+                    <IsEqual Id="n12" Terminals="x\ \=\ y\?=w17, y=w14, x=w24" TopLeft="217 140" />
+                    <Or Id="n15" Terminals="x\ \.or\.\ y\?=w18, y=w17, x=w20" TopLeft="504 133" />
+                    <Wire Id="w17" Joints="N(n12:x\ \=\ y\?) N(n15:y)" />
+                    <Wire Id="w18" Joints="N(n15:x\ \.or\.\ y\?) h(35) v(21) N(n2:Input)" />
+                    <Literal Id="n13" Terminals="Out=w14" Bounds="168 154 28 14" Interpretation="Exact" DataType="Int32">4</Literal>
+                    <Wire Id="w14" Joints="N(n13:Out) N(n12:y)" />
+                    <Increment Id="n14" Terminals="x\+1=w24, x=w16" TopLeft="42 119" />
+                    <Wire Id="w16" Joints="N(n1:Output) h(7) v(-42) N(n14:x)" />
+                    <MethodCall Id="n21" Bounds="126 70 28 42" Target="X3\.Lib:NXTReadButton">
+                        <Terminal Id="statusCode" Direction="Output" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                        <Terminal Id="index" Direction="Input" Wire="w24" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                        <Terminal Id="pressed" Direction="Output" Wire="w20" DataType="Boolean" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                        <Terminal Id="count" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                        <Terminal Id="reset" Direction="Input" Wire="w23" DataType="Boolean" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                    </MethodCall>
+                    <Literal Facade="BooleanConstantFacade" Id="n22" Terminals="Out=w23" Bounds="91 84 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                    <Wire Id="w23" Joints="N(n22:Out) N(n21:reset)" />
+                    <Wire Id="w20" Joints="N(n21:pressed) h(333.5) v(49) N(n15:x)" />
+                    <Wire Id="w24" Joints="N(n14:x\+1) h(7) h(133) v(21) N(n12:x) B(1) v(-49) N(n21:index) B(5) v(-28) N(b15:d0)" />
+                    <WhileLoop.Tunnel AutoIndex="False" Id="b15" Terminals="n8=w14, d0=w24" TopLeft="595 49" />
+                </WhileLoop>
+                <CaseStructure Id="n29" Bounds="980 203 147 119" DataType="Int32" UserSelectorBounds="22.497 0 102.007 14" Selected="D31" Default="D31">
+                    <CaseStructure.Case Id="D31" Bounds="7 7 133 105" Pattern="Default">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="63 28 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b10:D31)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D32" Bounds="7 7 133 105" Pattern="1">
+                        <Literal Id="n20" Terminals="Out=w5" Bounds="63 28 28 14" Interpretation="Exact" DataType="Byte">3</Literal>
+                        <Wire Id="w5" Joints="N(n20:Out) N(b10:D32)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D23" Bounds="7 7 133 105" Pattern="2">
+                        <Literal Id="n20" Terminals="Out=w4" Bounds="84 28 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                        <Wire Id="w4" Joints="N(n20:Out) N(b10:D23)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D24" Bounds="7 7 133 105" Pattern="3">
+                        <Literal Id="n20" Terminals="Out=w4" Bounds="77 28 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                        <Wire Id="w4" Joints="N(n20:Out) N(b10:D24)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b9" Terminals="n29=w14, D31, D32, D23, D24" TopLeft="0 35" />
+                    <CaseStructure.Tunnel Id="b10" Terminals="n29=w17, D31=w4, D32=w5, D23=w4, D24=w4" TopLeft="133 35" />
+                </CaseStructure>
+                <Comment Bounds="336 -21 231 154" SizeMode="User" AttachStyle="Free">
+                    <Content>VM Button Enum
+
+  NO_BUTTON                     = 0
+  UP_BUTTON                     = 1
+  ENTER_BUTTON                = 2
+  DOWN_BUTTON                = 3
+  RIGHT_BUTTON                = 4
+  LEFT_BUTTON                   = 5
+  BACK_BUTTON                 = 6
+  ANY_BUTTON                    = 7</Content>
+                </Comment>
+                <Wire Id="w14" Joints="N(b15:n8) N(b9:n29)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

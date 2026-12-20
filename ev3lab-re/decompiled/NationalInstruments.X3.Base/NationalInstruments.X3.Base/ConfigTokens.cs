@@ -111,6 +111,7 @@ public class ConfigTokens
 			DataloggingVersion = false;
 			if (OperatingSystem.IsBrowser())
 			{
+				DataloggingVersion = true;
 				SocketServerPort = "0";
 				WebServerPort = "0";
 				RootDirectoryAbsolutePath = "/LEGO/MINDSTORMS EV3";

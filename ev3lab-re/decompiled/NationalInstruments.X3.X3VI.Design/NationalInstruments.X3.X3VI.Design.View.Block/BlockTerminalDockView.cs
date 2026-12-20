@@ -55,7 +55,7 @@ public partial class BlockTerminalDockView : UserControl, ICreateTerminalPopup<s
 		}
 	}
 
-	public BlockTerminalViewModel ViewModel => (BlockTerminalViewModel)((FrameworkElement)this).DataContext;
+	public BlockTerminalViewModel ViewModel => ((FrameworkElement)this).DataContext as BlockTerminalViewModel;
 
 
 	public ITransactionManager TransactionManager => ViewModel.TransactionManager;
@@ -82,10 +82,9 @@ public partial class BlockTerminalDockView : UserControl, ICreateTerminalPopup<s
 
 	private void BlockTerminalDockView_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
 	{
-		X3Log.DebugLog.Assert(!_dataContextChangedFired, "Warning: We don't expect DataContextChanged more than once in BlockTerminalDockView_DataContextChanged");
-		_dataContextChangedFired = true;
-		if (ViewModel != null)
+		if (ViewModel != null && _terminalValueConfigurationHelper == null && _allTerminalsValueConfigurationHelper == null)
 		{
+			_dataContextChangedFired = true;
 			AttachedProperties.SetHelpId((DependencyObject)(object)this, ViewModel.ContextHelpId);
 			if (ViewModel.ConfigurationType == TerminalConfigurationType.Single)
 			{

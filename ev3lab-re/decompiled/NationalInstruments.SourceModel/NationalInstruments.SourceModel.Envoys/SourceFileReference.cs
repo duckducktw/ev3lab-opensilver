@@ -546,6 +546,7 @@ public sealed class SourceFileReference : DefinitionReference, IReferencedFilePr
 		X3Log.DebugLog.Assert(_referencedFile == null, "Referenced file should be null");
 		if (e != null)
 		{
+			Console.WriteLine("LOAD EX [" + ((Name != null) ? Name.ToString() : "null") + "]: " + e);
 			X3Log.DebugLog.ReportError(e, "Exception loading file: " + ((Name != null) ? Name.ToString() : "null"));
 		}
 		if (loadedFile != null && Project != null && !Project.IsClosed)

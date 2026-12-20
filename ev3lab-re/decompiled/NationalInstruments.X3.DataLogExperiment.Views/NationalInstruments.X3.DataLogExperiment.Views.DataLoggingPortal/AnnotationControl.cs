@@ -389,7 +389,7 @@ public partial class AnnotationControl : UserControl, IWeakEventListener, IDatal
 		//IL_0007: Invalid comparison between Unknown and I4
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Expected Obj, but got Unknown
-		if ((int)e.Key == 3)
+		if (e.Key == System.Windows.Input.Key.Enter)
 		{
 			TextBox val = (TextBox)sender;
 			if (!string.IsNullOrEmpty(val.Text))

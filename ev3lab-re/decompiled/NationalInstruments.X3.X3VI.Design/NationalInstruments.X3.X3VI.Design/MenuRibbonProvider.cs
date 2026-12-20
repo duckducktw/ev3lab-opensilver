@@ -243,6 +243,12 @@ public class MenuRibbonProvider : IPushRibbonContent
 		_commandBindings.Add(new CommandBinding(RemoveCurrentSignatureCommand, OnRemoveCurrentSignature));
 		_commandBindings.Add(new CommandBinding(RemoveAllSignatures, OnRemoveAllSignatures));
 		_commandBindings.Add(new CommandBinding(HighlightBlockInPaletteCommand, OnHighlightBlockInPalette));
+		// OpenSilver/WASM port: register standard File menu keyboard accelerators formerly provided by native desktop menu
+		_inputBindings.Add(new InputBinding(SaveProjectToZipCommand, new KeyGesture(System.Windows.Input.Key.S, System.Windows.Input.ModifierKeys.Control)));
+		_inputBindings.Add(new InputBinding(SaveProjectAsToZipCommand, new KeyGesture(System.Windows.Input.Key.S, System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift)));
+		_inputBindings.Add(new InputBinding(NewProgramCommand, new KeyGesture(System.Windows.Input.Key.N, System.Windows.Input.ModifierKeys.Control)));
+		_inputBindings.Add(new InputBinding(NewExperimentCommand, new KeyGesture(System.Windows.Input.Key.E, System.Windows.Input.ModifierKeys.Control)));
+		_inputBindings.Add(new InputBinding(NationalInstruments.Shell.ShellCommands.Close, new KeyGesture(System.Windows.Input.Key.W, System.Windows.Input.ModifierKeys.Control)));
 	}
 
 	private static RibbonCommand CreateCommand(string label)

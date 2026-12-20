@@ -26,6 +26,11 @@ internal static class FreezableExtensions
 
 	public static bool SafeIsFrozen<T>(this T value) where T : class
 	{
+		// OpenSilver port: DependencyObject.IsSealed (e.g., Transform.Identity) marks read-only transforms
+		if (value is System.Windows.DependencyObject depObj && depObj.IsSealed)
+		{
+			return true;
+		}
 		IFreezable item = value as IFreezable;
 		return item.GetValueOrDefault((IFreezable f) => f.IsFrozen);
 	}

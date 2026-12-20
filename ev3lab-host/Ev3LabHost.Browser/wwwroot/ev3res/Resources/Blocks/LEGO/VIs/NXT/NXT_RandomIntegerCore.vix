@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Description="Description" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="max" DataType="Int16" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="10" />
+            <DataItem Name="min" DataType="Int16" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="1" />
+            <DataItem Name="Value" DataType="Int16" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <Wire Id="w21" Joints="N(n20:Out) h(32) v(1) N(n18:y)" />
+                <Wire Id="w23" Joints="N(n18:x\+y) h(13.5) v(12) N(n22:x)" />
+                <Wire Id="w24" Joints="N(n7:Value) h(145) h(162) v(-64) N(n31:x) B(1) v(-22) N(n22:y)" />
+                <Wire Id="w32" Joints="N(n25:x\-y\*floor\(x\/y\)) h(29.5) v(5) N(n31:y)" />
+                <Wire Id="w37" Joints="N(n38:x\ \&lt;\ y\?) N(b31:n30)" />
+                <Wire Id="w38" Joints="N(b37:n30) h(12) v(131) N(n25:x)" />
+                <Wire Id="w40" Joints="N(n39:Out) h(39) N(n38:y)" />
+                <MethodCall Id="n0" Bounds="399 147 28 14" Target="X3\.Lib:NXTRandomNumber">
+                    <Terminal Id="number" Direction="Output" Wire="w29" DataType="Int16" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                </MethodCall>
+                <DataAccessor DataItem="Value" Id="n2" Bounds="905 279 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w31" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="max" Id="n5" Bounds="406 280 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w33" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="min" Id="n7" Bounds="406 336 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w24" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Add Id="n18" Terminals="x\+y=w23, y=w21, x=w33" TopLeft="578 281" />
+                <Literal Id="n20" Terminals="Out=w21" Bounds="511 294 28 14" Interpretation="Exact" DataType="Int16">1</Literal>
+                <Subtract Id="n22" Terminals="x\-y=w34, y=w24, x=w23" TopLeft="639 300" />
+                <QuotientAndRemainder Id="n25" Terminals="x\-y\*floor\(x\/y\)=w32, y=w34, x=w38" TopLeft="715 281" />
+                <Add Id="n31" Terminals="x\+y=w31, y=w32, x=w24" TopLeft="802 272" />
+                <CaseStructure Id="n30" Bounds="517 82 174 149" DataType="Boolean" UserSelectorBounds="41.998 0 90.003 14" Selected="D32" Default="D32">
+                    <CaseStructure.Case Id="D32" Bounds="7 7 160 135" Pattern="True">
+                        <Wire Id="w3" Joints="N(b36:D32) h(22) v(13) N(n29:x)" />
+                        <Wire Id="w5" Joints="N(n37:Out) h(4) v(-18) N(n29:y)" />
+                        <Wire Id="w7" Joints="N(n29:x\*y) h(30) v(1) N(b37:D32)" />
+                        <Multiply Id="n29" Terminals="x\*y=w7, y=w5, x=w3" TopLeft="65 53" />
+                        <Literal Id="n37" Terminals="Out=w5" Bounds="21 85 28 14" Interpretation="Exact" DataType="Int16">-1</Literal>
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D33" Bounds="7 7 160 135" Pattern="False">
+                        <Wire Id="w4" Joints="N(b36:D33) h(103) v(21) N(b37:D33)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b31" Terminals="n30=w37, D32, D33" TopLeft="0 90" />
+                    <CaseStructure.Tunnel Id="b36" Terminals="n30=w29, D32=w3, D33=w4" TopLeft="0 47" />
+                    <CaseStructure.Tunnel Id="b37" Terminals="n30=w38, D32=w7, D33=w4" TopLeft="160 68" />
+                </CaseStructure>
+                <IsLess Id="n38" Terminals="x\ \&lt;\ y\?=w37, y=w40, x=w29" TopLeft="469 165" />
+                <Literal Id="n39" Terminals="Out=w40" Bounds="402 178 28 14" Interpretation="Exact" DataType="Int16">0</Literal>
+                <Wire Id="w34" Joints="N(n22:x\-y) h(24) v(-12) N(n25:y)" />
+                <Wire Id="w33" Joints="N(n5:Value) h(95) v(1) N(n18:x)" />
+                <Wire Id="w31" Joints="N(n31:x\+y) N(n2:Value)" />
+                <Wire Id="w29" Joints="N(n0:number) h(28) v(18) N(n38:x) B(1) v(-18) N(b36:n30)" />
+            </BlockDiagram>
+            <Icon>
+                <Model:IconPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:Model="clr-namespace:NationalInstruments.LabVIEW.VI.Design;assembly=NationalInstruments.LabVIEW.VI.SourceModel" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="56" Height="56" Model0:DesignerSurfaceProperties.CanSnapToObjects="False" Model0:DesignerSurfaceProperties.SnapToObjects="False" Model0:DesignerSurfaceProperties.ShowSnaplines="False" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Background="#FFE0E0E0">
+                    <fpruntime:AnimationProperties.Animations>
+                        <fpruntime:AnimationsContainer />
+                    </fpruntime:AnimationProperties.Animations>
+                    <fpruntime:EventProperties.Events>
+                        <fpruntime:EventContainer />
+                    </fpruntime:EventProperties.Events>
+                    <ation:Rectangle x:Name="Template" Model0:DesignerNodeProperties.DesignWidth="10" Model0:DesignerNodeProperties.DesignHeight="10" Width="NaN" Height="NaN" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0, 13, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <ation:Rectangle.Fill>
+                            <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <ation:LinearGradientBrush.Transform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.Transform>
+                                <ation:LinearGradientBrush.RelativeTransform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.RelativeTransform>
+                                <ation:GradientStop Color="#FFFFFFFE" />
+                                <ation:GradientStop Color="#FFF6F5C6" Offset="1" />
+                            </ation:LinearGradientBrush>
+                        </ation:Rectangle.Fill>
+                    </ation:Rectangle>
+                    <ation:Rectangle x:Name="Template2" Model0:DesignerNodeProperties.DesignWidth="10" Model0:DesignerNodeProperties.DesignHeight="10" Width="NaN" Height="14" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Stroke="#FF000000" StrokeThickness="1" RadiusX="0" RadiusY="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <ation:Rectangle.Fill>
+                            <ation:LinearGradientBrush StartPoint="0.5, 0" EndPoint="0.5, 1">
+                                <ation:LinearGradientBrush.Transform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.Transform>
+                                <ation:LinearGradientBrush.RelativeTransform>
+                                    <ation:MatrixTransform />
+                                </ation:LinearGradientBrush.RelativeTransform>
+                                <ation:GradientStop Color="#FFFFFFFF" />
+                                <ation:GradientStop Color="#FFD5EAEA" Offset="1" />
+                            </ation:LinearGradientBrush>
+                        </ation:Rectangle.Fill>
+                    </ation:Rectangle>
+                    <ation:TextBlock x:Name="Template3" Model0:DesignerNodeProperties.DesignWidth="10" Model0:DesignerNodeProperties.DesignHeight="10" Width="NaN" Height="NaN" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, -0.100000001490116, 0, 0" ation:Grid.Row="0" ation:Grid.Column="0" ation:Grid.RowSpan="1" ation:Grid.ColumnSpan="1" Text="SubVI" FontFamily="Portable User Interface" FontSize="10" FontWeight="Normal" Foreground="#FF000000">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </Model:IconPanel>
+            </Icon>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

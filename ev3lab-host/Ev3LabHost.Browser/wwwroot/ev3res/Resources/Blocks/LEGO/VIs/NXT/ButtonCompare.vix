@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="Value" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Output" CallIndex="1" />
+            <DataItem Name="Result" DataType="Boolean" DefaultTerminalDirection="Input" CallUsage="Optional" CallDirection="Output" CallIndex="0" AdaptToDiagramType="true" />
+            <DataItem Name="Buttons" DataType="Single[]" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" DefaultValue="[2]" />
+            <DataItem Name="Action" DataType="Single" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="1" DefaultValue="1" />
+            <DataItem Name="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="5" />
+            <DataItem Name="Count1" DataType="UInt32" DefaultTerminalDirection="Output" />
+            <DataItem Name="Count2" DataType="UInt32" DefaultTerminalDirection="Output" />
+            <DataItem Name="Count3" DataType="UInt32" DefaultTerminalDirection="Output" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:erics="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:orlib="clr-namespace:System;assembly=mscorlib" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Modeling.Proxy;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480">
+                    <erics:SingleNumericTextBox x:Name="Action" Width="69" Height="22" Value="{Binding Path=Action, Mode=TwoWay}" TabIndex="2" Margin="0" ation:Canvas.Left="239.5" ation:Canvas.Top="143.5">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label" Text="Action" Model0:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="239.5" ation:Canvas.Top="123.5" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="Action" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:ArrayViewer x:Name="Buttons" VisibleRows="1" VisibleColumns="1" Value="{Binding Path=Buttons, Mode=TwoWay}" TabIndex="4" ElementType="{x:Type orlib:Single}" ArrayRank="1" Width="NaN" Height="NaN" Margin="0" ation:Canvas.Left="182.57682800292969" ation:Canvas.Top="236">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label2" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                        <erics:ArrayViewer.ElementTemplate>
+                            <ation:DataTemplate>
+                                <erics:SingleNumericTextBox x:Name="Numeric" Width="69" Height="22" ation:Grid.Row="0" TabIndex="4" Model:DataTemplateProxy.ContextID="5672fc16-4bee-453b-9ad2-3fb57bb7f403" Value="{Binding Path=Value}">
+                                    <fpruntime:AnimationProperties.Animations>
+                                        <fpruntime:AnimationsContainer />
+                                    </fpruntime:AnimationProperties.Animations>
+                                    <fpruntime:EventProperties.Events>
+                                        <fpruntime:EventContainer />
+                                    </fpruntime:EventProperties.Events>
+                                    <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                                        <fpruntime:BuddyProperties BuddyReferences="Label,Label3" />
+                                    </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                                </erics:SingleNumericTextBox>
+                            </ation:DataTemplate>
+                        </erics:ArrayViewer.ElementTemplate>
+                    </erics:ArrayViewer>
+                    <ation:TextBlock x:Name="Label2" Text="Buttons" Model0:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="182.57682800292969" ation:Canvas.Top="216" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="Buttons" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </fpruntime:FrontPanelCanvas>
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="Result" Id="n4" Bounds="1764 553 70 14">
+                    <Terminal Id="Boolean" Direction="Input" Wire="w30" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Buttons" Id="n5" Bounds="602 406 84 14">
+                    <Terminal Id="Array" Direction="Output" Wire="w7" Hotspot="1 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <Wire Id="w7" Joints="N(n5:Array) h(7) N(n7:array) B(1) v(189) N(b25:n0)" />
+                <ArraySize Id="n7" Terminals="size\(s\)=w31, array=w7" TopLeft="700 406" />
+                <Decrement Id="n27" Terminals="x\-1=w28, x=w31" TopLeft="749 406" />
+                <Comment Bounds="1022 210 161 112" SizeMode="User" AttachStyle="Free">
+                    <Content>X3 Button Enum
+0 = nothing
+1 Left
+2 Center / Select
+3 Right
+4 Up
+5 Down</Content>
+                </Comment>
+                <Comment Bounds="1211 154 231 231" SizeMode="User" AttachStyle="Free">
+                    <Content>VM Button Enum
+
+  NO_BUTTON                     = 0
+  UP_BUTTON                     = 1
+  ENTER_BUTTON                = 2
+  DOWN_BUTTON                = 3
+  RIGHT_BUTTON                = 4
+  LEFT_BUTTON                   = 5
+  BACK_BUTTON                 = 6
+  ANY_BUTTON                    = 7</Content>
+                </Comment>
+                <Wire Id="w4" Joints="N(n39:Numeric) h(21) v(-175) N(n42:x)" />
+                <Wire Id="w9" Joints="N(n26:interruptsSet) N(n42:y)" />
+                <Wire Id="w39" Joints="N(n42:x\ \.and\.\ y\?) N(n41:x)" />
+                <Wire Id="w44" Joints="N(n41:x\ \&gt;\ 0\?) h(11.5) v(-49) N(n43:y)" />
+                <DataAccessor DataItem="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" Id="n39" Bounds="1134 777 427 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 427 14" />
+                </DataAccessor>
+                <ConfigurableMethodCall Id="n26" Bounds="1603 616 20 20" Target="X3\.Lib:GetInterruptGlobal">
+                    <ConfigurableMethodTerminal ConfiguredValue="X3GlobalInterruptMaster">
+                        <Terminal Id="name" Direction="Input" DataType="String" Hotspot="0 0.5" Bounds="0 0 0 0" />
+                    </ConfigurableMethodTerminal>
+                    <ConfigurableMethodTerminal>
+                        <Terminal Id="interruptsSet" Direction="Output" Wire="w9" DataType="Int32" Hotspot="1 0.5" Bounds="6 0 14 14" />
+                    </ConfigurableMethodTerminal>
+                </ConfigurableMethodCall>
+                <IsGreaterThan0 Id="n41" Terminals="x\ \&gt;\ 0\?=w44, x=w39" TopLeft="1673 609" />
+                <And Id="n42" Terminals="x\ \.and\.\ y\?=w39, y=w9, x=w4" TopLeft="1638 602" />
+                <Or Id="n43" Terminals="x\ \.or\.\ y\?=w30, y=w44, x=w35" TopLeft="1722 546" />
+                <Wire Id="w30" Joints="N(n43:x\ \.or\.\ y\?) N(n4:Boolean)" />
+                <CaseStructure Id="n0" Bounds="791 441 770 322" DataType="Boolean" UserSelectorBounds="339.998 0 90.003 14" Selected="d1" Default="D32">
+                    <CaseStructure.Case Id="D32" Bounds="7 7 756 308" Pattern="False">
+                        <Literal Facade="BooleanConstantFacade" Id="n29" Terminals="Out=w6" Bounds="721 98 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w6" Joints="N(n29:Out) N(b24:D32)" />
+                        <Literal Id="n8" Terminals="Out=w9" Bounds="98 273 28 14" Interpretation="Exact" DataType="Single">0</Literal>
+                        <Wire Id="w9" Joints="N(n8:Out) h(21) N(b28:D32)" />
+                        <Literal Facade="BooleanConstantFacade" Id="n11" Terminals="Out=w12" Bounds="707 266 14 14" Interpretation="Exact" DataType="Boolean">True</Literal>
+                        <Wire Id="w12" Joints="N(n11:Out) N(b31:D32)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 756 308" Pattern="True">
+                        <DataAccessor DataItem="Action" Id="n19" Bounds="210 14 77 14">
+                            <Terminal Id="Numeric" Direction="Output" Wire="w25" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                        </DataAccessor>
+                        <WhileLoop Id="n8" Bounds="56 42 686 252" DiagramId="d0">
+                            <WhileLoop.Iteration Id="n1" Terminals="Output=w6" TopLeft="14 196" />
+                            <WhileLoop.Condition Id="n2" Terminals="Input=w18" TopLeft="651 196" />
+                            <IsEqual Id="n12" Terminals="x\ \=\ y\?=w17, y=w5, x=w6" TopLeft="196 196" />
+                            <Wire Id="w5" Joints="N(b34:d0) N(n12:y)" />
+                            <Wire Id="w6" Joints="N(n1:Output) h(7) v(-84) N(n8:c0t0v) B(1) N(n12:x)" />
+                            <ArrayIndex Rank="1" VerticalChunkCount="1" Id="n8" Terminals="array=w9, c0t0v=w6, c0t1v=w27" Bounds="42 98 28 28" />
+                            <Wire Id="w9" Joints="N(b36:d0) N(n8:array)" />
+                            <Or Id="n15" Terminals="x\ \.or\.\ y\?=w18, y=w17, x=w21" TopLeft="609 189" />
+                            <Wire Id="w17" Joints="N(n12:x\ \=\ y\?) h(361) v(14) N(b35:d0) B(1) N(n15:y)" />
+                            <Wire Id="w18" Joints="N(n15:x\ \.or\.\ y\?) N(n2:Input)" />
+                            <Wire Id="w21" Joints="N(b38:n0) h(11.5) v(140) N(n15:x) B(1) N(b40:d0)" />
+                            <CaseStructure Id="n0" Bounds="245 7 350 189" DataType="Int32" UserSelectorBounds="123.997 0 102.007 14" Selected="D28" Default="D36">
+                                <CaseStructure.Case Id="D36" Bounds="7 7 336 175" Pattern="Default">
+                                    <Literal Facade="BooleanConstantFacade" Id="n29" Terminals="Out=w5" Bounds="161 35 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                                    <Wire Id="w5" Joints="N(n29:Out) N(b38:D36)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Case Id="D34" Bounds="7 7 336 175" Pattern="0">
+                                    <MethodCall Id="n21" Bounds="77 21 28 42" Target="X3\.Lib:NXTReadButton">
+                                        <Terminal Id="statusCode" Direction="Output" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                        <Terminal Id="index" Direction="Input" Wire="w8" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                        <Terminal Id="pressed" Direction="Output" Wire="w9" DataType="Boolean" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                        <Terminal Id="count" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                        <Terminal Id="reset" Direction="Input" Wire="w10" DataType="Boolean" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                    </MethodCall>
+                                    <Wire Id="w8" Joints="N(b26:D34) h(7) v(-119) N(n21:index)" />
+                                    <Literal Facade="BooleanConstantFacade" Id="n9" Terminals="Out=w10" Bounds="42 35 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                                    <Wire Id="w10" Joints="N(n9:Out) N(n21:reset)" />
+                                    <Not Id="n29" Terminals="\.not\.\ x\?=w11, x=w9" TopLeft="133 35" />
+                                    <Wire Id="w9" Joints="N(n21:pressed) N(n29:x)" />
+                                    <Wire Id="w11" Joints="N(n29:\.not\.\ x\?) N(b38:D34)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Case Id="D19" Bounds="7 7 336 175" Pattern="1">
+                                    <MethodCall Id="n21" Bounds="91 21 28 42" Target="X3\.Lib:NXTReadButton">
+                                        <Terminal Id="statusCode" Direction="Output" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                        <Terminal Id="index" Direction="Input" Wire="w9" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                        <Terminal Id="pressed" Direction="Output" Wire="w6" DataType="Boolean" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                        <Terminal Id="count" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                        <Terminal Id="reset" Direction="Input" Wire="w8" DataType="Boolean" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                    </MethodCall>
+                                    <Wire Id="w6" Joints="N(n21:pressed) N(b38:D19)" />
+                                    <Literal Facade="BooleanConstantFacade" Id="n29" Terminals="Out=w8" Bounds="70 35 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                                    <Wire Id="w8" Joints="N(n29:Out) N(n21:reset)" />
+                                    <Wire Id="w9" Joints="N(b26:D19) h(7) v(-119) N(n21:index)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Case Id="D28" Bounds="7 7 336 175" Pattern="2">
+                                    <MethodCall Id="n21" Bounds="70 14 28 42" Target="X3\.Lib:NXTReadButton">
+                                        <Terminal Id="statusCode" Direction="Output" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                                        <Terminal Id="index" Direction="Input" Wire="w27" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                        <Terminal Id="pressed" Direction="Output" DataType="Boolean" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                                        <Terminal Id="count" Direction="Output" Wire="w22" DataType="Byte" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                                        <Terminal Id="reset" Direction="Input" Wire="w20" DataType="Boolean" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                    </MethodCall>
+                                    <CaseStructure Id="n29" Bounds="21 70 140 70" DataType="Byte" UserSelectorBounds="18.997 0 102.007 14" Selected="D15" Default="D14">
+                                        <CaseStructure.Case Id="D15" Bounds="7 7 126 56" Pattern="1">
+                                            <DataAccessor DataItem="Count1" Id="n56" Bounds="21 28 70 14">
+                                                <Terminal Id="Value" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                                            </DataAccessor>
+                                            <Wire Id="w4" Joints="N(n56:Value) N(b6:D15)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Case Id="D16" Bounds="7 7 126 56" Pattern="2">
+                                            <DataAccessor DataItem="Count2" Id="n49" Bounds="21 28 70 14">
+                                                <Terminal Id="Value" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                                            </DataAccessor>
+                                            <Wire Id="w4" Joints="N(n49:Value) N(b6:D16)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Case Id="D17" Bounds="7 7 126 56" Pattern="3">
+                                            <DataAccessor DataItem="Count3" Id="n53" Bounds="21 28 70 14">
+                                                <Terminal Id="Value" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                                            </DataAccessor>
+                                            <Wire Id="w4" Joints="N(n53:Value) N(b6:D17)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Case Id="D14" Bounds="7 7 126 56" Pattern="Default">
+                                            <Literal Id="n3" Terminals="Out=w4" Bounds="63 28 28 14" Interpretation="Exact" DataType="UInt32">0</Literal>
+                                            <Wire Id="w4" Joints="N(n3:Out) N(b6:D14)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Selector Id="b5" Terminals="n29=w27, D14, D15, D16, D17" TopLeft="0 49" />
+                                        <CaseStructure.Tunnel Id="b6" Terminals="n29=w24, D15=w4, D16=w4, D17=w4, D14=w4" TopLeft="126 35" />
+                                    </CaseStructure>
+                                    <CaseStructure Id="n48" Bounds="203 84 126 77" DataType="Byte" UserSelectorBounds="11.997 0 102.007 14" Selected="D52" Default="D59">
+                                        <CaseStructure.Case Id="D52" Bounds="7 7 112 63" Pattern="1">
+                                            <DataAccessor DataItem="Count1" Id="n7" Bounds="21 21 70 14">
+                                                <Terminal Id="Value" Direction="Input" Wire="w6" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                                            </DataAccessor>
+                                            <Wire Id="w6" Joints="N(b22:D52) N(n7:Value)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Case Id="D54" Bounds="7 7 112 63" Pattern="2">
+                                            <DataAccessor DataItem="Count2" Id="n30" Bounds="21 21 70 14">
+                                                <Terminal Id="Value" Direction="Input" Wire="w6" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                                            </DataAccessor>
+                                            <Wire Id="w6" Joints="N(b22:D54) N(n30:Value)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Case Id="D56" Bounds="7 7 112 63" Pattern="3">
+                                            <DataAccessor DataItem="Count3" Id="n29" Bounds="21 21 70 14">
+                                                <Terminal Id="Value" Direction="Input" Wire="w6" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                                            </DataAccessor>
+                                            <Wire Id="w6" Joints="N(b22:D56) N(n29:Value)" />
+                                        </CaseStructure.Case>
+                                        <CaseStructure.Case Id="D59" Bounds="7 7 112 63" Pattern="Default" />
+                                        <CaseStructure.Selector Id="b12" Terminals="n48=w27, D59, D52, D54, D56" TopLeft="0 56" />
+                                        <CaseStructure.Tunnel Id="b22" Terminals="n48=w22, D52=w6, D54=w6, D56=w6, D59" TopLeft="0 28" />
+                                    </CaseStructure>
+                                    <Literal Facade="BooleanConstantFacade" Id="n19" Terminals="Out=w20" Bounds="49 28 14 14" Interpretation="Exact" DataType="Boolean">False</Literal>
+                                    <Wire Id="w20" Joints="N(n19:Out) N(n21:reset)" />
+                                    <IsGreater Id="n22" Terminals="x\ \&gt;\ y\?=w25, y=w24, x=w22" TopLeft="203 42" />
+                                    <Wire Id="w22" Joints="N(n21:count) h(77) v(70) N(b22:n48) B(1) N(n22:x)" />
+                                    <Wire Id="w24" Joints="N(b6:n29) h(30) v(-49) N(n22:y)" />
+                                    <Wire Id="w25" Joints="N(n22:x\ \&gt;\ y\?) h(49) v(-14) N(b38:D28)" />
+                                    <Wire Id="w27" Joints="N(b26:D28) h(7) N(b12:n48) B(1) v(-21) v(-105) N(n21:index) B(3) N(b5:n29)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Selector Id="b32" Terminals="n0=w39, D34, D28, D19, D36" TopLeft="0 28" />
+                                <CaseStructure.Tunnel Id="b38" Terminals="n0=w21, D34=w11, D19=w6, D28=w25, D36=w5" TopLeft="336 42" />
+                                <CaseStructure.Tunnel Id="b26" Terminals="n0=w34, D34=w8, D19=w9, D28=w27, D36" TopLeft="0 147" />
+                            </CaseStructure>
+                            <Wire Id="w39" Joints="N(b41:d0) v(35) N(b32:n0)" />
+                            <Wire Id="w27" Joints="N(n8:c0t1v) h(14) v(28) N(b42:d0) B(2) N(b28:n29)" />
+                            <CaseStructure Id="n29" Bounds="105 91 112 98" DataType="Int32" UserSelectorBounds="4.997 0 102.007 14" Selected="D31" Default="D31">
+                                <CaseStructure.Case Id="D31" Bounds="7 7 98 84" Pattern="Default">
+                                    <Literal Id="n29" Terminals="Out=w6" Bounds="35 28 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                                    <Wire Id="w6" Joints="N(n29:Out) N(b29:D31)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Case Id="D33" Bounds="7 7 98 84" Pattern="1">
+                                    <Literal Id="n20" Terminals="Out=w5" Bounds="49 28 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                                    <Wire Id="w5" Joints="N(n20:Out) N(b29:D33)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Case Id="D35" Bounds="7 7 98 84" Pattern="2">
+                                    <Literal Id="n3" Terminals="Out=w4" Bounds="42 28 28 14" Interpretation="Exact" DataType="Byte">3</Literal>
+                                    <Wire Id="w4" Joints="N(n3:Out) N(b29:D35)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Case Id="D23" Bounds="7 7 98 84" Pattern="3">
+                                    <Literal Id="n20" Terminals="Out=w4" Bounds="42 28 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                                    <Wire Id="w4" Joints="N(n20:Out) N(b29:D23)" />
+                                </CaseStructure.Case>
+                                <CaseStructure.Selector Id="b28" Terminals="n29=w27, D31, D33, D23, D35" TopLeft="0 49" />
+                                <CaseStructure.Tunnel Id="b29" Terminals="n29=w34, D31=w6, D33=w5, D23=w4, D35=w4" TopLeft="98 35" />
+                            </CaseStructure>
+                            <Wire Id="w34" Joints="N(b29:n29) h(7) v(28) N(b26:n0)" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b34" Terminals="n8=w16, d0=w5" TopLeft="0 217" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b36" Terminals="n8=w14, d0=w9" TopLeft="0 105" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b40" Terminals="n8=w12, d0=w21" TopLeft="672 56" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b41" Terminals="n8=w25, d0=w39" TopLeft="231 0" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b42" Terminals="n8=w19, d0=w27" TopLeft="84 238" />
+                            <WhileLoop.Tunnel AutoIndex="False" Id="b35" Terminals="n8=w20, d0=w17" TopLeft="672 224" />
+                        </WhileLoop>
+                        <Wire Id="w12" Joints="N(b40:n8) N(b24:d1)" />
+                        <Wire Id="w14" Joints="N(b25:d1) N(b36:n8)" />
+                        <Wire Id="w16" Joints="N(b26:d1) v(259) N(b34:n8)" />
+                        <Wire Id="w19" Joints="N(b42:n8) N(b28:d1)" />
+                        <Wire Id="w25" Joints="N(n19:Numeric) h(7) N(b41:n8)" />
+                        <Wire Id="w20" Joints="N(b35:n8) N(b31:d1)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b32" Terminals="n0=w27, D32, d1" TopLeft="0 42" />
+                    <CaseStructure.Tunnel Id="b24" Terminals="n0=w35, D32=w6, d1=w12" TopLeft="756 105" />
+                    <CaseStructure.Tunnel Id="b25" Terminals="n0=w7, D32, d1=w14" TopLeft="0 154" />
+                    <CaseStructure.Tunnel Id="b26" Terminals="n0=w28, D32, d1=w16" TopLeft="35 0" />
+                    <CaseStructure.Tunnel Id="b28" Terminals="n0=w38, D32=w9, d1=w19" TopLeft="147 308" />
+                    <CaseStructure.Tunnel Id="b31" Terminals="n0=w33, D32=w12, d1=w20" TopLeft="756 273" />
+                </CaseStructure>
+                <IsGreaterThan0 Id="n28" Terminals="x\ \&gt;\ 0\?=w27, x=w31" TopLeft="749 483" />
+                <Wire Id="w27" Joints="N(n28:x\ \&gt;\ 0\?) N(b32:n0)" />
+                <Wire Id="w28" Joints="N(n27:x\-1) h(56) N(b26:n0)" />
+                <Wire Id="w31" Joints="N(n7:size\(s\)) h(7) v(77) N(n28:x) B(1) N(n27:x)" />
+                <DataAccessor DataItem="Value" Id="n3" Bounds="1806 749 70 14">
+                    <Terminal Id="Numeric" Direction="Input" Wire="w40" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <And Id="n31" Terminals="x\ \.and\.\ y\?=w37, y=w33, x=w36" TopLeft="1666 700" />
+                <Wire Id="w33" Joints="N(b31:n0) N(n31:y)" />
+                <Not Id="n34" Terminals="\.not\.\ x\?=w36, x=w35" TopLeft="1624 700" />
+                <Wire Id="w35" Joints="N(b24:n0) h(12) v(154) N(n34:x) B(1) N(n43:x)" />
+                <Wire Id="w36" Joints="N(n34:\.not\.\ x\?) N(n31:x)" />
+                <Select Id="n36" Terminals="s\?\ t\:f=w40, f=w38, s=w37, t=w41" TopLeft="1750 735" />
+                <Wire Id="w37" Joints="N(n31:x\ \.and\.\ y\?) h(7) v(42) N(n36:s)" />
+                <Wire Id="w38" Joints="N(b28:n0) v(49) h(771) v(-42) N(n36:f)" />
+                <Wire Id="w40" Joints="N(n36:s\?\ t\:f) N(n3:Numeric)" />
+                <Literal Id="n40" Terminals="Out=w41" Bounds="1715 735 28 14" Interpretation="Exact" DataType="Single">0</Literal>
+                <Wire Id="w41" Joints="N(n40:Out) N(n36:t)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

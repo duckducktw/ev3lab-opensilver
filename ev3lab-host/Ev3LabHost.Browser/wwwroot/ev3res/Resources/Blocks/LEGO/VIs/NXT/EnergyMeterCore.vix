@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="req\ value" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" />
+            <DataItem Name="Port" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="0" />
+            <DataItem Name="value" DataType="Single" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <Wire Id="w6" Joints="N(n5:Out) N(n17:SensorType)" />
+                <Wire Id="w8" Joints="N(n15:Out) N(n17:SensorMode)" />
+                <MethodCall Id="n17" Bounds="469 196 56 56" Target="SetTypeAndMode\.vix">
+                    <Terminal Id="Port" Direction="Input" Wire="w18" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="SensorType" Direction="Input" Wire="w6" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                    <Terminal Id="SensorMode" Direction="Input" Wire="w8" DataType="Byte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                    <Terminal Id="Port\ Out" Direction="Output" Wire="w5" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                    <Terminal Id="Changed\?" Direction="Output" DataType="Boolean" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                </MethodCall>
+                <Literal Id="n5" Terminals="Out=w6" Bounds="434 210 28 14" Interpretation="Exact" DataType="Byte">11</Literal>
+                <Literal Id="n15" Terminals="Out=w8" Bounds="434 224 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                <DataAccessor DataItem="req value" Id="n24" Bounds="322 350 84 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w48" Hotspot="1 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <DataAccessor DataItem="Port" Id="n18" Bounds="329 196 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w18" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w18" Joints="N(n18:Value) N(n17:Port)" />
+                <Divide Id="n20" Terminals="x\/y=w42, y=w27, x=w43" TopLeft="973 224" />
+                <DataAccessor DataItem="value" Id="n21" Bounds="1029 231 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w42" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <CaseStructure Id="n0" Bounds="798 336 119 70" DataType="Int32" UserSelectorBounds="8.497 0 102.007 14" Selected="d1" Default="d0">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 105 56" Pattern="Default">
+                        <Literal Id="n3" Terminals="Out=w4" Bounds="42 21 42 14" Interpretation="Exact" DataType="Single">1000</Literal>
+                        <Wire Id="w4" Joints="N(n3:Out) N(b27:d0)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="d1" Bounds="7 7 105 56" Pattern="4">
+                        <Literal Id="n27" Terminals="Out=w4" Bounds="56 21 28 14" Interpretation="Exact" DataType="Single">1</Literal>
+                        <Wire Id="w4" Joints="N(n27:Out) N(b27:d1)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b23" Terminals="n0=w48, d0, d1" TopLeft="0 14" />
+                    <CaseStructure.Tunnel Id="b27" Terminals="n0=w27, d0=w4, d1=w4" TopLeft="105 28" />
+                </CaseStructure>
+                <Wire Id="w27" Joints="N(b27:n0) h(49) v(-126) N(n20:y)" />
+                <MethodCall Id="n10" Bounds="616 196 56 56" Target="I2C_core\.vix">
+                    <Terminal Id="Port" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="bytes\ to\ write" Direction="Input" Wire="w47" DataType="Byte[]" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                    <Terminal Id="return\ length" Direction="Input" Wire="w9" DataType="Byte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                    <Terminal Id="wait\ \(ms\)" Direction="Input" Wire="w11" DataType="Int32" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                    <Terminal Id="Port\ out" Direction="Output" DataType="Byte" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                    <Terminal Id="bytes\ read" Direction="Output" Wire="w17" DataType="Byte[]" Hotspot="1 0.5" Bounds="42 14 14 14" />
+                    <Terminal Id="success\?" Direction="Output" Wire="w16" DataType="Boolean" Hotspot="1 0.5" Bounds="42 28 14 14" />
+                </MethodCall>
+                <Literal Id="n8" Terminals="Out=w9" Bounds="574 224 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                <Literal Id="n11" Terminals="Out=w11" Bounds="574 238 28 14" Interpretation="Exact" DataType="Int32">10</Literal>
+                <CaseStructure Id="n14" Bounds="693 161 224 168" DataType="Boolean" UserSelectorBounds="66.998 0 90.003 14" Selected="D39" Default="D38">
+                    <CaseStructure.Case Id="D38" Bounds="7 7 210 154" Pattern="False">
+                        <Literal Id="n6" Terminals="Out=w7" Bounds="112 56 28 14" Interpretation="Exact" DataType="UInt16">0</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) N(b36:D38)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Case Id="D39" Bounds="7 7 210 154" Pattern="True">
+                        <ArrayIndex Rank="1" VerticalChunkCount="1" Id="n15" Terminals="array=w5, c0t0v=w19, c0t1v=w13" Bounds="63 42 28 28" />
+                        <Wire Id="w5" Joints="N(b34:D39) h(49) v(35) N(n6:array) B(1) N(n15:array)" />
+                        <ArrayIndex Rank="1" VerticalChunkCount="1" Id="n6" Terminals="array=w5, c0t0v=w20, c0t1v=w16" Bounds="63 77 28 28" />
+                        <Multiply Id="n29" Terminals="x\*y=w17, y=w13, x=w14" TopLeft="119 42" />
+                        <Wire Id="w13" Joints="N(n15:c0t1v) N(n29:y)" />
+                        <Literal Id="n13" Terminals="Out=w14" Bounds="70 21 35 14" Interpretation="Exact" DataType="UInt16">256</Literal>
+                        <Wire Id="w14" Joints="N(n13:Out) v(21) N(n29:x)" />
+                        <Add Id="n16" Terminals="x\+y=w18, y=w16, x=w17" TopLeft="161 77" />
+                        <Wire Id="w16" Joints="N(n6:c0t1v) N(n16:y)" />
+                        <Wire Id="w17" Joints="N(n29:x\*y) h(7) v(28) N(n16:x)" />
+                        <Wire Id="w18" Joints="N(n16:x\+y) h(7) v(-28) N(b36:D39)" />
+                        <Literal Id="n42" Terminals="Out=w19" Bounds="21 56 28 14" Interpretation="Exact" DataType="Int32">1</Literal>
+                        <Wire Id="w19" Joints="N(n42:Out) N(n15:c0t0v)" />
+                        <Literal Id="n18" Terminals="Out=w20" Bounds="21 91 28 14" Interpretation="Exact" DataType="Int32">0</Literal>
+                        <Wire Id="w20" Joints="N(n18:Out) N(n6:c0t0v)" />
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b33" Terminals="n14=w16, D38, D39" TopLeft="0 63" />
+                    <CaseStructure.Tunnel Id="b34" Terminals="n14=w17, D38, D39=w5" TopLeft="0 49" />
+                    <CaseStructure.Tunnel Id="b36" Terminals="n14=w43, D38=w7, D39=w18" TopLeft="210 63" />
+                </CaseStructure>
+                <Wire Id="w5" Joints="N(n17:Port\ Out) N(n10:Port)" />
+                <Wire Id="w9" Joints="N(n8:Out) N(n10:return\ length)" />
+                <Wire Id="w11" Joints="N(n11:Out) N(n10:wait\ \(ms\))" />
+                <Wire Id="w16" Joints="N(n10:success\?) N(b33:n14)" />
+                <Wire Id="w17" Joints="N(n10:bytes\ read) N(b34:n14)" />
+                <Multiply Id="n37" Terminals="x\*y=w41, y=w50, x=w49" TopLeft="455 308" />
+                <Literal Id="n38" Terminals="Out=w49" Bounds="399 308 28 14" Interpretation="Exact" DataType="Byte">2</Literal>
+                <Wire Id="w43" Joints="N(b36:n14) N(n20:x)" />
+                <Wire Id="w42" Joints="N(n20:x\/y) N(n21:Value)" />
+                <Literal Id="n39" Terminals="Out=w44" Bounds="406 273 28 14" Interpretation="Exact" DataType="Byte">10</Literal>
+                <Add Id="n40" Terminals="x\+y=w46, y=w41, x=w44" TopLeft="490 301" />
+                <Wire Id="w41" Joints="N(n37:x\*y) N(n40:y)" />
+                <Wire Id="w44" Joints="N(n39:Out) h(7) v(28) N(n40:x)" />
+                <Literal Id="n42" Terminals="Out=w45" Bounds="406 259 28 14" Interpretation="Exact" DataType="Byte">4</Literal>
+                <BuildArray Id="n43" Terminals="outArray=w47, c0t0v=w45, c1t0v=w46" Bounds="532 259 28 28" VerticalChunkCount="2" ConcatenateInputs="false" />
+                <Wire Id="w45" Joints="N(n42:Out) N(n43:c0t0v)" />
+                <Wire Id="w46" Joints="N(n40:x\+y) h(7) v(-35) N(n43:c1t0v)" />
+                <Wire Id="w47" Joints="N(n43:outArray) h(7) v(-49) N(n10:bytes\ to\ write)" />
+                <Wire Id="w48" Joints="N(n24:Numeric) h(7) N(b23:n0) B(1) v(-28) N(n47:number)" />
+                <Wire Id="w49" Joints="N(n38:Out) N(n37:x)" />
+                <ToUnsignedByteInteger Id="n47" Terminals="unsigned\ 8bit\ integer=w50, number=w48" TopLeft="420 322" />
+                <Wire Id="w50" Joints="N(n47:unsigned\ 8bit\ integer) N(n37:y)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

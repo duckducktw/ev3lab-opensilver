@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definition Type="Integer">
+  <Point Value="0" DisplayName="No color" ImageSuffix="_NoColor"/>
+  <Point Value="1" DisplayName="Black" ImageSuffix="_Black"/>
+  <Point Value="2" DisplayName="Blue" ImageSuffix="_Blue"/>
+</Definition>

@@ -184,85 +184,85 @@ public class X3StudioWindow : StudioWindow, IGraphProgrammingWindow, IWeakEventL
 		base.DefaultStyleKey = typeof(X3StudioWindow);
 		RegisterActivityCommandBindings((UIElement)(object)this, allowElsewhere: true);
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(TabThroughTool, OnTabThroughTool));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(TabThroughTool, new KeyGesture((Key)36, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(TabThroughTool, new KeyGesture((Key)36, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(TabThroughTool, new KeyGesture(Key.G, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(TabThroughTool, new KeyGesture(Key.G, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(ShowHideHardwarePage, OnShowHideHardwarePage));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ShowHideHardwarePage, new KeyGesture((Key)42, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ShowHideHardwarePage, new KeyGesture((Key)42, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ShowHideHardwarePage, new KeyGesture(Key.M, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ShowHideHardwarePage, new KeyGesture(Key.M, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(DownloadToEV3, OnDownloadToEV3));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadToEV3, new KeyGesture((Key)33, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadToEV3, new KeyGesture((Key)33, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadToEV3, new KeyGesture(Key.D, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadToEV3, new KeyGesture(Key.D, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(DownloadAndRun, OnDownloadAndRun));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadAndRun, new KeyGesture((Key)47, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadAndRun, new KeyGesture((Key)47, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadAndRun, new KeyGesture(Key.R, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(DownloadAndRun, new KeyGesture(Key.R, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(StopEV3, OnStopEV3));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(StopEV3, new KeyGesture((Key)31, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(StopEV3, new KeyGesture((Key)31, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(StopEV3, new KeyGesture(Key.B, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(StopEV3, new KeyGesture(Key.B, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(NewComment, OnNewComment));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(NewComment, new KeyGesture((Key)39, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(NewComment, new KeyGesture((Key)39, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(NewComment, new KeyGesture(Key.J, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(NewComment, new KeyGesture(Key.J, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(Screenshot, OnScreenshot));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Screenshot, new KeyGesture((Key)35, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Screenshot, new KeyGesture((Key)35, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Screenshot, new KeyGesture(Key.F, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Screenshot, new KeyGesture(Key.F, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(Prediction, OnPrediction));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Prediction, new KeyGesture((Key)49, (System.Windows.Input.ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Prediction, new KeyGesture((Key)49, (System.Windows.Input.ModifierKeys)8)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Prediction, new KeyGesture(Key.T, System.Windows.Input.ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(Prediction, new KeyGesture(Key.T, System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(PointAnalysis, OnPointAnalysis));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(PointAnalysis, new KeyGesture((Key)45, (System.Windows.Input.ModifierKeys)6)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(PointAnalysis, new KeyGesture((Key)45, (System.Windows.Input.ModifierKeys)12)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(PointAnalysis, new KeyGesture(Key.P, System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(PointAnalysis, new KeyGesture(Key.P, System.Windows.Input.ModifierKeys.Shift | System.Windows.Input.ModifierKeys.Windows)));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(SectionAnalysis, OnSectionAnalysis));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(SectionAnalysis, new KeyGesture((Key)30, (System.Windows.Input.ModifierKeys)6)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(SectionAnalysis, new KeyGesture((Key)30, (System.Windows.Input.ModifierKeys)12)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(SectionAnalysis, new KeyGesture(Key.A, System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(SectionAnalysis, new KeyGesture(Key.A, System.Windows.Input.ModifierKeys.Shift | System.Windows.Input.ModifierKeys.Windows)));
 		((FrameworkElement)this).Loaded += X3StudioWindow_Loaded;
 	}
 
 	public void RegisterActivityCommandBindings(UIElement forWho, bool allowElsewhere)
 	{
 		forWho.GetCommandBindings().Add(new CommandBinding(ShowHideActivity, OnShowHideActivity));
-		forWho.GetInputBindings().Add(new InputBinding(ShowHideActivity, new KeyGesture((Key)37, (System.Windows.Input.ModifierKeys)6)));
-		forWho.GetInputBindings().Add(new InputBinding(ShowHideActivity, new KeyGesture((Key)37, (System.Windows.Input.ModifierKeys)12)));
+		forWho.GetInputBindings().Add(new InputBinding(ShowHideActivity, new KeyGesture(Key.H, System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift)));
+		forWho.GetInputBindings().Add(new InputBinding(ShowHideActivity, new KeyGesture(Key.H, System.Windows.Input.ModifierKeys.Shift | System.Windows.Input.ModifierKeys.Windows)));
 		forWho.GetCommandBindings().Add(new CommandBinding(UpArrow, (object sender, ExecutedRoutedEventArgs e) =>
 		{
 			ArrowPressed(Key.Up, allowElsewhere);
 		}));
-		forWho.GetInputBindings().Add(new InputBinding(UpArrow, new KeyGesture(Key.Up, (System.Windows.Input.ModifierKeys)0)));
-		forWho.GetInputBindings().Add(new InputBinding(UpArrow, new KeyGesture(Key.Up, (System.Windows.Input.ModifierKeys)4)));
+		forWho.GetInputBindings().Add(new InputBinding(UpArrow, new KeyGesture(Key.Up, System.Windows.Input.ModifierKeys.None)));
+		forWho.GetInputBindings().Add(new InputBinding(UpArrow, new KeyGesture(Key.Up, System.Windows.Input.ModifierKeys.Shift)));
 		forWho.GetCommandBindings().Add(new CommandBinding(DownArrow, (object sender, ExecutedRoutedEventArgs e) =>
 		{
 			ArrowPressed(Key.Down, allowElsewhere);
 		}));
-		forWho.GetInputBindings().Add(new InputBinding(DownArrow, new KeyGesture(Key.Down, (System.Windows.Input.ModifierKeys)0)));
-		forWho.GetInputBindings().Add(new InputBinding(DownArrow, new KeyGesture(Key.Down, (System.Windows.Input.ModifierKeys)4)));
+		forWho.GetInputBindings().Add(new InputBinding(DownArrow, new KeyGesture(Key.Down, System.Windows.Input.ModifierKeys.None)));
+		forWho.GetInputBindings().Add(new InputBinding(DownArrow, new KeyGesture(Key.Down, System.Windows.Input.ModifierKeys.Shift)));
 		forWho.GetCommandBindings().Add(new CommandBinding(LeftArrow, (object sender, ExecutedRoutedEventArgs e) =>
 		{
 			ArrowPressed(Key.Left, allowElsewhere);
 		}));
-		forWho.GetInputBindings().Add(new InputBinding(LeftArrow, new KeyGesture(Key.Left, (System.Windows.Input.ModifierKeys)0)));
-		forWho.GetInputBindings().Add(new InputBinding(LeftArrow, new KeyGesture(Key.Left, (System.Windows.Input.ModifierKeys)4)));
+		forWho.GetInputBindings().Add(new InputBinding(LeftArrow, new KeyGesture(Key.Left, System.Windows.Input.ModifierKeys.None)));
+		forWho.GetInputBindings().Add(new InputBinding(LeftArrow, new KeyGesture(Key.Left, System.Windows.Input.ModifierKeys.Shift)));
 		forWho.GetCommandBindings().Add(new CommandBinding(RightArrow, (object sender, ExecutedRoutedEventArgs e) =>
 		{
 			ArrowPressed(Key.Right, allowElsewhere);
 		}));
-		forWho.GetInputBindings().Add(new InputBinding(RightArrow, new KeyGesture(Key.Right, (System.Windows.Input.ModifierKeys)0)));
-		forWho.GetInputBindings().Add(new InputBinding(RightArrow, new KeyGesture(Key.Right, (System.Windows.Input.ModifierKeys)4)));
+		forWho.GetInputBindings().Add(new InputBinding(RightArrow, new KeyGesture(Key.Right, System.Windows.Input.ModifierKeys.None)));
+		forWho.GetInputBindings().Add(new InputBinding(RightArrow, new KeyGesture(Key.Right, System.Windows.Input.ModifierKeys.Shift)));
 		forWho.GetCommandBindings().Add(new CommandBinding(ActivityPreviousSlide, OnActivityPreviousSlide));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousSlide, new KeyGesture(Key.PageUp, (System.Windows.Input.ModifierKeys)0)));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousSlide, new KeyGesture(Key.Up, (System.Windows.Input.ModifierKeys)2)));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousSlide, new KeyGesture(Key.Up, (System.Windows.Input.ModifierKeys)8)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousSlide, new KeyGesture(Key.PageUp, System.Windows.Input.ModifierKeys.None)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousSlide, new KeyGesture(Key.Up, System.Windows.Input.ModifierKeys.Control)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousSlide, new KeyGesture(Key.Up, System.Windows.Input.ModifierKeys.Windows)));
 		forWho.GetCommandBindings().Add(new CommandBinding(ActivityNextSlide, OnActivityNextSlide));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityNextSlide, new KeyGesture(Key.PageDown, (System.Windows.Input.ModifierKeys)0)));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityNextSlide, new KeyGesture(Key.Down, (System.Windows.Input.ModifierKeys)2)));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityNextSlide, new KeyGesture(Key.Down, (System.Windows.Input.ModifierKeys)8)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityNextSlide, new KeyGesture(Key.PageDown, System.Windows.Input.ModifierKeys.None)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityNextSlide, new KeyGesture(Key.Down, System.Windows.Input.ModifierKeys.Control)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityNextSlide, new KeyGesture(Key.Down, System.Windows.Input.ModifierKeys.Windows)));
 		forWho.GetCommandBindings().Add(new CommandBinding(ActivityPreviousInstruction, OnActivityPreviousInstruction));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousInstruction, new KeyGesture(Key.Left, (System.Windows.Input.ModifierKeys)2)));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousInstruction, new KeyGesture(Key.Left, (System.Windows.Input.ModifierKeys)8)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousInstruction, new KeyGesture(Key.Left, System.Windows.Input.ModifierKeys.Control)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityPreviousInstruction, new KeyGesture(Key.Left, System.Windows.Input.ModifierKeys.Windows)));
 		forWho.GetCommandBindings().Add(new CommandBinding(ActivityNextInstruction, OnActivityNextInstruction));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityNextInstruction, new KeyGesture(Key.Right, (System.Windows.Input.ModifierKeys)2)));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityNextInstruction, new KeyGesture(Key.Right, (System.Windows.Input.ModifierKeys)8)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityNextInstruction, new KeyGesture(Key.Right, System.Windows.Input.ModifierKeys.Control)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityNextInstruction, new KeyGesture(Key.Right, System.Windows.Input.ModifierKeys.Windows)));
 		forWho.GetCommandBindings().Add(new CommandBinding(ActivityFirstSlide, OnActivityFirstSlide));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityFirstSlide, new KeyGesture((Key)13, (System.Windows.Input.ModifierKeys)0)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityFirstSlide, new KeyGesture(Key.Home, System.Windows.Input.ModifierKeys.None)));
 		forWho.GetCommandBindings().Add(new CommandBinding(ActivityLastSlide, OnActivityLastSlide));
-		forWho.GetInputBindings().Add(new InputBinding(ActivityLastSlide, new KeyGesture((Key)12, (System.Windows.Input.ModifierKeys)0)));
+		forWho.GetInputBindings().Add(new InputBinding(ActivityLastSlide, new KeyGesture(Key.End, System.Windows.Input.ModifierKeys.None)));
 	}
 
 	private void X3StudioWindow_Loaded(object sender, RoutedEventArgs e)

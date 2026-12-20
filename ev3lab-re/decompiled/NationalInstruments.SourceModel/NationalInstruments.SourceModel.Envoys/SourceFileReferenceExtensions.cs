@@ -106,7 +106,7 @@ public static class SourceFileReferenceExtensions
 		if (sourceFileReference.LastLoadFailed)
 		{
 			parent.Children.Remove(sourceFileReference);
-			throw sourceFileReference.LastLoadException;
+			System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(sourceFileReference.LastLoadException).Throw();
 		}
 		return sourceFileReference;
 	}
@@ -171,7 +171,7 @@ public static class SourceFileReferenceExtensions
 		if (sourceFileReference.LastLoadFailed)
 		{
 			parent.Children.Remove(sourceFileReference);
-			throw sourceFileReference.LastLoadException;
+			System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(sourceFileReference.LastLoadException).Throw();
 		}
 		return sourceFileReference;
 	}

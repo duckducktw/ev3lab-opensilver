@@ -911,7 +911,8 @@ public partial class ProjectPropertiesControl : UserControl, IWeakEventListener,
 				{
 					byte[] inArray = ms.ToArray();
 					string text = Convert.ToBase64String(inArray);
-					Clipboard.SetText("ev3CopyPaste_2F5A6079-D977-436E-8804-AEC9FA6FC876" + text);
+					// OpenSilver/WASM port: use PlatformClipboard for browser in-memory clipboard support
+					NationalInstruments.Core.Restricted.PlatformClipboard.SetText("ev3CopyPaste_2F5A6079-D977-436E-8804-AEC9FA6FC876" + text);
 				}
 			}
 		});
@@ -928,7 +929,7 @@ public partial class ProjectPropertiesControl : UserControl, IWeakEventListener,
 
 	private void ButtonPaste_Click(object sender, RoutedEventArgs e)
 	{
-		string text = Clipboard.GetText();
+		string text = NationalInstruments.Core.Restricted.PlatformClipboard.GetText() ?? string.Empty;
 		if (text.StartsWith("ev3CopyPaste_2F5A6079-D977-436E-8804-AEC9FA6FC876"))
 		{
 			string s = text.Substring("ev3CopyPaste_2F5A6079-D977-436E-8804-AEC9FA6FC876".Length);

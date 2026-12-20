@@ -151,6 +151,19 @@ public partial class TerminalTextBoxCore : UserControl
 		{
 			((TextBox)TextBox).SelectAll();
 		}
+		// OpenSilver/WASM port: avoid new Thread() on browser; defer scroll via Dispatcher
+		if (OperatingSystem.IsBrowser())
+		{
+			if (scrollViewer != null)
+			{
+				((DependencyObject)scrollViewer).Dispatcher.BeginInvoke((Action)(() =>
+				{
+					scrollViewer.ScrollToLeft();
+					scrollViewer.ScrollToTop();
+				}));
+			}
+			return;
+		}
 		Thread thread = new Thread(() =>
 		{
 			Thread.Sleep(10);
@@ -172,10 +185,10 @@ public partial class TerminalTextBoxCore : UserControl
 
 	private void TextBox_KeyDown(object sender, KeyEventArgs e)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Invalid comparison between Unknown and I4
-		if ((int)e.Key == 3)
+		// OpenSilver port: Silverlight (Key)3 is Key.Enter
+		if (e.Key == Key.Enter)
 		{
+			UpdateTextBoxValue();
 			PopupControlHelpers.ClosePopup((UserControl)(object)this);
 		}
 	}

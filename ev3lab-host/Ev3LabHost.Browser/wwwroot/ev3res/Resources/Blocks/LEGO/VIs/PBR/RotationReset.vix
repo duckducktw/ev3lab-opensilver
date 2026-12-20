@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.7" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="MotorPort" DataType="Single" DefaultTerminalDirection="Output" CallUsage="Optional" CallDirection="Input" CallIndex="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <Wire Id="w5" Joints="N(n50:layer) N(b13:n14)" />
+                <DataAccessor DataItem="MotorPort" Id="n6" Bounds="224 203 84 14">
+                    <Terminal Id="String" Direction="Output" Wire="w14" Hotspot="1 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <FlatSequence Id="n14" Bounds="518 168 321 140">
+                    <FlatSequence.Frame Id="D14" Bounds="7 7 126 126">
+                        <MethodCall Id="n86" Bounds="42 28 28 28" Target="X3\.Lib:PBrickOutputClearCount">
+                            <Terminal Id="layer" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="port" Direction="Input" Wire="w4" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                        </MethodCall>
+                        <Wire Id="w3" Joints="N(b13:D14) N(n86:layer)" />
+                        <Wire Id="w4" Joints="N(b12:D14) N(n86:port)" />
+                    </FlatSequence.Frame>
+                    <FlatSequence.Frame Id="D16" Bounds="140 7 174 126">
+                        <MethodCall Id="n12" Bounds="70 49 28 14" Target="X3\.Lib:PBrickTimerWait">
+                            <Terminal Id="timeToWait" Direction="Input" Wire="w6" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="timer" Direction="Output" Wire="w8" DataType="Int32" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                        </MethodCall>
+                        <Wire Id="w8" Joints="N(n12:timer) N(n18:timer)" />
+                        <Wire Id="w6" Joints="N(n13:Out) N(n12:timeToWait)" />
+                        <MethodCall Id="n18" Bounds="112 49 28 14" Target="X3\.Lib:PBrickTimerReady">
+                            <Terminal Id="timer" Direction="Input" Wire="w8" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                        </MethodCall>
+                        <Literal Id="n13" Terminals="Out=w6" Bounds="14 49 28 14" Interpretation="Exact" DataType="Int32">25</Literal>
+                    </FlatSequence.Frame>
+                    <FlatSequence.Tunnel Id="b13" Terminals="n14=w5, D14=w3" TopLeft="0 35" />
+                    <FlatSequence.Tunnel Id="b12" Terminals="n14=w10, D14=w4" TopLeft="0 49" />
+                </FlatSequence>
+                <Wire Id="w14" Joints="N(n6:String) N(n50:port)" />
+                <Wire Id="w10" Joints="N(n50:bitfield) N(b12:n14)" />
+                <MethodCall Id="n50" Bounds="385 203 28 42" Target="X3\.Lib:PBrickPortConvertMotor">
+                    <Terminal Id="port" Direction="Input" Wire="w14" DataType="Int32" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                    <Terminal Id="layer" Direction="Output" Wire="w5" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                    <Terminal Id="bitfield" Direction="Output" Wire="w10" DataType="SByte" Hotspot="1 0.5" Bounds="14 14 14 14" />
+                    <Terminal Id="inverted" Direction="Output" DataType="Boolean" Hotspot="1 0.5" Bounds="14 28 14 14" />
+                </MethodCall>
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

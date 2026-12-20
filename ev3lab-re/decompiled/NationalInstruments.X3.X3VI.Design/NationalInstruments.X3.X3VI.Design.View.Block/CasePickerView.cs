@@ -22,7 +22,7 @@ public partial class CasePickerView : UserControl
 
 
 
-	public CasePickerViewModel ViewModel => (CasePickerViewModel)((FrameworkElement)this).DataContext;
+	public CasePickerViewModel ViewModel => ((FrameworkElement)this).DataContext as CasePickerViewModel;
 
 	private double ScrollButtonDelta => _scrollViewer.ViewportWidth / 2.0;
 

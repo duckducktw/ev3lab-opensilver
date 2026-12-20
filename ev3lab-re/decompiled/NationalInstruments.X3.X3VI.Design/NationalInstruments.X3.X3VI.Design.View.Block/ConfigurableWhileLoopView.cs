@@ -25,7 +25,7 @@ public partial class ConfigurableWhileLoopView : UserControl, ICreatePopup<strin
 
 
 
-	private ConfigurableWhileLoopViewModel ViewModel => (ConfigurableWhileLoopViewModel)((FrameworkElement)this).DataContext;
+	private ConfigurableWhileLoopViewModel ViewModel => ((FrameworkElement)this).DataContext as ConfigurableWhileLoopViewModel;
 
 
 

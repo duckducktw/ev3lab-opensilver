@@ -750,7 +750,7 @@ public partial class VideoControlInternal : UserControl
 	{
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Invalid comparison between Unknown and I4
-		if (_inFullScreen && (int)e.Key == 8)
+		if (_inFullScreen && e.Key == System.Windows.Input.Key.Escape)
 		{
 			HideFullScreen();
 			e.Handled = true;

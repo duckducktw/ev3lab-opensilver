@@ -27,26 +27,26 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="HideDatalogConfigurationPaletteOptionDescription" xml:space="preserve"><value /></data>
-  <data name="PrintDialogTitle" xml:space="preserve"><value /></data>
-  <data name="CopiesLabel" xml:space="preserve"><value /></data>
-  <data name="ShowDatalogLegendOptionDescription" xml:space="preserve"><value /></data>
-  <data name="ShowDiagramVisibleAreaOptionDescription" xml:space="preserve"><value /></data>
-  <data name="HideDatalogLegendOptionName" xml:space="preserve"><value /></data>
-  <data name="HideDatalogLegendOptionDescription" xml:space="preserve"><value /></data>
-  <data name="ShowEntireDiagramOptionName" xml:space="preserve"><value /></data>
-  <data name="PrintSettingsLabel" xml:space="preserve"><value /></data>
-  <data name="TooltipPrintPreview" xml:space="preserve"><value /></data>
-  <data name="ForceLandscapeOptionDescription" xml:space="preserve"><value /></data>
-  <data name="ContentSettingsLabel" xml:space="preserve"><value /></data>
-  <data name="NormalLandscapeOptionDescription" xml:space="preserve"><value /></data>
-  <data name="NormalLandscapeOptionName" xml:space="preserve"><value /></data>
-  <data name="ShowDiagramVisibleAreaOptionName" xml:space="preserve"><value /></data>
-  <data name="ShowDatalogLegendOptionName" xml:space="preserve"><value /></data>
-  <data name="PrintButton" xml:space="preserve"><value /></data>
-  <data name="ShowDatalogConfigurationPaletteOptionDescription" xml:space="preserve"><value /></data>
-  <data name="HideDatalogConfigurationPaletteOptionName" xml:space="preserve"><value /></data>
-  <data name="ShowDatalogConfigurationPaletteOptionName" xml:space="preserve"><value /></data>
-  <data name="ShowEntireDiagramOptionDescription" xml:space="preserve"><value /></data>
-  <data name="ForceLandscapeOptionName" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="HideDatalogConfigurationPaletteOptionDescription" xml:space="preserve"><value>Don't print the configuration palette</value></data>
+  <data name="PrintDialogTitle" xml:space="preserve"><value>Print</value></data>
+  <data name="CopiesLabel" xml:space="preserve"><value>Copies:</value></data>
+  <data name="ShowDatalogLegendOptionDescription" xml:space="preserve"><value>Print the graph legend</value></data>
+  <data name="ShowDiagramVisibleAreaOptionDescription" xml:space="preserve"><value>Print the visible area to a single page</value></data>
+  <data name="HideDatalogLegendOptionName" xml:space="preserve"><value>Hide Legend</value></data>
+  <data name="HideDatalogLegendOptionDescription" xml:space="preserve"><value>Don't print the graph legend</value></data>
+  <data name="ShowEntireDiagramOptionName" xml:space="preserve"><value>Entire View</value></data>
+  <data name="PrintSettingsLabel" xml:space="preserve"><value>Print</value></data>
+  <data name="TooltipPrintPreview" xml:space="preserve"><value>Print Preview</value></data>
+  <data name="ForceLandscapeOptionDescription" xml:space="preserve"><value>Force landscape orientation</value></data>
+  <data name="ContentSettingsLabel" xml:space="preserve"><value>Settings</value></data>
+  <data name="NormalLandscapeOptionDescription" xml:space="preserve"><value>Use the printer settings' page orientation</value></data>
+  <data name="NormalLandscapeOptionName" xml:space="preserve"><value>Normal</value></data>
+  <data name="ShowDiagramVisibleAreaOptionName" xml:space="preserve"><value>Visible Area</value></data>
+  <data name="ShowDatalogLegendOptionName" xml:space="preserve"><value>Show Legend</value></data>
+  <data name="PrintButton" xml:space="preserve"><value>Print</value></data>
+  <data name="ShowDatalogConfigurationPaletteOptionDescription" xml:space="preserve"><value>Print the configuration palette</value></data>
+  <data name="HideDatalogConfigurationPaletteOptionName" xml:space="preserve"><value>Hide Configuration Panel</value></data>
+  <data name="ShowDatalogConfigurationPaletteOptionName" xml:space="preserve"><value>Show Configuration Panel</value></data>
+  <data name="ShowEntireDiagramOptionDescription" xml:space="preserve"><value>Print the whole document to a single page</value></data>
+  <data name="ForceLandscapeOptionName" xml:space="preserve"><value>Force Landscape</value></data>
   </root>

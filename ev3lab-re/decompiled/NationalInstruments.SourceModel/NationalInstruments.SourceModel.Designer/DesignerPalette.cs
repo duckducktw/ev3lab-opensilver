@@ -152,6 +152,8 @@ public abstract class DesignerPalette : UserControl
 		return list;
 	}
 
+	private static MouseEventArgs _ignoreStaticMouseDownEvent;
+
 	public static void SetSelectedPaletteElements(IEnumerable<string> selectedPaletteItems)
 	{
 		UnregisterOnAnyMouseLeftButtonDown(_staticAnyButtonDownHandler);
@@ -163,6 +165,7 @@ public abstract class DesignerPalette : UserControl
 		}
 		if (selectedPaletteItems != null && selectedPaletteItems.Any())
 		{
+			_ignoreStaticMouseDownEvent = MouseHelper.ActiveMouseEvent;
 			RegisterOnAnyMouseLeftButtonDown(_staticAnyButtonDownHandler);
 		}
 	}
@@ -250,6 +253,12 @@ public abstract class DesignerPalette : UserControl
 
 	internal static void ProcessStaticHandleAnyMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
 	{
+		// OpenSilver port: ignore the same MouseLeftButtonDown event that registered this handler
+		if (object.ReferenceEquals(e, _ignoreStaticMouseDownEvent))
+		{
+			_ignoreStaticMouseDownEvent = null;
+			return;
+		}
 		object originalSource = ((RoutedEventArgs)e).OriginalSource;
 		ICompositionHost host = ((DependencyObject)((originalSource is DependencyObject) ? originalSource : null)).GetHost();
 		bool flag = false;

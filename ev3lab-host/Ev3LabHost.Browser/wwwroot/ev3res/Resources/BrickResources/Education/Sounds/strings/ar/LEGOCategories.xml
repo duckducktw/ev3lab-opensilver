@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Categories>
+  <Category Name="Animals" DisplayName="الحيوانات" />
+  <Category Name="Colors" DisplayName="الألوان" />
+  <Category Name="Communication" DisplayName="التواصل" />
+  <Category Name="Expressions" DisplayName="التعبيرات" />
+  <Category Name="Information" DisplayName="المعلومات" />
+  <Category Name="Mechanical" DisplayName="حركات ميكانيكية" />
+  <Category Name="Movements" DisplayName="الحركات" />
+  <Category Name="Numbers" DisplayName="الأرقام" />
+  <Category Name="System" DisplayName="النظام" />
+</Categories>

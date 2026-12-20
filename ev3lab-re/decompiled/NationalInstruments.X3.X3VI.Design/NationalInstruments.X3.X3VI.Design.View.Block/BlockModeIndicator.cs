@@ -47,7 +47,7 @@ public partial class BlockModeIndicator : UserControl, ICreatePopup<BlockDefinit
 
 
 
-	internal BlockNodeViewModel ViewModel => (BlockNodeViewModel)((FrameworkElement)this).DataContext;
+	internal BlockNodeViewModel ViewModel => ((FrameworkElement)this).DataContext as BlockNodeViewModel;
 
 	public ITransactionManager TransactionManager => ViewModel.TransactionManager;
 

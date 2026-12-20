@@ -386,7 +386,7 @@ public partial class MessageDialog : UserControl, IToolChildWindowContent
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Invalid comparison between Unknown and I4
-		if ((int)e.Key == 3 && ((Control)_status0Button).IsEnabled)
+		if (e.Key == System.Windows.Input.Key.Enter && ((Control)_status0Button).IsEnabled)
 		{
 			Button0();
 		}

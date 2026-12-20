@@ -1,0 +1,1139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPack>
+<version>1.0.0</version>
+<weight>0.4</weight>
+<title>Robot Educator</title>
+<OnlyShowForEditorLanguage>en-US</OnlyShowForEditorLanguage>
+<img src="assets/0.png"></img>
+<background src="assets/1.png"></background>
+<toggleColor></toggleColor>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+<preview>
+  <title>Robot Educator</title>
+  <video>assets/2.mp4</video>
+  <description>LEGO® Education is pleased to bring you the Robot Educator. A selection of tutorials that presents a structured and fun way of getting to know your LEGO® MINDSTORMS Education software.</description>
+</preview>
+<Categories>
+  <Category>
+  <title>Basics</title>
+  <preview>
+    <title>Basics</title>
+    <img src="assets/3.png"></img>
+    <description>Learn how to control the Driving Base and trigger events based on input from the various sensors.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Configuring Blocks</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Configuring Blocks.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block </tag>
+</tags>
+    <preview>
+      <title>Configuring Blocks</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Straight Move</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Straight Move.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Straight Move</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Curved Move</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Curved Move.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Curved Move</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Tank Move</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Tank Move.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Move Tank Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Tank Move</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Move Object</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Move Object.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Medium Motor</tag>
+  <tag type=" SW" category="Software">Medium Motor Block</tag>
+  <tag type=" SW" category="Software">Move Tank Block</tag>
+</tags>
+    <preview>
+      <title>Move Object</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Stop at Line</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Stop at Line.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Large Motor Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Stop at Line</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Stop at Angle</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Stop at Angle.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" SW" category="Software">Move Tank Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Stop at Angle</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Stop at Object</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Stop at Object.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Stop at Object</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Brick Programming</title>
+    <img src=""></img>
+    <projectPath>projects/re_Basics_Brick Programming.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">EV3 Brick</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+</tags>
+    <preview>
+      <title>Brick Programming</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Beyond Basics</title>
+  <preview>
+    <title>Beyond Basics</title>
+    <img src="assets/4.png"></img>
+    <description>Grasp the fundamentals of more complex topics, such as program loops, switches, multiple switches, arrays and data wires.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Multitasking</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Multitasking.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="SW" category="Software">Move Steering Block</tag>
+  <tag type="SW" category="Software">Sound Block</tag>
+</tags>
+    <preview>
+      <title>Multitasking</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Loop</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Loop.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Loop Interrupt Block</tag>
+</tags>
+    <preview>
+      <title>Loop</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Switch</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Switch.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type="SW" category="Software">Switch Block</tag>
+  <tag type="SW" category="Software">Large Motor Block
+</tag>
+</tags>
+    <preview>
+      <title>Switch</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Multiple Switch</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Multiple Switch.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Move Tank Block</tag>
+</tags>
+    <preview>
+      <title>Multiple Switch</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Data Wires</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Data Wires.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Ultrasonic Sensor Block</tag>
+  <tag type=" SW" category="Software">Text Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block
+</tag>
+</tags>
+    <preview>
+      <title>Data Wires</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Random</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Random.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Random Block</tag>
+  <tag type="SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Wait Block
+</tag>
+</tags>
+    <preview>
+      <title>Random</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Sensor Blocks</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Sensor Blocks.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type="HW" category="Hardware">Touch Sensor</tag>
+  <tag type="SW" category="Software">Loop Block</tag>
+  <tag type="SW" category="Software">Color Sensor Block</tag>
+  <tag type="SW" category="Software">Move Steering Block</tag>
+  <tag type="SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" SW" category="Software">Wait Block </tag>
+</tags>
+    <preview>
+      <title>Sensor Blocks</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Text</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Text.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type="SW" category="Software">Ultrasonic Sensor Block</tag>
+  <tag type=" SW" category="Software">Text Block</tag>
+  <tag type="SW" category="Software">Display Block</tag>
+</tags>
+    <preview>
+      <title>Text</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Range</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Range.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Ultrasonic Sensor Block</tag>
+  <tag type=" SW" category="Software">Range Block</tag>
+  <tag type=" SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Move Tank Block</tag>
+</tags>
+    <preview>
+      <title>Range</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Math - Basic</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Math - Basic.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Math Block</tag>
+  <tag type=" SW" category="Software">Timer Block</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Text Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type="
+SW" category="Software">Round Block</tag>
+</tags>
+    <preview>
+      <title>Math - Basic</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Gyro Rate</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Gyro Rate.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Gyro Sensor Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Gyro Rate</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Compare</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Compare.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Color Sensor Block</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Compare Block</tag>
+  <tag type=" SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+</tags>
+    <preview>
+      <title>Compare</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Variables</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Variables.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type=" SW" category="Software">Variable Block</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Math Block</tag>
+  <tag type=" SW" category="Software">Round Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Loop Interrupt Block</tag>
+</tags>
+    <preview>
+      <title>Variables</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Color Sensor - Calibrate</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Color Sensor - Calibrate.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Color Sensor Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Text Block</tag>
+</tags>
+    <preview>
+      <title>Color Sensor - Calibrate</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Messaging</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Messaging.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Motor Rotation Block</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Messaging Block</tag>
+  <tag type=" SW" category="Software">Large Motor Block
+</tag>
+</tags>
+    <preview>
+      <title>Messaging</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Logic</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Logic.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Ultrasonic Sensor Block</tag>
+  <tag type=" SW" category="Software">Range Block</tag>
+  <tag type=" SW" category="Software">Color Sensor Block</tag>
+  <tag type=" SW" category="Software">Logic Operations Block</tag>
+</tags>
+    <preview>
+      <title>Logic</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Math - Advanced</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Math - Advanced.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Move Tank Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Math Block</tag>
+</tags>
+    <preview>
+      <title>Math - Advanced</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Arrays</title>
+    <img src=""></img>
+    <projectPath>projects/re_Beyond Basics_Arrays.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Variable Block</tag>
+  <tag type=" SW" category="Software">Array Operations Block</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Switch Block</tag>
+  <tag type=" SW" category="Software">Move Tank Block
+</tag>
+</tags>
+    <preview>
+      <title>Arrays</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Hardware</title>
+  <preview>
+    <title>Hardware</title>
+    <img src="assets/5.png"></img>
+    <description>Familiarize yourself with the EV3 Intelligent Brick and the assorted sensors and motors.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Brick Sound</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Brick Sound.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">EV3 Brick</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Brick Sound</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Brick Status Light</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Brick Status Light.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">EV3 Brick</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" SW" category="Software">Wait Block
+</tag>
+</tags>
+    <preview>
+      <title>Brick Status Light</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Brick Display</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Brick Display.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">EV3 Brick</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block
+</tag>
+</tags>
+    <preview>
+      <title>Brick Display</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Brick Buttons</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Brick Buttons.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">EV3 Brick</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block
+</tag>
+</tags>
+    <preview>
+      <title>Brick Buttons</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Large Motor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Large Motor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Large Motor Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Large Motor</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Medium Motor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Medium Motor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Medium Motor</tag>
+  <tag type=" SW" category="Software">Medium Motor Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Medium Motor</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Touch Sensor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Touch Sensor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Touch Sensor</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Touch Sensor</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Gyro Sensor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Gyro Sensor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Gyro Sensor</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Color Sensor - Color</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Color Sensor - Color.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Color Sensor - Color</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>ColorSensor - Light</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_ColorSensor - Light.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+  <tag type=" SW" category="Software">Wait Block
+</tag>
+</tags>
+    <preview>
+      <title>ColorSensor - Light</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Ultrasonic Sensor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Hardware_Ultrasonic Sensor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+</tags>
+    <preview>
+      <title>Ultrasonic Sensor</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Data Logging</title>
+  <preview>
+    <title>Data Logging</title>
+    <img src="assets/6.png"></img>
+    <description>Master various data logging concepts, such as live and remote data logging, graph programming and dataset calculation.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Oscilloscope</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Oscilloscope.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type="HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" SW" category="Software">Data Logging Oscilloscope</tag>
+</tags>
+    <preview>
+      <title>Oscilloscope</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Live Data Logging</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Live Data Logging.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Temperature Sensor</tag>
+  <tag type=" SW" category="Software">Data Logging Basics</tag>
+  <tag type=" SW" category="Software">Data Logging Prediction</tag>
+  <tag type=" SW" category="Software">Data Logging Analysis</tag>
+</tags>
+    <preview>
+      <title>Live Data Logging</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Remote Data Logging</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Remote Data Logging.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" SW" category="Software">Data Logging Basics</tag>
+  <tag type=" SW" category="Software">Data Logging Analysis</tag>
+</tags>
+    <preview>
+      <title>Remote Data Logging</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Brick Data Logging</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Brick Data Logging.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Color Sensor</tag>
+  <tag type=" HW" category="Hardware">EV3 Brick</tag>
+  <tag type="SW" category="Software">Data Logging Basics</tag>
+  <tag type=" SW" category="Software">Data Logging Analysis</tag>
+</tags>
+    <preview>
+      <title>Brick Data Logging</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Autonomous Data Logging</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Autonomous Data Logging.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Gyro Sensor</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" SW" category="Software">Data Logging Basics</tag>
+  <tag type=" SW" category="Software">Data Logging Block</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+</tags>
+    <preview>
+      <title>Autonomous Data Logging</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Dataset Calculation</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Dataset Calculation.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" SW" category="Software">Dataset Calculation</tag>
+</tags>
+    <preview>
+      <title>Dataset Calculation</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Graph Programming</title>
+    <img src=""></img>
+    <projectPath>projects/re_Data Logging_Graph Programming.ev3</projectPath>
+
+<tags>
+  <tag type="﻿CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" HW" category="Hardware">Large Motor</tag>
+  <tag type=" HW" category="Hardware">Ultrasonic Sensor</tag>
+  <tag type=" SW" category="Software">Data Logging Graph Programming</tag>
+  <tag type=" SW" category="Software">Move Steering Block</tag>
+  <tag type=" SW" category="Software">Brick Status Light Block</tag>
+</tags>
+    <preview>
+      <title>Graph Programming</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Tools</title>
+  <preview>
+    <title>Tools</title>
+    <img src="assets/7.png"></img>
+    <description>Learn how to use the various tools that are included with the software.</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Sound Editor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Tools_Sound Editor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" SW" category="Software">Sound Editor</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type="HW" category="Hardware">EV3 Brick</tag>
+</tags>
+    <preview>
+      <title>Sound Editor</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>My Blocks</title>
+    <img src=""></img>
+    <projectPath>projects/re_Tools_My Blocks.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" SW" category="Software">Sound Block</tag>
+  <tag type=" SW" category="Software">My Block</tag>
+  <tag type=" SW" category="Software">Wait Block</tag>
+  <tag type=" SW" category="Software">Loop Block</tag>
+  <tag type="HW" category="Hardware">EV3 Brick</tag>
+</tags>
+    <preview>
+      <title>My Blocks</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Image editor</title>
+    <img src=""></img>
+    <projectPath>projects/re_Tools_Image editor.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type=" SW" category="Software">Image Editor</tag>
+  <tag type=" SW" category="Software">Display Block</tag>
+  <tag type="HW" category="Hardware">EV3 Brick</tag>
+</tags>
+    <preview>
+      <title>Image editor</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Building Instructions</title>
+  <preview>
+    <title>Building Instructions</title>
+    <img src="assets/8.png"></img>
+    <description>Browse for and build any of the models featured in Robot Educator</description>
+  </preview>
+  <Projects>
+    <Project>
+    <title>Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Driving Base</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Medium Motor - Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Medium Motor - Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Medium Motor</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="HW" category="Hardware">Medium Motor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Medium Motor - Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Touch Sensor - Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Touch Sensor - Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Touch Sensor - Driving Base</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="HW" category="Hardware">Touch Sensor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Touch Sensor - Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Color Sensor Down - Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Color Sensor Down - Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Color Sensor Down - Driving Base</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator
+</tag>
+</tags>
+    <preview>
+      <title>Color Sensor Down - Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Color Sensor Forward - Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Color Sensor Forward - Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Color Sensor Forward - Driving Base</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Color Sensor Forward - Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Gyro Sensor - Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Gyro Sensor - Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="BI" category="Building Instructions">Gyro Sensor - Driving Base</tag>
+  <tag type="HW" category="Hardware">Gyro Sensor</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+</tags>
+    <preview>
+      <title>Gyro Sensor - Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Ultrasonic Sensor - Driving Base</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Ultrasonic Sensor - Driving Base.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Ultrasonic Sensor - Driving Base</tag>
+  <tag type="HW" category="Hardware">Ultrasonic Sensor </tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Ultrasonic Sensor - Driving Base</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Cuboid</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Cuboid.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Cuboid</tag>
+  <tag type="HW" category="Hardware">Cuboid</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Cuboid</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>EV3 Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_EV3 Brick.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">EV3 Brick</tag>
+  <tag type="HW" category="Hardware">EV3 Brick</tag>
+  <tag type="CP" category="Content Pack">Robot Educator
+</tag>
+</tags>
+    <preview>
+      <title>EV3 Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Medium Motor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Medium Motor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Medium Motor - Brick</tag>
+  <tag type="HW" category="Hardware">Medium Motor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Medium Motor - Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Large Motor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Large Motor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Large Motor - Brick</tag>
+  <tag type="HW" category="Hardware">Large Motor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Large Motor - Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Color Sensor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Color Sensor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Color Sensor - Brick</tag>
+  <tag type="HW" category="Hardware">Color Sensor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Color Sensor - Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Gyro Sensor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Gyro Sensor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Gyro Sensor - Brick</tag>
+  <tag type="HW" category="Hardware">Gyro Sensor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Gyro Sensor - Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Touch Sensor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Touch Sensor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="BI" category="Building Instructions">Touch Sensor - Brick</tag>
+  <tag type="HW" category="Hardware">Touch Sensor</tag>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+</tags>
+    <preview>
+      <title>Touch Sensor - Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Ultrasonic Sensor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Ultrasonic Sensor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="BI" category="Building Instructions">Ultrasonic Sensor - Brick</tag>
+  <tag type="HW" category="Hardware">Ultrasonic Sensor</tag>
+</tags>
+    <preview>
+      <title>Ultrasonic Sensor - Brick</title>
+    </preview>
+    </Project>
+    <Project>
+    <title>Temperature Sensor - Brick</title>
+    <img src=""></img>
+    <projectPath>projects/re_Building Instructions_Temperature Sensor - Brick.ev3</projectPath>
+
+<tags>
+  <tag type="CP" category="Content Pack">Robot Educator</tag>
+  <tag type="BI" category="Building Instructions">Temperature Sensor - Brick</tag>
+  <tag type="HW" category="Hardware">Temperature Sensor</tag>
+</tags>
+    <preview>
+      <title>Temperature Sensor - Brick</title>
+    </preview>
+    </Project>
+  </Projects>
+  </Category>
+  <Category>
+  <title>Teacher's Guide</title>
+
+<tags>
+  <tag type="teacherVersion_true" category=""></tag>
+</tags>
+
+<attachments>
+<attachment src="attachments/0.pdf" desc="Robot Educator - Introduction" index="1"></attachment>
+<attachment src="attachments/1.pdf" desc="LEGO® Element Survey 45544" index="2"></attachment>
+<attachment src="attachments/2.pdf" desc="LEGO® Element Survey - 45544 Driving Base" index="3"></attachment>
+</attachments>
+  <preview>
+    <title>Teacher's Guide</title>
+    <img src="assets/9.png"></img>
+    <description>Click the files below to familiarize yourself with the use of Robot Educator or to view a complete list of the LEGO elements.</description>
+  </preview>
+  <Projects>
+  </Projects>
+  </Category>
+</Categories>
+</ContentPack>

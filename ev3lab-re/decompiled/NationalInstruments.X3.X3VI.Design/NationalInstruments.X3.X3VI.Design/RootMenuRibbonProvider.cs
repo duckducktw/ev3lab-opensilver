@@ -211,6 +211,28 @@ public class RootMenuRibbonProvider : IPartImportsSatisfiedNotification
 	private void AddCommandBindings()
 	{
 		AddSuperModalCommandBindings(CommandBindings, allowElsewhere: true);
+		// OpenSilver/WASM port: register standard keyboard accelerators formerly provided by native desktop menu
+		InputBindings.Add(new InputBinding(Cut, new KeyGesture(Key.X, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(Copy, new KeyGesture(Key.C, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(Paste, new KeyGesture(Key.V, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(OpenProjectCommand, new KeyGesture(Key.O, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(CloseProjectCommand, new KeyGesture(Key.W, ModifierKeys.Control | ModifierKeys.Shift)));
+		CommandBindings.Add(new CommandBinding(MenuRibbonProvider.SaveProjectToZipCommand, (object s, ExecutedRoutedEventArgs e) =>
+		{
+			RootViewModel.RootViewSelectedTab?.X3ProjectInstance?.Project?.Host?.CompositionContainer?.GetExportedValue<CurrentProjectSupport>()?.Save(promptForNewPath: false, null);
+		}, (object s, CanExecuteRoutedEventArgs e) =>
+		{
+			e.CanExecute = RootViewModel.RootViewSelectedTab?.X3ProjectInstance != null;
+		}));
+		CommandBindings.Add(new CommandBinding(MenuRibbonProvider.SaveProjectAsToZipCommand, (object s, ExecutedRoutedEventArgs e) =>
+		{
+			RootViewModel.RootViewSelectedTab?.X3ProjectInstance?.Project?.Host?.CompositionContainer?.GetExportedValue<CurrentProjectSupport>()?.Save(promptForNewPath: true, null);
+		}, (object s, CanExecuteRoutedEventArgs e) =>
+		{
+			e.CanExecute = RootViewModel.RootViewSelectedTab?.X3ProjectInstance != null;
+		}));
+		InputBindings.Add(new InputBinding(MenuRibbonProvider.SaveProjectToZipCommand, new KeyGesture(Key.S, ModifierKeys.Control)));
+		InputBindings.Add(new InputBinding(MenuRibbonProvider.SaveProjectAsToZipCommand, new KeyGesture(Key.S, ModifierKeys.Control | ModifierKeys.Shift)));
 		CommandBindings.Add(new CommandBinding(NewProgrammingProjectCommand, OnNewProgrammingProject, OnUpdateNewProgrammingProject));
 		CommandBindings.Add(new CommandBinding(NewExperimentProjectCommand, OnNewExperimentProject, OnUpdateNewExperimentProject));
 		CommandBindings.Add(new CommandBinding(CloseProjectCommand, OnCloseProject, OnUpdateCloseProject));
@@ -487,7 +509,7 @@ public class RootMenuRibbonProvider : IPartImportsSatisfiedNotification
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		object focusedElement = FocusManager.GetFocusedElement();
-		if (focusedElement == null)
+		if (focusedElement == null && !allowElsewhere)
 		{
 			e.CanExecute = false;
 		}
@@ -546,19 +568,19 @@ public class RootMenuRibbonProvider : IPartImportsSatisfiedNotification
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Expected Obj, but got Unknown
 		object focusedElement = FocusManager.GetFocusedElement();
-		if (focusedElement == null)
+		if (focusedElement == null && !allowElsewhere)
 		{
 			return;
 		}
 		if (focusedElement is TextBlock)
 		{
 			TextBlock val = (TextBlock)focusedElement;
-			Clipboard.SetText(val.Text);
+			PlatformClipboard.SetText(val.Text);
 		}
 		else if (focusedElement is RichTextBlock)
 		{
 			RichTextBlock val2 = (RichTextBlock)focusedElement;
-			Clipboard.SetText(val2.SelectedText);
+			PlatformClipboard.SetText(val2.SelectedText);
 		}
 		else if (focusedElement is TextBox)
 		{
@@ -573,7 +595,7 @@ public class RootMenuRibbonProvider : IPartImportsSatisfiedNotification
 			{
 			case CutCopyPasteEnum.Cut:
 			case CutCopyPasteEnum.Copy:
-				Clipboard.SetText(selectedText);
+				PlatformClipboard.SetText(selectedText);
 				if (!val3.IsReadOnly && kind == CutCopyPasteEnum.Cut)
 				{
 					if (textEntryAdorner != null)
@@ -594,14 +616,14 @@ public class RootMenuRibbonProvider : IPartImportsSatisfiedNotification
 				{
 					if (textEntryAdorner != null)
 					{
-						val3.SelectedText = Clipboard.GetText();
+						val3.SelectedText = PlatformClipboard.GetText();
 						int selectionStart = val3.SelectionStart;
 						textEntryAdorner.Text = val3.Text;
 						val3.SelectionStart = selectionStart;
 					}
 					else
 					{
-						val3.SelectedText = Clipboard.GetText();
+						val3.SelectedText = PlatformClipboard.GetText();
 					}
 				}
 				break;

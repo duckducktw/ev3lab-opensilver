@@ -27,58 +27,58 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TooltipProgram" xml:space="preserve"><value /></data>
-  <data name="BooleanTrue" xml:space="preserve"><value /></data>
-  <data name="OkButton" xml:space="preserve"><value>OK</value></data>
-  <data name="AllFilesFilter" xml:space="preserve"><value /></data>
-  <data name="AllBrickFilesFilter" xml:space="preserve"><value /></data>
-  <data name="RemoveButton" xml:space="preserve"><value /></data>
-  <data name="TooltipUnselect" xml:space="preserve"><value /></data>
-  <data name="VideoFilesFilter" xml:space="preserve"><value /></data>
-  <data name="RXEFilesFilter" xml:space="preserve"><value /></data>
-  <data name="AudioFilesFilter" xml:space="preserve"><value /></data>
-  <data name="ExportButton" xml:space="preserve"><value /></data>
-  <data name="ExportedBlockFilesFilter" xml:space="preserve"><value /></data>
-  <data name="DoneButton" xml:space="preserve"><value /></data>
-  <data name="WindowTitleEducationStudent" xml:space="preserve"><value /></data>
-  <data name="XmlFilesFilter" xml:space="preserve"><value /></data>
-  <data name="BooleanFalse" xml:space="preserve"><value /></data>
-  <data name="DefaultButton" xml:space="preserve"><value /></data>
-  <data name="TooltipProjectProperties" xml:space="preserve"><value /></data>
-  <data name="DataSetExportLogFilesFilter" xml:space="preserve"><value /></data>
-  <data name="MoreInformationLink" xml:space="preserve"><value /></data>
-  <data name="YesButton" xml:space="preserve"><value /></data>
-  <data name="TooltipRemove" xml:space="preserve"><value /></data>
-  <data name="ImageFilesFilter" xml:space="preserve"><value /></data>
-  <data name="TooltipSelect" xml:space="preserve"><value /></data>
-  <data name="NoButton" xml:space="preserve"><value /></data>
-  <data name="MinimizeTooltip" xml:space="preserve"><value /></data>
-  <data name="BrickImageFilesFilter" xml:space="preserve"><value /></data>
-  <data name="CancelButton" xml:space="preserve"><value /></data>
-  <data name="DataLogDataFilesFilter" xml:space="preserve"><value /></data>
-  <data name="TooltipAddProgramEdu" xml:space="preserve"><value /></data>
-  <data name="TooltipExperiment" xml:space="preserve"><value /></data>
-  <data name="TooltipEnable" xml:space="preserve"><value /></data>
-  <data name="ImportableFilesFilter" xml:space="preserve"><value /></data>
-  <data name="SingleProjectFilter" xml:space="preserve"><value /></data>
-  <data name="BrowseButton" xml:space="preserve"><value /></data>
-  <data name="WindowTitleRetail" xml:space="preserve"><value /></data>
-  <data name="DefaultProgrammingDocumentName" xml:space="preserve"><value /></data>
-  <data name="RefreshButton" xml:space="preserve"><value /></data>
-  <data name="TooltipClose" xml:space="preserve"><value /></data>
-  <data name="TooltipLobby" xml:space="preserve"><value /></data>
-  <data name="TooltipNewProject" xml:space="preserve"><value /></data>
-  <data name="OverwriteButton" xml:space="preserve"><value /></data>
-  <data name="RetryButton" xml:space="preserve"><value /></data>
-  <data name="RTFFilesFilter" xml:space="preserve"><value /></data>
-  <data name="DontSaveButton" xml:space="preserve"><value /></data>
-  <data name="CloseButton" xml:space="preserve"><value /></data>
-  <data name="MaximizeTooltip" xml:space="preserve"><value /></data>
-  <data name="WindowTitleEducationTeacher" xml:space="preserve"><value /></data>
-  <data name="TooltipAddProgram" xml:space="preserve"><value /></data>
-  <data name="BrickSoundFilesFilter" xml:space="preserve"><value /></data>
-  <data name="TooltipDisable" xml:space="preserve"><value /></data>
-  <data name="FinishButton" xml:space="preserve"><value /></data>
-  <data name="SaveButton" xml:space="preserve"><value /></data>
-  <data name="SingleSharedFilter" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TooltipProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="BooleanTrue" xml:space="preserve"><value>True</value></data>
+  <data name="OkButton" xml:space="preserve"><value>Ok</value></data>
+  <data name="AllFilesFilter" xml:space="preserve"><value>All Files</value></data>
+  <data name="AllBrickFilesFilter" xml:space="preserve"><value>All Brick Files</value></data>
+  <data name="RemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="TooltipUnselect" xml:space="preserve"><value>Unselect</value></data>
+  <data name="VideoFilesFilter" xml:space="preserve"><value>Video Files</value></data>
+  <data name="RXEFilesFilter" xml:space="preserve"><value>Brick Executable Files</value></data>
+  <data name="AudioFilesFilter" xml:space="preserve"><value>Audio Files</value></data>
+  <data name="ExportButton" xml:space="preserve"><value>Export</value></data>
+  <data name="ExportedBlockFilesFilter" xml:space="preserve"><value>Exported Block Files</value></data>
+  <data name="DoneButton" xml:space="preserve"><value>Done</value></data>
+  <data name="WindowTitleEducationStudent" xml:space="preserve"><value>LEGO MINDSTORMS Education EV3 Student Edition</value></data>
+  <data name="XmlFilesFilter" xml:space="preserve"><value>Xml Files</value></data>
+  <data name="BooleanFalse" xml:space="preserve"><value>False</value></data>
+  <data name="DefaultButton" xml:space="preserve"><value>Default</value></data>
+  <data name="TooltipProjectProperties" xml:space="preserve"><value>Project Properties</value></data>
+  <data name="DataSetExportLogFilesFilter" xml:space="preserve"><value>DataSet Log Files</value></data>
+  <data name="MoreInformationLink" xml:space="preserve"><value>More Information</value></data>
+  <data name="YesButton" xml:space="preserve"><value>Yes</value></data>
+  <data name="TooltipRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="ImageFilesFilter" xml:space="preserve"><value>Image Files</value></data>
+  <data name="TooltipSelect" xml:space="preserve"><value>Select</value></data>
+  <data name="NoButton" xml:space="preserve"><value>No</value></data>
+  <data name="MinimizeTooltip" xml:space="preserve"><value>Minimize</value></data>
+  <data name="BrickImageFilesFilter" xml:space="preserve"><value>Brick Graphic Files</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Cancel</value></data>
+  <data name="DataLogDataFilesFilter" xml:space="preserve"><value>Datalog Files</value></data>
+  <data name="TooltipAddProgramEdu" xml:space="preserve"><value>Add Program/Experiment</value></data>
+  <data name="TooltipExperiment" xml:space="preserve"><value>Experiment</value></data>
+  <data name="TooltipEnable" xml:space="preserve"><value>Enable</value></data>
+  <data name="ImportableFilesFilter" xml:space="preserve"><value>Importable Files</value></data>
+  <data name="SingleProjectFilter" xml:space="preserve"><value>EV3 Project File</value></data>
+  <data name="BrowseButton" xml:space="preserve"><value>Browse</value></data>
+  <data name="WindowTitleRetail" xml:space="preserve"><value>LEGO MINDSTORMS EV3 Home Edition</value></data>
+  <data name="DefaultProgrammingDocumentName" xml:space="preserve"><value>Program</value></data>
+  <data name="RefreshButton" xml:space="preserve"><value>Refresh</value></data>
+  <data name="TooltipClose" xml:space="preserve"><value>Close</value></data>
+  <data name="TooltipLobby" xml:space="preserve"><value>Lobby</value></data>
+  <data name="TooltipNewProject" xml:space="preserve"><value>Add Project</value></data>
+  <data name="OverwriteButton" xml:space="preserve"><value>Overwrite</value></data>
+  <data name="RetryButton" xml:space="preserve"><value>Retry</value></data>
+  <data name="RTFFilesFilter" xml:space="preserve"><value>Text Files</value></data>
+  <data name="DontSaveButton" xml:space="preserve"><value>Don't Save</value></data>
+  <data name="CloseButton" xml:space="preserve"><value>Close</value></data>
+  <data name="MaximizeTooltip" xml:space="preserve"><value>Maximize</value></data>
+  <data name="WindowTitleEducationTeacher" xml:space="preserve"><value>LEGO MINDSTORMS Education EV3 Teacher Edition</value></data>
+  <data name="TooltipAddProgram" xml:space="preserve"><value>Add Program</value></data>
+  <data name="BrickSoundFilesFilter" xml:space="preserve"><value>Brick Sound Files</value></data>
+  <data name="TooltipDisable" xml:space="preserve"><value>Disable</value></data>
+  <data name="FinishButton" xml:space="preserve"><value>Finish</value></data>
+  <data name="SaveButton" xml:space="preserve"><value>Save Project</value></data>
+  <data name="SingleSharedFilter" xml:space="preserve"><value>EV3 Shared File</value></data>
   </root>

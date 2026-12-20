@@ -214,7 +214,8 @@ public class DeviceViewModel : IWeakEventListener, INotifyPropertyChanged, IPart
 	{
 		get
 		{
-			if (DeviceModel.IsDeviceSelected && HardwarePageEnabled && !IsBluetoothScanRunning)
+			// OpenSilver/WASM port: allow compiling/downloading in-browser even when no physical brick is attached
+			if ((DeviceModel.IsDeviceSelected || OperatingSystem.IsBrowser()) && HardwarePageEnabled && !IsBluetoothScanRunning)
 			{
 				return IsDataloggerConfigured;
 			}

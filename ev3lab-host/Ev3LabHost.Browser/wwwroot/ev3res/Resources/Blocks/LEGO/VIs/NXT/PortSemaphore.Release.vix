@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="MotorBits" DataType="Byte" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model0="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model0:DesignerSurfaceProperties.CanSnapToObjects="True" Model0:DesignerSurfaceProperties.SnapToObjects="True" Model0:DesignerSurfaceProperties.ShowSnaplines="True" Model0:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <DataAccessor DataItem="MotorBits" Id="n4" Bounds="567 49 84 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w6" Hotspot="1 0.5" Bounds="0 0 84 14" />
+                </DataAccessor>
+                <FlatSequence Id="n5" Bounds="672 14 231 126">
+                    <FlatSequence.Frame Id="D5" Bounds="7 7 112 112">
+                        <MethodCall Id="n18" Bounds="63 14 28 42" Target="X3\.Lib:NXTWriteSemData">
+                            <Terminal Id="statusCode" Direction="Output" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                            <Terminal Id="which" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="newValue" Direction="Input" Wire="w4" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="action" Direction="Input" Wire="w7" DataType="Byte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                        </MethodCall>
+                        <Literal Id="n2" Terminals="Out=w3" Bounds="21 14 28 14" Interpretation="Exact" DataType="Byte">0</Literal>
+                        <Wire Id="w3" Joints="N(n2:Out) N(n18:which)" />
+                        <Wire Id="w4" Joints="N(b4:D5) h(7) N(n18:newValue) B(1) v(42) N(b7:D5)" />
+                        <Literal Id="n6" Terminals="Out=w7" Bounds="21 42 28 14" Interpretation="Exact" DataType="Byte">1</Literal>
+                        <Wire Id="w7" Joints="N(n6:Out) h(7) N(n18:action) B(1) v(14) N(b8:D5)" />
+                    </FlatSequence.Frame>
+                    <FlatSequence.Frame Id="D6" Bounds="126 7 98 112">
+                        <MethodCall Id="n3" Bounds="56 56 28 42" Target="X3\.Lib:NXTWriteSemData">
+                            <Terminal Id="statusCode" Direction="Output" DataType="SByte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                            <Terminal Id="which" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="newValue" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                            <Terminal Id="action" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                        </MethodCall>
+                        <Wire Id="w3" Joints="N(b7:D6) N(n3:newValue)" />
+                        <Wire Id="w5" Joints="N(b8:D6) h(25.5) N(n3:which) B(1) v(28) N(n3:action)" />
+                    </FlatSequence.Frame>
+                    <FlatSequence.Tunnel Id="b4" Terminals="n5=w6, D5=w4" TopLeft="0 35" />
+                    <FlatSequence.Tunnel Id="b7" Terminals="D6=w3, D5=w4" TopLeft="115.5 77" />
+                    <FlatSequence.Tunnel Id="b8" Terminals="D6=w5, D5=w7" TopLeft="115.5 63" />
+                </FlatSequence>
+                <Wire Id="w6" Joints="N(n4:Numeric) N(b4:n5)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

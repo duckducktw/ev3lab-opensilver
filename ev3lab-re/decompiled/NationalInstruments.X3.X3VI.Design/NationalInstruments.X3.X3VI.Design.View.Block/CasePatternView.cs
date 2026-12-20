@@ -24,7 +24,7 @@ public partial class CasePatternView : UserControl, ICreateTerminalPopup<string>
 
 
 
-	public CasePickerItemViewModel ViewModel => (CasePickerItemViewModel)((FrameworkElement)this).DataContext;
+	public CasePickerItemViewModel ViewModel => ((FrameworkElement)this).DataContext as CasePickerItemViewModel;
 
 	public ITransactionManager TransactionManager => ViewModel.TransactionManager;
 

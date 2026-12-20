@@ -44,7 +44,8 @@ public class DragDropOverlay : Panel
 		((UIElement)CustomCursor).CacheMode = (CacheMode)new BitmapCache();
 		_customCursorAdorner = new ContentAdorner(UIHelpers.RootVisual, (FrameworkElement)(object)CustomCursor);
 		UIHelpers.SetHitTestOverlay((DependencyObject)(object)this, hitTestOverlay: true);
-		_noDropImageSource = (ImageSource)(object)ResourceHelpers.LoadBitmapImage(this, "Shell/Images/DragDrop_None.png");
+		// OpenSilver port: DragDrop_None.png resides in NationalInstruments.SourceModel
+		_noDropImageSource = (ImageSource)new System.Windows.Media.Imaging.BitmapImage(new Uri("/NationalInstruments.SourceModel;component/Shell/Images/DragDrop_None.png", UriKind.Relative));
 	}
 
 	public static DragDropOverlay GetDragDropOverlay(DependencyObject visual)

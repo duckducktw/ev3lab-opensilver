@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Categories>
+  <Category Name="Animals" DisplayName="Tiere" />
+  <Category Name="Colors" DisplayName="Farben" />
+  <Category Name="Communication" DisplayName="Kommunikation" />
+  <Category Name="Expressions" DisplayName="Ausdrücke" />
+  <Category Name="Information" DisplayName="Information" />
+  <Category Name="Mechanical" DisplayName="Mechanisch" />
+  <Category Name="Movements" DisplayName="Bewegungen" />
+  <Category Name="Numbers" DisplayName="Zahlen" />
+  <Category Name="System" DisplayName="System" />
+</Categories>

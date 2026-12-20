@@ -16,7 +16,7 @@ public partial class X3TunnelControl : UserControl, IElementPresentation, IProvi
 
 
 
-	public X3TunnelViewModel ViewModel => (X3TunnelViewModel)((FrameworkElement)this).DataContext;
+	public X3TunnelViewModel ViewModel => ((FrameworkElement)this).DataContext as X3TunnelViewModel;
 
 	public Tunnel Tunnel => DesignerNodeProperties.GetModelElement((DependencyObject)(object)this) as Tunnel;
 

@@ -102,30 +102,22 @@
                                               Background="Transparent" PlotAreaBackground="Transparent" RenderMode="Raster" 
                                               DataSource="{Binding Path=DataSetsChartCollectionArray}" MouseLeftButtonUp="MyGraph_MouseLeftButtonUp" 
                                               MouseLeftButtonDown="MyGraph_MouseLeftButtonDown">
-                            <lvcontrols:Graph.Resources>
-                                <lvcontrols:DoubleAxis x:Key="xAxisScale" Label="MyGraphHorz" Adjuster="None" Orientation="Horizontal" Range="0,10" LabelVisibility="Collapsed"/>
-                                <lvcontrols:DoubleAxis x:Key="yAxisScale" Label="MyGraphVert"  Adjuster="None" Orientation="Vertical" Range="0,100" LabelVisibility="Collapsed">
+                            <lvcontrols:Graph.Axes>
+                                <lvcontrols:DoubleAxis Label="MyGraphHorz" Adjuster="None" Orientation="Horizontal" Range="0,10" LabelVisibility="Collapsed"/>
+                                <lvcontrols:DoubleAxis Label="MyGraphVert" Adjuster="None" Orientation="Vertical" Range="0,100" LabelVisibility="Collapsed">
                                     <lvcontrols:DoubleAxis.MajorDivisions>
                                         <lvcontrols2:RangeLabeledDivisions TickVisibility="Collapsed" LabelVisibility="Visible" />
                                     </lvcontrols:DoubleAxis.MajorDivisions>
                                 </lvcontrols:DoubleAxis>
-                            </lvcontrols:Graph.Resources>
-                            <lvcontrols:Graph.Axes>
-                                <StaticResource ResourceKey="xAxisScale" />
-                                <StaticResource ResourceKey="yAxisScale" />
                             </lvcontrols:Graph.Axes>
                         </lvcontrols:WritableGraph>
 
                         <Border x:Name="OscilloscopeGraphBorder" IsHitTestVisible="False" BorderBrush="#FF0096FF" BorderThickness="2" Visibility="{Binding IsOscilloscopeMode, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Grid Background="#1F0096FF">
                                 <lvcontrols:WritableGraph x:Name="OscilloscopeGraph" Style="{StaticResource ResourceKey=GraphStyle}" IsHitTestVisible="True" PlotAreaBackground="LightGray" PlotAreaBorderBrush="Transparent" RenderMode="{Binding SelectedItem, ElementName=GraphRenderModeBox}" DataSource="{Binding Path=OscilloscopeDataSetsChartCollectionArray}" Visibility="{Binding IsOscilloscopeMode, Converter={StaticResource BooleanToVisibilityConverter}}" >
-                                    <lvcontrols:Graph.Resources>
-                                        <lvcontrols:DoubleAxis x:Key="xAxisScale2" Label="OscGraphHorz" Adjuster="ContinuousChart"  Orientation="Horizontal" Range="0,10" Visibility="Collapsed"/>
-                                        <lvcontrols:DoubleAxis x:Key="yAxisScale2" Label="OscGraphVert" Adjuster="None" Orientation="Vertical" Range="0,100" Visibility="Collapsed"/>
-                                    </lvcontrols:Graph.Resources>
                                     <lvcontrols:Graph.Axes>
-                                        <StaticResource ResourceKey="xAxisScale2" />
-                                        <StaticResource ResourceKey="yAxisScale2" />
+                                        <lvcontrols:DoubleAxis Label="OscGraphHorz" Adjuster="ContinuousChart" Orientation="Horizontal" Range="0,10" Visibility="Collapsed"/>
+                                        <lvcontrols:DoubleAxis Label="OscGraphVert" Adjuster="None" Orientation="Vertical" Range="0,100" Visibility="Collapsed"/>
                                     </lvcontrols:Graph.Axes>
                                 </lvcontrols:WritableGraph>
                             </Grid>

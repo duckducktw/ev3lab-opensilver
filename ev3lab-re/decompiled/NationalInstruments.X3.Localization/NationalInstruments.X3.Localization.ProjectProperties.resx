@@ -27,33 +27,33 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SaveBeforeSharingPrompt" xml:space="preserve"><value /></data>
-  <data name="ButtonTextCopy" xml:space="preserve"><value /></data>
-  <data name="CommunityLabel" xml:space="preserve"><value /></data>
-  <data name="TabHeaderVariables" xml:space="preserve"><value /></data>
-  <data name="ShareProjectLabel" xml:space="preserve"><value /></data>
-  <data name="TooltipAddVideo" xml:space="preserve"><value /></data>
-  <data name="ShareButtonText" xml:space="preserve"><value /></data>
-  <data name="TooltipAddImage" xml:space="preserve"><value /></data>
-  <data name="ProjectTitleLabel" xml:space="preserve"><value /></data>
-  <data name="TabHeaderMyBlocks" xml:space="preserve"><value /></data>
-  <data name="TabHeaderImages" xml:space="preserve"><value /></data>
-  <data name="RobotGraphicFileFilter" xml:space="preserve"><value /></data>
-  <data name="GridHeaderTeacherOnly" xml:space="preserve"><value /></data>
-  <data name="ButtonTextPaste" xml:space="preserve"><value /></data>
-  <data name="TabHeaderSounds" xml:space="preserve"><value /></data>
-  <data name="ProjectPictureLabel" xml:space="preserve"><value /></data>
-  <data name="TabHeaderPrograms" xml:space="preserve"><value /></data>
-  <data name="ButtonTextDelete" xml:space="preserve"><value /></data>
-  <data name="RobotSoundFileFilter" xml:space="preserve"><value /></data>
-  <data name="ButtonTextImport" xml:space="preserve"><value /></data>
-  <data name="ButtonTextAdd" xml:space="preserve"><value /></data>
-  <data name="ButtonTextExport" xml:space="preserve"><value /></data>
-  <data name="GridHeaderName" xml:space="preserve"><value /></data>
-  <data name="GridHeaderShow" xml:space="preserve"><value /></data>
-  <data name="GridHeaderType" xml:space="preserve"><value /></data>
-  <data name="TabHeaderExportable" xml:space="preserve"><value /></data>
-  <data name="ProjectDescriptionLabel" xml:space="preserve"><value /></data>
-  <data name="EV3VIFilter" xml:space="preserve"><value /></data>
-  <data name="DaisyChainingLabel" xml:space="preserve"><value /></data>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SaveBeforeSharingPrompt" xml:space="preserve"><value>Sharing requires your project to be saved. Continue and save?</value></data>
+  <data name="ButtonTextCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="CommunityLabel" xml:space="preserve"><value>Community:</value></data>
+  <data name="TabHeaderVariables" xml:space="preserve"><value>Variables</value></data>
+  <data name="ShareProjectLabel" xml:space="preserve"><value>Share your project</value></data>
+  <data name="TooltipAddVideo" xml:space="preserve"><value>Add Video</value></data>
+  <data name="ShareButtonText" xml:space="preserve"><value>Share Project</value></data>
+  <data name="TooltipAddImage" xml:space="preserve"><value>Add Image</value></data>
+  <data name="ProjectTitleLabel" xml:space="preserve"><value>Project Title:</value></data>
+  <data name="TabHeaderMyBlocks" xml:space="preserve"><value>My Blocks</value></data>
+  <data name="TabHeaderImages" xml:space="preserve"><value>Images</value></data>
+  <data name="RobotGraphicFileFilter" xml:space="preserve"><value>Where's this?</value></data>
+  <data name="GridHeaderTeacherOnly" xml:space="preserve"><value>Teacher Only</value></data>
+  <data name="ButtonTextPaste" xml:space="preserve"><value>Paste</value></data>
+  <data name="TabHeaderSounds" xml:space="preserve"><value>Sounds</value></data>
+  <data name="ProjectPictureLabel" xml:space="preserve"><value>PROJECT PICTURE</value></data>
+  <data name="TabHeaderPrograms" xml:space="preserve"><value>Programs</value></data>
+  <data name="ButtonTextDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="RobotSoundFileFilter" xml:space="preserve"><value>Where's this?</value></data>
+  <data name="ButtonTextImport" xml:space="preserve"><value>Import</value></data>
+  <data name="ButtonTextAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="ButtonTextExport" xml:space="preserve"><value>Export</value></data>
+  <data name="GridHeaderName" xml:space="preserve"><value>Name</value></data>
+  <data name="GridHeaderShow" xml:space="preserve"><value>Show</value></data>
+  <data name="GridHeaderType" xml:space="preserve"><value>Type</value></data>
+  <data name="TabHeaderExportable" xml:space="preserve"><value>Exportable Items</value></data>
+  <data name="ProjectDescriptionLabel" xml:space="preserve"><value>PROJECT DESCRIPTION</value></data>
+  <data name="EV3VIFilter" xml:space="preserve"><value>EV3 Program Where’s this?</value></data>
+  <data name="DaisyChainingLabel" xml:space="preserve"><value>Daisy-Chain Mode</value></data>
   </root>

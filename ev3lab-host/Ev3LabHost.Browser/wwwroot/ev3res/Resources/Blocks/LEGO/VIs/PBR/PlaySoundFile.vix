@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.10" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="false" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="SequenceIn" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="6" />
+            <DataItem Name="SequenceOut" DataType="NationalInstruments:SourceModel:DataTypes:X3SequenceWireDataType" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="6" />
+            <DataItem Name="Name" DataType="String" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="0" DefaultValue="" />
+            <DataItem Name="Volume" DataType="Single" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="100" />
+            <DataItem Name="Play\ Type" DataType="UInt16" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="2" DefaultValue="0" />
+            <DataItem Name="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" DataType="Int32" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="3" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" xmlns:erics="clr-namespace:NationalInstruments.Controls;assembly=NationalInstruments.Controls.Numerics" xmlns:ation="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:nidesigner="NationalInstruments.Designer" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480">
+                    <erics:SingleNumericTextBox x:Name="Volume" Width="69" Height="22" Value="{Binding Path=Volume, Mode=TwoWay}" TabIndex="2" Margin="0" ation:Canvas.Left="176.5" ation:Canvas.Top="150">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:SingleNumericTextBox>
+                    <ation:TextBlock x:Name="Label" Text="Volume" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="176.5" ation:Canvas.Top="130" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="Volume" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                    <erics:UInt16NumericTextBox x:Name="PlayType" nidesigner:Name="Play\ Type" Width="69" Height="22" Value="{Binding Path=Play\ Type, Mode=TwoWay}" TabIndex="4" Margin="0" ation:Canvas.Left="176.5" ation:Canvas.Top="218">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="Label,Label2" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </erics:UInt16NumericTextBox>
+                    <ation:TextBlock x:Name="Label2" Text="Play Type" Model:DesignerNodeProperties.SnapTo="False" Visibility="Visible" ation:Canvas.Left="176.5" ation:Canvas.Top="198" Margin="0">
+                        <fpruntime:AnimationProperties.Animations>
+                            <fpruntime:AnimationsContainer />
+                        </fpruntime:AnimationProperties.Animations>
+                        <fpruntime:EventProperties.Events>
+                            <fpruntime:EventContainer />
+                        </fpruntime:EventProperties.Events>
+                        <fpruntime:BuddyReferenceProperties.BuddyProperties>
+                            <fpruntime:BuddyProperties BuddyReferences="" BuddyOwner="PlayType" BuddyOffset="0, -20" BuddyVisible="True" BuddyLocked="False" />
+                        </fpruntime:BuddyReferenceProperties.BuddyProperties>
+                    </ation:TextBlock>
+                </fpruntime:FrontPanelCanvas>
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <Wire Id="w4" Joints="N(n39:Numeric) N(n42:x)" />
+                <Wire Id="w9" Joints="N(n26:interruptsSet) N(n42:y)" />
+                <Wire Id="w39" Joints="N(n42:x\ \.and\.\ y\?) N(n41:x)" />
+                <DataAccessor DataItem="InterruptsToListenFor_16B03592_CD76_4D58_8DC3_E3C3091E327A" Id="n39" Bounds="7 -70 427 14">
+                    <Terminal Id="Numeric" Direction="Output" Wire="w4" Hotspot="1 0.5" Bounds="0 0 427 14" />
+                </DataAccessor>
+                <ConfigurableMethodCall Id="n26" Bounds="364 -56 20 20" Target="X3\.Lib:GetInterruptGlobal">
+                    <ConfigurableMethodTerminal ConfiguredValue="X3GlobalInterruptMaster">
+                        <Terminal Id="name" Direction="Input" DataType="String" Hotspot="0 0.5" Bounds="0 0 0 0" />
+                    </ConfigurableMethodTerminal>
+                    <ConfigurableMethodTerminal>
+                        <Terminal Id="interruptsSet" Direction="Output" Wire="w9" DataType="Int32" Hotspot="1 0.5" Bounds="6 0 14 14" />
+                    </ConfigurableMethodTerminal>
+                </ConfigurableMethodCall>
+                <IsGreaterThan0 Id="n41" Terminals="x\ \&gt;\ 0\?=w21, x=w39" TopLeft="511 -63" />
+                <And Id="n42" Terminals="x\ \.and\.\ y\?=w39, y=w9, x=w4" TopLeft="455 -70" />
+                <CaseStructure Id="n0" Bounds="567 -98 994 364" DataType="Boolean" UserSelectorBounds="451.998 0 90.003 14" Selected="d1">
+                    <CaseStructure.Case Id="d0" Bounds="7 7 980 350" Pattern="True" />
+                    <CaseStructure.Case Id="d1" Bounds="7 7 980 350" Pattern="False">
+                        <CaseStructure Id="n27" Bounds="266 21 651 308" DataType="Byte" UserSelectorBounds="274.497 0 102.007 14" Selected="D29" Default="D29">
+                            <CaseStructure.Case Id="D28" Bounds="7 7 637 294" Pattern="0" />
+                            <CaseStructure.Case Id="D29" Bounds="7 7 637 294" Pattern="Default">
+                                <DataAccessor DataItem="Play Type" Id="n7" Bounds="49 98 98 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w15" Hotspot="1 0.5" Bounds="0 0 98 14" />
+                                </DataAccessor>
+                                <CaseStructure Id="n11" Bounds="238 56 343 217" DataType="UInt16" UserSelectorBounds="112.997 0 117.007 14" Selected="D13" Default="D13">
+                                    <CaseStructure.Case Id="D13" Bounds="7 7 329 203" Pattern="0, Default">
+                                        <Wire Id="w4" Joints="N(b14:D13) N(b7:n14)" />
+                                        <Wire Id="w6" Joints="N(b15:D13) N(b8:n14)" />
+                                        <FlatSequence Id="n14" Bounds="63 35 196 126">
+                                            <FlatSequence.Frame Id="D15" Bounds="7 7 84 112">
+                                                <MethodCall Id="n20" Bounds="28 35 28 28" Target="X3\.Lib:PBrickSoundFile">
+                                                    <Terminal Id="volume" Direction="Input" Wire="w3" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                                    <Terminal Id="filename" Direction="Input" Wire="w5" DataType="String" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                                </MethodCall>
+                                                <Wire Id="w3" Joints="N(b7:D15) N(n20:volume)" />
+                                                <Wire Id="w5" Joints="N(b8:D15) N(n20:filename)" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Frame Id="D10" Bounds="98 7 91 112">
+                                                <MethodCall Id="n45" Bounds="21 49 28 14" Target="X3\.Lib:PBrickSoundReady" />
+                                            </FlatSequence.Frame>
+                                            <FlatSequence.Tunnel Id="b7" Terminals="n14=w4, D15=w3" TopLeft="0 42" />
+                                            <FlatSequence.Tunnel Id="b8" Terminals="n14=w6, D15=w5" TopLeft="0 56" />
+                                        </FlatSequence>
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Case Id="D14" Bounds="7 7 329 203" Pattern="1">
+                                        <MethodCall Id="n6" Bounds="77 77 28 28" Target="X3\.Lib:PBrickSoundFile">
+                                            <Terminal Id="volume" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                            <Terminal Id="filename" Direction="Input" Wire="w6" DataType="String" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                        </MethodCall>
+                                        <Wire Id="w5" Joints="N(b14:D14) N(n6:volume)" />
+                                        <Wire Id="w6" Joints="N(b15:D14) N(n6:filename)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Case Id="D15" Bounds="7 7 329 203" Pattern="2">
+                                        <MethodCall Id="n20" Bounds="126 77 28 28" Target="X3\.Lib:PBrickSoundRepeat">
+                                            <Terminal Id="volume" Direction="Input" Wire="w5" DataType="Byte" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                                            <Terminal Id="fileName" Direction="Input" Wire="w6" DataType="String" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                        </MethodCall>
+                                        <Wire Id="w5" Joints="N(b14:D15) N(n20:volume)" />
+                                        <Wire Id="w6" Joints="N(b15:D15) N(n20:fileName)" />
+                                    </CaseStructure.Case>
+                                    <CaseStructure.Selector Id="b13" Terminals="n11=w15, D13, D14, D15" TopLeft="0 42" />
+                                    <CaseStructure.Tunnel Id="b14" Terminals="n11=w16, D13=w4, D14=w5, D15=w5" TopLeft="0 84" />
+                                    <CaseStructure.Tunnel Id="b15" Terminals="n11=w20, D13=w6, D14=w6, D15=w6" TopLeft="0 98" />
+                                </CaseStructure>
+                                <DataAccessor DataItem="Volume" Id="n22" Bounds="7 168 84 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w17" Hotspot="1 0.5" Bounds="0 0 84 14" />
+                                </DataAccessor>
+                                <DataAccessor DataItem="Name" Id="n9" Bounds="140 217 77 14">
+                                    <Terminal Id="Value" Direction="Output" Wire="w20" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                                </DataAccessor>
+                                <MethodCall Id="n15" Bounds="112 140 56 56" Target="WireFit\.vix">
+                                    <Terminal Id="Max" Direction="Input" Wire="w18" DataType="Double" Hotspot="0 0.5" Bounds="0 14 14 14" />
+                                    <Terminal Id="Input" Direction="Input" Wire="w17" DataType="Double" Hotspot="0 0.5" Bounds="0 28 14 14" />
+                                    <Terminal Id="Min" Direction="Input" Wire="w21" DataType="Double" Hotspot="0 0.5" Bounds="0 42 14 14" />
+                                    <Terminal Id="Output" Direction="Output" Wire="w16" DataType="Double" Hotspot="1 0.5" Bounds="42 0 14 14" />
+                                </MethodCall>
+                                <Literal Id="n17" Terminals="Out=w18" Bounds="56 154 35 14" Interpretation="Exact" DataType="Double">100</Literal>
+                                <Literal Id="n19" Terminals="Out=w21" Bounds="63 182 28 14" Interpretation="Exact" DataType="Double">0</Literal>
+                                <Wire Id="w15" Joints="N(n7:Value) N(b13:n11)" />
+                                <Wire Id="w20" Joints="N(n9:Value) h(7) v(-63) N(b15:n11)" />
+                                <Wire Id="w16" Joints="N(n15:Output) N(b14:n11)" />
+                                <Wire Id="w17" Joints="N(n22:Value) N(n15:Input)" />
+                                <Wire Id="w18" Joints="N(n17:Out) N(n15:Max)" />
+                                <Wire Id="w21" Joints="N(n19:Out) N(n15:Min)" />
+                            </CaseStructure.Case>
+                            <CaseStructure.Selector Id="b22" Terminals="n27=w15, D28, D29" TopLeft="0 42" />
+                        </CaseStructure>
+                        <Wire Id="w23" Joints="N(n23:Out) N(n22:c1t0v)" />
+                        <Wire Id="w24" Joints="N(n21:Value) N(n22:c0t0v)" />
+                        <Wire Id="w27" Joints="N(n22:outString) N(n11:name)" />
+                        <DataAccessor DataItem="Name" Id="n21" Bounds="7 98 77 14">
+                            <Terminal Id="Value" Direction="Output" Wire="w24" Hotspot="1 0.5" Bounds="0 0 77 14" />
+                        </DataAccessor>
+                        <ConcatenateStrings VerticalChunkCount="2" Id="n22" Terminals="outString=w27, c0t0v=w24, c1t0v=w23" Bounds="91 98 28 28" />
+                        <Literal Id="n23" Terminals="Out=w23" Bounds="49 112 35 14" Interpretation="Exact" DataType="String">".rsf"</Literal>
+                        <Wire Id="w15" Joints="N(n11:flag) h(49) v(-35) N(b22:n27)" />
+                        <MethodCall Id="n11" Bounds="140 98 28 14" Target="X3\.Lib:PBrickFileNameExist">
+                            <Terminal Id="name" Direction="Input" Wire="w27" DataType="String" Hotspot="0 0.5" Bounds="0 0 14 14" />
+                            <Terminal Id="flag" Direction="Output" Wire="w15" DataType="Byte" Hotspot="1 0.5" Bounds="14 0 14 14" />
+                        </MethodCall>
+                    </CaseStructure.Case>
+                    <CaseStructure.Selector Id="b21" Terminals="n0=w21, d0, d1" TopLeft="0 42" />
+                </CaseStructure>
+                <Wire Id="w21" Joints="N(n41:x\ \&gt;\ 0\?) h(21) v(7) N(b21:n0)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

@@ -24,9 +24,14 @@ public class EditorStringsModel
 
 	public void Add(string filePath)
 	{
-		if (File.Exists(filePath))
+		string absPath = Client != null ? Client.AbsolutizePath(filePath) : filePath;
+		if (OperatingSystem.IsBrowser() && absPath != null)
 		{
-			using (Stream stream = Client.OpenRead(filePath))
+			absPath = absPath.Replace('\\', '/');
+		}
+		if (File.Exists(absPath))
+		{
+			using (Stream stream = Client.OpenRead(absPath))
 			{
 				XDocument xDocument = XDocument.Load(stream);
 				XDocument.Root.Add(xDocument.Root.Elements());

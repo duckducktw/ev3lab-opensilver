@@ -1,0 +1,22 @@
+<html>
+<header>
+<title>
+Opening URL...
+</title>
+</header>
+<body>
+Is javascript disabled?
+<script type="text/javascript">
+var urlArray = window.location.search.split("?url=");
+if( urlArray.length == 2 )
+{
+	window.location = decodeURIComponent(urlArray[1]);
+	document.body.innerHTML = "";
+}
+else
+{
+	document.body.innerHTML = "Bad Url: " + window.location;
+}
+</script>
+</body>
+</html>

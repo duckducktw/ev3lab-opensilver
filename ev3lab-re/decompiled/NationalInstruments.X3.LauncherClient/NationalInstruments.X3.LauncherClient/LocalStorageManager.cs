@@ -122,10 +122,15 @@ public class LocalStorageManager : StorageManager
 	private Stream OpenReadStream(string filePath)
 	{
 		string path = Client.AbsolutizePath(filePath);
+		if (OperatingSystem.IsBrowser() && path != null)
+		{
+			path = path.Replace('\\', '/');
+		}
 		if (File.Exists(path))
 		{
 			return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 		}
+		Console.WriteLine($"[LSM] OpenReadStream missing: raw='{filePath}' abs='{path}'");
 		return null;
 	}
 

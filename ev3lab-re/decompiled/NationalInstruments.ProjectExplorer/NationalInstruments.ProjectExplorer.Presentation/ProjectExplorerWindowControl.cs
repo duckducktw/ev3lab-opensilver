@@ -374,12 +374,12 @@ public partial class ProjectExplorerWindowControl : UserControl, IProvideToolWin
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(ProjectExplorerCommands.Copy, OnCopy, CanCopy));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(ProjectExplorerCommands.Cut, OnCut, CanCut));
 		((UIElement)(object)this).GetCommandBindings().Add(new CommandBinding(ProjectExplorerCommands.Paste, OnPaste, CanPaste));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Copy, new KeyGesture((Key)32, (ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Copy, new KeyGesture((Key)18, (ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Cut, new KeyGesture((Key)53, (ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Cut, new KeyGesture((Key)19, (ModifierKeys)4)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Paste, new KeyGesture((Key)51, (ModifierKeys)2)));
-		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Paste, new KeyGesture((Key)18, (ModifierKeys)4)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Copy, new KeyGesture(Key.C, ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Copy, new KeyGesture(Key.Insert, ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Cut, new KeyGesture(Key.X, ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Cut, new KeyGesture(Key.Delete, ModifierKeys.Shift)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Paste, new KeyGesture(Key.V, ModifierKeys.Control)));
+		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.Paste, new KeyGesture(Key.Insert, ModifierKeys.Shift)));
 		// OpenSilver port: Silverlight (Key)57 is Key.F2 ((Key)57 in OpenSilver is Key.D9 which throws NotSupportedException with None)
 		((UIElement)(object)this).GetInputBindings().Add(new InputBinding(ProjectExplorerCommands.RenameItemCommand, new KeyGesture(Key.F2)));
 		InitializeComponent();

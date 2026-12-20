@@ -8,26 +8,14 @@ public static class CommandExtensions
 {
 	public static CommandBindingCollection GetCommandBindings(this UIElement element)
 	{
-		object obj = ((DependencyObject)element).GetValue(NiCommandCompat.CommandBindingsProperty);
-		if (obj == null)
-		{
-			obj = new CommandBindingCollection();
-			((DependencyObject)element).SetValue(NiCommandCompat.CommandBindingsProperty, obj);
-			NiCommandCompat.AddExecutedTarget(element);
-		}
-		return (CommandBindingCollection)obj;
+		// OpenSilver port: delegate to OpenSilver's real UIElement.CommandBindings so CommandManager routes commands
+		return element.CommandBindings;
 	}
 
 	public static InputBindingCollection GetInputBindings(this UIElement element)
 	{
-		object obj = ((DependencyObject)element).GetValue(NiCommandCompat.InputBindingsProperty);
-		if (obj == null)
-		{
-			obj = new InputBindingCollection();
-			((DependencyObject)element).SetValue(NiCommandCompat.InputBindingsProperty, obj);
-			NiCommandCompat.AddInputBindingTarget(element);
-		}
-		return (InputBindingCollection)obj;
+		// OpenSilver port: delegate to OpenSilver's real UIElement.InputBindings so keyboard shortcuts work
+		return element.InputBindings;
 	}
 
 	public static bool CanProcessKeyEvent(this TextBox textBox, KeyEventArgs e)
@@ -61,7 +49,7 @@ public static class CommandExtensions
 		//IL_0052: Invalid comparison between Unknown and I4
 		if ((int)Keyboard.Modifiers == 0 || (int)Keyboard.Modifiers == 4)
 		{
-			if (!textBox.AcceptsReturn && (int)textBox.TextWrapping != 2 && (int)Keyboard.Modifiers == 0 && ((int)e.Key == 15 || (int)e.Key == 17 || (int)e.Key == 3 || (int)e.Key == 8))
+			if (!textBox.AcceptsReturn && (int)textBox.TextWrapping != 2 && (int)Keyboard.Modifiers == 0 && (e.Key == System.Windows.Input.Key.Up || e.Key == System.Windows.Input.Key.Down || e.Key == System.Windows.Input.Key.Enter || e.Key == System.Windows.Input.Key.Escape))
 			{
 				return false;
 			}

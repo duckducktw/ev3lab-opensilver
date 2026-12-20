@@ -10,7 +10,7 @@ public partial class ConfigurableCaseStructureView : UserControl
 {
 
 
-	private ConfigurableCaseStructureViewModel ViewModel => (ConfigurableCaseStructureViewModel)((FrameworkElement)this).DataContext;
+	private ConfigurableCaseStructureViewModel ViewModel => ((FrameworkElement)this).DataContext as ConfigurableCaseStructureViewModel;
 
 	public ConfigurableCaseStructureView()
 	{

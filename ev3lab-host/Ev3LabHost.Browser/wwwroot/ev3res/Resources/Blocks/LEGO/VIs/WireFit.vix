@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Version="1.0.2.8" xmlns="http://www.ni.com/SourceModel.xsd">
+    <Namespace Name="Project">
+        <VirtualInstrument IsTopLevel="false" IsReentrant="true" Version="1.0.2.0" xmlns="http://www.ni.com/VirtualInstrument.xsd">
+            <DataItem Name="Input" DataType="Double" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="2" DefaultValue="0" />
+            <DataItem Name="Min" DataType="Double" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="3" DefaultValue="0" />
+            <DataItem Name="Max" DataType="Double" DefaultTerminalDirection="Output" CallUsage="None" CallDirection="Input" CallIndex="1" DefaultValue="0" />
+            <DataItem Name="Output" DataType="Double" DefaultTerminalDirection="Input" CallUsage="None" CallDirection="Output" CallIndex="0" DefaultValue="0" />
+            <FrontPanel>
+                <fpruntime:FrontPanelCanvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:fpruntime="clr-namespace:NationalInstruments.LabVIEW.FrontPanelRuntime;assembly=NationalInstruments.LabVIEW.FrontPanelRuntime" xmlns:Model="clr-namespace:NationalInstruments.SourceModel.Designer;assembly=NationalInstruments.SourceModel" x:Name="FrontPanel" Model:DesignerSurfaceProperties.CanSnapToObjects="True" Model:DesignerSurfaceProperties.SnapToObjects="True" Model:DesignerSurfaceProperties.ShowSnaplines="True" Model:DesignerSurfaceProperties.ShowControlAdorners="True" Width="640" Height="480" />
+            </FrontPanel>
+            <BlockDiagram Name="__RootDiagram__">
+                <Wire Id="w13" Joints="N(n12:x\ \&gt;\ y\?) N(n11:s)" />
+                <Wire Id="w15" Joints="N(n5:x\ \&lt;\ y\?) N(n7:s)" />
+                <Wire Id="w18" Joints="N(n11:s\?\ t\:f) h(14) v(-49) N(n5:x) B(1) h(14) v(-28) N(n7:f)" />
+                <Select Id="n11" Terminals="s\?\ t\:f=w18, f=w14, s=w13, t=w16" TopLeft="553 224" />
+                <Select Id="n7" Terminals="s\?\ t\:f=w17, f=w18, s=w15, t=w11" TopLeft="644 182" />
+                <IsGreater Id="n12" Terminals="x\ \&gt;\ y\?=w13, y=w16, x=w14" TopLeft="504 231" />
+                <IsLess Id="n5" Terminals="x\ \&lt;\ y\?=w15, y=w11, x=w18" TopLeft="602 189" />
+                <DataAccessor DataItem="Input" Id="n13" Bounds="392 266 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w14" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w14" Joints="N(n13:Value) h(21) h(59.5) v(-14) N(n11:f) B(1) v(-35) N(n12:x)" />
+                <DataAccessor DataItem="Min" Id="n10" Bounds="399 175 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w11" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w11" Joints="N(n10:Value) h(103) v(28) N(n5:y) B(1) h(65) v(7) N(n7:t)" />
+                <DataAccessor DataItem="Max" Id="n14" Bounds="399 217 70 14">
+                    <Terminal Id="Value" Direction="Output" Wire="w16" Hotspot="1 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w16" Joints="N(n14:Value) h(24) h(49.5) v(7) N(n11:t) B(1) v(28) N(n12:y)" />
+                <DataAccessor DataItem="Output" Id="n15" Bounds="707 196 70 14">
+                    <Terminal Id="Value" Direction="Input" Wire="w17" Hotspot="0 0.5" Bounds="0 0 70 14" />
+                </DataAccessor>
+                <Wire Id="w17" Joints="N(n7:s\?\ t\:f) N(n15:Value)" />
+            </BlockDiagram>
+        </VirtualInstrument>
+    </Namespace>
+</SourceFile>

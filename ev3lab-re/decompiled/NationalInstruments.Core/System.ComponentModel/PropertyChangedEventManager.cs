@@ -64,7 +64,17 @@ public class PropertyChangedEventManager : WeakEventManager
 		{
 			throw new ArgumentNullException(propertyName);
 		}
-		Current.ProtectedAddListener(sender, new PropertyChangedTarget(listener, propertyName));
+		if (sender == null)
+		{
+			return;
+		}
+		// OpenSilver port: store PropertyChangedTarget in _sourceToTargets (strong ref to wrapper, weak ref to listener)
+		// instead of base.ProtectedAddListener which only holds a WeakReference to the temporary PropertyChangedTarget.
+		PropertyChangedEventManager current = Current;
+		if (current.AddListenerToSourceToTargetMap(sender, new PropertyChangedTarget(listener, propertyName)))
+		{
+			current.StartListening(sender);
+		}
 	}
 
 	public static void RemoveListener(INotifyPropertyChanged sender, IWeakEventListener listener, string propertyName)
@@ -73,7 +83,15 @@ public class PropertyChangedEventManager : WeakEventManager
 		{
 			throw new ArgumentNullException("listener");
 		}
-		Current.ProtectedRemoveListener(sender, new PropertyChangedTarget(listener, propertyName));
+		if (sender == null)
+		{
+			return;
+		}
+		PropertyChangedEventManager current = Current;
+		if (current.RemoveListenerFromMap(sender, new PropertyChangedTarget(listener, propertyName)))
+		{
+			current.StopListening(sender);
+		}
 	}
 
 	protected override void StartListening(object source)
@@ -153,7 +171,7 @@ public class PropertyChangedEventManager : WeakEventManager
 
 	private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
 	{
-		DeliverEvent(sender, e);
+		DeliverEventToListeners(sender, e);
 	}
 
 
