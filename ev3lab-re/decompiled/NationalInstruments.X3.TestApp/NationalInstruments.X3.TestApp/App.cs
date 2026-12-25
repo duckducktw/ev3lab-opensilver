@@ -49,6 +49,38 @@ public partial class App : Application
 
 	private NationalInstruments.Composition.CompositionHost RootHost { get; set; }
 
+	public static NationalInstruments.X3.Menu.MenuManager BrowserMenuManager { get; private set; }
+
+	public static void ExecuteBrowserMenuCommand(string tag)
+	{
+		if (string.IsNullOrEmpty(tag) || Application.Current?.RootVisual == null)
+		{
+			return;
+		}
+		var disp = ((DependencyObject)Application.Current.RootVisual).Dispatcher;
+		disp.BeginInvoke((Action)(() =>
+		{
+			try
+			{
+				if (tag == "__DELETE__")
+				{
+					System.Windows.Input.ApplicationCommands.Delete.Execute(null, Application.Current.RootVisual);
+					return;
+				}
+				if (tag == "__SELECT_ALL__")
+				{
+					System.Windows.Input.ApplicationCommands.SelectAll.Execute(null, Application.Current.RootVisual);
+					return;
+				}
+				BrowserMenuManager?.ExecuteCommand(tag);
+			}
+			catch (Exception ex)
+			{
+				Console.WriteLine("[MENU] Command failed (" + tag + "): " + ex.Message);
+			}
+		}));
+	}
+
 	public App()
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -241,6 +273,9 @@ public partial class App : Application
 			"NationalInstruments.X3.Menu",
 			"NationalInstruments.X3.Model",
 			"NationalInstruments.X3.PluginInterfaces",
+			"NationalInstruments.X3.Plugins.Common",
+			"NationalInstruments.X3.Plugins.ImageEditor",
+			"NationalInstruments.X3.Plugins.SoundEditor",
 			"NationalInstruments.X3.ServerInterfaces",
 			"NationalInstruments.X3.Shared",
 			"NationalInstruments.X3.TestApp",
@@ -364,6 +399,7 @@ public partial class App : Application
 			}
 		}
 		X3MenuDefinition exportedValue3 = RootHost.CompositionContainer.GetExportedValue<X3MenuDefinition>();
+		BrowserMenuManager = RootHost.CompositionContainer.GetExportedValue<NationalInstruments.X3.Menu.MenuManager>();
 		deliverInitialSilverlightSuppliedInfoRequest.Menus = exportedValue3.TopLevelMenus;
 		string windowTitle;
 		if (_configTokens.EducationVersion)

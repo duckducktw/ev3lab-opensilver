@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.Plugins.SoundEditor</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="resources.xaml" />
+    <Resource Remove="resources/colortex.png" />
+    <Resource Remove="resources/lcd_background.png" />
+    <Resource Remove="resources/maximize.png" />
+    <Resource Remove="resources/minimize.png" />
+    <Resource Remove="resources/play.png" />
+    <Resource Remove="resources/record.png" />
+    <Resource Remove="resources/stop.png" />
+    <Resource Remove="resources/stop_record.png" />
+    <Resource Remove="resources/vol000.png" />
+    <Resource Remove="resources/vol025.png" />
+    <Resource Remove="resources/vol050.png" />
+    <Resource Remove="resources/vol075.png" />
+    <Resource Remove="resources/vol100.png" />
+    <Resource Remove="selectionbar.xaml" />
+    <Resource Remove="soundeditor.xaml" />
+    <Resource Include="resources.xaml" LogicalName="resources.xaml" />
+    <Resource Include="resources/colortex.png" LogicalName="resources/colortex.png" />
+    <Resource Include="resources/lcd_background.png" LogicalName="resources/lcd_background.png" />
+    <Resource Include="resources/maximize.png" LogicalName="resources/maximize.png" />
+    <Resource Include="resources/minimize.png" LogicalName="resources/minimize.png" />
+    <Resource Include="resources/play.png" LogicalName="resources/play.png" />
+    <Resource Include="resources/record.png" LogicalName="resources/record.png" />
+    <Resource Include="resources/stop.png" LogicalName="resources/stop.png" />
+    <Resource Include="resources/stop_record.png" LogicalName="resources/stop_record.png" />
+    <Resource Include="resources/vol000.png" LogicalName="resources/vol000.png" />
+    <Resource Include="resources/vol025.png" LogicalName="resources/vol025.png" />
+    <Resource Include="resources/vol050.png" LogicalName="resources/vol050.png" />
+    <Resource Include="resources/vol075.png" LogicalName="resources/vol075.png" />
+    <Resource Include="resources/vol100.png" LogicalName="resources/vol100.png" />
+    <Resource Include="selectionbar.xaml" LogicalName="selectionbar.xaml" />
+    <Resource Include="soundeditor.xaml" LogicalName="soundeditor.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../home/user/.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.PluginInterfaces" />
+    <Reference Include="NationalInstruments.X3.Plugins.Common">
+      <HintPath>../../../home/user/Data/Dev/LEGO/ev3lab-re/x/app/EV3EDU1DIR/Silverlight/Tools/NationalInstruments.X3.Plugins.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../home/user/.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+  </ItemGroup>
+</Project>

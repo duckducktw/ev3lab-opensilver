@@ -25,6 +25,16 @@
   <ItemGroup>
     <ProjectReference Include="..\Ev3LabHost\Ev3LabHost.csproj" />
     <ProjectReference Include="..\..\ev3lab-re\decompiled\NationalInstruments.X3.TestApp\NationalInstruments.X3.TestApp.csproj" />
+    <ProjectReference Include="..\..\ev3lab-re\decompiled\NationalInstruments.X3.Plugins.Common\NationalInstruments.X3.Plugins.Common.csproj" />
+    <ProjectReference Include="..\..\ev3lab-re\decompiled\NationalInstruments.X3.Plugins.SoundEditor\NationalInstruments.X3.Plugins.SoundEditor.csproj" />
+    <ProjectReference Include="..\..\ev3lab-re\decompiled\NationalInstruments.X3.Plugins.ImageEditor\NationalInstruments.X3.Plugins.ImageEditor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Prevent IL trimming from removing reflected plugin/enum types (e.g. PenSize in StaticExtension) -->
+    <TrimmerRootAssembly Include="NationalInstruments.X3.Plugins.ImageEditor" />
+    <TrimmerRootAssembly Include="NationalInstruments.X3.Plugins.SoundEditor" />
+    <TrimmerRootAssembly Include="NationalInstruments.X3.Plugins.Common" />
   </ItemGroup>
 
 </Project>

@@ -221,6 +221,32 @@ public class CurrentProjectSupport : IProvideProjectDeploymentInfo, IGetCopyrigh
 					else
 					{
 						RecentFilesManager.Add(zipStorageManager.BackingStorageFilename);
+						if (OperatingSystem.IsBrowser())
+						{
+							string savedPath = zipStorageManager.BackingStorageFilename;
+							if (!string.IsNullOrEmpty(savedPath) && File.Exists(savedPath))
+							{
+								try
+								{
+									byte[] savedBytes = File.ReadAllBytes(savedPath);
+									string savedB64 = Convert.ToBase64String(savedBytes);
+									OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3IdbSaveFile && window.ev3IdbSaveFile($0, $1)", savedPath, savedB64);
+									Console.WriteLine($"[IDB] Queued save: {savedPath} ({savedBytes.Length} bytes)");
+									string pending = Environment.GetEnvironmentVariable("EV3_PENDING_DOWNLOAD");
+									if (string.Equals(pending, savedPath, StringComparison.OrdinalIgnoreCase))
+									{
+										Environment.SetEnvironmentVariable("EV3_PENDING_DOWNLOAD", null);
+										string dlName = Path.GetFileName(savedPath);
+										OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3DownloadBase64 && window.ev3DownloadBase64($0, $1, $2)", dlName, savedB64, "application/zip");
+										Console.WriteLine($"[DOWNLOAD] {dlName} ({savedBytes.Length} bytes)");
+									}
+								}
+								catch (Exception ex)
+								{
+									Console.WriteLine("[IDB/DL] Error: " + ex.Message);
+								}
+							}
+						}
 					}
 					if (saveComplete != null)
 					{

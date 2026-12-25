@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Ev3LabHost</title>
+    <title>LEGO MINDSTORMS EV3 Lab</title>
     <base href="/" />
     <script>
         (function () {
@@ -14,8 +14,147 @@
             document.head.appendChild(style);
         })();
     </script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        #ev3-menubar {
+            position: relative;
+            z-index: 2147483640;
+            height: 24px;
+            line-height: 24px;
+            background: #2b2b2b;
+            color: #f0f0f0;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            padding: 0 6px;
+            user-select: none;
+            box-sizing: border-box;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .ev3-menu {
+            position: relative;
+            padding: 0 8px;
+            cursor: pointer;
+            height: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .ev3-menu:hover, .ev3-menu.open {
+            background: #454545;
+            color: #ffffff;
+        }
+        .ev3-dropdown {
+            display: none;
+            position: absolute;
+            top: 24px;
+            left: 0;
+            min-width: 195px;
+            background: #2f2f2f;
+            border: 1px solid #111;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            z-index: 2147483641;
+            padding: 3px 0;
+        }
+        .ev3-menu.open .ev3-dropdown {
+            display: block;
+        }
+        .ev3-menuitem {
+            padding: 4px 14px;
+            white-space: nowrap;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            color: #f0f0f0;
+            font-size: 12px;
+        }
+        .ev3-menuitem:hover {
+            background: #0078d4;
+            color: #fff;
+        }
+        .ev3-shortcut {
+            color: #aaa;
+            font-size: 11px;
+        }
+        .ev3-menuitem:hover .ev3-shortcut {
+            color: #e6f2fc;
+        }
+        .ev3-sep {
+            height: 1px;
+            background: #4a4a4a;
+            margin: 3px 0;
+        }
+        #ev3-menubar-status {
+            margin-left: auto;
+            font-size: 11px;
+            color: #bdbdbd;
+            padding-right: 6px;
+        }
+        #opensilver-root {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: calc(100% - 24px);
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+    </style>
 </head>
 <body>
+    <div id="ev3-menubar" role="menubar" aria-label="Application Menu">
+        <div class="ev3-menu" data-menu="file" role="menuitem">File
+            <div class="ev3-dropdown">
+                <div class="ev3-menuitem" data-tag="{03F720E2-9761-4C24-B968-DD561D7B45B8}">New Project<span class="ev3-shortcut"></span></div>
+                <div class="ev3-menuitem" data-tag="{3A89EC6B-6B71-48EB-A726-E5953B4299AA}">New Datalogging Project<span class="ev3-shortcut"></span></div>
+                <div class="ev3-menuitem" data-tag="{002911B7-B6F6-41D5-9B8B-95EB2FCF02DD}">New Program<span class="ev3-shortcut">Ctrl+N</span></div>
+                <div class="ev3-sep"></div>
+                <div class="ev3-menuitem" data-tag="{46C92704-A933-4B17-A91E-1BB39CDF1F89}">Open…<span class="ev3-shortcut">Ctrl+O</span></div>
+                <div class="ev3-menuitem" data-tag="{2B200AB9-8D78-460C-892F-FD8711D1F153}">Save<span class="ev3-shortcut">Ctrl+S</span></div>
+                <div class="ev3-menuitem" data-tag="{A84346BF-FBBF-4679-BA8B-A84DECAD088C}">Save As…<span class="ev3-shortcut">Ctrl+Shift+S</span></div>
+                <div class="ev3-sep"></div>
+                <div class="ev3-menuitem" data-tag="{9CB0414F-AC8F-4BB7-B865-5536A8764A1E}">Close<span class="ev3-shortcut">Ctrl+W</span></div>
+                <div class="ev3-menuitem" data-tag="{A2F4D230-9A08-4B60-989E-5FB7BE8BBA11}">Close Project<span class="ev3-shortcut">Ctrl+Shift+W</span></div>
+            </div>
+        </div>
+        <div class="ev3-menu" data-menu="edit" role="menuitem">Edit
+            <div class="ev3-dropdown">
+                <div class="ev3-menuitem" data-tag="{3EDAE0B3-4D1F-4E7B-8F80-B6FF46C58E7D}">Undo<span class="ev3-shortcut">Ctrl+Z</span></div>
+                <div class="ev3-menuitem" data-tag="{9FFF49E7-424C-4F1E-8CD4-C3114BB91579}">Redo<span class="ev3-shortcut">Ctrl+Y</span></div>
+                <div class="ev3-sep"></div>
+                <div class="ev3-menuitem" data-tag="{249F8F61-F90B-41E3-A180-93A5BDE841E3}">Cut<span class="ev3-shortcut">Ctrl+X</span></div>
+                <div class="ev3-menuitem" data-tag="{FBD8E98F-2975-4ADC-8F39-A1E7591C0E51}">Copy<span class="ev3-shortcut">Ctrl+C</span></div>
+                <div class="ev3-menuitem" data-tag="{25508119-12D8-4978-806C-3C7E1E0D90B8}">Paste<span class="ev3-shortcut">Ctrl+V</span></div>
+                <div class="ev3-menuitem" data-tag="__DELETE__">Delete<span class="ev3-shortcut">Del</span></div>
+                <div class="ev3-sep"></div>
+                <div class="ev3-menuitem" data-tag="__SELECT_ALL__">Select All<span class="ev3-shortcut">Ctrl+A</span></div>
+            </div>
+        </div>
+        <div class="ev3-menu" data-menu="tools" role="menuitem">Tools
+            <div class="ev3-dropdown">
+                <div class="ev3-menuitem" data-tag="{4EAB387F-149A-446B-8B4E-FF396B2FC636}">Sound Editor<span class="ev3-shortcut"></span></div>
+                <div class="ev3-menuitem" data-tag="{FDEEBAAC-B995-449B-BD75-1330E00C39DA}">Image Editor<span class="ev3-shortcut"></span></div>
+                <div class="ev3-sep"></div>
+                <div class="ev3-menuitem" data-tag="{27EAF2B0-9A5E-4D6A-A1C8-C827247CFDF4}">My Block Builder<span class="ev3-shortcut"></span></div>
+                <div class="ev3-menuitem" data-tag="{8283359C-3D10-4289-BC30-C776AD1B5C11}">Block Import/Export<span class="ev3-shortcut"></span></div>
+            </div>
+        </div>
+        <div class="ev3-menu" data-menu="help" role="menuitem">Help
+            <div class="ev3-dropdown">
+                <div class="ev3-menuitem" data-tag="{BA0CEDD8-8BE6-4992-8B32-149BE6CB82BC}">About<span class="ev3-shortcut"></span></div>
+            </div>
+        </div>
+        <span id="ev3-menubar-status"></span>
+    </div>
+
+    <input id="ev3-file-upload" type="file" style="position:fixed;left:-9999px;top:-9999px;opacity:0;width:1px;height:1px;" accept=".ev3,.png,.jpg,.jpeg,.bmp,.rgf,.wav,.rso,.rsf,.mp3" />
+
     <div id="app">
         <div class="loading-indicator-wrapper">
             <div class="loading-indicator">
@@ -39,9 +178,193 @@
             </div>
         </div>
     </div>
-    <div id="opensilver-root" style="position: relative; width: 100%; height: 100%; overflow-x: hidden; overflow-y: hidden"></div>
+    <div id="opensilver-root"></div>
 
     <script>
+        // Minimal EV3 Browser Bridge: download/upload, IndexedDB persistence, menu bar, WebHID probe
+        window.ev3DownloadBase64 = function (filename, base64, mimeType) {
+            try {
+                const binary = atob(base64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                const blob = new Blob([bytes], { type: mimeType || 'application/octet-stream' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename || 'download.bin';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(function () {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 200);
+            } catch (e) {
+                console.error('[EV3] Download failed:', e);
+            }
+        };
+
+        window.__ev3UploadState = { done: false, name: '', data: '' };
+        (function () {
+            const input = document.getElementById('ev3-file-upload');
+            input.addEventListener('change', function () {
+                const file = input.files && input.files[0];
+                if (!file) {
+                    window.__ev3UploadState = { done: true, name: '', data: '' };
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function () {
+                    const bytes = new Uint8Array(reader.result);
+                    let bin = '';
+                    const chunk = 0x8000;
+                    for (let i = 0; i < bytes.length; i += chunk) {
+                        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+                    }
+                    window.__ev3UploadState = { done: true, name: file.name, data: btoa(bin) };
+                    input.value = '';
+                };
+                reader.onerror = function () {
+                    window.__ev3UploadState = { done: true, name: '', data: '' };
+                    input.value = '';
+                };
+                reader.readAsArrayBuffer(file);
+            });
+        })();
+
+        window.ev3TriggerFileUpload = function (accept) {
+            window.__ev3UploadState = { done: false, name: '', data: '' };
+            const input = document.getElementById('ev3-file-upload');
+            if (accept) input.setAttribute('accept', accept);
+            input.click();
+        };
+
+        // IndexedDB persistence for /LEGO/Projects and /LEGO/Projects/Compiled
+        window.__ev3IdbPromise = null;
+        function ev3OpenIdb() {
+            if (!window.__ev3IdbPromise) {
+                window.__ev3IdbPromise = new Promise(function (resolve, reject) {
+                    if (!window.indexedDB) { resolve(null); return; }
+                    const req = indexedDB.open('ev3lab_fs', 1);
+                    req.onupgradeneeded = function (e) {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains('files')) {
+                            db.createObjectStore('files', { keyPath: 'path' });
+                        }
+                    };
+                    req.onsuccess = function (e) { resolve(e.target.result); };
+                    req.onerror = function () { resolve(null); };
+                });
+            }
+            return window.__ev3IdbPromise;
+        }
+
+        window.ev3IdbSaveFile = function (path, base64) {
+            ev3OpenIdb().then(function (db) {
+                if (!db) return;
+                const tx = db.transaction('files', 'readwrite');
+                tx.objectStore('files').put({ path: path, data: base64, updated: Date.now() });
+            }).catch(function () { });
+        };
+
+        window.ev3IdbDeleteFile = function (path) {
+            ev3OpenIdb().then(function (db) {
+                if (!db) return;
+                const tx = db.transaction('files', 'readwrite');
+                tx.objectStore('files').delete(path);
+            }).catch(function () { });
+        };
+
+        window.ev3IdbGetAll = function () {
+            return ev3OpenIdb().then(function (db) {
+                if (!db) return [];
+                return new Promise(function (resolve) {
+                    const tx = db.transaction('files', 'readonly');
+                    const req = tx.objectStore('files').getAll();
+                    req.onsuccess = function () { resolve(req.result || []); };
+                    req.onerror = function () { resolve([]); };
+                });
+            }).catch(function () { return []; });
+        };
+
+        // Top HTML menu bar wiring
+        window.__ev3MenuHandler = null;
+        window.ev3RegisterMenuHandler = function (dotNetRef) {
+            window.__ev3MenuHandler = dotNetRef;
+        };
+        (function () {
+            const bar = document.getElementById('ev3-menubar');
+            function closeAll() {
+                bar.querySelectorAll('.ev3-menu.open').forEach(function (m) { m.classList.remove('open'); });
+            }
+            bar.querySelectorAll('.ev3-menu').forEach(function (menu) {
+                menu.addEventListener('click', function (e) {
+                    if (e.target.closest('.ev3-menuitem')) return;
+                    const wasOpen = menu.classList.contains('open');
+                    closeAll();
+                    if (!wasOpen) menu.classList.add('open');
+                    e.stopPropagation();
+                });
+            });
+            bar.querySelectorAll('.ev3-menuitem').forEach(function (item) {
+                item.addEventListener('click', function (e) {
+                    const tag = item.getAttribute('data-tag');
+                    closeAll();
+                    e.stopPropagation();
+                    if (window.__ev3MenuHandler && tag) {
+                        window.__ev3MenuHandler.invokeMethodAsync('ExecuteMenuCommand', tag)
+                            .catch(function (err) { console.error('[EV3] Menu error:', err); });
+                    }
+                });
+            });
+            document.addEventListener('click', closeAll);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeAll();
+            });
+        })();
+
+        // Best-effort WebHID probe for EV3 brick (vendorId 0x0694, productId 0x0005)
+        window.ev3CheckWebHid = function () {
+            return !!(navigator && navigator.hid && typeof navigator.hid.requestDevice === 'function');
+        };
+        window.__ev3HidState = { done: false, ok: false, msg: '' };
+        window.ev3RequestWebHidBrick = function () {
+            window.__ev3HidState = { done: false, ok: false, msg: '' };
+            if (!window.ev3CheckWebHid()) {
+                window.__ev3HidState = {
+                    done: true,
+                    ok: false,
+                    msg: 'WebHID is not available in this browser (requires desktop Chrome/Edge over HTTPS or localhost with HID support). Programs still compile to .rbf files for download.'
+                };
+                return;
+            }
+            let settled = false;
+            const finish = function (ok, msg) {
+                if (settled) return;
+                settled = true;
+                window.__ev3HidState = { done: true, ok: ok, msg: msg };
+            };
+            const timeoutMs = (navigator && navigator.webdriver) ? 1200 : 15000;
+            const timer = setTimeout(function () {
+                finish(false, 'No WebHID EV3 brick picker responded (headless/automated browsers do not expose USB HID devices). Programs still compile to .rbf files for download.');
+            }, timeoutMs);
+            navigator.hid.requestDevice({ filters: [{ vendorId: 0x0694, productId: 0x0005 }] })
+                .then(function (devices) {
+                    clearTimeout(timer);
+                    if (!devices || devices.length === 0) {
+                        finish(false, 'No EV3 brick selected.');
+                        return;
+                    }
+                    const dev = devices[0];
+                    return dev.open().then(function () {
+                        finish(true, 'USB HID device opened: ' + (dev.productName || 'LEGO EV3') + '. Note: full EV3 direct-command framing over WebHID is experimental.');
+                    });
+                })
+                .catch(function (err) {
+                    clearTimeout(timer);
+                    finish(false, 'WebHID connection cancelled or unavailable: ' + (err && err.message ? err.message : String(err)) + ' Programs still compile to .rbf files for download.');
+                });
+        };
+
         (function () {
             const script = document.createElement('script');
             script.setAttribute('type', 'application/javascript');

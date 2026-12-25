@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.Plugins.SoundEditor</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0612;CS0169;CS0649;CS0414;CS0067;CS0108;CS0114;CS0660;CS0661;CS0162;CS0168;CS0219;CS0165;CA1416;SYSLIB0003;SYSLIB0014;SYSLIB0021;SYSLIB0023;SYSLIB0050;SYSLIB0051;CS1998;CS4014</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RootNamespace></RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenSilver" Version="3.4.2" />
+    <ProjectReference Include="..\NationalInstruments.X3.PluginInterfaces\NationalInstruments.X3.PluginInterfaces.csproj" />
+    <ProjectReference Include="..\NationalInstruments.X3.Plugins.Common\NationalInstruments.X3.Plugins.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="resources.xaml" LogicalName="resources.xaml" />
+    <Resource Include="resources/colortex.png" LogicalName="resources/colortex.png" />
+    <Resource Include="resources/lcd_background.png" LogicalName="resources/lcd_background.png" />
+    <Resource Include="resources/maximize.png" LogicalName="resources/maximize.png" />
+    <Resource Include="resources/minimize.png" LogicalName="resources/minimize.png" />
+    <Resource Include="resources/play.png" LogicalName="resources/play.png" />
+    <Resource Include="resources/record.png" LogicalName="resources/record.png" />
+    <Resource Include="resources/stop.png" LogicalName="resources/stop.png" />
+    <Resource Include="resources/stop_record.png" LogicalName="resources/stop_record.png" />
+    <Resource Include="resources/vol000.png" LogicalName="resources/vol000.png" />
+    <Resource Include="resources/vol025.png" LogicalName="resources/vol025.png" />
+    <Resource Include="resources/vol050.png" LogicalName="resources/vol050.png" />
+    <Resource Include="resources/vol075.png" LogicalName="resources/vol075.png" />
+    <Resource Include="resources/vol100.png" LogicalName="resources/vol100.png" />
+    <Resource Include="selectionbar.xaml" LogicalName="selectionbar.xaml" />
+    <Resource Include="soundeditor.xaml" LogicalName="soundeditor.xaml" />
+  </ItemGroup>
+</Project>

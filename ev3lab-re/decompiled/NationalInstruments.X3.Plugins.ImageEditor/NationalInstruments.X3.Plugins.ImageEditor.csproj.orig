@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NationalInstruments.X3.Plugins.ImageEditor</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>sl5</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Resource Remove="imageeditorview.xaml" />
+    <Resource Remove="resources.xaml" />
+    <Resource Include="imageeditorview.xaml" LogicalName="imageeditorview.xaml" />
+    <Resource Include="resources.xaml" LogicalName="resources.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows">
+      <HintPath>../../../home/user/.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.X3.PluginInterfaces" />
+    <Reference Include="NationalInstruments.X3.Plugins.Common">
+      <HintPath>../../../home/user/Data/Dev/LEGO/ev3lab-re/x/app/EV3EDU1DIR/Silverlight/Tools/NationalInstruments.X3.Plugins.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../home/user/.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="WriteableBitmapEx" />
+    <Reference Include="System.Windows">
+      <HintPath>../../../home/user/.dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+  </ItemGroup>
+</Project>

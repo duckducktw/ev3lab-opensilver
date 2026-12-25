@@ -229,6 +229,53 @@ public partial class DeviceControl : UserControl, INotifyPropertyChanged, IWeakE
 		{
 			return;
 		}
+		if (OperatingSystem.IsBrowser() && NoDeviceTextBlock?.Parent is Grid availGrid)
+		{
+			if (!System.Linq.Enumerable.Any(System.Linq.Enumerable.OfType<Button>(availGrid.Children), b => (b.Content as string) == "Connect brick (USB)"))
+			{
+				var usbBtn = new Button
+				{
+					Content = "Connect brick (USB)",
+					FontSize = 11,
+					Padding = new Thickness(6, 2, 6, 2),
+					HorizontalAlignment = HorizontalAlignment.Left,
+					VerticalAlignment = VerticalAlignment.Bottom,
+					Margin = new Thickness(4, 0, 0, 4)
+				};
+				Grid.SetRow(usbBtn, 1);
+				Grid.SetColumnSpan(usbBtn, 4);
+				usbBtn.Click += (bs, be) =>
+				{
+					try
+					{
+						OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3RequestWebHidBrick && window.ev3RequestWebHidBrick()");
+						var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+						timer.Tick += (ts, te) =>
+						{
+							try
+							{
+								bool done = OpenSilver.Interop.ExecuteJavaScriptGetResult<bool>("!!(window.__ev3HidState && window.__ev3HidState.done)");
+								if (!done) return;
+								timer.Stop();
+								string msg = OpenSilver.Interop.ExecuteJavaScriptGetResult<string>("(window.__ev3HidState && window.__ev3HidState.msg) || 'WebHID unavailable.'");
+								MessageDialog.ShowMessage(msg);
+							}
+							catch (Exception ex2)
+							{
+								timer.Stop();
+								MessageDialog.ShowMessage("WebHID unavailable in this browser: " + ex2.Message);
+							}
+						};
+						timer.Start();
+					}
+					catch (Exception ex)
+					{
+						MessageDialog.ShowMessage("WebHID unavailable in this browser: " + ex.Message);
+					}
+				};
+				availGrid.Children.Add(usbBtn);
+			}
+		}
 		MEFPerformanceCache exportedValue = DocumentEditSite.GetEditSite((DependencyObject)(object)this).Host.GetExportedValue<MEFPerformanceCache>();
 		InitializeFromMEFPerformanceCache(exportedValue);
 		((FrameworkElement)this).DataContext = DeviceViewModel;

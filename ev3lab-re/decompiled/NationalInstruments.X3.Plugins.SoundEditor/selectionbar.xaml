@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="NationalInstruments.X3.Plugins.SoundEditor.SelectionBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:com="clr-namespace:NationalInstruments.X3.Plugins;assembly=NationalInstruments.X3.Plugins.Common"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400" x:Name="this">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <com:BooleanToVisibilityConverter x:Key="boolToVis"/>
+            <com:NegBooleanToVisibilityConverter x:Key="negBoolToVis"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Name="LayoutRoot">
+        <Rectangle Width="2" VerticalAlignment="Stretch" Margin="-1,0,0,0" Fill="White" HorizontalAlignment="Left" />
+        <Polygon Points="-1,0 10,8 0,16" VerticalAlignment="Top" Fill="White" HorizontalAlignment="Left" Visibility="{Binding IsLeft, ElementName=this, Converter={StaticResource boolToVis}}" />
+        <Polygon Points="1,0 -10,8 0,16" VerticalAlignment="Top" Fill="White" HorizontalAlignment="Left" Visibility="{Binding IsLeft, ElementName=this, Converter={StaticResource negBoolToVis}}" />
+    </Grid>
+</UserControl>

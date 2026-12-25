@@ -345,14 +345,80 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 		IssueRequest(x3StartPromptForStorageNameRequest2, null);
 	}
 
+	public static string PendingDownloadAfterSavePath
+	{
+		get => Environment.GetEnvironmentVariable("EV3_PENDING_DOWNLOAD");
+		set => Environment.SetEnvironmentVariable("EV3_PENDING_DOWNLOAD", value);
+	}
+
+	public static void TriggerBrowserDownload(string path, string mimeType = "application/octet-stream")
+	{
+		if (!OperatingSystem.IsBrowser() || string.IsNullOrEmpty(path) || !File.Exists(path))
+		{
+			return;
+		}
+		try
+		{
+			byte[] bytes = File.ReadAllBytes(path);
+			string b64 = Convert.ToBase64String(bytes);
+			string fileName = Path.GetFileName(path);
+			OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3DownloadBase64 && window.ev3DownloadBase64($0, $1, $2)", fileName, b64, mimeType);
+			Console.WriteLine($"[DOWNLOAD] {fileName} ({bytes.Length} bytes)");
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine("[DOWNLOAD] Failed: " + ex.Message);
+		}
+	}
+
+	public static void PersistFileToIdb(string path)
+	{
+		if (!OperatingSystem.IsBrowser() || string.IsNullOrEmpty(path) || !File.Exists(path))
+		{
+			return;
+		}
+		try
+		{
+			byte[] bytes = File.ReadAllBytes(path);
+			string b64 = Convert.ToBase64String(bytes);
+			OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3IdbSaveFile && window.ev3IdbSaveFile($0, $1)", path, b64);
+			Console.WriteLine($"[IDB] Queued save: {path} ({bytes.Length} bytes)");
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine("[IDB] Save failed: " + ex.Message);
+		}
+	}
+
 	private void ShowBrowserStorageDialog(X3PromptForStorageNameOptions options, X3PromptForStorageNameComplete promptComplete)
 	{
 		const string projectsDir = "/LEGO/Projects";
+		const string uploadsDir = "/LEGO/Uploads";
 		Directory.CreateDirectory(projectsDir);
+		Directory.CreateDirectory(uploadsDir);
+
+		string filterLower = (options.Filter ?? "").ToLowerInvariant();
+		bool isImageFilter = filterLower.Contains(".png") || filterLower.Contains(".jpg") || filterLower.Contains(".rgf") || filterLower.Contains(".bmp");
+		bool isSoundFilter = filterLower.Contains(".wav") || filterLower.Contains(".rso") || filterLower.Contains(".rsf") || filterLower.Contains(".mp3");
+		string baseDir = projectsDir;
+		string uploadDestDir = projectsDir;
+		string accept = ".ev3";
+		if (isImageFilter)
+		{
+			baseDir = "/LEGO/MINDSTORMS EV3/Resources/BrickResources/Education/Images/files";
+			uploadDestDir = uploadsDir;
+			accept = ".png,.jpg,.jpeg,.bmp,.rgf";
+		}
+		else if (isSoundFilter)
+		{
+			baseDir = "/LEGO/MINDSTORMS EV3/Resources/BrickResources/Education/Sounds/files";
+			uploadDestDir = uploadsDir;
+			accept = ".wav,.rso,.rsf,.mp3";
+		}
 
 		var win = new System.Windows.Controls.ChildWindow();
-		win.Title = options.PromptForOpen ? "Open Project" : "Save Project";
-		win.Width = 420;
+		win.Title = options.PromptForOpen ? (isImageFilter ? "Open Image" : isSoundFilter ? "Open Sound" : "Open Project") : "Save Project";
+		win.Width = 460;
 
 		var root = new System.Windows.Controls.StackPanel { Margin = new Thickness(12) };
 		string defaultExt = ".ev3";
@@ -382,16 +448,31 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 		{
 			var label = new System.Windows.Controls.TextBlock
 			{
-				Text = "Saved files in browser workspace (" + projectsDir + "):",
+				Text = isImageFilter ? "EV3 Image resources & uploads:" : isSoundFilter ? "EV3 Sound resources & uploads:" : "Saved files in browser workspace (" + projectsDir + "):",
 				Margin = new Thickness(0, 0, 0, 6)
 			};
 			root.Children.Add(label);
 
-			var listBox = new System.Windows.Controls.ListBox { Height = 160, Margin = new Thickness(0, 0, 0, 10) };
-			string[] allFiles = Directory.Exists(projectsDir) ? Directory.GetFiles(projectsDir) : Array.Empty<string>();
-			foreach (string f in allFiles.OrderBy(x => x))
+			var listBox = new System.Windows.Controls.ListBox { Height = 180, Margin = new Thickness(0, 0, 0, 10) };
+			var pathMap = new Dictionary<string, string>();
+			IEnumerable<string> discovered = Enumerable.Empty<string>();
+			if (isImageFilter || isSoundFilter)
 			{
-				listBox.Items.Add(Path.GetFileName(f));
+				var upl = Directory.Exists(uploadsDir) ? Directory.GetFiles(uploadsDir) : Array.Empty<string>();
+				var res = Directory.Exists(baseDir) ? Directory.GetFiles(baseDir, "*.*", SearchOption.AllDirectories) : Array.Empty<string>();
+				discovered = upl.Concat(res).Take(250);
+			}
+			else
+			{
+				discovered = Directory.Exists(projectsDir) ? Directory.GetFiles(projectsDir) : Array.Empty<string>();
+			}
+			foreach (string f in discovered.OrderBy(x => x))
+			{
+				string display = (isImageFilter || isSoundFilter)
+					? (f.StartsWith(uploadsDir) ? "[Upload] " + Path.GetFileName(f) : f.Substring(Math.Min(baseDir.Length + 1, f.Length)).Replace('\\', '/'))
+					: Path.GetFileName(f);
+				pathMap[display] = f;
+				listBox.Items.Add(display);
 			}
 			if (listBox.Items.Count > 0)
 			{
@@ -401,7 +482,7 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 			{
 				root.Children.Add(new System.Windows.Controls.TextBlock
 				{
-					Text = "(No saved projects yet — save a project first.)",
+					Text = "(No saved projects yet — save a project or open from computer.)",
 					Margin = new Thickness(0, 0, 0, 8)
 				});
 			}
@@ -412,14 +493,61 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 				Orientation = System.Windows.Controls.Orientation.Horizontal,
 				HorizontalAlignment = HorizontalAlignment.Right
 			};
-			var openBtn = new System.Windows.Controls.Button { Content = "Open", Width = 80, Margin = new Thickness(0, 0, 8, 0) };
-			var cancelBtn = new System.Windows.Controls.Button { Content = "Cancel", Width = 80 };
+			var uploadBtn = new System.Windows.Controls.Button { Content = "Open from computer…", Margin = new Thickness(0, 0, 8, 0), Padding = new Thickness(8, 3, 8, 3) };
+			var downloadBtn = new System.Windows.Controls.Button { Content = "Download", Margin = new Thickness(0, 0, 8, 0), Padding = new Thickness(8, 3, 8, 3) };
+			var openBtn = new System.Windows.Controls.Button { Content = "Open", Width = 72, Margin = new Thickness(0, 0, 8, 0) };
+			var cancelBtn = new System.Windows.Controls.Button { Content = "Cancel", Width = 72 };
+
+			uploadBtn.Click += (s, e) =>
+			{
+				OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3TriggerFileUpload && window.ev3TriggerFileUpload($0)", accept);
+				var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+				timer.Tick += (ts, te) =>
+				{
+					try
+					{
+						bool done = OpenSilver.Interop.ExecuteJavaScriptGetResult<bool>("!!(window.__ev3UploadState && window.__ev3UploadState.done)");
+						if (!done) return;
+						timer.Stop();
+						string name = OpenSilver.Interop.ExecuteJavaScriptGetResult<string>("(window.__ev3UploadState && window.__ev3UploadState.name) || ''");
+						string b64 = OpenSilver.Interop.ExecuteJavaScriptGetResult<string>("(window.__ev3UploadState && window.__ev3UploadState.data) || ''");
+						if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(b64))
+						{
+							string safeName = Path.GetFileName(name);
+							string dest = Path.Combine(uploadDestDir, safeName);
+							Directory.CreateDirectory(uploadDestDir);
+							File.WriteAllBytes(dest, Convert.FromBase64String(b64));
+							if (uploadDestDir == projectsDir)
+							{
+								PersistFileToIdb(dest);
+							}
+							Console.WriteLine($"[UPLOAD] Wrote {dest} ({new FileInfo(dest).Length} bytes)");
+							finish(new List<string> { dest });
+							win.Close();
+						}
+					}
+					catch (Exception ex)
+					{
+						timer.Stop();
+						Console.WriteLine("[UPLOAD] Error: " + ex.Message);
+					}
+				};
+				timer.Start();
+			};
+			downloadBtn.Click += (s, e) =>
+			{
+				string sel = listBox.SelectedItem as string;
+				if (!string.IsNullOrEmpty(sel) && pathMap.TryGetValue(sel, out string fullPath))
+				{
+					TriggerBrowserDownload(fullPath, fullPath.EndsWith(".ev3", StringComparison.OrdinalIgnoreCase) ? "application/zip" : "application/octet-stream");
+				}
+			};
 			openBtn.Click += (s, e) =>
 			{
 				string sel = listBox.SelectedItem as string;
-				if (!string.IsNullOrEmpty(sel))
+				if (!string.IsNullOrEmpty(sel) && pathMap.TryGetValue(sel, out string fullPath))
 				{
-					finish(new List<string> { Path.Combine(projectsDir, sel) });
+					finish(new List<string> { fullPath });
 				}
 				else
 				{
@@ -432,6 +560,8 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 				finish(new List<string>());
 				win.Close();
 			};
+			btnPanel.Children.Add(uploadBtn);
+			btnPanel.Children.Add(downloadBtn);
 			btnPanel.Children.Add(openBtn);
 			btnPanel.Children.Add(cancelBtn);
 			root.Children.Add(btnPanel);
@@ -458,9 +588,10 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 				Orientation = System.Windows.Controls.Orientation.Horizontal,
 				HorizontalAlignment = HorizontalAlignment.Right
 			};
-			var saveBtn = new System.Windows.Controls.Button { Content = "Save", Width = 80, Margin = new Thickness(0, 0, 8, 0) };
-			var cancelBtn = new System.Windows.Controls.Button { Content = "Cancel", Width = 80 };
-			saveBtn.Click += (s, e) =>
+			var saveBtn = new System.Windows.Controls.Button { Content = "Save", Width = 72, Margin = new Thickness(0, 0, 8, 0) };
+			var saveDownloadBtn = new System.Windows.Controls.Button { Content = "Save & Download", Padding = new Thickness(8, 3, 8, 3), Margin = new Thickness(0, 0, 8, 0) };
+			var cancelBtn = new System.Windows.Controls.Button { Content = "Cancel", Width = 72 };
+			Func<string> getTargetPath = () =>
 			{
 				string name = (tb.Text ?? "").Trim();
 				if (string.IsNullOrEmpty(name))
@@ -471,15 +602,29 @@ public class Client : SocketClientBase, IPartImportsSatisfiedNotification, IClie
 				{
 					name += defaultExt;
 				}
-				finish(new List<string> { Path.Combine(projectsDir, name) });
+				return Path.Combine(projectsDir, name);
+			};
+			saveBtn.Click += (s, e) =>
+			{
+				PendingDownloadAfterSavePath = null;
+				finish(new List<string> { getTargetPath() });
+				win.Close();
+			};
+			saveDownloadBtn.Click += (s, e) =>
+			{
+				string target = getTargetPath();
+				PendingDownloadAfterSavePath = target;
+				finish(new List<string> { target });
 				win.Close();
 			};
 			cancelBtn.Click += (s, e) =>
 			{
+				PendingDownloadAfterSavePath = null;
 				finish(new List<string>());
 				win.Close();
 			};
 			btnPanel.Children.Add(saveBtn);
+			btnPanel.Children.Add(saveDownloadBtn);
 			btnPanel.Children.Add(cancelBtn);
 			root.Children.Add(btnPanel);
 		}

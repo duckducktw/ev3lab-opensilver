@@ -1,8 +1,11 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.JSInterop;
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using OpenSilver.WebAssembly;
@@ -10,13 +13,21 @@ using OpenSilver.WebAssembly;
 namespace Ev3LabHost.Browser.Pages
 {
     [Route("/")]
-    public class Index : ComponentBase
+    public class Index : ComponentBase, IDisposable
     {
+        public class IdBFileEntry
+        {
+            public string path { get; set; }
+            public string data { get; set; }
+        }
+
         [Inject]
         public NavigationManager Nav { get; set; }
 
         [Inject]
         public IJSRuntime JS { get; set; }
+
+        private DotNetObjectReference<Index> _menuRef;
 
         protected override void BuildRenderTree(RenderTreeBuilder __builder)
         {
@@ -30,7 +41,7 @@ namespace Ev3LabHost.Browser.Pages
             }
             catch
             {
-                System.Console.WriteLine(text);
+                Console.WriteLine(text);
             }
         }
 
@@ -42,7 +53,7 @@ namespace Ev3LabHost.Browser.Pages
             {
                 return;
             }
-            using var http = new HttpClient { BaseAddress = new System.Uri(Nav.BaseUri), Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+            using var http = new HttpClient { BaseAddress = new Uri(Nav.BaseUri), Timeout = System.Threading.Timeout.InfiniteTimeSpan };
             var bytes = await http.GetByteArrayAsync("ev3res.zip");
             using var ms = new MemoryStream(bytes);
             using var zip = new ZipArchive(ms, ZipArchiveMode.Read);
@@ -65,20 +76,83 @@ namespace Ev3LabHost.Browser.Pages
             }
         }
 
+        private async Task RestoreProjectsFromIdbAsync()
+        {
+            Directory.CreateDirectory("/LEGO/Projects");
+            Directory.CreateDirectory("/LEGO/Projects/Compiled");
+            try
+            {
+                var entries = await JS.InvokeAsync<List<IdBFileEntry>>("ev3IdbGetAll");
+                if (entries == null || entries.Count == 0)
+                {
+                    return;
+                }
+                int restored = 0;
+                foreach (var entry in entries)
+                {
+                    if (string.IsNullOrEmpty(entry?.path) || entry.data == null)
+                    {
+                        continue;
+                    }
+                    string dir = Path.GetDirectoryName(entry.path);
+                    if (!string.IsNullOrEmpty(dir))
+                    {
+                        Directory.CreateDirectory(dir);
+                    }
+                    File.WriteAllBytes(entry.path, Convert.FromBase64String(entry.data));
+                    restored++;
+                }
+                Console.WriteLine($"[IDB] Restored {restored} file(s) into MEMFS.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("[IDB] Restore failed: " + ex.Message);
+            }
+        }
+
+        [JSInvokable]
+        public Task ExecuteMenuCommand(string tag)
+        {
+            try
+            {
+                NationalInstruments.X3.TestApp.App.ExecuteBrowserMenuCommand(tag);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("[MENU] Error executing " + tag + ": " + ex);
+            }
+            return Task.CompletedTask;
+        }
+
         protected async override Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
             // Expose browser origin so Client.GetUriForFileRead can resolve MEMFS /LEGO/MINDSTORMS EV3/Resources/* via HTTP
-            System.Environment.SetEnvironmentVariable("EV3_BASE_URI", Nav.BaseUri);
+            Environment.SetEnvironmentVariable("EV3_BASE_URI", Nav.BaseUri);
             try
             {
                 await ExtractResourcesAsync();
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 await ShowErrorAsync("ExtractResources failed: " + ex);
             }
+            await RestoreProjectsFromIdbAsync();
+            try
+            {
+                _menuRef = DotNetObjectReference.Create(this);
+                await JS.InvokeVoidAsync("ev3RegisterMenuHandler", _menuRef);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("[MENU] Registration failed: " + ex.Message);
+            }
             await Runner.RunApplicationAsync<NationalInstruments.X3.TestApp.App>();
+        }
+
+        public void Dispose()
+        {
+            _menuRef?.Dispose();
         }
     }
 }

@@ -58,6 +58,10 @@ public class PluginManager : IPartImportsSatisfiedNotification, INotifyPropertyC
 	public void CreateInstancedPluginAsync(string uniqueID, EventHandler<PluginComposedEventArgs> handler, object userState)
 	{
 		IInstancedPluginType instancedPluginType = FindInstancedPluginType(uniqueID);
+		if (instancedPluginType == null)
+		{
+			System.Console.WriteLine("[PLUGIN] Not found: " + uniqueID + " (available: " + string.Join(", ", InstancedPluginTypes.Select(t => t.Metadata.UniqueID)) + ")");
+		}
 		if (instancedPluginType == null || handler == null)
 		{
 			lock (((ICollection)_userStateToTaskData).SyncRoot)
@@ -83,11 +87,11 @@ public class PluginManager : IPartImportsSatisfiedNotification, INotifyPropertyC
 		PluginCreationTaskData pluginCreationTaskData = null;
 		lock (((ICollection)_userStateToTaskData).SyncRoot)
 		{
-			pluginCreationTaskData = _userStateToTaskData[userState];
-			if (pluginCreationTaskData != null)
+			if (!_userStateToTaskData.TryGetValue(userState, out pluginCreationTaskData) || pluginCreationTaskData == null)
 			{
-				_userStateToTaskData.Remove(userState);
+				return;
 			}
+			_userStateToTaskData.Remove(userState);
 		}
 		if (pluginCreationTaskData.PluginComposedEventHandler != null)
 		{

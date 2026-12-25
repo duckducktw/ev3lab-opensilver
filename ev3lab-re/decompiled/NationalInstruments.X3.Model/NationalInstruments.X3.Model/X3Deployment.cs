@@ -378,6 +378,7 @@ public class X3Deployment
 			const string outRoot = "/LEGO/Projects/Compiled";
 			Directory.CreateDirectory(outRoot);
 			List<string> summary = new List<string>();
+			List<KeyValuePair<string, byte[]>> compiledFiles = new List<KeyValuePair<string, byte[]>>();
 			foreach (KeyValuePair<string, byte[]> kvp in _brickPathsToBuffers)
 			{
 				string rel = kvp.Key.Replace('\\', '/').TrimStart('/');
@@ -388,6 +389,13 @@ public class X3Deployment
 					Directory.CreateDirectory(dir);
 				}
 				File.WriteAllBytes(dest, kvp.Value);
+				compiledFiles.Add(new KeyValuePair<string, byte[]>(dest, kvp.Value));
+				try
+				{
+					string b64 = Convert.ToBase64String(kvp.Value);
+					OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3IdbSaveFile && window.ev3IdbSaveFile($0, $1)", dest, b64);
+				}
+				catch { }
 				string line = $"{rel} ({kvp.Value.Length} bytes)";
 				summary.Add(line);
 				Console.WriteLine("[COMPILE] " + line);
@@ -397,7 +405,51 @@ public class X3Deployment
 			string msg = summary.Count > 0
 				? "Compiled successfully (no physical EV3 brick connected in browser):\n" + string.Join("\n", summary)
 				: "Compilation completed with no output files (no physical EV3 brick connected in browser).";
-			MessageDialog.ShowMessage(msg);
+			if (compiledFiles.Count > 0)
+			{
+				var primary = compiledFiles.OrderByDescending(f => f.Key.EndsWith(".rbf", StringComparison.OrdinalIgnoreCase) || f.Key.EndsWith(".rxe", StringComparison.OrdinalIgnoreCase)).ThenByDescending(f => f.Value.Length).First();
+				Action downloadPrimary = () =>
+				{
+					try
+					{
+						string name = Path.GetFileName(primary.Key);
+						string b64 = Convert.ToBase64String(primary.Value);
+						OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3DownloadBase64 && window.ev3DownloadBase64($0, $1, $2)", name, b64, "application/octet-stream");
+					}
+					catch { }
+				};
+				if (compiledFiles.Count > 1)
+				{
+					Action downloadZip = () =>
+					{
+						try
+						{
+							using var ms = new MemoryStream();
+							using (var zip = new System.IO.Compression.ZipArchive(ms, System.IO.Compression.ZipArchiveMode.Create, leaveOpen: true))
+							{
+								foreach (var cf in compiledFiles)
+								{
+									var entry = zip.CreateEntry(Path.GetFileName(cf.Key));
+									using var es = entry.Open();
+									es.Write(cf.Value, 0, cf.Value.Length);
+								}
+							}
+							string b64 = Convert.ToBase64String(ms.ToArray());
+							OpenSilver.Interop.ExecuteJavaScriptVoid("window.ev3DownloadBase64 && window.ev3DownloadBase64($0, $1, $2)", "CompiledPrograms.zip", b64, "application/zip");
+						}
+						catch { }
+					};
+					MessageDialog.ShowMessage(msg, "Download .rbf", downloadPrimary, "Download All (.zip)", downloadZip, GeneralEditor.OkButton, null, null);
+				}
+				else
+				{
+					MessageDialog.ShowMessage(msg, "Download .rbf", downloadPrimary, GeneralEditor.OkButton, null, null);
+				}
+			}
+			else
+			{
+				MessageDialog.ShowMessage(msg);
+			}
 			return;
 		}
 		if (_deploymentType != DeploymentType.RunSelected)

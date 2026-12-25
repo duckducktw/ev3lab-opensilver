@@ -70,7 +70,15 @@ public class MenuManager : IPartImportsSatisfiedNotification
 			ICommand command = _tagToCommandMap[tag];
 			((DependencyObject)Application.Current.RootVisual).Dispatcher.BeginInvoke((Action)(() =>
 			{
-				command.Execute(null);
+				if (command is RoutedCommand routed)
+				{
+					var target = (System.Windows.Input.FocusManager.GetFocusedElement() as IInputElement) ?? Application.Current.RootVisual;
+					routed.Execute(null, target);
+				}
+				else
+				{
+					command.Execute(null);
+				}
 			}));
 		}
 	}
